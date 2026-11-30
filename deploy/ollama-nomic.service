@@ -1,0 +1,35 @@
+[Unit]
+Description=ExploreDVO local Nomic embedding service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ollama
+Group=ollama
+ExecStart=/usr/local/bin/ollama serve
+Restart=on-failure
+RestartSec=10
+Environment="HOME=/usr/share/ollama"
+Environment="OLLAMA_HOST=127.0.0.1:11434"
+Environment="OLLAMA_NO_CLOUD=1"
+Environment="OLLAMA_NUM_PARALLEL=1"
+Environment="OLLAMA_MAX_LOADED_MODELS=1"
+Environment="OLLAMA_KEEP_ALIVE=30s"
+Environment="OLLAMA_CONTEXT_LENGTH=2048"
+Environment="OLLAMA_MAX_QUEUE=8"
+CPUQuota=70%
+Nice=10
+MemoryHigh=384M
+MemoryMax=512M
+MemorySwapMax=1G
+OOMScoreAdjust=500
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/usr/share/ollama
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

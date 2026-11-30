@@ -11,6 +11,8 @@ Run from PowerShell on your PC, in the project folder:
 
 ## Embeddings are opt-in
 
+The production host also runs private, CPU-only Ollama with Nomic. To rebuild vectors from the **current live catalogue**, use [the server Nomic runbook](OLLAMA-NOMIC.md). The deployment switch below imports the packaged JSON instead; it does not call the local model. Normal deployments preserve the live database vectors.
+
 The similar-place swaps and theme grouping read the vectors in the database tables `destination_embeddings` and `interest_embeddings`. They are loaded from `database/data/destination-embeddings.json` by `php artisan embeddings:import`, which rewrites every stored vector.
 
 * **A normal deploy does not run `embeddings:import`.** The vectors on the server stay exactly as they are. The deploy output says `embeddings: left as they are (code-only deploy)`.
