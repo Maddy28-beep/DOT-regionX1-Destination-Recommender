@@ -270,7 +270,7 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
         $this->assertSame(['Homeward Canyon'], $this->placedNames($itinerary, 2), 'the late first stop on day 2 is skipped in favour of the feasible lookahead stop');
         $this->assertLessThan('20:00:00', (string) $this->departureTime($itinerary));
         $day2Attempt = collect($attempts[$distantLastDayFirst->id] ?? [])->firstWhere('day', 2);
-        $this->assertSame('would_return_after_2000', $day2Attempt['cause'] ?? null);
+        $this->assertSame('drive_budget_reached', $day2Attempt['cause'] ?? null, 'the first stop must now pass the driving budget before the return-time check');
         $this->assertFalse($day2Attempt['fresh'] ?? true, 'fresh-morning drop does not overwrite the last-day return rejection');
     }
 
@@ -291,7 +291,7 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
         $this->assertSame([], $this->placedNames($itinerary, 2));
         $this->assertLessThan('20:00:00', (string) $this->departureTime($itinerary));
         $day2Attempt = collect($attempts[$distantOnly->id] ?? [])->firstWhere('day', 2);
-        $this->assertSame('would_return_after_2000', $day2Attempt['cause'] ?? null);
+        $this->assertSame('drive_budget_reached', $day2Attempt['cause'] ?? null);
     }
 
     public function test_eighteen_hundred_sightseeing_cutoff_is_preserved_when_home_arrival_would_be_before_eight(): void
@@ -313,25 +313,22 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
         $this->assertSame('would_end_after_cutoff', $attempts[$nearStop->id][0]['cause'] ?? null);
     }
 
-    public function test_close_proximity_and_commutable_trips_do_not_apply_the_remote_last_day_return_rule(): void
+    public function test_close_proximity_and_commutable_trips_also_reject_impractical_last_day_outings(): void
     {
         $stop = $this->destination('Forty Km Ridge', 40.0);
 
         foreach (['near', 'moderate'] as $band) {
             $preference = $this->preference(1, $band, '13:00');
 
-            ['itinerary' => $itinerary] = $this->buildSchedule(
+            ['itinerary' => $itinerary, 'attempts' => $attempts] = $this->buildSchedule(
                 [$stop],
                 $preference,
                 [1 => ['Afternoon']],
             );
 
-            $this->assertSame(['Forty Km Ridge'], $this->placedNames($itinerary), "$band keeps the stop that only Remote skips");
-            $this->assertSame('21:15:00', $this->departureTime($itinerary));
-            $this->assertTrue(
-                $itinerary->items->contains(fn ($item) => $item->kind === 'meal' && str_contains((string) $item->title, 'Dinner')),
-                "$band still includes the dinner break on the late return",
-            );
+            $this->assertSame([], $this->placedNames($itinerary), "$band must not keep an impractical first stop");
+            $this->assertLessThan('20:00:00', $this->departureTime($itinerary));
+            $this->assertSame($band === 'near' ? 'drive_budget_reached' : 'would_return_after_2000', $attempts[$stop->id][0]['cause']);
         }
     }
 
@@ -378,7 +375,7 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
         $this->assertSame(['Reachable Foothills'], $this->placedNames($itinerary, 1), 'Day 1 skips the >480m first stop and places the reachable stop');
         $day1Attempt = collect($attempts[$extremeStop->id] ?? [])->firstWhere('day', 1);
         $this->assertSame('drive_budget_reached', $day1Attempt['cause'] ?? null);
-        $this->assertSame(480, $day1Attempt['limit'] ?? null);
+        $this->assertSame(ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES['far'], $day1Attempt['limit'] ?? null);
         $this->assertGreaterThan(480, $day1Attempt['minutes'] ?? 0);
     }
 
@@ -430,7 +427,7 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
         $this->assertSame(['Near Garden'], $this->placedNames($itinerary, 1), 'Day 1 is not left empty behind unreachable stops');
     }
 
-    public function test_stage_b_day_one_widening_is_remote_only(): void
+    public function test_stage_b_day_one_widening_also_finds_feasible_commutable_stops(): void
     {
         $far = [
             $this->destination('Far Ridge One', 70.0),
@@ -447,7 +444,7 @@ class RemoteLastDayReturnAwarenessTest extends TestCase
             $stay,
         );
 
-        $this->assertNotContains('Near Garden', $this->placedNames($itinerary, 1), 'Commutable trips keep the 3-stop lookahead');
+        $this->assertContains('Near Garden', $this->placedNames($itinerary, 1), 'Commutable trips also search beyond the first three stops');
     }
 
     public function test_stage_b_feasibility_cost_counts_empty_days_and_over_ceiling_driving(): void

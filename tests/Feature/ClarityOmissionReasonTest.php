@@ -111,8 +111,8 @@ class ClarityOmissionReasonTest extends TestCase
         $placed = $trip->items()->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->all();
         $notices = collect($trip->stay_plan['notices'])->where('type', 'unplaced_destination')->values();
 
-        $this->assertCount(3, $placed);
-        $this->assertCount(1, $notices, 'the other one is named, none is dropped silently');
+        $this->assertCount(2, $placed);
+        $this->assertCount(2, $notices, 'both impractical outings are named, none is dropped silently');
         $this->assertEqualsCanonicalizing(Destination::pluck('id')->all(), array_merge($placed, $notices->pluck('destination_id')->all()));
 
         foreach ($notices as $notice) {
@@ -127,7 +127,7 @@ class ClarityOmissionReasonTest extends TestCase
                     $this->assertGreaterThan($attempt['limit'], $attempt['minutes']);
                 }
             }
-            $this->assertContains($notice['reason'], ['would_end_after_cutoff', 'would_return_after_2000', 'drive_budget_reached', 'day_full', 'closed_that_day', 'outside_opening_hours', 'no_sightseeing_time_that_day']);
+            $this->assertContains($notice['reason'], ['would_end_after_cutoff', 'would_return_after_2000', 'would_reach_stay_after_2000', 'drive_budget_reached', 'day_full', 'closed_that_day', 'outside_opening_hours', 'no_sightseeing_time_that_day']);
             // The old default invented a cutoff for everything; the sentence now follows the recorded cause.
             $this->assertSame(in_array('would_end_after_cutoff', array_column($notice['attempts'], 'cause'), true), str_contains(OmissionReason::sentence($notice), '18:00'));
         }

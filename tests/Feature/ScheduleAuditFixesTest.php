@@ -189,9 +189,9 @@ class ScheduleAuditFixesTest extends TestCase
 
     // ---------------------------------------------------------------- F3
 
-    public function test_f3_a_single_stop_that_alone_exceeds_the_ceiling_gets_its_own_day_with_a_visible_warning(): void
+    public function test_f3_an_over_budget_single_stop_is_replaced_by_a_feasible_stop(): void
     {
-        // 100 km out: about 5.5 h each way, 11 h in the car for one stop. Not dropped, not hidden: alone, and flagged.
+        // An eleven-hour round trip is never made acceptable by a warning.
         $far = $this->stop('Far Highland Falls', 100);
         $near = $this->stop('City Garden', 3);
 
@@ -199,29 +199,18 @@ class ScheduleAuditFixesTest extends TestCase
 
         foreach ([1, 2] as $day) {
             $driving = $this->drivingMinutes($itinerary, $day);
-            if ($driving > ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES) {
-                $this->assertCount(1, $this->sights($itinerary, $day), "day $day drives $driving min and carries more than the one stop");
-                $this->assertTrue(
-                    $itinerary->items->where('day_number', $day)->contains(fn ($r) => str_contains((string) $r->note, 'hours of driving')),
-                    "day $day drives $driving min with no visible warning",
-                );
-            }
+            $this->assertLessThanOrEqual(ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES['moderate'], $driving);
         }
 
-        $this->assertTrue($itinerary->items->contains('destination_id', $far->id), 'the far stop is still planned');
-        $farDay = $itinerary->items->firstWhere('destination_id', $far->id)->day_number;
-        $this->assertCount(1, $this->sights($itinerary, $farDay), 'the far stop shares its day with nothing else');
-        $this->assertTrue(
-            $itinerary->items->where('day_number', $farDay)->contains(fn ($r) => str_contains((string) $r->note, 'hours of driving')),
-            'the far stop is placed without any warning about the driving',
-        );
+        $this->assertFalse($itinerary->items->contains('destination_id', $far->id));
+        $this->assertTrue($itinerary->items->contains('destination_id', $near->id));
     }
 
     public function test_f3_a_souvenir_stop_that_would_push_the_day_over_the_ceiling_is_left_out_on_a_moderate_trip(): void
     {
-        // Stop 62 km out (3.5 h each way, 7 h on the road); a shop 14 km further on would make it 8.5 h.
-        $stop = $this->stop('Upland Falls', 62);
-        $this->shop('Far Crafts', 76);
+        // The stop fits the five-hour budget; an extra fourteen kilometres to a shop does not.
+        $stop = $this->stop('Upland Falls', 45);
+        $this->shop('Far Crafts', 59);
 
         $itinerary = $this->build([$stop], [1 => ['Morning', 'Afternoon', 'Evening']], 'moderate', '07:00');
 
@@ -252,20 +241,13 @@ class ScheduleAuditFixesTest extends TestCase
         }
     }
 
-    public function test_2d_fixture_a_five_and_a_half_hour_evening_drive_stays_inside_the_ceiling_or_is_flagged(): void
+    public function test_2d_a_late_evening_excursion_is_omitted_instead_of_merely_flagged(): void
     {
         $itinerary = $this->eveningDriveFixture();
 
-        $drive = $itinerary->items->where('day_number', 1)->where('kind', 'travel')->sortByDesc('sort_order')->first();
-        $this->assertGreaterThanOrEqual(300, $drive->travel_max_minutes, 'the fixture really has a long evening drive');
-        $this->assertGreaterThanOrEqual('19:00:00', (string) $drive->starts_at, 'and it starts after dinner');
-
+        $this->assertCount(0, $this->sights($itinerary, 1), 'the late-opening garden cannot fit the return journey');
         $driving = $this->drivingMinutes($itinerary, 1);
-        $this->assertTrue(
-            $driving <= ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES
-                || $itinerary->items->where('day_number', 1)->contains(fn ($r) => str_contains((string) $r->note, 'hours of driving')),
-            "day 1 drives $driving min with no warning",
-        );
+        $this->assertLessThanOrEqual(ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES['moderate'], $driving);
     }
 
     /** Day 1: a stop open 3:00-5:30 PM, dinner at 6, then a jeep drive of about 5.5 hours to a stay far away. */

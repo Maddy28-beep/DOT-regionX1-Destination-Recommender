@@ -292,7 +292,7 @@ class ArrivalBaselineTest extends TestCase
             $day2 = $this->day($this->generate($this->preference($arrival)), 2);
 
             $this->assertSame('meal', $day2[0]['kind'], "arrival {$arrival}");
-            $this->assertSame('Breakfast — City Inn', $day2[0]['title']);
+            $this->assertSame('Breakfast break (your choice)', $day2[0]['title']);
             $this->assertSame('07:00', $day2[0]['start']);
         }
     }

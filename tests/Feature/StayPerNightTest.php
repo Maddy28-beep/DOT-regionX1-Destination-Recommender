@@ -290,8 +290,10 @@ class StayPerNightTest extends TestCase
 
         $this->assertSame($first->id, $night(1)->accommodation_id);
         $this->assertSame($second->id, $night(2)->accommodation_id);
-        $this->assertSame('Breakfast — First Inn', $breakfast(2)->title, 'day 2 starts at last night\'s stay');
-        $this->assertSame('Breakfast — Second Inn', $breakfast(3)->title);
+        $this->assertSame('Breakfast break (your choice)', $breakfast(2)->title, 'a stay is not assumed to serve breakfast');
+        $this->assertSame('Breakfast break (your choice)', $breakfast(3)->title);
+        $this->assertNull($breakfast(2)->accommodation_id);
+        $this->assertNull($breakfast(3)->accommodation_id);
         $this->assertNull($night(1)->note, 'no change on the first night');
         $this->assertStringContainsString('You change stays tonight', (string) $night(2)->note);
         $this->assertStringContainsString('First Inn', (string) $night(2)->note);
@@ -317,6 +319,6 @@ class StayPerNightTest extends TestCase
         $rows = $itinerary->items()->get();
         $this->assertSame(1, $rows->where('kind', 'overnight')->count());
         $this->assertSame($inn->id, $rows->firstWhere('kind', 'overnight')->accommodation_id);
-        $this->assertNotNull($rows->firstWhere('title', 'Breakfast — Only Inn'));
+        $this->assertNotNull($rows->firstWhere('title', 'Breakfast break (your choice)'));
     }
 }

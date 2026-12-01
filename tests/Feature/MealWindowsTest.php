@@ -278,7 +278,8 @@ class MealWindowsTest extends TestCase
 
         $day2 = $this->rows($this->plan('09:00', [$falls, $eden], [1 => ['Morning'], 2 => ['Morning']]), 2);
 
-        $this->assertSame(['Breakfast (your choice)', '07:00'], [$day2[0]['title'], $day2[0]['start']]);
+        $this->assertSame(['Breakfast break (your choice)', '07:00'], [$day2[0]['title'], $day2[0]['start']]);
+        $this->assertNull($day2[0]['restaurant']);
     }
 
     // ---- lunch may start from 11:30 (planned for 12:00) ----------------------------------------------

@@ -16,7 +16,7 @@ use App\Models\TouristPreference;
  * times, and nothing is booked. Where the data to suggest something sensibly is missing (no free-time row, no
  * accommodation, no coordinates) it returns nothing rather than guessing.
  *
- * The same day's free time, the accommodation the dinner row names, the trip's first date and the travel estimates
+ * The same day's free time, the accommodation in the overnight row, the trip's first date and the travel estimates
  * the timeline already uses are all it needs.
  */
 class FreeTimeIdeas
@@ -108,10 +108,11 @@ class FreeTimeIdeas
     }
 
     /**
-     * Day 1's "Free time until dinner" row, and the accommodation its dinner row names.
+     * Day 1's "Free time until dinner" row, and that night's accommodation.
      *
-     * Found by structure, not by title: a free row on Day 1 that is directly followed by the dinner row of an
-     * accommodation. The early-arrival free time is followed by a journey, so it is never matched.
+     * Found by structure: a free row directly followed by dinner and an overnight stay.
+     * Older dinner rows may still name the accommodation. Early-arrival free time is
+     * followed by a journey, so it is never matched.
      *
      * @return array{0: ItineraryItem, 1: Accommodation}|null
      */
@@ -126,12 +127,15 @@ class FreeTimeIdeas
                 || $next === null
                 || $next->kind !== 'meal'
                 || ! str_starts_with((string) $next->title, 'Dinner')
-                || ! $next->accommodation_id
             ) {
                 continue;
             }
 
-            $accommodation = $next->accommodation;
+            // Meals now name an actual restaurant (or the traveller's choice), not an
+            // assumed hotel restaurant. The following overnight row anchors the free time.
+            $stay = $next->accommodation_id ? $next : ($rows[$i + 2] ?? null);
+            $accommodation = $stay !== null && ($stay === $next || $stay->kind === 'overnight')
+                ? $stay->accommodation : null;
 
             return $accommodation ? [$row, $accommodation] : null;
         }
