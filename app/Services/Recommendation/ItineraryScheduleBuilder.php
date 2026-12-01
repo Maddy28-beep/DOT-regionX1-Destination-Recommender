@@ -137,9 +137,6 @@ class ItineraryScheduleBuilder
      */
     private const MAX_WAIT_FOR_OPENING_MINUTES = 60;
 
-    /** How many of the next stops are considered when the first one cannot be done right now. */
-    private const LOOKAHEAD = 3;
-
     private const DINNER = '18:30';
 
     /** Dinner may start from here (the window is 18:00 to 19:30; 18:30 is the usual hour, DINNER above). */
@@ -298,17 +295,10 @@ class ItineraryScheduleBuilder
                  */
                 $choice = null;
                 $waiting = null;
-                $overlong = null;
-                // The last day, and the arrival day while nothing is placed yet, look past the first few: the best
-                // stop that can actually be reached and visited today is promoted to the front instead of the day
-                // staying empty behind stops that are too far to reach.
-                $widen = ($this->remoteTrip && ($isLastDay || ($dayNumber === 1 && $scheduled === 0))) || $this->finalDayDeparture !== null;
-                $lookahead = $widen ? array_keys($queue) : array_slice(array_keys($queue), 0, self::LOOKAHEAD);
+                // Search all selected stops before accepting a late-opening fallback.
+                $lookahead = array_keys($queue);
 
                 foreach ($lookahead as $pos => $index) {
-                    if ($pos >= self::LOOKAHEAD && $waiting !== null) {
-                        break;
-                    }
                     $destination = $queue[$index]['row']['destination'];
                     $there = $this->place($destination);
 
@@ -330,15 +320,15 @@ class ItineraryScheduleBuilder
                     $leg = $this->estimateLeg($here, $there)['max_minutes'];
                     $back = $dayEnd ? $this->estimateLeg($there, $dayEnd)['max_minutes'] : 0;
 
-                    if ($scheduled > 0 && $driven + $leg + $back > $this->driveBudget($preference)) {
+                    if ($driven + $leg + $back > min(self::MAX_DAILY_DRIVE_MINUTES, $this->driveBudget($preference))) {
                         $this->note($destination->id, $dayNumber, 'drive_budget_reached', $driven + $leg + $back, $this->driveBudget($preference));
 
                         continue;
                     }
 
-                    // On a Remote trip's last day, even the first stop is skipped when the return home (dinner included)
+                    // On the last day without a stated departure deadline, skip any stop when the return home (dinner included)
                     // would reach the starting point at or after LATEST_ARRIVAL_HOME.
-                    if ($isLastDay && $this->remoteTrip && $this->projectVisitHomeArrival($visit, $there, $origin)->greaterThanOrEqualTo(Carbon::parse(self::LATEST_ARRIVAL_HOME))) {
+                    if ($isLastDay && $this->finalDayDeparture === null && $this->projectVisitHomeArrival($visit, $there, $origin)->greaterThanOrEqualTo(Carbon::parse(self::LATEST_ARRIVAL_HOME))) {
                         $this->note($destination->id, $dayNumber, 'would_return_after_2000');
 
                         continue;
@@ -360,11 +350,12 @@ class ItineraryScheduleBuilder
                         $visit = $shorter;
                     }
 
-                    // One driving ceiling for every trip, first stop included. A stop that alone is over it is not dropped: it is
-                    // kept as a last resort for a day with nothing else to offer, and then placed alone with a warning.
-                    if ($scheduled === 0 && $driven + $leg + $back > self::MAX_DAILY_DRIVE_MINUTES) {
-                        $overlong ??= compact('index', 'destination', 'there', 'visit', 'leg') + ['solo_minutes' => $leg + $back];
-
+                    // Judge the complete outing, including dinner and the trip back to tonight's stay.
+                    // Late arrival transfers are still allowed when no sightseeing is scheduled.
+                    if (! $isLastDay && $accommodation !== null &&
+                        $this->projectVisitHomeArrival($visit, $there, $this->place($accommodation))
+                            ->greaterThan(Carbon::parse(self::LATEST_ARRIVAL_HOME))) {
+                        $this->note($destination->id, $dayNumber, 'would_reach_stay_after_2000');
                         continue;
                     }
 
@@ -379,13 +370,6 @@ class ItineraryScheduleBuilder
                     $waiting ??= $candidate;
                 }
 
-                if ($choice === null && $waiting === null && $overlong !== null) {
-                    $choice = $overlong;
-                } elseif ($overlong !== null) {
-                    // Something else fills the day: the over-ceiling stop waits, and says why it was passed over today.
-                    $this->note($overlong['destination']->id, $dayNumber, 'drive_budget_reached', $overlong['solo_minutes'], self::MAX_DAILY_DRIVE_MINUTES);
-                }
-
                 // Nothing is done yet today and the only stop on offer opens later: set off later, so the
                 // traveller arrives as it opens instead of standing outside for hours.
                 if ($choice === null && $waiting !== null && $scheduled === 0) {
@@ -394,7 +378,7 @@ class ItineraryScheduleBuilder
                         $depart = $this->toQuarterHour($waiting['visit']['starts_at']->copy()->subMinutes($waiting['leg']));
 
                         if ($depart->greaterThan($clock)) {
-                            $clock = $depart;
+                            $clock = $this->waitBeforeOuting($itinerary, $dayNumber, $sortOrder, $clock, $depart, $here, $date, $lunchTaken);
                         }
 
                         continue;
@@ -436,12 +420,6 @@ class ItineraryScheduleBuilder
 
                 array_splice($queue, $index, 1);
 
-                $soloDay = isset($choice['solo_minutes']);
-                if ($soloDay) {
-                    $hours = number_format($choice['solo_minutes'] / 60, 1);
-                    $this->pendingActivityNote = "About {$hours} hours of driving there and back for this one stop, more than a day should hold, so it has a day of its own. Consider staying closer, or spending a night nearby.";
-                }
-
                 // The journey, with the meal that falls before it, on the way, or on arrival (see planLeg).
                 $plan = $visit['plan'];
                 $clock = $this->commitLeg($itinerary, $dayNumber, $sortOrder, $plan, $here, $there, $destination, $date);
@@ -457,11 +435,6 @@ class ItineraryScheduleBuilder
                 $clock = $this->addActivity($itinerary, $dayNumber, $sortOrder, $clock, $destination, $visit['minutes']);
                 $lastDestination = $destination;
                 $scheduled++;
-
-                // A stop that is a day's whole driving leaves no room for another.
-                if ($soloDay) {
-                    $capacity = $scheduled;
-                }
 
                 if (! $lunchTaken && $this->lunchIsDue($clock)) {
                     $clock = $this->addMeal($itinerary, $dayNumber, $sortOrder, $clock, 'Lunch', $there, $destination, $date, 'after');
@@ -850,16 +823,36 @@ class ItineraryScheduleBuilder
             return Carbon::parse(self::EARLIEST_DEPARTURE);
         }
 
-        // At the stay when there is one; otherwise the traveller's own choice, never a made-up "your accommodation".
-        $this->row($itinerary, $dayNumber, $sortOrder, array_filter([
-            'kind' => 'meal',
-            'title' => $accommodation ? 'Breakfast — '.$accommodation->name : 'Breakfast (your choice)',
-            'starts_at' => Carbon::parse(self::BREAKFAST),
-            'accommodation_id' => $accommodation?->id,
-            'note' => $accommodation ? null : 'No stay is planned, so breakfast is up to you.',
-        ], fn ($v) => $v !== null));
+        $this->addMeal($itinerary, $dayNumber, $sortOrder, Carbon::parse(self::BREAKFAST), 'Breakfast',
+            $accommodation ? $this->place($accommodation) : $origin, null, $date, 'start');
 
         return Carbon::parse(self::EARLIEST_DEPARTURE);
+    }
+
+    /** Make a delayed start explicit, preserving lunch before an afternoon outing. */
+    private function waitBeforeOuting(Itinerary $itinerary, int $day, int &$order, Carbon $clock, Carbon $depart, array $here, ?Carbon $date, bool &$lunchTaken): Carbon
+    {
+        $freeUntil = function (Carbon $until) use ($itinerary, $day, &$order, &$clock): void {
+            if ($until->greaterThan($clock)) {
+                $this->row($itinerary, $day, $order, [
+                    'kind' => 'free', 'title' => 'Free time before the outing',
+                    'starts_at' => $clock->copy(), 'ends_at' => $until->copy(),
+                    'note' => 'The next attraction opens later. Nothing is arranged for this time.',
+                ]);
+                $clock = $until->copy();
+            }
+        };
+        if (! $lunchTaken && $clock->lessThanOrEqualTo(Carbon::parse(self::LUNCH_LATEST)) &&
+            $depart->greaterThanOrEqualTo(Carbon::parse(self::LUNCH_EARLIEST))) {
+            $at = Carbon::parse($depart->lessThan(Carbon::parse(self::LUNCH_DEFAULT)) ? self::LUNCH_EARLIEST : self::LUNCH_DEFAULT);
+            $at = $clock->greaterThan($at) ? $clock->copy() : $at;
+            $freeUntil($at);
+            $clock = $this->addMeal($itinerary, $day, $order, $at, 'Lunch', $here, null, $date, 'start');
+            $lunchTaken = true;
+        }
+        $freeUntil($depart);
+
+        return $clock;
     }
 
     /** A journey row, returning the clock at arrival. */
@@ -1274,12 +1267,7 @@ class ItineraryScheduleBuilder
         $overnight = Carbon::parse(self::OVERNIGHT);
         $overnight = $dinner->copy()->addMinutes(90)->greaterThan($overnight) ? $dinner->copy()->addMinutes(90) : $overnight;
 
-        $this->row($itinerary, $dayNumber, $sortOrder, [
-            'kind' => 'meal',
-            'title' => 'Dinner — '.$accommodation->name,
-            'starts_at' => $dinner,
-            'accommodation_id' => $accommodation->id,
-        ]);
+        $this->addMeal($itinerary, $dayNumber, $sortOrder, $dinner, 'Dinner', $this->place($accommodation), null, $date, 'after');
 
         $this->row($itinerary, $dayNumber, $sortOrder, array_merge([
             'kind' => 'overnight',
@@ -1313,7 +1301,7 @@ class ItineraryScheduleBuilder
             if ($driven + $shopLeg + $homeLeg > min(self::MAX_DAILY_DRIVE_MINUTES, $this->softDriveBudget)) {
                 // The day's driving budget holds on every trip, the shop and the way home included: the shop would take the day past it.
                 $souvenirs = null;
-            } elseif ($this->remoteTrip) {
+            } else {
                 $shopping = $this->toQuarterHour($this->toQuarterHour($clock->copy()->addMinutes(self::DEPARTURE_BUFFER_MINUTES))
                     ->addMinutes($shopLeg))->addMinutes(self::MEAL_MINUTES);
                 $home = $this->projectHomeArrival($shopping, $shop, $origin, $lunchTaken);
