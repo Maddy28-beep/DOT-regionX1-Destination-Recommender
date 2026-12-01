@@ -358,9 +358,12 @@ class PairListingsCoverageTest extends TestCase
     public function test_the_itinerary_credits_the_paired_restaurant_and_souvenir_centre_and_not_before(): void
     {
         $c = $this->catalogue();
+        // Keep the pairing exercise local enough that the optional shopping stop fits
+        // the return-home cutoff; this test is about rule credit, not distant routing.
+        Destination::where('name', 'Far Falls')->update(['latitude' => 7.13, 'longitude' => 125.64]);
         // Whichever stop comes last needs a shop of its own, and whichever stop lunch follows a cafe: give the second place both.
-        $fallsCafe = $this->restaurant('Falls Cafe', 7.3005, 125.4005);
-        $fallsShop = $this->shop('Falls Shop', 7.3010, 125.4010);
+        $fallsCafe = $this->restaurant('Falls Cafe', 7.1305, 125.6405);
+        $fallsShop = $this->shop('Falls Shop', 7.1310, 125.6410);
         $plan = fn () => $this->post('/plan', [
             'travel_days' => 1, 'travel_type' => 'Family', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time visitor',
             'budget' => 'Mid-range', 'accommodation_pref' => 'Hotel', 'distance_pref' => 'moderate', 'activities' => ['Nature', 'Hiking'],

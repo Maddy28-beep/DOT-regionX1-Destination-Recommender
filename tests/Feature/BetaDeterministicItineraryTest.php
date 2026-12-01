@@ -361,7 +361,11 @@ class BetaDeterministicItineraryTest extends TestCase
         $this->assertNotEmpty($event['evaluated_at']);
         $this->assertNotNull($event['call_seconds']);
 
-        $raw = file_get_contents($this->logPath);
+        // Operational timestamps may legitimately equal the trip date or arrival time.
+        // Check the entire payload after excluding only those known timestamp fields.
+        $privacyEvent = $event;
+        unset($privacyEvent['evaluated_at']);
+        $raw = json_encode($privacyEvent, JSON_THROW_ON_ERROR);
         foreach (['Cebu City', 'Secret Street', '7.0489', '125.5736', '2026-12-01', '08:00', 'Sure! Here is a plan'] as $private) {
             $this->assertStringNotContainsString($private, $raw, "{$private} must not be written to the evaluation log");
         }

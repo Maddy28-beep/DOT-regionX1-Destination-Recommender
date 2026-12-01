@@ -212,11 +212,14 @@ class TripPlannerLimitsTest extends TestCase
         $this->assertNotNull($this->visit($itinerary, $far), 'The same two stops fit when the traveller said far.');
     }
 
-    public function test_the_first_stop_of_a_day_is_never_refused_for_distance(): void
+    public function test_the_first_stop_of_a_day_obeys_the_travellers_driving_limit(): void
     {
         $far = $this->destination('Remote Falls', 45, 25);   // a long way out, but doable in a day
 
-        $this->assertNotNull($this->visit($this->schedule([$far], distancePref: 'near'), $far));
+        $near = $this->destination('Nearby Park', 3, 2);
+        $trip = $this->schedule([$far, $near], distancePref: 'near');
+        $this->assertNull($this->visit($trip, $far));
+        $this->assertNotNull($this->visit($trip, $near));
     }
 
     // ---- souvenirs
@@ -297,7 +300,7 @@ class TripPlannerLimitsTest extends TestCase
 
         $items = $itinerary->fresh('items')->items->where('day_number', 1)->sortBy('sort_order')->values();
         $travelBack = $items->where('kind', 'travel')->last();
-        $dinner = $items->firstWhere('title', 'Dinner — Far Resort');
+        $dinner = $items->first(fn ($row) => $row->kind === 'meal' && str_starts_with($row->title, 'Dinner'));
         $overnight = $items->firstWhere('kind', 'overnight');
 
         $arrives = \Illuminate\Support\Carbon::parse($travelBack->starts_at)->addMinutes($travelBack->travel_max_minutes)->format('H:i:s');

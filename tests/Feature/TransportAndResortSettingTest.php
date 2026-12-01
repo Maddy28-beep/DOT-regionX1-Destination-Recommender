@@ -367,7 +367,8 @@ class TransportAndResortSettingTest extends TestCase
         $html = $this->planThenGet('personal_car', ['travel_days' => 2, 'accommodation_pref' => 'Resort', 'resort_setting' => 'Inland']);
 
         $this->assertStringContainsString('>Valley Resort</a></h4>', $html);
-        $this->assertStringContainsString('Dinner &amp; overnight stay', $html, 'Dinner and the night at the same place are one card.');
+        $this->assertStringNotContainsString('Dinner &amp; overnight stay', $html, 'An accommodation is not assumed to serve dinner.');
+        $this->assertStringContainsString('Overnight stay', $html);
         $this->assertStringContainsString('Matches your choice', $html);
         $this->assertStringContainsString('All Inclusive', $html);
     }

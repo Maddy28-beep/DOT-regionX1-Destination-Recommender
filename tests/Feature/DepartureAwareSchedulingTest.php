@@ -241,8 +241,9 @@ class DepartureAwareSchedulingTest extends TestCase
     {
         $this->inn();
         $this->destination('Near Park', 4, 3.0);
-        $this->destination('Far Hill One', 55, 5.0);
-        $this->destination('Far Hill Two', 60, 4.9);
+        // Within the daily driving budget, but too far for the final morning's deadline.
+        $this->destination('Far Hill One', 35, 5.0);
+        $this->destination('Far Hill Two', 38, 4.9);
 
         $itinerary = $this->generate($this->leaving('14:00', ['travel_days' => 2, 'start_date' => '2026-10-28']));
         $last = $this->day($itinerary, 2);

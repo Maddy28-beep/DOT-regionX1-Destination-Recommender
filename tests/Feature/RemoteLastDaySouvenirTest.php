@@ -110,8 +110,8 @@ class RemoteLastDaySouvenirTest extends TestCase
         // The 50 km stop alone is 5.5 hours of driving: over a Commutable day's 5 hour budget, so no souvenir stop is added.
         $itinerary = $this->schedule($this->setUpStopAndShop(), 'moderate', '09:00');
 
-        $this->assertNotNull($itinerary->items->firstWhere('kind', 'activity'), 'the trip itself is untouched');
-        $this->assertFalse($this->hasSouvenirStop($itinerary), 'the shop would take the day past its driving budget');
+        $this->assertNull($itinerary->items->firstWhere('kind', 'activity'), 'even the first stop must fit the driving budget');
+        $this->assertFalse($this->hasSouvenirStop($itinerary), 'an over-budget outing must not acquire a souvenir stop');
 
         // A nearer stop leaves room in the budget: the shop is added, and the 8 pm rule is not what decides it.
         $nearer = $this->schedule($this->setUpStopAndShop(38), 'moderate', '09:00');
