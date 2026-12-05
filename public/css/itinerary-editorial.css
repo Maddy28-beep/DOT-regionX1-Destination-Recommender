@@ -40,8 +40,8 @@
 .itinerary-page .tl-content { grid-area:auto;grid-column:3;grid-row:1; }
 .itinerary-page .tl-card__actions { grid-column:3;grid-row:1; }
 .itinerary-page .tl-time strong { font-size:.8rem; }
-.itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:120px minmax(0,1fr) 36px;gap:14px;padding:14px 0;border:0;border-bottom:1px solid #dfe6df;border-radius:0;background:transparent;box-shadow:none; }
-.itinerary-page .tl-card__media { grid-column:auto;aspect-ratio:1;border-radius:8px;align-self:start; }
+.itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:150px minmax(0,1fr) 36px;gap:16px;padding:14px 0;border:0;border-bottom:1px solid #dfe6df;border-radius:0;background:transparent;box-shadow:none; }
+.itinerary-page .tl-card__media { grid-column:auto;aspect-ratio:4/3;border-radius:8px;align-self:start; }
 .itinerary-page .tl-card h4 { font-size:.96rem;line-height:1.4; }
 .itinerary-page .tl-card__what,.itinerary-page .tl-card__meta,.itinerary-page .tl-card__note { font-size:.8rem;line-height:1.5; }
 .itinerary-page .tl-content { padding-bottom:6px; }

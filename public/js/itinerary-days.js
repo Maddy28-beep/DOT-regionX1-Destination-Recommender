@@ -243,6 +243,7 @@
                 element.classList.toggle('is-selected', i === selected);
                 element.setAttribute('aria-label', selectable[i].number + ': ' + selectable[i].label);
                 element.setAttribute('aria-pressed', String(i === selected));
+                element.setAttribute('data-label', selectable[i].label);
             }
             // MapLibre controls sit at z-index 2; selected markers stay below them.
             if (element) element.style.zIndex = i === selected ? '1' : '0';
@@ -289,7 +290,7 @@
         if (titleEl) titleEl.textContent = 'Day ' + day + ' on the map';
         if (metaEl) {
             var km = info.km > 0 ? ' · ' + (Math.round(info.km * 10) / 10) + ' km' : '';
-            var startCount = origin && String(day) === String(Object.keys(days)[0]) ? 1 : 0;
+            var startCount = info.start || (origin && String(day) === String(Object.keys(days)[0])) ? 1 : 0;
             metaEl.textContent = plural(info.stops.length + startCount, 'location') + km;
         }
         if (gmapsEl) {
@@ -314,11 +315,12 @@
         routePoints = []; selectable = []; markers = []; selected = 0;
         stopList.replaceChildren();
 
-        // The first day starts from the traveller's own starting point: an orange dot, not numbered.
-        if (origin && String(currentDay) === String(Object.keys(days)[0])) {
-            markers.push(map.marker([origin.lat, origin.lng], 'Start: ' + origin.label, '', true));
-            selectable.push(Object.assign({}, origin, {number: 'Start'}));
-            routePoints.push([origin.lat, origin.lng]);
+        // The first day starts from the traveller's own starting point, a later day from last night's stay: an orange dot, not numbered.
+        var dayOrigin = info.start || (origin && String(currentDay) === String(Object.keys(days)[0]) ? origin : null);
+        if (dayOrigin) {
+            markers.push(map.marker([dayOrigin.lat, dayOrigin.lng], 'Start: ' + dayOrigin.label, '', true));
+            selectable.push(Object.assign({}, dayOrigin, {number: 'Start'}));
+            routePoints.push([dayOrigin.lat, dayOrigin.lng]);
         }
 
         info.stops.forEach(function (stop, index) {

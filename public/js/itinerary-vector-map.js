@@ -27,9 +27,18 @@
                 layer('ferries','line','ferries',{'line-color':'#76a4c7','line-width':1,'line-dasharray':[2,3]}),
                 layer('road-labels','symbol','street_labels',{'text-color':'#59636a','text-halo-color':'#ffffff','text-halo-width':1.5},{minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':300,'text-field':name,'text-font':font,'text-size':['interpolate',['linear'],['zoom'],12,10,17,13],'text-max-angle':30}}),
                 layer('water-labels','symbol','water_polygons_labels',{'text-color':'#44718e','text-halo-color':'#dbeaf5','text-halo-width':1},{minzoom:10,layout:{'text-field':name,'text-font':font,'text-size':12,'text-max-width':8}}),
-                layer('places','symbol','place_labels',{'text-color':'#4b555d','text-halo-color':'#ffffff','text-halo-width':1.8},{filter:['in',['get','kind'],['literal',['city','town','village','suburb','quarter','neighbourhood','hamlet']]],layout:{'text-field':name,'text-font':font,'text-size':['match',['get','kind'],'city',17,'town',14,11],'text-max-width':9,'text-padding':8}})
+                layer('places','symbol','place_labels',{'text-color':'#4b555d','text-halo-color':'#ffffff','text-halo-width':1.8},{filter:['in',['get','kind'],['literal',['city','town','village','suburb']]],layout:{'text-field':name,'text-font':font,'text-size':['match',['get','kind'],'city',17,'town',14,11],'text-max-width':9,'text-padding':8}})
             ]
         };
+    }
+    // A small white chevron that points along the route, so the order of the stops reads without the numbers.
+    function arrowImage() {
+        var size = 32, canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        var ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(10, 7); ctx.lineTo(21, 16); ctx.lineTo(10, 25); ctx.stroke();
+        return ctx.getImageData(0, 0, size, size);
     }
     window.ExploreDvoVectorMap = function (element) {
         return new Promise(function (resolve, reject) {
@@ -62,6 +71,36 @@
                 var empty = {type:'FeatureCollection',features:[]};
                 var popup = null, routeClick = null;
                 var routeData = null, hoverPopup = null, hoveredStep = -1;
+                // Stops that land within a pin's width of each other are fanned out around their shared centre.
+                var PIN_GAP = 36;
+                function spread() {
+                    var points = markers.map(function (m) { return gl.project(m.getLngLat()); });
+                    var groups = [];
+                    points.forEach(function (point, i) {
+                        var home = groups.filter(function (g) {
+                            return g.some(function (j) { return Math.hypot(points[j].x - point.x, points[j].y - point.y) < PIN_GAP; });
+                        })[0];
+                        if (home) home.push(i); else groups.push([i]);
+                    });
+                    var width = gl.getContainer().clientWidth;
+                    markers.forEach(function (m, i) {
+                        var el = m.getElement();
+                        el.classList.toggle('label-end', points[i].x > width - 120);
+                        el.classList.toggle('label-start', points[i].x < 120);
+                    });
+                    groups.forEach(function (group) {
+                        if (group.length === 1) { markers[group[0]].setOffset([0, 0]); return; }
+                        var cx = 0, cy = 0;
+                        group.forEach(function (i) { cx += points[i].x; cy += points[i].y; });
+                        cx /= group.length; cy /= group.length;
+                        var radius = group.length === 2 ? PIN_GAP / 2 : PIN_GAP * .62;
+                        group.forEach(function (i, n) {
+                            var angle = -Math.PI / 2 + (group.length === 2 ? Math.PI / 2 : 0) + n * 2 * Math.PI / group.length;
+                            markers[i].setOffset([cx + radius * Math.cos(angle) - points[i].x, cy + radius * Math.sin(angle) - points[i].y]);
+                        });
+                    });
+                }
+                gl.on('zoomend', spread);
                 function clearHover() {
                     if (hoverPopup) { hoverPopup.remove(); hoverPopup=null; }
                     hoveredStep=-1;
@@ -69,8 +108,10 @@
                 gl.addSource('road-route',{type:'geojson',data:empty});
                 gl.addSource('road-steps',{type:'geojson',data:empty});
                 gl.addSource('active-turn',{type:'geojson',data:empty});
-                gl.addLayer({id:'road-route-outline',type:'line',source:'road-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#084d39','line-width':8}});
-                gl.addLayer({id:'road-route-line',type:'line',source:'road-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b6b4f','line-width':5}});
+                gl.addLayer({id:'road-route-outline',type:'line',source:'road-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':7.5}});
+                gl.addLayer({id:'road-route-line',type:'line',source:'road-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b6b4f','line-width':3.5}});
+                gl.addImage('route-arrow',arrowImage());
+                gl.addLayer({id:'road-route-arrows',type:'symbol',source:'road-route',layout:{'symbol-placement':'line','symbol-spacing':70,'icon-image':'route-arrow','icon-size':.55,'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-rotation-alignment':'map'}});
                 gl.addLayer({id:'active-turn-line',type:'line',source:'active-turn',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ec873e','line-width':6}});
                 gl.addLayer({id:'route-hit',type:'line',source:'road-steps',paint:{'line-width':22,'line-opacity':0}});
                 gl.on('click','route-hit',function (event) {
@@ -160,7 +201,7 @@
                         var marker=new maplibregl.Marker({element:button,anchor:'center'}).setLngLat([point[1],point[0]]).addTo(gl);
                         markers.push(marker); return marker;
                     },
-                    line:function (points) { gl.getSource('planned-stops').setData({type:'FeatureCollection',features:points.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:points.map(function (p) {return[p[1],p[0]];})}}]:[]}); }
+                    line:function (points) { spread(); gl.getSource('planned-stops').setData({type:'FeatureCollection',features:points.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:points.map(function (p) {return[p[1],p[0]];})}}]:[]}); }
                 });
             });
         });

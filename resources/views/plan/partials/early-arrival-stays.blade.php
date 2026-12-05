@@ -1,7 +1,6 @@
 @if ($earlyArrival ?? null)
 @php
     $stays = $earlyArrival['stays'];
-    $anyRecorded = $stays->contains(fn ($entry) => $entry['evidence'] !== null);
     $anyUnconfirmed = $stays->contains(fn ($entry) => $entry['evidence'] === null);
 @endphp
 <section class="early-arrival-stays" aria-labelledby="early-arrival-title" data-early-arrival-stays>
@@ -66,7 +65,7 @@
                     @endforeach
                 </ul>
                 @if ($anyUnconfirmed)
-                    <p class="early-arrival-stays__fine">{{ $anyRecorded ? 'The hotels marked "Reception hours not confirmed"' : 'None of these hotels' }} may not have a night reception. Contact the hotel first and ask whether it can receive you at {{ $earlyArrival['arrival'] }}.</p>
+                    <p class="early-arrival-stays__fine">Ask the hotel first if it can receive you at {{ $earlyArrival['arrival'] }}.</p>
                 @endif
             @else
                 <p class="early-arrival-stays__fine">
@@ -80,19 +79,17 @@
             {{-- The small print in one place. --}}
             <details class="early-arrival-stays__sources">
                 <summary>Notes and sources</summary>
-                <p class="early-arrival-stays__fine">A 24-hour front desk does not guarantee early room access. Confirm availability, charges and transfers. Distances are straight-line from your starting point. Suggestions only; nothing is booked or added to your itinerary.</p>
+                <p class="early-arrival-stays__fine">A 24-hour front desk does not guarantee early room access. Distances are straight-line. Suggestions only; nothing is booked or added to your itinerary.</p>
                 @if (($earlyArrival['tonight_name'] ?? null) && ! ($earlyArrival['tonight'] ?? null))
                     <p class="early-arrival-stays__fine">Your stay for the night of Day 1 is {{ $earlyArrival['tonight_name'] }}. The hotel where you rest can be a different one.</p>
                 @endif
                 @foreach ($stays->filter(fn ($entry) => $entry['evidence'] !== null) as $entry)
                     @php $stay = $entry['stay']; $evidence = $entry['evidence']; @endphp
                     <div class="early-arrival-stays__evidence">
-                        <strong>{{ $stay->name }}</strong>
-                        <p>Checked {{ \Illuminate\Support\Carbon::parse($evidence['checked_on'])->format('j M Y') }} &middot; {{ $evidence['arrival_note'] ?? 'Confirm overnight arrival directly with the hotel.' }}</p>
-                        <a href="{{ $evidence['contact_url'] }}" target="_blank" rel="noopener noreferrer">Contact hotel <span class="sr-only">{{ $stay->name }} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+                        <p><strong>{{ $stay->name }}</strong> &middot; Checked {{ \Illuminate\Support\Carbon::parse($evidence['checked_on'])->format('j M Y') }} &middot; {{ $evidence['arrival_note'] ?? 'Confirm overnight arrival directly with the hotel.' }}
                         @foreach ($evidence['sources'] as $source)
                             <a href="{{ $source['url'] }}" target="_blank" rel="noopener noreferrer">{{ $source['label'] }} <span class="sr-only">for {{ $stay->name }} (opens in a new tab)</span></a>
-                        @endforeach
+                        @endforeach</p>
                     </div>
                 @endforeach
             </details>

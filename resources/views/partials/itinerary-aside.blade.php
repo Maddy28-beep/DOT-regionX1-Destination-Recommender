@@ -36,11 +36,14 @@
             'unmapped' => count($dayStops) - $plottable->count(),
             'count' => $dayMeta[$day]['stops'] ?? 0,
             'km' => $dayMeta[$day]['km'] ?? 0,
-            // Day 1's link starts from the traveller's chosen start point, when they gave one.
+            // Day 1's link starts from the traveller's chosen start point, when they gave one; later days from last night's stay.
+            'start' => (int) $day > 1 && ! $itinerary->package ? $itinerary->startOfDay((int) $day) : null,
             'gmaps' => \App\Models\Itinerary::googleMapsUrl(
                 ((int) $day === 1 && ! $itinerary->package)
                     ? \App\Models\Itinerary::withStartPoint($dayStops, $preference?->origin(), $preference?->startLabel())
-                    : $dayStops
+                    : (((int) $day > 1 && ! $itinerary->package && ($dayStart = $itinerary->startOfDay((int) $day)))
+                        ? \App\Models\Itinerary::withStartPoint($dayStops, $dayStart, $dayStart['label'])
+                        : $dayStops)
             ),
         ];
     }
@@ -72,7 +75,7 @@
             <div id="itinMapCanvas" class="itin-map-canvas">
             <div class="itin-map-controls" hidden data-map-enhanced>
                 <button type="button" id="itinMapFit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Fit route</button>
-                <button type="button" id="itinMapExpand" aria-expanded="false" aria-label="Expand map" title="Expand map"><svg class="itin-expand-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><svg class="itin-close-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+                <button type="button" id="itinMapExpand" aria-expanded="false" aria-label="Expand map" title="Expand map"><svg class="itin-expand-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="itin-close-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             </div>
             <div class="itin-daymap__map" id="itinDayMap" role="region" aria-label="Map of the selected day's stops"
                  data-days='@json($dayMaps)'

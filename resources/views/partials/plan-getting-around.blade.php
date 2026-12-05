@@ -57,7 +57,7 @@
     </fieldset>
 
     <fieldset class="pc-group">
-        <legend>How will you get from your starting point? <span class="field-optional-hint">(optional)</span></legend>
+        <legend>How will you get around? <span class="field-optional-hint">Optional</span></legend>
         <p class="pc-help">Be picked up by a tour operator, or commute on your own. Skip it and we plan with a car.</p>
         <div class="pc-cards pc-cards--4" data-transport-cards>
             @foreach ($transportCards as $value => [$name, $note, $icon])

@@ -224,6 +224,9 @@
                                 // Day 1 starts from the traveller's chosen start point (only when they gave one); later days are unchanged.
                                 if ((int) $day === 1 && ! $itinerary->package) {
                                     $stops = \App\Models\Itinerary::withStartPoint($stops, $preference?->origin(), $preference?->startLabel());
+                                } elseif ((int) $day > 1 && ! $itinerary->package && ($dayStart = $itinerary->startOfDay((int) $day))) {
+                                    // Later days start from the stay of the night before.
+                                    $stops = \App\Models\Itinerary::withStartPoint($stops, $dayStart, $dayStart['label']);
                                 }
                                 $plottable = array_values(array_filter(
                                     $stops,

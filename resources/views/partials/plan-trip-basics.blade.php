@@ -127,7 +127,7 @@
         </div>
 
         <div class="field pc-field pc-col-3">
-            <label for="start_date">Arrival date (optional)</label>
+            <label for="start_date">Arrival date <span class="field-optional-hint">Optional</span></label>
             <input type="date" id="start_date" name="start_date" value="{{ old('start_date', optional($preference->start_date)->format('Y-m-d')) }}" @if ($v2) min="{{ $todayManila }}" @endif>
             @if ($v2)
                 @error('start_date')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
@@ -148,7 +148,7 @@
         </div>
 
         <div class="field pc-field pc-col-12" data-arrival>
-            <label for="arrival_time">Arrival time (optional)
+            <label for="arrival_time">Arrival time <span class="field-optional-hint">Optional</span>
                 <span class="field-help" tabindex="0" title="{{ $arrivalHelp }}" aria-label="{{ $arrivalHelp }}"><x-icon name="info" /></span>
             </label>
             {{-- The chips fill the time in; Exact time takes the time input into its own chip. Without JavaScript the
@@ -170,7 +170,7 @@
         {{-- The trip's end. The date is the last day of the trip (arrival date + days - 1) and is only shown; the time is the
              traveller's own "finish by". The allowance before it covers the journey back to where the trip started. --}}
         <div class="field pc-field pc-trip-finish">
-            <label for="end_time">Finish by <span class="pc-hint">(optional)</span>
+            <label for="end_time">Finish by <span class="field-optional-hint">Optional</span>
                 <span class="field-help" tabindex="0" title="The latest you want to be finished on your last day, in Philippine time. We keep {{ $departureBufferText }} free before it for the journey back to where you started, so your last stops end earlier. Leave it blank and your last day ends at its usual time." aria-label="The latest you want to be finished on your last day, in Philippine time. We keep {{ $departureBufferText }} free before it for the journey back to where you started."><x-icon name="info" /></span>
             </label>
             <input type="time" id="end_time" name="end_time" value="{{ $endValue }}">

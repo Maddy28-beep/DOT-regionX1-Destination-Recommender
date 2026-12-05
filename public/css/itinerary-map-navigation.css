@@ -126,3 +126,44 @@ body:has(.itin-daymap.is-expanded) { overflow:hidden; }
 }
 @media print { .itin-map-switch,.itin-map-controls,.itin-map-selection,.itin-map-stops,.itin-map-directions { display:none !important; } }
 @media print { .itinerary-page .itin-route-data[hidden] { display:block!important; } }
+
+/* The selected stop names itself on the map. */
+.itin-vector-pin::before { content:none; }
+.itin-vector-pin.is-selected::before { content:attr(data-label);position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);max-width:190px;padding:4px 10px;border-radius:999px;background:#fff;color:#084d39;font:600 .75rem/1.4 'Poppins',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 5px rgba(0,0,0,.28);pointer-events:none; }
+.itin-vector-pin.is-selected.label-end::before { left:auto;right:-6px;transform:none; }
+.itin-vector-pin.is-selected.label-start::before { left:-6px;transform:none; }
+
+/* Map card: one white card with the map, the current stop, the actions and what the plan was built around. */
+.itinerary-page .itin-side__card.itin-daymap,.itinerary-page .itin-side__card.itin-around { padding:18px;border:1px solid #eceae2;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(20,40,30,.08); }
+.itinerary-page .itin-side { gap:14px; }
+.itinerary-page .itin-daymap__head h2 { font-size:1.12rem;font-weight:800;color:#15261d; }
+.itinerary-page .itin-daymap__head #itinDayMapMeta { font-size:.8rem;font-weight:600;color:#6b766f; }
+.itin-map-switch { border:0;padding:0;background:none;gap:6px;width:auto; }
+.itin-map-switch button { flex:none;min-height:44px;padding:0 14px;border:1.5px solid #e3e0d6;border-radius:999px;background:#fff;color:#53604f; }
+.itin-map-switch button[aria-pressed=true] { background:#0b6b4f;border-color:#0b6b4f;color:#fff; }
+.itinerary-page .itin-daymap__map { height:268px;border:0;border-radius:16px;background:#eef2ea; }
+.itin-map-selection { margin-top:14px;padding:0;background:none; }
+.itin-map-selection__place { padding:10px 12px;border-radius:14px;background:#f7f8f4; }
+.itin-map-selection__place img { width:50px;height:50px;border-radius:12px; }
+.itin-map-selection__place:has(img[hidden])::before { content:'';flex:none;width:50px;height:50px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6b4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/26px no-repeat; }
+.itin-map-position { align-self:center;padding:3px 10px;border:1px solid #e3e0d6;border-radius:999px;background:#fff;font-size:.75rem;font-weight:600;white-space:nowrap; }
+.itin-map-stepper { margin-top:14px;padding-top:0;border-top:0;gap:10px; }
+.itin-map-stepper button { border-radius:12px;min-height:46px;font-size:.85rem; }
+.itinerary-page .itin-daymap__buttons,.itinerary-page .itin-daymap__buttons:has(#itinDayDirections[hidden]) { grid-template-columns:1fr;gap:10px;margin-top:14px; }
+.itinerary-page .itin-daymap__buttons .btn { min-height:48px;border-radius:12px;font-size:.88rem;font-weight:700; }
+.itinerary-page .itin-daymap__buttons #itinDayDirections { background:#fff;color:#0b6b4f;border:1.5px solid #0b6b4f; }
+.itinerary-page .itin-daymap__buttons #itinDayDirections:hover { background:#e6f0e9; }
+.itinerary-page .itin-map-note#itinMapRouteNote { text-align:center;color:#6b766f; }
+.itinerary-page .itin-around__head { margin:0; }
+.itinerary-page .itin-around__edit { color:#0b6b4f;font-size:.85rem; }
+.itinerary-page .itin-around__chip { padding:5px 10px;border-radius:7px;background:#f0efe8;color:#53604f;font-weight:600;font-size:.78rem; }
+@media (max-width:640px) { .itinerary-page .itin-daymap__map { height:300px; } .itin-map-switch button { padding:0 10px; } }
+.itinerary-page .itin-daymap__head { gap:8px; }
+.itin-map-switch { gap:4px; }
+.itin-map-switch button { padding:0 10px;font-size:.78rem; }
+.itinerary-page .itin-daymap__head h2 { font-size:1.05rem; }
+
+/* Fit route and Expand are one control: a single pill with a hairline between the two actions. */
+.itin-map-canvas .itin-map-controls { gap:0;overflow:hidden;border:1px solid #dfe6df;border-radius:10px;background:#fff;box-shadow:0 1px 5px #14352820; }
+.itin-map-canvas .itin-map-controls button { border:0;border-radius:0;background:transparent;box-shadow:none; }
+.itin-map-canvas .itin-map-controls #itinMapExpand { border-left:1px solid #dfe6df; }

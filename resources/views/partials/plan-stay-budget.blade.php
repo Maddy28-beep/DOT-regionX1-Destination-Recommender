@@ -65,7 +65,7 @@
 
         @if ($resortSettings !== [])
             <div class="pc-sub" data-resort-setting-field @unless ($stayNow === 'Resort') hidden @endunless>
-                <strong>What kind of resort? <span class="field-optional-hint">(optional)</span></strong>
+                <strong>What kind of resort? <span class="field-optional-hint">Optional</span></strong>
                 <span class="pc-help">Only settings we have resorts for are shown.</span>
                 <div class="pc-chips">
                     <label class="pc-chip">

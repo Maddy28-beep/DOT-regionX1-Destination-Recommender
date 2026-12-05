@@ -164,7 +164,7 @@
                             @include('partials.plan-interests')
 
                             <div class="field pc-other-needs" style="margin-top:18px;">
-                                <label for="accessibility_notes">Anything else we should know? (optional)</label>
+                                <label for="accessibility_notes">Anything else we should know? <span class="field-optional-hint">Optional</span></label>
                                 <textarea id="accessibility_notes" name="accessibility_notes" rows="3" placeholder="e.g. traveling with young children, prefer slower-paced itineraries">{{ old('accessibility_notes', $preference->accessibility_notes) }}</textarea>
                             </div>
                         </div>
@@ -279,7 +279,7 @@
                         <div class="plan-section pc-health-section">
                             <h3 class="plan-section__title"><x-icon name="shield-check" /> Health &amp; Accessibility</h3>
                             <div class="field pc-health-options" style="margin-top:0;" role="group" aria-labelledby="healthChoicesLabel">
-                                <label id="healthChoicesLabel">Health &amp; accessibility (optional)</label>
+                                <label id="healthChoicesLabel">Health &amp; accessibility <span class="field-optional-hint">Optional</span></label>
                                 <div class="privacy-note">
                                     <x-icon name="shield-check" />
                                     <p>
@@ -299,7 +299,7 @@
                             </div>
 
                             <div class="field pc-health-other" style="margin-top:14px;">
-                                <label for="health_other">Anything else about access needs? (optional)</label>
+                                <label for="health_other">Anything else about access needs? <span class="field-optional-hint">Optional</span></label>
                                 <input type="text" id="health_other" name="health_other" maxlength="300"
                                        value="{{ old('health_other', $healthProfile->other_text ?? '') }}"
                                        placeholder="e.g. needs step-free access to the shoreline">
