@@ -95,7 +95,7 @@
         if (root.hasAttribute('data-origin-pending')) index = 0;
         const stepChanged = current !== index;
         current = index;
-        steps[0].querySelector('h2').textContent = root.hasAttribute('data-origin-pending') ? 'Where are you travelling from?' : headings[0];
+        steps[0].querySelector('h2').textContent = root.hasAttribute('data-origin-pending') ? 'Where are you traveling from?' : headings[0];
         steps[0].querySelector('.plan-step-intro').textContent = root.hasAttribute('data-origin-pending') ? 'Choose one to get started.' : descriptions[0];
         steps.forEach((step, i) => { step.hidden = i !== index; });
         nav.querySelectorAll('[data-plan-step]').forEach((button, i) => {
