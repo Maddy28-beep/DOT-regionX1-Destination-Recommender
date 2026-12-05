@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "red-planet-davao",
+    "name": "Red Planet Davao",
+    "reception": "24_hour_front_desk",
+    "checked_on": "2026-11-27",
+    "standard_check_in": "2 PM",
+    "arrival_note": "Arrange a guaranteed reservation directly for an arrival after midnight; pay-at-hotel reservations may be released earlier.",
+    "contact_url": "https://bookingengine.redplanethotels.com/875/red-planet-davao",
+    "sources": [
+      {
+        "label": "Hotel's own booking site",
+        "url": "https://bookingengine.redplanethotels.com/875/red-planet-davao",
+        "supports": "The Davao property lists a 24-hour front desk and standard 2 PM check-in."
+      },
+      {
+        "label": "Hotel's late-arrival guidance",
+        "url": "https://redplanethotels.helpshift.com/hc/en/19-red-planet---davao/faq/978-can-you-hold-my-room-until-1-00am/?f=where-do-i-park-my-car&l=en&p=all&s=amenities",
+        "supports": "Davao help centre advises guaranteed prepaid reservations for arrivals after midnight; pay-at-hotel holds can end earlier."
+      }
+    ]
+  },
+  {
+    "slug": "park-inn-by-radisson-davao",
+    "name": "Park Inn by Radisson Davao",
+    "reception": "unverified_third_party_listing",
+    "checked_on": "2026-11-27",
+    "standard_check_in": "3 PM",
+    "arrival_note": "Tell the hotel your overnight arrival time in advance and confirm how to secure the room.",
+    "contact_url": "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact",
+    "sources": [
+      {
+        "label": "Booking.com property listing",
+        "url": "https://www.booking.com/hotel/ph/park-inn-davao-by-radisson.html",
+        "supports": "The property listing records a 24-hour front desk and asks guests to give their arrival time in advance. Reviewed through the indexed property description; direct page presents a JavaScript verification challenge."
+      },
+      {
+        "label": "Hotel's own site",
+        "url": "https://www.radissonhotels.com/en-us/hotels/park-inn-davao",
+        "supports": "The operator confirms the property identity, Davao address and standard 3 PM check-in. It is not the evidence for 24-hour reception."
+      }
+    ],
+    "review_note": "Not used as evidence: the 24-hour front desk is stated only by a third-party listing (Booking.com), and the operator site could not be read. Set reception back to \"24_hour_front_desk\", with the date and who confirmed it, once the hotel confirms in writing."
+  }
+]
