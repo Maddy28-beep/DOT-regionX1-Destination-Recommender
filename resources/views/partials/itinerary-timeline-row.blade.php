@@ -313,6 +313,10 @@
                 </span>
             </p>
 
+            {{-- An arrival before dawn keeps its slim "free time" line; the nearest hotels to rest at sit under it. --}}
+            @if ($kind === 'free' && ($arrivalRest ?? null))
+                @include('plan.partials.early-arrival-stays', ['earlyArrival' => $arrivalRest])
+            @endif
             @if ($kind === 'free' && ! empty($ideas))
                 {{-- Open by default, and a plain section rather than a card: it is empty time, not a booking. Only a
                      shop that really is sample data gets the amber pill; every other idea is an ordinary solid card. --}}

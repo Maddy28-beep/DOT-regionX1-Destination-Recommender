@@ -41,6 +41,7 @@
 
 <link rel="stylesheet" href="{{ asset('css/itinerary-page.css') }}?v={{ filemtime(public_path('css/itinerary-page.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/itinerary-redesign.css') }}?v={{ filemtime(public_path('css/itinerary-redesign.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/early-arrival-stays.css') }}?v={{ filemtime(public_path('css/early-arrival-stays.css')) }}">
 <div class="dash-shell itinerary-page itin">
     <div class="dash-body">
         <div class="container">
@@ -302,6 +303,11 @@
                                         }
                                     }
                                     $mergedNights = collect($stayAfterDinner)->pluck('id')->all();
+                                    // Hotel advice for an arrival before dawn belongs to the arrival rest row of Day 1 only.
+                                    $arrivalClock = $rows->firstWhere('kind', 'baseline')?->starts_at;
+                                    $arrivalRestId = (int) $day === 1 && ! $itinerary->package && ($earlyArrival ?? null)
+                                        ? $rows->first(fn ($row) => $row->kind === 'free' && $row->starts_at === $arrivalClock)?->id
+                                        : null;
                                     // The pick-up happens when the day's first journey leaves, so it sits just above that journey
                                     // (after any breakfast before it). A day with no journey shows it above its first row.
                                     $pickupBeforeId = $rows->firstWhere('kind', 'travel')?->id
@@ -313,7 +319,7 @@
                                         @if ($byOperator && $item->id === $pickupBeforeId)
                                             @include('partials.itinerary-pickup-row', ['at' => $pickupAt, 'transport' => $transport])
                                         @endif
-                                        @include('partials.itinerary-timeline-row', ['item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null])
+                                        @include('partials.itinerary-timeline-row', ['item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
                                     @endforeach
                                 </div>
 
@@ -577,6 +583,7 @@
 <script src="{{ asset('js/itinerary-swap.js') }}?v={{ filemtime(public_path('js/itinerary-swap.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-pairing.js') }}?v={{ filemtime(public_path('js/itinerary-pairing.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-ideas.js') }}?v={{ filemtime(public_path('js/itinerary-ideas.js')) }}" defer></script>
+<script src="{{ asset('js/early-arrival-stays.js') }}?v={{ filemtime(public_path('js/early-arrival-stays.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-days.js') }}?v={{ filemtime(public_path('js/itinerary-days.js')) }}" defer></script>
 <script>
     /*
