@@ -1,0 +1,1453 @@
+{
+  "format": "davao-42-details-v1",
+  "researched_on": "2026-11-29",
+  "scope": "Local evidence-only updates and existing itinerary roles; no planner algorithm changes. No generic visit duration inferred from opening windows, session promotions or multi-stop tours.",
+  "records": [
+    {
+      "slug": "gran-verde-family-farm",
+      "name": "Gran Verde Family Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Farm visits need advance arrangement. PIA confirms group bookings; a half-hour booking reference is not a verified full-visit duration.",
+          "source": "https://pia.gov.ph/news/enhanced-tourism-promotions-in-davao-city-bear-fruits/"
+        },
+        "hours": {
+          "expected": null,
+          "value": "By appointment",
+          "source": "https://pia.gov.ph/news/enhanced-tourism-promotions-in-davao-city-bear-fruits/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "guided_tours",
+          "source": "https://pia.gov.ph/news/enhanced-tourism-promotions-in-davao-city-bear-fruits/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://pia.gov.ph/news/enhanced-tourism-promotions-in-davao-city-bear-fruits/",
+          "https://damecacao.com/davao-chocolate/"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Farm visits need advance arrangement. PIA confirms group bookings; a half-hour booking reference is not a verified full-visit duration."
+      }
+    },
+    {
+      "slug": "davao-butterfly-house",
+      "name": "Davao Butterfly House",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Published 8 AM-5 PM listings conflict with a closure report and reports of relocation into Crocodile Park. Confirm this exact standalone attraction before scheduling.",
+          "source": "https://waterfront.bitesize.ph/wihd_davao_tourist_spots/"
+        },
+        "description": {
+          "expected": "A butterfly attraction within the Riverfront complex in Ma-a. Check current visitor access and butterfly activities with the operator.",
+          "value": "A butterfly attraction within the Riverfront complex in Ma-a. Check current visitor access and butterfly activities with the operator. Public reports about the separate Butterfly House include a closure report. Confirm the current location and visitor access with Riverfront or Crocodile Park before travelling.",
+          "source": "https://waterfront.bitesize.ph/wihd_davao_tourist_spots/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://waterfront.bitesize.ph/wihd_davao_tourist_spots/",
+          "https://wanderlog.com/list/geoCategory/752641/best-views-scenic-lookouts-and-viewpoints-in-davao-city"
+        ],
+        "access": "conflicting_operating_status",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Published 8 AM-5 PM listings conflict with a closure report and reports of relocation into Crocodile Park. Confirm this exact standalone attraction before scheduling."
+      }
+    },
+    {
+      "slug": "sonnen-berg-mountain-view",
+      "name": "Sonnen Berg Mountain View",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Published map hours distinguish weekdays and weekends. Early cloud views depend on weather; travel time and a multi-stop tour length are not visit duration.",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/sonnen-berg-mountain-view?to=place.ChIJzZTwfzAn-TIRK6d9Z0qsp9g"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Mon-Fri 5:00 AM-5:00 PM; Sat-Sun 4:30 AM-5:00 PM",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/sonnen-berg-mountain-view?to=place.ChIJzZTwfzAn-TIRK6d9Z0qsp9g"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/sonnen-berg-mountain-view?to=place.ChIJzZTwfzAn-TIRK6d9Z0qsp9g"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/sonnen-berg-mountain-view?to=place.ChIJzZTwfzAn-TIRK6d9Z0qsp9g",
+          "https://www.klook.com/en-SG/activity/79893-highlands-tour-davao/"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Published map hours distinguish weekdays and weekends. Early cloud views depend on weather; travel time and a multi-stop tour length are not visit duration."
+      }
+    },
+    {
+      "slug": "mindanao-taoist-temple",
+      "name": "Mindanao Taoist Temple",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "No current daily visitor hours confirmed. Do not substitute neighbouring Lon Wa Temple hours; access depends on the temple caretaker.",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/mindanao-taoist-templeinc-147050575/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.trip.com/travel-guide/attraction/davao-city/mindanao-taoist-templeinc-147050575/",
+          "https://nosugarcoatings.blogspot.com/2013/12/davao-city-lon-wa-buddhist-temple.html"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "No current daily visitor hours confirmed. Do not substitute neighbouring Lon Wa Temple hours; access depends on the temple caretaker."
+      }
+    },
+    {
+      "slug": "altitude-indoor-trampoline-park",
+      "name": "Altitude Indoor Trampoline Park",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Current operator-post mirrors publish daily visitor hours. Grip socks and safety rules apply. The one-hour August promotion is expired, so it is not stored as a current universal visit duration or price.",
+          "source": "https://www.findglocal.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park"
+        },
+        "hours": {
+          "expected": null,
+          "value": "10:00 AM-8:00 PM",
+          "source": "https://www.findglocal.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "optional",
+          "source": "https://www.findglocal.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park"
+        }
+      },
+      "amenities": [
+        {
+          "key": "restaurant",
+          "source": "https://www.findglocal.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.findglocal.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park",
+          "https://www.glartent.com/PH/Davao-City/953635651408730/Altitude---Indoor-Trampoline-Park"
+        ],
+        "access": "public_visits",
+        "planner_role": "optional",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Current operator-post mirrors publish daily visitor hours. Grip socks and safety rules apply. The one-hour August promotion is expired, so it is not stored as a current universal visit duration or price."
+      }
+    },
+    {
+      "slug": "solaz-massage-spa-ecoland",
+      "name": "Solaz Massage & Spa Ecoland",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Ecoland branch identity and contact are confirmed by city tourism. Sources disagree on Monday closing time; treatment duration and current prices remain unconfirmed.",
+          "source": "https://www.salons10.org/PH/Davao-City/232179170183624/Solaz-Massage-and-Spa"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.salons10.org/PH/Davao-City/232179170183624/Solaz-Massage-and-Spa",
+          "https://southeastasiatoday.com/philippines/10-best-spas-in-davao-city/",
+          "https://tourism.davaocity.gov.ph/explore-the-city/please-see-more/spa-wellness/solaz-massage-and-spa/"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Ecoland branch identity and contact are confirmed by city tourism. Sources disagree on Monday closing time; treatment duration and current prices remain unconfirmed."
+      }
+    },
+    {
+      "slug": "secdea-beach-resort",
+      "name": "Secdea Beach Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Day visits are published, but a current resort visitor schedule was not confirmed. Booking-office hours and a 10-hour multi-stop tour are not resort hours or time spent at Secdea.",
+          "source": "https://www.davaocitydirectory.com/tag/beach-resorts"
+        }
+      },
+      "amenities": [
+        {
+          "key": "pool",
+          "source": "https://www.davaocitydirectory.com/tag/beach-resorts"
+        },
+        {
+          "key": "restaurant",
+          "source": "https://www.davaocitydirectory.com/tag/beach-resorts"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.davaocitydirectory.com/tag/beach-resorts",
+          "https://www.traveloka.com/en-en/activities/philippines/product/samal-inland-day-tour-b-2000835178441"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Day visits are published, but a current resort visitor schedule was not confirmed. Booking-office hours and a 10-hour multi-stop tour are not resort hours or time spent at Secdea."
+      }
+    },
+    {
+      "slug": "sea-eagle-beach-resort",
+      "name": "Sea Eagle Beach Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Day-use hours are separate from overnight grounds and room check-in. Cottage and room prices are not entrance fees. Listed base adult entry excludes pool and environmental surcharges.",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        "description": {
+          "expected": "A coastal resort in Mabini, Davao de Oro. Contact the resort about current day visits, accommodation and sea conditions.",
+          "value": "A coastal resort in Mabini, Davao de Oro. Contact the resort about current day visits, accommodation and sea conditions. Published day-use access is 7:30 AM-6:00 PM. The 50-peso adult base entrance excludes pool and environmental charges; confirm the total before visiting.",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        "hours": {
+          "expected": null,
+          "value": "7:30 AM-6:00 PM",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        "entry_fee_min": {
+          "expected": null,
+          "value": 50,
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        "entry_fee_max": {
+          "expected": null,
+          "value": 50,
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        }
+      },
+      "amenities": [
+        {
+          "key": "pool",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        {
+          "key": "day_use_cottages",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        },
+        {
+          "key": "overnight_lodging",
+          "source": "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://ph.vacations/resorts/sea-eagle-beach-resort-62fcbf1ffda8d77ae76f2d36",
+          "https://godavaodeoro.com/tourism/beaches-resorts"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "published_base_entry",
+        "note": "Day-use hours are separate from overnight grounds and room check-in. Cottage and room prices are not entrance fees. Listed base adult entry excludes pool and environmental surcharges."
+      }
+    },
+    {
+      "slug": "the-berries-farm-cabin-restaurant",
+      "name": "The Berries Farm Cabin & Restaurant",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Published dining hours conflict (7 AM versus 6 AM opening); neither confirms berry-picking hours. Picking is seasonal. No full-visit duration or current farm entrance fee confirmed.",
+          "source": "https://www.ironwulf.net/2024/01/davao-del-sur-farm-tourism-destinations.html"
+        }
+      },
+      "amenities": [
+        {
+          "key": "restaurant",
+          "source": "https://www.ironwulf.net/2024/01/davao-del-sur-farm-tourism-destinations.html"
+        },
+        {
+          "key": "overnight_lodging",
+          "source": "https://www.ironwulf.net/2024/01/davao-del-sur-farm-tourism-destinations.html"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.ironwulf.net/2024/01/davao-del-sur-farm-tourism-destinations.html",
+          "https://restaurantguru.com/The-Berries-Farm-Cafe-and-Resto-Bansalan"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Published dining hours conflict (7 AM versus 6 AM opening); neither confirms berry-picking hours. Picking is seasonal. No full-visit duration or current farm entrance fee confirmed."
+      }
+    },
+    {
+      "slug": "erry-cactus-farm",
+      "name": "Erry Cactus Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Travel listing publishes 6 AM-6 PM for the Bansalan cactus farm. Confirm seasonal changes directly; no full-visit duration or entrance fee was verified.",
+          "source": "https://www.trip.com/travel-guide/attraction/bansalan/erry-cactus-farm-136777810/?curr=USD&locale=en-XX"
+        },
+        "hours": {
+          "expected": null,
+          "value": "6:00 AM-6:00 PM",
+          "source": "https://www.trip.com/travel-guide/attraction/bansalan/erry-cactus-farm-136777810/?curr=USD&locale=en-XX"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.trip.com/travel-guide/attraction/bansalan/erry-cactus-farm-136777810/?curr=USD&locale=en-XX"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.trip.com/travel-guide/attraction/bansalan/erry-cactus-farm-136777810/?curr=USD&locale=en-XX"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Travel listing publishes 6 AM-6 PM for the Bansalan cactus farm. Confirm seasonal changes directly; no full-visit duration or entrance fee was verified."
+      }
+    },
+    {
+      "slug": "babu-santa-beach",
+      "name": "Babu Santa Beach",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Landing and transport require boat arrangements. Current fees have conflicting reports; map point is a photographer beach reference, not an entrance. Remains outside the road-based automatic planner.",
+          "source": "https://samalguide.com/resort/babu-santa/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://samalguide.com/resort/babu-santa/",
+          "https://www.philippinescompass.com/babu-santa-beach-talikud-samal-day-trip-guide/"
+        ],
+        "access": "boat_arrangement",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Landing and transport require boat arrangements. Current fees have conflicting reports; map point is a photographer beach reference, not an entrance. Remains outside the road-based automatic planner."
+      }
+    },
+    {
+      "slug": "kanlawig-hot-spring-resort",
+      "name": "Kanlawig Hot Spring Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Hot springs and cottages are documented, but the quoted fees are from 2020. No current opening schedule or visit duration confirmed; historical rates were not imported.",
+          "source": "https://wayph.com/kanlawig-hot-spring-resort/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "hot_springs",
+          "source": "https://wayph.com/kanlawig-hot-spring-resort/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://wayph.com/kanlawig-hot-spring-resort/",
+          "https://www.waze.com/live-map/directions/ph/davao-region/maragusan-%28san-mariano%29/kanlawig-hot-spring-resort?to=place.ChIJcwsXUwDx-zIR1_EPnTdhq1A"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Hot springs and cottages are documented, but the quoted fees are from 2020. No current opening schedule or visit duration confirmed; historical rates were not imported."
+      }
+    },
+    {
+      "slug": "garden-of-gethsemane-mountain-resort",
+      "name": "Garden of Gethsemane Mountain Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Map listing publishes 8 AM-6 PM, but the visitor account describes caretaker permission at a private retreat. Confirm public day access and reservations before scheduling.",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/garden-of-gethsemane-mountain-resort?to=place.ChIJiTh0GJcr-TIRBtfgxDs6OgI"
+        },
+        "hours": {
+          "expected": null,
+          "value": "8:00 AM-6:00 PM",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/garden-of-gethsemane-mountain-resort?to=place.ChIJiTh0GJcr-TIRBtfgxDs6OgI"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/garden-of-gethsemane-mountain-resort?to=place.ChIJiTh0GJcr-TIRBtfgxDs6OgI",
+          "https://uniquetravelingplaces.blogspot.com/2014/05/garden-of-gethsemane-davao-city.html"
+        ],
+        "access": "permission_needed",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Map listing publishes 8 AM-6 PM, but the visitor account describes caretaker permission at a private retreat. Confirm public day access and reservations before scheduling."
+      }
+    },
+    {
+      "slug": "polian-temple",
+      "name": "Polian Temple",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "A published Tuesday meditation seminar is an activity schedule, not general tourist opening hours or a universal visit duration. Confirm temple visitor access; generic directory claims were not adopted.",
+          "source": "https://davaozencenter.wordpress.com/zen-meditation-for-beginners-in-davao/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://davaozencenter.wordpress.com/zen-meditation-for-beginners-in-davao/",
+          "https://www.sunstar.com.ph/more-articles/in-the-heart-of-davao-buddhist-traditions"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "A published Tuesday meditation seminar is an activity schedule, not general tourist opening hours or a universal visit duration. Confirm temple visitor access; generic directory claims were not adopted."
+      }
+    },
+    {
+      "slug": "mount-malambo",
+      "name": "Mount Malambo",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Research confirms the Datu Salumay mountain, but no verified public trailhead, permit process, opening schedule or guided hiking duration was found. Do not use similarly named Bukidnon mountain details.",
+          "source": "https://jurcon.ums.edu.my/ojums/index.php/jtbc/article/download/5375/3495"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://jurcon.ums.edu.my/ojums/index.php/jtbc/article/download/5375/3495"
+        ],
+        "access": "trail_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Research confirms the Datu Salumay mountain, but no verified public trailhead, permit process, opening schedule or guided hiking duration was found. Do not use similarly named Bukidnon mountain details."
+      }
+    },
+    {
+      "slug": "boulder24",
+      "name": "Boulder24",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Schedules conflict, especially Tuesday and weekend opening, and age-group sessions differ. Confirm with the gym. Published day-pass and rental prices do not establish full-visit duration.",
+          "source": "https://www.climbsea.com/gyms/boulder24-davao"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.climbsea.com/gyms/boulder24-davao",
+          "https://www.wheninmanila.com/5-exciting-activities-to-try-in-davao-this-summer/",
+          "https://mapcarta.com/N12109391796"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Schedules conflict, especially Tuesday and weekend opening, and age-group sessions differ. Confirm with the gym. Published day-pass and rental prices do not establish full-visit duration."
+      }
+    },
+    {
+      "slug": "la-herencia-art-resource-center",
+      "name": "La Herencia Art Resource Center",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Operator-post mirror publishes library/gallery hours with later opening on Tuesdays and Sundays. Exhibition dates and event admission vary; no general admission fee or visit duration confirmed.",
+          "source": "https://www.govern1.com/PH/Davao-City/107625198938925/Art-Resource-Center-Library-and-Gallery"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Mon,Wed-Sat 9:00 AM-7:00 PM; Tue,Sun 1:00 PM-7:00 PM",
+          "source": "https://www.govern1.com/PH/Davao-City/107625198938925/Art-Resource-Center-Library-and-Gallery"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.govern1.com/PH/Davao-City/107625198938925/Art-Resource-Center-Library-and-Gallery"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.govern1.com/PH/Davao-City/107625198938925/Art-Resource-Center-Library-and-Gallery",
+          "https://www.createphilippines.com/public/creative-work/763-la-herencia-davao-art-resource-center-library-and-gallery"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Operator-post mirror publishes library/gallery hours with later opening on Tuesdays and Sundays. Exhibition dates and event admission vary; no general admission fee or visit duration confirmed."
+      }
+    },
+    {
+      "slug": "ponce-suites-gallery-hotel",
+      "name": "Ponce Suites Gallery Hotel",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Hotel art collections are documented. Hotel reception, room check-in and cafe opening are not public gallery access hours; ask permission before a non-guest gallery visit.",
+          "source": "https://poncesuitesgallery.wordpress.com/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "overnight_lodging",
+          "source": "https://poncesuitesgallery.wordpress.com/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://poncesuitesgallery.wordpress.com/",
+          "https://www.phtourguide.com/ponce-suites-gallery-hotel/"
+        ],
+        "access": "gallery_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Hotel art collections are documented. Hotel reception, room check-in and cafe opening are not public gallery access hours; ask permission before a non-guest gallery visit."
+      }
+    },
+    {
+      "slug": "forest-hill-resort",
+      "name": "Forest Hill Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "November 2026 operator posts publish weekday/weekend day-tour hours and general admission. Holidays follow the longer schedule according to the operator; confirm holiday exceptions directly. No visit duration published.",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "description": {
+          "expected": "A resort in La Vista Monte, Matina Balusong, whose operator publishes swimming-pool and leisure facilities. Confirm current day-use arrangements directly.",
+          "value": "A resort in La Vista Monte, Matina Balusong, whose operator publishes swimming-pool and leisure facilities. Confirm current day-use arrangements directly. Published day-tour hours are 8 AM-5 PM on weekdays and 8 AM-7 PM on weekends; ask about holiday arrangements. General admission is listed at 150 pesos, with concessions subject to valid ID.",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Mon-Fri 8:00 AM-5:00 PM; Sat-Sun 8:00 AM-7:00 PM",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://www.santosland.com.ph/resorts/1",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "entry_fee_min": {
+          "expected": null,
+          "value": 150,
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "entry_fee_max": {
+          "expected": null,
+          "value": 150,
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        }
+      },
+      "amenities": [
+        {
+          "key": "sports_courts",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        },
+        {
+          "key": "restaurant",
+          "source": "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.glartent.com/PH/Davao-City/541312509248983/Forest-Hill-Resort",
+          "https://www.santosland.com.ph/resorts/1"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "published_base_entry",
+        "note": "November 2026 operator posts publish weekday/weekend day-tour hours and general admission. Holidays follow the longer schedule according to the operator; confirm holiday exceptions directly. No visit duration published."
+      }
+    },
+    {
+      "slug": "azuela-cove",
+      "name": "Azuela Cove",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Hours apply specifically to the public seaside promenade, not the whole estate or its shops. Tenant and event hours differ. Follow security and walking-lane rules.",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/"
+        },
+        "description": {
+          "expected": "A waterfront estate in Lanang with coastal open spaces. Public access and available activities vary by area and event; follow on-site rules.",
+          "value": "A waterfront estate in Lanang with coastal open spaces. Public access and available activities vary by area and event; follow on-site rules. The listed 1 PM-6 PM hours apply to the seaside promenade. Shops, restaurants and events have their own schedules.",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/"
+        },
+        "hours": {
+          "expected": null,
+          "value": "1:00 PM-6:00 PM",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "walking_trails",
+          "source": "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.trip.com/travel-guide/attraction/davao-city/seaside-promenade-azuela-cove-146574518/",
+          "https://evendo.com/locations/philippines/davao/attraction/seaside-promenade-azuela-cove"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Hours apply specifically to the public seaside promenade, not the whole estate or its shops. Tenant and event hours differ. Follow security and walking-lane rules."
+      }
+    },
+    {
+      "slug": "waterworld-beach-resort-davao",
+      "name": "Waterworld Beach Resort Davao",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "October 2026 operator post separates pool hours (8 AM-10 PM), beach access (7 AM-4 PM), and overnight admission. The unchanged planner cannot distinguish these facility windows, so automatic inclusion stays off. General adult admission is 190 pesos; concessions differ.",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        "description": {
+          "expected": "A resort in Dumoy with swimming pools and water slides documented in visitor photographs. Confirm current operating arrangements and pool rules directly.",
+          "value": "A resort in Dumoy with swimming pools and water slides documented in visitor photographs. Confirm current operating arrangements and pool rules directly. The operator lists pools from 8 AM-10 PM and beach access from 7 AM-4 PM. General adult admission is listed at 190 pesos; cottages are subject to availability.",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Pools 8:00 AM-10:00 PM; beach 7:00 AM-4:00 PM",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        "entry_fee_min": {
+          "expected": null,
+          "value": 190,
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        "entry_fee_max": {
+          "expected": null,
+          "value": 190,
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        }
+      },
+      "amenities": [
+        {
+          "key": "pool",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        {
+          "key": "day_use_cottages",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        {
+          "key": "grilling",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        {
+          "key": "restaurant",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        },
+        {
+          "key": "overnight_lodging",
+          "source": "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.findglocal.com/PH/Davao-City/383717441795559/Waterworld-Davao"
+        ],
+        "access": "facility_specific_hours",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "published_base_entry",
+        "note": "October 2026 operator post separates pool hours (8 AM-10 PM), beach access (7 AM-4 PM), and overnight admission. The unchanged planner cannot distinguish these facility windows, so automatic inclusion stays off. General adult admission is 190 pesos; concessions differ."
+      }
+    },
+    {
+      "slug": "mintal-japanese-cemetery",
+      "name": "Mintal Japanese Cemetery",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Government and news reports confirm heritage visits, but no current cemetery visiting schedule or duration was verified. Confirm caretaker access; do not use the different Calinan memorial hours.",
+          "source": "https://tribune.net.ph/amp/story/2025/01/31/ambassador-endo-visits-davao-for-key-projects-and-meetings"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://tribune.net.ph/amp/story/2025/01/31/ambassador-endo-visits-davao-for-key-projects-and-meetings",
+          "https://pia.gov.ph/news/davao-city-to-open-japanese-heritage-tourism-circuit/"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Government and news reports confirm heritage visits, but no current cemetery visiting schedule or duration was verified. Confirm caretaker access; do not use the different Calinan memorial hours."
+      }
+    },
+    {
+      "slug": "partoza-durian-farms",
+      "name": "Partoza Durian Farms",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "No walk-in clients; tours must be arranged at least three days ahead. Published meal-tour packages are not a standalone entrance fee. Opening hours do not imply a confirmed booking.",
+          "source": "https://www.findglocal.com/PH/Davao-City/326757557415928/Partoza-Durian-Farms"
+        },
+        "description": {
+          "expected": "A durian farm in Biao Escuela, Tugbok. Farm visits and fruit availability should be arranged directly and depend on the harvest season.",
+          "value": "A durian farm in Biao Escuela, Tugbok. Farm visits and fruit availability should be arranged directly and depend on the harvest season. The farm states that it accepts no walk-in clients. Arrange a tour at least three days before your intended visit.",
+          "source": "https://www.findglocal.com/PH/Davao-City/326757557415928/Partoza-Durian-Farms"
+        },
+        "hours": {
+          "expected": null,
+          "value": "9:00 AM-5:00 PM",
+          "source": "https://www.findglocal.com/PH/Davao-City/326757557415928/Partoza-Durian-Farms"
+        }
+      },
+      "amenities": [
+        {
+          "key": "guided_tours",
+          "source": "https://www.findglocal.com/PH/Davao-City/326757557415928/Partoza-Durian-Farms"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.findglocal.com/PH/Davao-City/326757557415928/Partoza-Durian-Farms"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "No walk-in clients; tours must be arranged at least three days ahead. Published meal-tour packages are not a standalone entrance fee. Opening hours do not imply a confirmed booking."
+      }
+    },
+    {
+      "slug": "davao-city-botanical-garden",
+      "name": "Davao City Botanical Garden",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Municipal material confirms the Ruby Street garden identity. Pacer publishes 24/7 access from community map data, not operator certification. Follow local access restrictions; no visit duration or entrance fee confirmed.",
+          "source": "https://www.mypacer.com/parks/290654/davao-city-botanical-garden-davao-city"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Open 24 hours",
+          "source": "https://www.mypacer.com/parks/290654/davao-city-botanical-garden-davao-city"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.mypacer.com/parks/290654/davao-city-botanical-garden-davao-city"
+        }
+      },
+      "amenities": [
+        {
+          "key": "walking_trails",
+          "source": "https://www.mypacer.com/parks/290654/davao-city-botanical-garden-davao-city"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.mypacer.com/parks/290654/davao-city-botanical-garden-davao-city",
+          "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Municipal material confirms the Ruby Street garden identity. Pacer publishes 24/7 access from community map data, not operator certification. Follow local access restrictions; no visit duration or entrance fee confirmed."
+      }
+    },
+    {
+      "slug": "cinematheque-centre-davao",
+      "name": "Cinematheque Centre Davao",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Film access follows dated screening programmes. Office hours are not screening windows; free screenings are event-specific. No generic film runtime, visit duration or admission fee imported.",
+          "source": "https://fdcp.ph/index.php/cinematheques"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://fdcp.ph/index.php/cinematheques",
+          "source": "https://fdcp.ph/index.php/cinematheques"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://fdcp.ph/index.php/cinematheques",
+          "https://www.govserv.org/PH/Davao-City/1471853899798964/Cinematheque-Centre-Davao"
+        ],
+        "access": "event_schedule",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Film access follows dated screening programmes. Office hours are not screening windows; free screenings are event-specific. No generic film runtime, visit duration or admission fee imported."
+      }
+    },
+    {
+      "slug": "hills-view-mountain-villa",
+      "name": "Hills View Mountain Villa",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Day visits and overnight stays are advertised. A 2023 report allows entry from 5 AM but does not establish a current full daily schedule; old 70-peso fee not imported. Confirm day-tour times.",
+          "source": "https://www.glotels.com/PH/Davao-City/2032125426902100/HILLS-VIEW-Mountain-VILLA"
+        }
+      },
+      "amenities": [
+        {
+          "key": "overnight_lodging",
+          "source": "https://www.glotels.com/PH/Davao-City/2032125426902100/HILLS-VIEW-Mountain-VILLA"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.glotels.com/PH/Davao-City/2032125426902100/HILLS-VIEW-Mountain-VILLA",
+          "https://www.windowseat.ph/hills-view-mountain-villa-davao/"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Day visits and overnight stays are advertised. A 2023 report allows entry from 5 AM but does not establish a current full daily schedule; old 70-peso fee not imported. Confirm day-tour times."
+      }
+    },
+    {
+      "slug": "miso-thai-massage-spa",
+      "name": "Miso Thai Massage Spa",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "F. Torres branch identity confirmed by city tourism; published schedules conflict (10 AM-11 PM versus noon-midnight). No current treatment duration confirmed.",
+          "source": "https://www.manilatouch.com/spa/miso-thai-massage-spa/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.manilatouch.com/spa/miso-thai-massage-spa/",
+          "https://www.bizippines.com/miso-thai-massage-spa_1r-082-327-0135",
+          "https://tourism.davaocity.gov.ph/explore-the-city/please-see-more/spa-wellness/miso-thai-massage-spa/"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "F. Torres branch identity confirmed by city tourism; published schedules conflict (10 AM-11 PM versus noon-midnight). No current treatment duration confirmed."
+      }
+    },
+    {
+      "slug": "rizal-park-davao-city",
+      "name": "Rizal Park Davao City",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Published listings identify the Davao City Hall/San Pedro public plaza as open 24 hours with free admission. This is not Rizal Park in Manila or Digos. Civic events can restrict areas; no visit duration published.",
+          "source": "https://wanderlog.com/place/details/8826059/rizal-park"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Open 24 hours",
+          "source": "https://wanderlog.com/place/details/8826059/rizal-park"
+        },
+        "entry_fee_min": {
+          "expected": null,
+          "value": 0,
+          "source": "https://wanderlog.com/place/details/8826059/rizal-park"
+        },
+        "entry_fee_max": {
+          "expected": null,
+          "value": 0,
+          "source": "https://wanderlog.com/place/details/8826059/rizal-park"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://wanderlog.com/place/details/8826059/rizal-park"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://wanderlog.com/place/details/8826059/rizal-park",
+          "https://evendo.com/locations/philippines/davao-city/poblacion-district/attraction/rizal-park"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "published_base_entry",
+        "note": "Published listings identify the Davao City Hall/San Pedro public plaza as open 24 hours with free admission. This is not Rizal Park in Manila or Digos. Civic events can restrict areas; no visit duration published."
+      }
+    },
+    {
+      "slug": "monument-of-eternal-peace",
+      "name": "Monument of Eternal Peace",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Catalunan Grande memorial identity confirmed. No current public opening hours, entrance fee or visit duration verified. Calinan shrine and Mintal cemetery records must not be substituted.",
+          "source": "https://pia.gov.ph/news/davao-city-to-open-japanese-heritage-tourism-circuit/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://pia.gov.ph/news/davao-city-to-open-japanese-heritage-tourism-circuit/",
+          "http://www.pwmemorial.gr.jp/report_373(n).html"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Catalunan Grande memorial identity confirmed. No current public opening hours, entrance fee or visit duration verified. Calinan shrine and Mintal cemetery records must not be substituted."
+      }
+    },
+    {
+      "slug": "macatabo-farm",
+      "name": "Macatabo Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Farm learning visits and dining are documented. Buffet/event announcements do not establish daily farm-tour hours; arrange a visit directly. No full-visit duration or standalone entrance fee verified.",
+          "source": "https://ati2.da.gov.ph/ati-main/content/article/jen-gabao/stethoscope-soil-legacy-macatabo-farm-and-its-gawad-saka-champion"
+        }
+      },
+      "amenities": [
+        {
+          "key": "guided_tours",
+          "source": "https://ati2.da.gov.ph/ati-main/content/article/jen-gabao/stethoscope-soil-legacy-macatabo-farm-and-its-gawad-saka-champion"
+        },
+        {
+          "key": "restaurant",
+          "source": "https://ati2.da.gov.ph/ati-main/content/article/jen-gabao/stethoscope-soil-legacy-macatabo-farm-and-its-gawad-saka-champion"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://ati2.da.gov.ph/ati-main/content/article/jen-gabao/stethoscope-soil-legacy-macatabo-farm-and-its-gawad-saka-champion",
+          "https://www.findglocal.com/PH/Davao-City/1825263264361610/Macatabo-Farm"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Farm learning visits and dining are documented. Buffet/event announcements do not establish daily farm-tour hours; arrange a visit directly. No full-visit duration or standalone entrance fee verified."
+      }
+    },
+    {
+      "slug": "honea-bee-farm",
+      "name": "HoNea Bee Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Message and arrange an appointment before visiting. Thursday-Saturday hours are published; Wednesday is reservation-only. Closed Monday, Tuesday and Sunday. Do not treat the shop or honey product prices as tour fees.",
+          "source": "https://honeabeefarm.com/"
+        },
+        "description": {
+          "expected": "A beekeeping farm in Catigan, Toril, offering farm learning visits by arrangement. Contact the farm before travelling and follow its bee-safety guidance.",
+          "value": "A beekeeping farm in Catigan, Toril, offering farm learning visits by arrangement. Contact the farm before travelling and follow its bee-safety guidance. Book or message before visiting. Published farm hours are Thursday-Saturday, 9 AM-4 PM; Wednesday is by reservation, and Monday, Tuesday and Sunday are closed.",
+          "source": "https://honeabeefarm.com/"
+        },
+        "hours": {
+          "expected": null,
+          "value": "Thu-Sat 9:00 AM-4:00 PM; Wed by reservation; Closed Mon,Tue,Sun",
+          "source": "https://honeabeefarm.com/"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://honeabeefarm.com/",
+          "source": "https://honeabeefarm.com/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "restaurant",
+          "source": "https://honeabeefarm.com/"
+        },
+        {
+          "key": "guided_tours",
+          "source": "https://honeabeefarm.com/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://honeabeefarm.com/"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Message and arrange an appointment before visiting. Thursday-Saturday hours are published; Wednesday is reservation-only. Closed Monday, Tuesday and Sunday. Do not treat the shop or honey product prices as tour fees."
+      }
+    },
+    {
+      "slug": "magayon-integrated-farm",
+      "name": "Magayon Integrated Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Sources document production and training material, not regular tourist admission. Confirm visitor permission, hours and tour arrangements with the farm.",
+          "source": "https://ati2.da.gov.ph/ati-11/content/sites/default/files/2026-03/LUGAS_Newsletter_2024.pdf"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://ati2.da.gov.ph/ati-11/content/sites/default/files/2026-03/LUGAS_Newsletter_2024.pdf",
+          "https://mindanews.com/photo-of-the-day/2025/10/durian-harvest/"
+        ],
+        "access": "visitor_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Sources document production and training material, not regular tourist admission. Confirm visitor permission, hours and tour arrangements with the farm."
+      }
+    },
+    {
+      "slug": "huni-farm",
+      "name": "Huni Farm",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Sources agree on Monday closure but disagree on 5 PM versus 6 PM closing. Dining and organic-farm tour availability are distinct; older buffet and tour fees not adopted.",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/huni-farm?to=place.ChIJ5z3beiYX-TIRtIs3WV31hrY"
+        }
+      },
+      "amenities": [
+        {
+          "key": "restaurant",
+          "source": "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/huni-farm?to=place.ChIJ5z3beiYX-TIRtIs3WV31hrY"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/huni-farm?to=place.ChIJ5z3beiYX-TIRtIs3WV31hrY",
+          "https://www.bizippines.com/huni-farm-0936-728-8340",
+          "https://restaurantguru.com/Huni-Farm-Davao-City"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Sources agree on Monday closure but disagree on 5 PM versus 6 PM closing. Dining and organic-farm tour availability are distinct; older buffet and tour fees not adopted."
+      }
+    },
+    {
+      "slug": "wood-and-coffee-gil-bumanlag-gallery",
+      "name": "Wood and Coffee / Gil Bumanlag Gallery",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Current visit account confirms cafe and art space; listed schedules conflict widely. Earlier weekend reservation rules also need confirmation. Cafe hours are not assumed to guarantee gallery access.",
+          "source": "https://justceecee.com/wood-and-coffee-davao/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://justceecee.com/wood-and-coffee-davao/",
+          "https://www.davaocitydirectory.com/food-and-beverages/coffee-shops/wood-and-coffee-ph.html",
+          "https://coffeeshopdavao.com/"
+        ],
+        "access": "conflicting_hours",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Current visit account confirms cafe and art space; listed schedules conflict widely. Earlier weekend reservation rules also need confirmation. Cafe hours are not assumed to guarantee gallery access."
+      }
+    },
+    {
+      "slug": "kabilin-mindanao-folk-arts-museum-studies-center",
+      "name": "Kabilin Mindanao Folk Arts Museum & Studies Center",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "PWC museum contact: (082) 297-8035 local 171, kabilinmuseum@pwc.edu.ph. Confirm campus and museum access before visiting. Do not import hours of the separate National Museum Kabilin exhibition.",
+          "source": "https://yayong.com.ph/contact-us/"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://yayong.com.ph/contact-us/",
+          "source": "https://yayong.com.ph/contact-us/"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://yayong.com.ph/contact-us/",
+          "https://yayong.com.ph/about-us/"
+        ],
+        "access": "campus_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "PWC museum contact: (082) 297-8035 local 171, kabilinmuseum@pwc.edu.ph. Confirm campus and museum access before visiting. Do not import hours of the separate National Museum Kabilin exhibition."
+      }
+    },
+    {
+      "slug": "gumamela-caverock-farm-resort",
+      "name": "Gumamela Caverock Farm Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Operator listing publishes 8 AM-6 PM day pass and 200-peso base entrance for ages three and above; pool use costs an additional 250 pesos. Private functions or guided cave activities require confirmation. Day-pass window is not visit duration.",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        "description": {
+          "expected": "An inland farm resort in Matina Biao, Tugbok, with published pool and cottage photographs. Confirm which facilities are currently available before visiting.",
+          "value": "An inland farm resort in Matina Biao, Tugbok, with published pool and cottage photographs. Confirm which facilities are currently available before visiting. The listed day pass runs from 8 AM-6 PM. Base entrance is 200 pesos for ages three and above; swimming-pool use costs an additional 250 pesos.",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        "hours": {
+          "expected": null,
+          "value": "8:00 AM-6:00 PM",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        "entry_fee_min": {
+          "expected": null,
+          "value": 200,
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        "entry_fee_max": {
+          "expected": null,
+          "value": 200,
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        }
+      },
+      "amenities": [
+        {
+          "key": "pool",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        {
+          "key": "day_use_cottages",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        {
+          "key": "restaurant",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        },
+        {
+          "key": "event_spaces",
+          "source": "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.glotels.com/PH/Davao-City/111893225576093/Gumamela-Caverock-Farm-Resort"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "published_base_entry",
+        "note": "Operator listing publishes 8 AM-6 PM day pass and 200-peso base entrance for ages three and above; pool use costs an additional 250 pesos. Private functions or guided cave activities require confirmation. Day-pass window is not visit duration."
+      }
+    },
+    {
+      "slug": "lantaw-bukid-farm-resort",
+      "name": "Lantaw Bukid Farm Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "July 2026 operator notice reports reopening after flooding and welcomes day tours, picnics and gatherings. Listed daily hours are 9 AM-5 PM; no current entrance fee or visit duration verified.",
+          "source": "https://www.glartent.com/PH/Davao-City/909027909258827/Lantaw-Bukid-View-Park-Resort"
+        },
+        "hours": {
+          "expected": null,
+          "value": "9:00 AM-5:00 PM",
+          "source": "https://www.glartent.com/PH/Davao-City/909027909258827/Lantaw-Bukid-View-Park-Resort"
+        },
+        "itinerary_role": {
+          "expected": "excluded",
+          "value": "sightseeing",
+          "source": "https://www.glartent.com/PH/Davao-City/909027909258827/Lantaw-Bukid-View-Park-Resort"
+        }
+      },
+      "amenities": [
+        {
+          "key": "picnic",
+          "source": "https://www.glartent.com/PH/Davao-City/909027909258827/Lantaw-Bukid-View-Park-Resort"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.glartent.com/PH/Davao-City/909027909258827/Lantaw-Bukid-View-Park-Resort"
+        ],
+        "access": "public_visits",
+        "planner_role": "sightseeing",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "July 2026 operator notice reports reopening after flooding and welcomes day tours, picnics and gatherings. Listed daily hours are 9 AM-5 PM; no current entrance fee or visit duration verified."
+      }
+    },
+    {
+      "slug": "sunridge-farm-resort",
+      "name": "Sunridge Farm Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Baracatan identity and contact (0935 086 3943) are published. No current full visitor schedule, admission fee, facility availability or visit duration confirmed.",
+          "source": "https://mapcarta.com/N5306202252"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://mapcarta.com/N5306202252",
+          "https://hk.trip.com/moments/detail/toril-2131250-145451343/"
+        ],
+        "access": "unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Baracatan identity and contact (0935 086 3943) are published. No current full visitor schedule, admission fee, facility availability or visit duration confirmed."
+      }
+    },
+    {
+      "slug": "davao-eagle-ridge-resort",
+      "name": "Davao Eagle Ridge Resort",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Official operator confirms pools, rooms, meeting facilities, Wi-Fi, billiards and videoke. Directory 8 AM-10 PM business hours do not establish day-use pool access. Confirm day-use admission and schedule first.",
+          "source": "https://dvoeagleridgeresort.wixsite.com/derr/amenities"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://dvoeagleridgeresort.wixsite.com/derr",
+          "source": "https://dvoeagleridgeresort.wixsite.com/derr/amenities"
+        }
+      },
+      "amenities": [
+        {
+          "key": "wifi",
+          "source": "https://dvoeagleridgeresort.wixsite.com/derr/amenities"
+        },
+        {
+          "key": "games_karaoke",
+          "source": "https://dvoeagleridgeresort.wixsite.com/derr/amenities"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://dvoeagleridgeresort.wixsite.com/derr/amenities",
+          "https://dvoeagleridgeresort.wixsite.com/derr/contact",
+          "https://triptap.com/places/ph/davao-region/davao/davao-eagle-ridge-resort-t04bdf74"
+        ],
+        "access": "day_use_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Official operator confirms pools, rooms, meeting facilities, Wi-Fi, billiards and videoke. Directory 8 AM-10 PM business hours do not establish day-use pool access. Confirm day-use admission and schedule first."
+      }
+    },
+    {
+      "slug": "sta-ana-shrine-parish",
+      "name": "Sta. Ana Shrine Parish",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Parish office and Mass schedules are not general sightseeing hours. Confirm visitor access and avoid disrupting services. No full-visit duration or entrance charge verified.",
+          "source": "https://www.findglocal.com/PH/Davao-City/368183134206418/Santa-Ana-Shrine-Parish%2C-Davao"
+        }
+      },
+      "amenities": [],
+      "review": {
+        "sources": [
+          "https://www.findglocal.com/PH/Davao-City/368183134206418/Santa-Ana-Shrine-Parish%2C-Davao",
+          "https://www.davaocatholicherald.com/mass-schedules/sta-ana-shrine-parish-mass-schedule/"
+        ],
+        "access": "worship_access_unconfirmed",
+        "planner_role": "excluded",
+        "hours_status": "not_confirmed",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Parish office and Mass schedules are not general sightseeing hours. Confirm visitor access and avoid disrupting services. No full-visit duration or entrance charge verified."
+      }
+    },
+    {
+      "slug": "aboitiz-cleanergy-park",
+      "name": "Aboitiz Cleanergy Park",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "Managed conservation visits require appointment. Current educational activities are documented, but historic free entry and 3 PM limits are not current visitor hours. Wildlife encounters and releases are not guaranteed.",
+          "source": "https://www.philstar.com/other-sections/supplements/2026/10/30/2566568/where-pawikans-are-aboitiz-cleanergy-park-pawikan-center-punta-dumalag-davao-city/amp/"
+        },
+        "hours": {
+          "expected": null,
+          "value": "By appointment",
+          "source": "https://www.philstar.com/other-sections/supplements/2026/10/30/2566568/where-pawikans-are-aboitiz-cleanergy-park-pawikan-center-punta-dumalag-davao-city/amp/"
+        }
+      },
+      "amenities": [
+        {
+          "key": "guided_tours",
+          "source": "https://www.philstar.com/other-sections/supplements/2026/10/30/2566568/where-pawikans-are-aboitiz-cleanergy-park-pawikan-center-punta-dumalag-davao-city/amp/"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.philstar.com/other-sections/supplements/2026/10/30/2566568/where-pawikans-are-aboitiz-cleanergy-park-pawikan-center-punta-dumalag-davao-city/amp/",
+          "https://www.sunstar.com.ph/amp/story/more-articles/cleanergy-park-launched"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "Managed conservation visits require appointment. Current educational activities are documented, but historic free entry and 3 PM limits are not current visitor hours. Wildlife encounters and releases are not guaranteed."
+      }
+    },
+    {
+      "slug": "ali-davao-carbon-forest",
+      "name": "ALI Davao Carbon Forest",
+      "fields": {
+        "planning_notes": {
+          "expected": null,
+          "value": "PEF offers pre-arranged weekend forest-walk and volunteer activities for limited groups. The 7 AM-1 PM event on 21 November 2026 is past and not regular opening hours or visit duration. Bring water and proper clothing.",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        },
+        "description": {
+          "expected": "A privately managed forest restoration area in Bago Gallera associated with Ayala Land and the Philippine Eagle Foundation. Public access is not confirmed; arrange permission rather than treating it as an open walk-in attraction.",
+          "value": "A privately managed forest restoration area in Bago Gallera associated with Ayala Land and the Philippine Eagle Foundation. Public access is not confirmed; arrange permission rather than treating it as an open walk-in attraction. The Philippine Eagle Foundation offers forest walks and volunteer activities by advance arrangement on weekends, with limited group capacity. Bring drinking water and wear closed shoes and suitable clothing.",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        },
+        "hours": {
+          "expected": null,
+          "value": "By arrangement; weekend volunteer programmes",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        },
+        "website_url": {
+          "expected": null,
+          "value": "https://www.philippineeaglefoundation.org/cf-voluntourist",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        }
+      },
+      "amenities": [
+        {
+          "key": "guided_tours",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        },
+        {
+          "key": "walking_trails",
+          "source": "https://www.philippineeaglefoundation.org/cf-voluntourist"
+        }
+      ],
+      "review": {
+        "sources": [
+          "https://www.philippineeaglefoundation.org/cf-voluntourist",
+          "https://www.ivolunteer.com.ph/time-volunteer/11228"
+        ],
+        "access": "advance_booking",
+        "planner_role": "excluded",
+        "hours_status": "published",
+        "visit_duration_status": "not_confirmed",
+        "fee_status": "not_confirmed",
+        "note": "PEF offers pre-arranged weekend forest-walk and volunteer activities for limited groups. The 7 AM-1 PM event on 21 November 2026 is past and not regular opening hours or visit duration. Bring water and proper clothing."
+      }
+    }
+  ]
+}
