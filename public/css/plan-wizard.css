@@ -82,7 +82,10 @@
 .plan-wizard-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding-top:24px; margin-top:26px; border-top:1px solid var(--border); }
 .plan-wizard-actions .plan-next { margin-left:auto; width:auto; }
 .plan-wizard-actions .plan-submit { margin-top:0; }
-.plan-wizard .chip-checkbox-grid .field-check:has(input:focus-visible), .plan-wizard-step > h2:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.plan-wizard .chip-checkbox-grid .field-check:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:4px; }
+/* The step heading takes focus from the script when the step changes (so a screen reader reads it), but it is not something
+   to press or type into: no box is drawn around it. */
+.plan-wizard-step > h2:focus, .plan-wizard-step > h2:focus-visible { outline:none; }
 .plan-wizard-actions #planStepStatus { color:var(--muted); font-size:.8rem; margin:auto; }
 .plan-wizard :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .plan-wizard.is-building { background:#fff; min-height:calc(100svh - var(--site-topbar-height,77px)); padding:54px 0; }
