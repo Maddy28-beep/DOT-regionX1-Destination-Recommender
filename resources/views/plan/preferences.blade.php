@@ -69,7 +69,7 @@
                     <p class="plan-side__text plan-side__guidance--transport">Choose how far you’d like to explore and how you’ll travel. You can also tell me about any access needs before creating your plan.</p>
                 </div>
                 <ol class="plan-side__checklist plan-side__checklist--trip" aria-label="Your trip basics">
-                    <li>Say where you’re travelling from</li>
+                    <li>Say where you’re traveling from</li>
                     <li>Choose your companions</li>
                     <li>Set your trip dates</li>
                     <li>Pick your pick-up point</li>

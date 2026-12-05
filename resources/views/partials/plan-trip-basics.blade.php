@@ -227,11 +227,11 @@
             $cityTyped = old('visitor_origin_city', $preference->visitor_origin_city);
         @endphp
         <div class="field pc-field pc-col-12" data-origin-field data-origin-v2 data-region-xi-provinces="{{ json_encode(\App\Support\Geo\PhProvinces::BY_REGION['Region XI (Davao Region)']) }}">
-            <label for="visitor_origin_country"><span data-origin-label>Where are you travelling from?</span>
-                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are travelling from. We keep only the place names, never your position or an address." aria-label="Helps DOT understand where visitors are travelling from. We keep only the place names, never your position or an address."><x-icon name="info" /></span>
+            <label for="visitor_origin_country"><span data-origin-label>Where are you traveling from?</span>
+                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are traveling from. We keep only the place names, never your position or an address." aria-label="Helps DOT understand where visitors are traveling from. We keep only the place names, never your position or an address."><x-icon name="info" /></span>
             </label>
             {{-- Two plain choices come first (public/js/plan-origin-select.js shows them). Without the script the country list below is the whole question. --}}
-            <div class="pc-origin-choice" role="radiogroup" aria-label="Where are you travelling from?" data-origin-choice hidden>
+            <div class="pc-origin-choice" role="radiogroup" aria-label="Where are you traveling from?" data-origin-choice hidden>
                 <button type="button" role="radio" aria-checked="false" data-origin-pick="PH"><x-icon name="map-pin" aria-hidden="true" /><span><strong>Philippines</strong><small class="pc-origin-choice__caption">Choose your province</small></span></button>
                 <button type="button" role="radio" aria-checked="false" data-origin-pick="OTHER"><x-icon name="plane" aria-hidden="true" /><span><strong>Another country</strong><small class="pc-origin-choice__caption">Choose your country</small></span></button>
             </div>
@@ -302,7 +302,7 @@
         @if (! $v2)
         <div class="field pc-field pc-col-4" data-origin-field>
             <label for="place_of_origin"><span data-origin-label>Where are you visiting from?</span>
-                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are travelling from." aria-label="Helps DOT understand where visitors are travelling from."><x-icon name="info" /></span>
+                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are traveling from." aria-label="Helps DOT understand where visitors are traveling from."><x-icon name="info" /></span>
             </label>
             {{-- A picker over a short list of cities and countries (plan-origin.js), grouped Philippines then abroad.
                  Anything typed is still accepted, so the field never blocks: without JavaScript it is a plain text box.
