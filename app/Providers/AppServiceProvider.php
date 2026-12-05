@@ -37,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(\App\Support\SampleData::class);
+        // One list of destinations waiting for their vector for the whole request (see PendingDestinationEmbeddings).
+        $this->app->singleton(\App\Support\PendingDestinationEmbeddings::class);
     }
 
     /**
@@ -44,6 +46,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // A destination, or the category and amenity tags the model reads with it, was added or changed: its vector is
+        // brought up to date after the response (see PendingDestinationEmbeddings), so DOT never has to run a command.
+        Destination::saved(function (Destination $destination) {
+            if ($destination->wasRecentlyCreated || $destination->wasChanged(['name', 'type', 'description'])) {
+                app(\App\Support\PendingDestinationEmbeddings::class)->add($destination->id);
+            }
+        });
+        \App\Models\DestinationTag::saved(fn (\App\Models\DestinationTag $tag) => app(\App\Support\PendingDestinationEmbeddings::class)->add($tag->destination_id));
+        \App\Models\DestinationTag::deleted(fn (\App\Models\DestinationTag $tag) => app(\App\Support\PendingDestinationEmbeddings::class)->add($tag->destination_id));
+
         // Audit trail for the DOT Admin console: who signed in, who tried and failed, who signed out.
         $audit = function (string $adminId, string $action) {
             try {

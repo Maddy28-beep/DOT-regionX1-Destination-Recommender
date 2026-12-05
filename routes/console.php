@@ -26,6 +26,12 @@ Schedule::command('privacy:purge-anonymous-data')->dailyAt('03:00')->withoutOver
 Schedule::command('association-rules:build')->dailyAt('02:30')->withoutOverlapping()
     ->appendOutputTo(storage_path('logs/association-rules.log'));
 
+// Brings the vectors of destinations up to date once a night: anything the automatic refresh missed (the model was busy or
+// down when it was saved, or the change was made with a query). Only destinations whose text changed are embedded again.
+Schedule::command('embeddings:refresh')->dailyAt('03:45')->withoutOverlapping()
+    ->when(fn () => (bool) config('services.embeddings.auto'))
+    ->appendOutputTo(storage_path('logs/embeddings-refresh.log'));
+
 // Removes surveys submitted from /exit-survey?test=1 (and, by cascade, their places and activities).
 Artisan::command('exit-survey:purge-test', function () {
     $deleted = \App\Models\ExitSurvey::withoutGlobalScopes()->where('data_source', 'test')->delete();
