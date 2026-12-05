@@ -38,8 +38,9 @@ class EarlyArrivalPlannerTest extends TestCase
         $rows = $this->rows('04:00');
 
         $this->assertSame('baseline', $rows[0]->kind);
-        $this->assertSame('free', $rows[1]->kind, 'nothing is assumed about a room or a meal');
-        $this->assertSame('Free time until 8:00 AM', $rows[1]->title);
+        $this->assertSame('free', $rows[1]->kind, 'nothing is assumed about a room');
+        $this->assertSame('Free time until 7:00 AM', $rows[1]->title);
+        $this->assertSame('meal', $rows[2]->kind, 'breakfast follows at 07:00');
 
         $firstOuting = collect($rows)->first(fn ($r) => $r->kind === 'activity');
         $this->assertNotNull($firstOuting);

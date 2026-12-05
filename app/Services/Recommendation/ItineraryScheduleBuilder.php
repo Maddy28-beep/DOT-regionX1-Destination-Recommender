@@ -231,6 +231,8 @@ class ItineraryScheduleBuilder
         $this->noteFailure = false;
         // Every journey estimate this build makes is at the pace of how the traveller said they will get around.
         $this->transport = $preference->transport_pref;
+        $this->foodCuisine = filled($preference->food_cuisine) ? (string) $preference->food_cuisine : null;
+        $this->usedRestaurants = [];
         $this->remoteTrip = $preference->distance_pref === 'far';
         $this->softDriveBudget = $this->driveBudget($preference);
         $this->pendingActivityNote = null;
@@ -801,6 +803,23 @@ class ItineraryScheduleBuilder
                 return $end->lessThan($earliest) ? $earliest : $end;
             }
 
+            // Landing before breakfast time with an arrival the traveller gave: the hours until 07:00 stay free and
+            // neutral, then breakfast near the starting point, then setting off at the earliest departure. An assumed
+            // arrival time still invents no meal.
+            if (filled($preference->arrival_time) && $ready->lessThan(Carbon::parse(self::BREAKFAST))) {
+                $breakfast = Carbon::parse(self::BREAKFAST);
+                $this->row($itinerary, $dayNumber, $sortOrder, [
+                    'kind' => 'free',
+                    'title' => 'Free time until '.$breakfast->format('g:i A'),
+                    'starts_at' => $arrival,
+                    'ends_at' => $breakfast,
+                    'note' => 'You might rest or eat; nothing is arranged.',
+                ]);
+                $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, $breakfast, 'Breakfast', $origin, null, $date, 'start');
+
+                return $end->lessThan($earliest) ? $earliest : $end;
+            }
+
             if ($ready->lessThan($earliest)) {
                 // Neutral on purpose: nothing about a room, a meal or any service is assumed or arranged.
                 $this->row($itinerary, $dayNumber, $sortOrder, [
@@ -815,6 +834,22 @@ class ItineraryScheduleBuilder
             }
 
             return $ready;
+        }
+
+        // Every later day starts where the traveller slept: the row says so, and travel times are measured from there.
+        if ($accommodation) {
+            // At breakfast time, or earlier when the day's first journey has to leave before it.
+            $startsAt = Carbon::parse(self::BREAKFAST);
+            if ($mustLeaveBy !== null && $mustLeaveBy->lessThan($startsAt)) {
+                $startsAt = $mustLeaveBy->copy();
+            }
+            $this->row($itinerary, $dayNumber, $sortOrder, [
+                'kind' => 'baseline',
+                'title' => 'Start at '.$accommodation->displayName(),
+                'starts_at' => $startsAt,
+                'accommodation_id' => $accommodation->id,
+                'note' => 'Your stay last night. Starting point for travel times: '.$accommodation->displayName().'.',
+            ]);
         }
 
         // The journey to the departure point has to start before breakfast could be over: no breakfast is planned,
@@ -1097,6 +1132,10 @@ class ItineraryScheduleBuilder
         $minutes = $meal === 'Breakfast' ? self::BREAKFAST_MINUTES : self::MEAL_MINUTES;
         $stop = $this->mealStop($start, $minutes, $near, $onSite, $date);
 
+        if ($stop['kind'] === 'restaurant') {
+            $this->usedRestaurants[$stop['listing']->id] = true;
+        }
+
         $attributes = ['kind' => 'meal', 'starts_at' => $start, 'ends_at' => $start->copy()->addMinutes($minutes)];
 
         if ($stop['kind'] === 'onsite') {
@@ -1105,7 +1144,8 @@ class ItineraryScheduleBuilder
             $attributes += [
                 'title' => $meal.' — '.$stop['listing']->name.($phase === 'road' ? ' (on the way)' : ''),
                 'restaurant_id' => $stop['listing']->id,
-            ] + $this->ruleColumns($stop['rule'] ?? null);
+            ] + $this->ruleColumns($stop['rule'] ?? null)
+              + (($stop['cuisine'] ?? false) ? ['note' => 'Serves '.$this->foodCuisine.', as you asked.'] : []);
         } else {
             $attributes += [
                 'title' => $meal.' break'.($phase === 'road' ? ' on the way' : '').' (your choice)',
@@ -1125,28 +1165,49 @@ class ItineraryScheduleBuilder
             return ['kind' => 'onsite'];
         }
 
-        // A restaurant Apriori ties to the place, when it also passes the same distance, region and hours checks.
+        // A restaurant Apriori ties to the place, when it also passes the same distance, region and hours checks. A learned
+        // pairing is kept even if the restaurant was used earlier in the trip: the rule is the evidence, variety is only a tie-break.
         if ($onSite && ($suggestion = $this->nearbyRestaurant($onSite)) && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date)) {
             return ['kind' => 'restaurant', 'listing' => $suggestion['listing'], 'rule' => $suggestion['rule']];
         }
 
-        $best = null;
-        $bestKm = null;
+        $fits = [];
 
         foreach ($this->mealRestaurants() as $restaurant) {
             if (! $this->mealFits($restaurant, $start, $minutes, $near, $date)) {
                 continue;
             }
 
-            $km = $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude);
+            $fits[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
+        }
 
-            if ($bestKm === null || $km < $bestKm) {
+        if ($fits === []) {
+            return ['kind' => 'none'];
+        }
+
+        usort($fits, fn ($a, $b) => $a[1] <=> $b[1]);
+        $reach = $fits[0][1] + self::CUISINE_TIE_KM;
+
+        // The nearest wins. Among the restaurants about as close (within a kilometre of it), one not yet used on this
+        // trip comes first, then one serving the cuisine the traveller named, then the nearer. Nothing is random: the
+        // same trip is planned the same way twice. Past that kilometre the nearest is used, even if it repeats.
+        $best = null;
+        $bestRank = null;
+        $cuisineMatch = false;
+        foreach ($fits as [$restaurant, $km]) {
+            if ($km > $reach) {
+                break;
+            }
+            $matches = $this->foodCuisine !== null && $this->servesCuisine($restaurant, $this->foodCuisine);
+            $rank = [isset($this->usedRestaurants[$restaurant->id]) ? 1 : 0, $matches ? 0 : 1, $km];
+            if ($bestRank === null || $rank < $bestRank) {
                 $best = $restaurant;
-                $bestKm = $km;
+                $bestRank = $rank;
+                $cuisineMatch = $matches;
             }
         }
 
-        return $best ? ['kind' => 'restaurant', 'listing' => $best, 'rule' => null] : ['kind' => 'none'];
+        return ['kind' => 'restaurant', 'listing' => $best, 'rule' => null, 'cuisine' => $cuisineMatch];
     }
 
     /** Within MEAL_SEARCH_KM, in the same region when both are known, and open for the meal. */
@@ -1181,6 +1242,15 @@ class ItineraryScheduleBuilder
         }
 
         return false;
+    }
+
+    /** Whether a restaurant's stored cuisine falls under the chip the traveller picked (the same grouping the browse page uses). */
+    private function servesCuisine($restaurant, string $chip): bool
+    {
+        $stored = (string) $restaurant->cuisine_type;
+        $groups = \App\Support\CategoryChips::cuisineGroupsOf($stored);
+
+        return in_array($chip, $groups === [] ? [$stored] : $groups, true);
     }
 
     /** The destination's own restaurant: its amenities say so. */
@@ -1588,11 +1658,11 @@ class ItineraryScheduleBuilder
         $arrival = $this->toQuarterHour($this->addTravel($itinerary, $dayNumber, $sortOrder, $setOff, $here, $point));
 
         $notes = $d['finish']
-            ? ['Be back at '.$point['label'].' by '.$deadline->format('g:i A').': that is '.$this->durationText($d['buffer']).' before your '.$d['at']->format('g:i A').' end time, a planning allowance.']
-            : ['Be at '.$point['label'].' by '.$deadline->format('g:i A').': that is '.$this->durationText($d['buffer']).' before your '.$d['at']->format('g:i A').' departure, a planning allowance and not an airline or airport rule.'];
+            ? ['Be back by '.$deadline->format('g:i A').', '.$this->durationText($d['buffer']).' before your '.$d['at']->format('g:i A').' end time, a planning allowance.']
+            : ['Be at '.$point['label'].' by '.$deadline->format('g:i A').', '.$this->durationText($d['buffer']).' before your '.$d['at']->format('g:i A').' departure. A planning allowance, not an airline or airport rule.'];
         $notes[] = $estimate['distance_km'] === null
             ? 'The distance to '.$point['label'].' could not be measured from here, so a time allowance was used.'
-            : 'The journey is an estimate (straight line plus a detour allowance, at the slowest pace), not a routed time.';
+            : 'The journey time is an estimate, not a routed time.';
         if ($arrival->greaterThan($deadline)) {
             $notes[] = 'Even so, this estimate reaches '.$point['label'].' at '.$arrival->format('g:i A').', after the allowance starts. Consider an earlier start or a later departure.';
         }
@@ -1701,6 +1771,15 @@ class ItineraryScheduleBuilder
     }
     /** The TransportMode the current build() is planning for; null plans as a personal car. */
     private ?string $transport = null;
+
+    /** The cuisine chip the traveller asked for, or null. It only chooses between restaurants that are about as close. */
+    private ?string $foodCuisine = null;
+
+    /** @var array<int, true>  restaurants already given a meal in this trip, so a meal does not repeat one while another is about as close */
+    private array $usedRestaurants = [];
+
+    /** Restaurants within this many km of the nearest one count as equally close when a cuisine is preferred. */
+    private const CUISINE_TIE_KM = 1.0;
 
     /** The current build()'s daily driving budget (3.5 / 5 / 7 hours by distance preference); a souvenir stop has to fit inside it too. */
     private int $softDriveBudget = self::MAX_DAILY_DRIVE_MINUTES;

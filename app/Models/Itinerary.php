@@ -101,6 +101,11 @@ class Itinerary extends Model
         $byDay = [];
 
         foreach ($this->items->sortBy(['day_number', 'sort_order']) as $item) {
+            // The row that says where a later day starts is a label, not a stop to visit.
+            if ($item->kind === 'baseline') {
+                continue;
+            }
+
             $listing = $item->listing();
 
             if (! $listing) {
@@ -123,6 +128,27 @@ class Itinerary extends Model
         }
 
         return $byDay;
+    }
+
+    /**
+     * Where a day after the first starts: the stay the traveller slept in the night before. Null on Day 1 (that is
+     * the traveller's own starting point), and when the stay has no position on the map.
+     *
+     * @return array{label: string, lat: float, lng: float}|null
+     */
+    public function startOfDay(int $day): ?array
+    {
+        if ($day <= 1) {
+            return null;
+        }
+
+        $stay = $this->items->where('day_number', $day - 1)->firstWhere('kind', 'overnight')?->accommodation;
+
+        if (! $stay || $stay->latitude === null || $stay->longitude === null) {
+            return null;
+        }
+
+        return ['label' => $stay->displayName(), 'lat' => (float) $stay->latitude, 'lng' => (float) $stay->longitude];
     }
 
     /**

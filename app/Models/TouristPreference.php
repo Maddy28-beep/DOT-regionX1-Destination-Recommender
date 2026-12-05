@@ -22,7 +22,7 @@ class TouristPreference extends Model
 
     protected $fillable = [
         'travel_days', 'travel_type', 'travel_purpose', 'visitor_type', 'place_of_origin', 'budget', 'accommodation_pref',
-        'resort_setting', 'distance_pref', 'transport_pref', 'accessibility_notes', 'start_date', 'arrival_time',
+        'resort_setting', 'food_cuisine', 'distance_pref', 'transport_pref', 'accessibility_notes', 'start_date', 'arrival_time',
         'origin_lat', 'origin_lng', 'origin_label', 'variation',
         'departure_date', 'departure_time', 'departure_lat', 'departure_lng', 'departure_label',
         'end_date', 'end_time', 'start_at', 'end_at', 'duration_days',

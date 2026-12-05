@@ -187,6 +187,8 @@ class TripPlannerController extends Controller
             'accommodation_pref' => ['required', 'string', 'max:20'],
             // Which kind of resort, when a resort was asked for; ignored (and cleared) for anything else.
             'resort_setting' => ['nullable', Rule::in(Accommodation::RESORT_SETTINGS)],
+            // The kind of food they would like (a cuisine chip); optional, and only an offered chip is kept.
+            'food_cuisine' => ['nullable', 'string', 'max:40'],
             'distance_pref' => ['required', 'in:near,moderate,far'],
             // How they will get around. Optional: no answer plans as a personal car, as every trip did before this.
             'transport_pref' => ['nullable', Rule::in(TransportMode::keys())],
@@ -247,6 +249,7 @@ class TripPlannerController extends Controller
         // A setting only means something for a resort, and an unanswered field must clear a previous answer.
         $data['resort_setting'] = $data['accommodation_pref'] === 'Resort' ? ($data['resort_setting'] ?? null) : null;
         $data['transport_pref'] = $data['transport_pref'] ?? null;
+        $data['food_cuisine'] = filled($data['food_cuisine'] ?? null) && \App\Support\CategoryChips::cuisines()->contains($data['food_cuisine']) ? $data['food_cuisine'] : null;
 
         $preference = $this->currentPreference($request) ?? new TouristPreference();
         $isExisting = $preference->exists;

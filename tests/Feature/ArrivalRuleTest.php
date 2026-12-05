@@ -208,7 +208,8 @@ class ArrivalRuleTest extends TestCase
                 $this->assertSame('Breakfast', explode(' ', $this->firstOf($day1, 'meal')['title'])[0], "breakfast first for arrival {$arrival}");
             } elseif ($at->lessThan($earliest->copy()->subMinutes(30))) {
                 $this->assertNotNull($free, "free time for arrival {$arrival}");
-                $this->assertSame([$arrival, '08:00'], [$free['start'], $free['end']], "free time spans arrival to 08:00 for {$arrival}");
+                $this->assertSame([$arrival, '07:00'], [$free['start'], $free['end']], "free time spans arrival to 07:00 for {$arrival}");
+                $this->assertSame(['Breakfast', '07:00'], [explode(' ', $this->firstOf($day1, 'meal')['title'])[0], $this->firstOf($day1, 'meal')['start']], "breakfast follows the free time for {$arrival}");
             } else {
                 $this->assertNull($free, "no free time for arrival {$arrival}");
             }
@@ -307,7 +308,8 @@ class ArrivalRuleTest extends TestCase
         $response = $this->page($preference, $itinerary)->assertOk();
 
         $response->assertSee('Start in Davao City centre');
-        $response->assertSee('Free time until 8:00 AM');
+        $response->assertSee('Free time until 7:00 AM');
+        $response->assertSee('Breakfast');
         $response->assertSee('You might rest or eat; nothing is arranged.');
         $response->assertSee('Location of your choice');
         $response->assertDontSee('On-site Activity', false);
@@ -352,7 +354,7 @@ class ArrivalRuleTest extends TestCase
     {
         $response = $this->get(route('plan.edit'))->assertOk();
 
-        $response->assertSee('Arrival time (optional)');
+        $response->assertSee('Arrival time')->assertSee('Optional');
         $response->assertSee('about 30 minutes before your first outing and never start an outing before 8:00 AM.');
         $response->assertSee("we'll assume 8:00 AM.");
         $response->assertDontSee("We won't put a morning stop on your first day", false);
@@ -392,9 +394,9 @@ class ArrivalRuleTest extends TestCase
 
         foreach (['04:00', '06:00', '06:01', '06:29'] as $arrival) {
             $day1 = $this->day($this->generate($this->preference($arrival)), 1);
-            $lunchAt = array_search('meal', array_column($day1, 'kind'), true);
+            $lunchAt = array_key_first(array_filter($day1, fn ($r) => $r['kind'] === 'meal' && str_starts_with($r['title'], 'Lunch')));
 
-            $this->assertNotFalse($lunchAt, "arrival {$arrival}: lunch exists");
+            $this->assertNotNull($lunchAt, "arrival {$arrival}: lunch exists");
             $this->assertSame(['activity', '09:30', '12:00'], [$day1[$lunchAt - 1]['kind'], $day1[$lunchAt - 1]['start'], $day1[$lunchAt - 1]['end']], "arrival {$arrival}: the first visit comes right before lunch");
             $this->assertSame(['12:00', '13:00'], [$day1[$lunchAt]['start'], $day1[$lunchAt]['end']], "arrival {$arrival}: lunch starts when the visit ends");
         }

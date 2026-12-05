@@ -124,6 +124,35 @@ class StartPointRoutingTest extends TestCase
         $this->assertStringContainsString('12000', $html);
     }
 
+    public function test_a_later_day_starts_from_the_stay_of_the_night_before(): void
+    {
+        $region = Region::firstOrCreate(['name' => 'Davao City']);
+        $inn = Accommodation::create([
+            'slug' => 'city-inn', 'name' => 'City Inn', 'location' => 'Davao', 'region_id' => $region->id, 'type' => 'Hotel',
+            'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'price_tier' => 'Mid-range', 'latitude' => 7.07, 'longitude' => 125.61,
+        ]);
+        $unmapped = Accommodation::create([
+            'slug' => 'no-pin', 'name' => 'No Pin Lodge', 'location' => 'Davao', 'region_id' => $region->id, 'type' => 'Hotel',
+            'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'price_tier' => 'Mid-range',
+        ]);
+        $preference = TouristPreference::create([
+            'travel_days' => 3, 'travel_type' => 'Couple', 'budget' => 'Mid-range', 'accommodation_pref' => 'Any',
+            'distance_pref' => 'moderate', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor', 'place_of_origin' => 'Cebu City',
+        ]);
+        $trip = Itinerary::create(['preference_id' => $preference->id, 'total_days' => 3, 'generated_at' => now()]);
+        $trip->items()->create(['day_number' => 1, 'sort_order' => 1, 'slot' => 'Evening', 'kind' => 'overnight', 'title' => 'Overnight stay', 'accommodation_id' => $inn->id]);
+        $trip->items()->create(['day_number' => 2, 'sort_order' => 1, 'slot' => 'Evening', 'kind' => 'overnight', 'title' => 'Overnight stay', 'accommodation_id' => $unmapped->id]);
+        $trip->load('items');
+
+        $this->assertNull($trip->startOfDay(1), 'Day 1 starts from the traveller own starting point');
+        $this->assertSame(['label' => 'City Inn', 'lat' => 7.07, 'lng' => 125.61], $trip->startOfDay(2));
+        $this->assertNull($trip->startOfDay(3), 'a stay with no position on the map cannot be a map start');
+
+        $route = Itinerary::googleMapsUrl(Itinerary::withStartPoint($this->stops(), $trip->startOfDay(2), 'City Inn'));
+        parse_str((string) parse_url($route, PHP_URL_QUERY), $q);
+        $this->assertSame('7.07,125.61', $q['origin']);
+    }
+
     public function test_rendered_route_uses_a_typed_address_start_point(): void
     {
         $html = $this->renderItinerary(['origin_lat' => 6.4, 'origin_lng' => 125.2, 'origin_label' => 'Tagum City Hall']);
@@ -136,7 +165,10 @@ class StartPointRoutingTest extends TestCase
     {
         $html = $this->renderItinerary([]);
 
-        $this->assertStringNotContainsString('"label":"Start:', $html);
+        // Day 1 gets no start label of its own; the later day starts from last night's stay.
+        $this->assertStringNotContainsString('"label":"Start: Current location"', $html);
+        $this->assertStringNotContainsString('"label":"Start: your starting point"', $html);
+        $this->assertStringContainsString('"label":"Start: City Inn"', $html);
         $origins = $this->googleOrigins($html);
         $this->assertNotEmpty($origins);
         foreach ($origins as $origin) {
