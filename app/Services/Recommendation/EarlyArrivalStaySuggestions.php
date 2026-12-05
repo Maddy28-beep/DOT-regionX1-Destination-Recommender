@@ -35,6 +35,15 @@ class EarlyArrivalStaySuggestions
 
     private const EVIDENCE_MAX_DAYS = 180;
 
+    /**
+     * Samal is an island: a resort there can be a few kilometres from the airport in a straight line and still be a ferry
+     * away, which does not run at the hour of an arrival before dawn (the planner adds the ferry for the same reason).
+     * Its hotels are therefore left out unless the starting point is itself on the island (an approximate box around it).
+     */
+    private const FERRY_REGION = 'Island Garden City of Samal';
+
+    private const SAMAL_BOX = ['lat' => [6.90, 7.20], 'lng' => [125.68, 125.90]];
+
     public function __construct(private readonly ?array $evidence = null) {}
 
     /**
@@ -69,9 +78,14 @@ class EarlyArrivalStaySuggestions
             ->whereNotNull('latitude')->whereNotNull('longitude')
             // A place that sells only a day pass is not somewhere to sleep.
             ->where(fn ($q) => $q->whereNotNull('price_per_night')->orWhereNull('price_per_day'))
-            ->availableDuring($arrivalDate->copy()->subDay(), $arrivalDate)->get();
+            ->availableDuring($arrivalDate->copy()->subDay(), $arrivalDate)->with('region')->get();
 
-        $entries = $pool->filter(fn ($stay) => $this->coordinates($stay->latitude, $stay->longitude))->map(function ($stay) use ($facts, $origin) {
+        $originOnSamal = $origin['lat'] >= self::SAMAL_BOX['lat'][0] && $origin['lat'] <= self::SAMAL_BOX['lat'][1]
+            && $origin['lng'] >= self::SAMAL_BOX['lng'][0] && $origin['lng'] <= self::SAMAL_BOX['lng'][1];
+
+        $entries = $pool->filter(fn ($stay) => $this->coordinates($stay->latitude, $stay->longitude))
+            ->filter(fn ($stay) => $originOnSamal || $stay->region?->name !== self::FERRY_REGION)
+            ->map(function ($stay) use ($facts, $origin) {
             $fact = $facts->get($stay->slug);
             // The recorded fact belongs to this hotel only while the name is still the one that was checked.
             $evidence = $fact !== null && $stay->name === $fact['name'] ? $fact : null;

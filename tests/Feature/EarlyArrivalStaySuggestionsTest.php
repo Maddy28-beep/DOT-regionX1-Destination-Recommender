@@ -148,6 +148,23 @@ class EarlyArrivalStaySuggestionsTest extends TestCase
         $this->assertNull($stays[0]['evidence'], 'the fact was checked for another name');
     }
 
+    public function test_a_resort_across_the_water_is_not_suggested_for_an_arrival_before_dawn(): void
+    {
+        $samal = Region::create(['name' => 'Island Garden City of Samal']);
+        $ashore = $this->stay(['slug' => 'city-hotel', 'name' => 'City Hotel', 'latitude' => 7.14, 'longitude' => 125.65]);
+        // Straight-line it is nearer than the city hotel, but it is a ferry away.
+        $island = $this->stay(['slug' => 'island-resort', 'name' => 'Island Resort', 'region_id' => $samal->id, 'latitude' => 7.1301, 'longitude' => 125.70]);
+        $kaputian = $this->stay(['slug' => 'kaputian-resort', 'name' => 'Kaputian Resort', 'region_id' => $samal->id, 'latitude' => 7.01, 'longitude' => 125.78]);
+
+        $fromTheAirport = app(EarlyArrivalStaySuggestions::class)->forPreference($this->preference());
+        $this->assertNotContains($island->id, $fromTheAirport['stays']->pluck('stay.id')->all());
+        $this->assertContains($ashore->id, $fromTheAirport['stays']->pluck('stay.id')->all());
+
+        // A traveller who starts on the island can be offered its hotels.
+        $fromTheIsland = app(EarlyArrivalStaySuggestions::class)->forPreference($this->preference(['origin_lat' => 7.0, 'origin_lng' => 125.78]));
+        $this->assertContains($kaputian->id, $fromTheIsland['stays']->pluck('stay.id')->all());
+    }
+
     public function test_the_park_inn_listing_is_not_used_as_evidence_until_the_hotel_confirms(): void
     {
         $facts = json_decode(file_get_contents(database_path('data/early-arrival-accommodation-evidence.json')), true);
