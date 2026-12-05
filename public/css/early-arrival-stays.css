@@ -9,7 +9,10 @@
 .early-arrival-stays__icon{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#edf5ef;color:#0b6b4f}.early-arrival-stays__icon svg{width:24px;height:24px}
 .early-arrival-stays__copy{min-width:0}.early-arrival-stays__copy h5{margin:0 0 4px;font-size:.94rem;line-height:1.4;font-weight:600;color:#084d39;font-family:inherit}.early-arrival-stays__copy p{margin:5px 0 0;font-size:.76rem;color:#4a6055}
 .early-arrival-stays__badge{display:inline-block;border-radius:5px;background:#e7f2eb;color:#084d39;padding:2px 6px;font-size:.72rem}
+.early-arrival-stays__actions{display:flex;align-items:center;gap:10px}
 .early-arrival-stays__view{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.early-arrival-stays__call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;background:#0b6b4f;color:#fff;font-size:.78rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.early-arrival-stays__call:hover{background:#084d39}
 .early-arrival-stays__panel a{color:#084d39;text-decoration:underline;text-underline-offset:3px}
 .early-arrival-stays__sources{margin-top:12px;border-top:1px solid #dfe6df}.early-arrival-stays__sources>summary{cursor:pointer;min-height:44px;align-content:center;color:#084d39;font-weight:600}.early-arrival-stays__evidence{padding:10px 0;border-bottom:1px solid #dfe6df}.early-arrival-stays__evidence p{margin:6px 0;font-size:.82rem}.early-arrival-stays__evidence a{display:flex;align-items:center;min-height:44px;font-size:.8rem}
 .early-arrival-stays__fine{margin:10px 0 0;font-size:.76rem;color:#4a6055}
@@ -20,12 +23,12 @@
 :is(.early-arrival-stays,.early-arrival-sheet) :is(a,summary,button):focus-visible{outline:3px solid #0b6b4f;outline-offset:3px;border-radius:4px}
 @media(min-width:641px){
  .early-arrival-stays.is-enhanced .early-arrival-stays__options>summary{display:none}
- .early-arrival-stays__panel{display:flex;flex-direction:column}.early-arrival-stays__list{order:0}.early-arrival-stays__booking{order:1;margin:12px 0 0}.early-arrival-stays__sources{order:2}.early-arrival-stays__fine{order:3}
+ .early-arrival-stays__panel{display:flex;flex-direction:column}.early-arrival-stays__booking{margin:4px 0 12px}
 }
 @media(max-width:640px){
  .early-arrival-stays{padding:12px;font-size:.9rem}.early-arrival-stays__heading h4{font-size:1rem}.early-arrival-stays__intro{font-size:.86rem}
  .early-arrival-stays__options>summary{border:1px solid #0b6b4f;border-radius:9px;background:#fff;padding:10px 12px;font-size:.88rem}
- .early-arrival-stays__hotel{grid-template-columns:40px minmax(0,1fr);align-items:start;padding:12px}.early-arrival-stays__view{grid-column:1/-1;justify-content:center;border:1px solid #0b6b4f;border-radius:8px;font-size:.88rem;white-space:normal;text-align:center}
+ .early-arrival-stays__hotel{grid-template-columns:40px minmax(0,1fr);align-items:start;padding:12px}.early-arrival-stays__actions{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.early-arrival-stays__view,.early-arrival-stays__call{justify-content:center;border:1px solid #0b6b4f;border-radius:8px;font-size:.88rem;white-space:normal;text-align:center}
  .early-arrival-stays__copy h5{font-size:1rem}.early-arrival-stays__copy p,.early-arrival-stays__badge{font-size:.8rem}.early-arrival-stays__booking{font-size:.88rem}.early-arrival-stays__fine{font-size:.8rem}
  .itinerary-page .tl-row{grid-template-columns:16px minmax(0,1fr);grid-template-areas:"rail time" "rail content";gap:0 10px}
  .itinerary-page .tl-time{grid-area:time;display:flex;gap:5px;flex-wrap:wrap;text-align:left;padding:0 0 5px;font-size:.85rem}.itinerary-page .tl-time strong{font-size:.85rem;display:inline}
@@ -38,3 +41,5 @@
 
 .early-arrival-stays__badge--unconfirmed{background:#f1ede4;color:#5b564a}
 .early-arrival-stays__badge--tonight{background:#0b6b4f;color:#fff;margin-left:4px}
+.early-arrival-stays__list .early-arrival-stays__call,.early-arrival-stays__list .early-arrival-stays__call:visited{color:#fff;text-decoration:none}
+.early-arrival-stays__list .early-arrival-stays__call:hover{color:#fff}

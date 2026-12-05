@@ -31,7 +31,7 @@ class EarlyArrivalStaySuggestions
 
     private const CONFIRMED_LIMIT = 2;
 
-    private const TOTAL_LIMIT = 4;
+    private const TOTAL_LIMIT = 3;
 
     private const EVIDENCE_MAX_DAYS = 180;
 

@@ -5,7 +5,7 @@
 .itinerary-page .itin-daymap__head { align-items:center;flex-wrap:nowrap;gap:10px;margin-bottom:12px; }
 .itin-daymap__heading { flex:1;min-width:0; }
 .itinerary-page .itin-daymap__head h2 { font-size:1rem;line-height:1.4;margin:0; }
-.itinerary-page .itin-daymap__head #itinDayMapMeta { display:block;font-size:.72rem;line-height:1.5;white-space:normal;margin-top:2px; }
+.itinerary-page .itin-daymap__head #itinDayMapMeta { display:block;font-size:.78rem;line-height:1.5;white-space:normal;margin-top:2px; }
 .itin-map-switch { display:flex;border:1px solid #dfe6df;border-radius:8px;padding:3px;background:#fff;gap:4px; }
 .itin-map-switch { flex:none;width:150px; }
 .itin-map-switch button { flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px; }

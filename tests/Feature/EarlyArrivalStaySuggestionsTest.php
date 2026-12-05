@@ -165,6 +165,32 @@ class EarlyArrivalStaySuggestionsTest extends TestCase
         $this->assertContains($kaputian->id, $fromTheIsland['stays']->pluck('stay.id')->all());
     }
 
+    public function test_the_panel_leads_with_what_to_do_and_lists_at_most_three_hotels_with_a_way_to_ask(): void
+    {
+        $pref = $this->preference();
+        $this->stay();
+        foreach ([['a-inn', 'A Inn', 7.131], ['b-inn', 'B Inn', 7.132], ['c-inn', 'C Inn', 7.133], ['d-inn', 'D Inn', 7.134]] as [$slug, $name, $lat]) {
+            $this->stay(['slug' => $slug, 'name' => $name, 'latitude' => $lat, 'longitude' => 125.646, 'website_url' => 'https://'.$slug.'.example.com/']);
+        }
+        $trip = Itinerary::create(['preference_id' => $pref->id, 'total_days' => 2]);
+        $trip->items()->create(['day_number' => 1, 'sort_order' => 1, 'slot' => 'Morning', 'kind' => 'baseline', 'title' => 'Arrival', 'starts_at' => '02:00:00']);
+        $trip->items()->create(['day_number' => 1, 'sort_order' => 2, 'slot' => 'Morning', 'kind' => 'free', 'title' => 'Free time until 8:00 AM', 'starts_at' => '02:00:00', 'ends_at' => '08:00:00']);
+
+        $html = $this->withSession([TripPlannerController::PREFERENCE_KEY => $pref->id, TripPlannerController::ITINERARY_KEY => $trip->id])
+            ->get(route('plan.itinerary'))->assertOk()->getContent();
+
+        // The advice to book the night before comes before the first hotel.
+        $this->assertLessThan(strpos($html, 'early-arrival-stays__hotel'), strpos($html, 'Book the previous night'));
+        // The recorded 24-hour desk first, then the nearest others: three in all, not four.
+        $this->assertSame(3, substr_count($html, 'class="early-arrival-stays__hotel"'));
+        $this->assertStringContainsString('3 hotels near your starting point', $html);
+        $this->assertStringNotContainsString('D Inn', $html);
+        // A hotel with a page of its own can be asked directly; one whose desk is on record says "Contact".
+        $this->assertStringContainsString('Ask the hotel', $html);
+        $this->assertStringContainsString('href="https://a-inn.example.com/"', $html);
+        $this->assertStringContainsString('>Contact<', $html);
+    }
+
     public function test_the_park_inn_listing_is_not_used_as_evidence_until_the_hotel_confirms(): void
     {
         $facts = json_decode(file_get_contents(database_path('data/early-arrival-accommodation-evidence.json')), true);

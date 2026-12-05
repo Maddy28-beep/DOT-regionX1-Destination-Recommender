@@ -22,7 +22,7 @@
 .itinerary-page .itin-tabs a { flex:0 0 auto;min-width:88px;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:1px;margin:0;padding:10px 16px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#526058;box-shadow:none; }
 .itinerary-page .itin-tabs a.is-active { border-color:#0b6b4f;background:transparent;color:#084d39; }
 .itinerary-page .itin-tabs a strong { font-size:.95rem; }
-.itinerary-page .itin-tabs a small { font-size:.7rem;font-weight:400;color:#526058; }
+.itinerary-page .itin-tabs a small { font-size:.75rem;font-weight:400;color:#526058; }
 .itinerary-page .itin-tabs a.is-active small { color:#084d39; }
 .itinerary-page .itin-tools { flex:1;min-width:0; }
 .itinerary-page .itin-tools > summary { display:none; }
@@ -40,7 +40,7 @@
 .itinerary-page .tl-content { grid-area:auto;grid-column:3;grid-row:1; }
 .itinerary-page .tl-card__actions { grid-column:3;grid-row:1; }
 .itinerary-page .tl-time strong { font-size:.8rem; }
-.itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:96px minmax(0,1fr) 36px;gap:12px;padding:12px 0;border:0;border-bottom:1px solid #dfe6df;border-radius:0;background:transparent;box-shadow:none; }
+.itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:120px minmax(0,1fr) 36px;gap:14px;padding:14px 0;border:0;border-bottom:1px solid #dfe6df;border-radius:0;background:transparent;box-shadow:none; }
 .itinerary-page .tl-card__media { grid-column:auto;aspect-ratio:1;border-radius:8px;align-self:start; }
 .itinerary-page .tl-card h4 { font-size:.96rem;line-height:1.4; }
 .itinerary-page .tl-card__what,.itinerary-page .tl-card__meta,.itinerary-page .tl-card__note { font-size:.8rem;line-height:1.5; }
@@ -78,7 +78,7 @@
  .itinerary-page .itin-tabs { display:flex;overflow:auto;gap:0;border-bottom:1px solid #cfdcd2; }
  .itinerary-page .itin-tabs a { min-width:80px;min-height:52px;padding:8px 10px; }
  .itinerary-page .itin-tabs a strong { font-size:.85rem; }
- .itinerary-page .itin-tabs a small { font-size:.65rem;white-space:nowrap; }
+ .itinerary-page .itin-tabs a small { font-size:.75rem;white-space:nowrap; }
  .itinerary-page .itin-tools { margin-top:8px;border-bottom:1px solid #dfe6df; }
  .itinerary-page .itin-tools > summary { display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:.85rem;font-weight:600;list-style:none; }
  .itinerary-page .itin-tools > summary::-webkit-details-marker { display:none; }
@@ -87,16 +87,33 @@
  .itinerary-page .itin-bar__links { display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:0 0 8px; }
  .itinerary-page .itin-bar__links > * { min-height:44px;padding:6px 0;justify-content:flex-start;text-align:left;font-size:.75rem; }
  .itinerary-page .tl-row { grid-template-columns:48px 12px minmax(0,1fr);gap:7px; }
- .itinerary-page .tl-time strong { font-size:.7rem; }
- .itinerary-page .tl-time { font-size:.65rem; }
+ .itinerary-page .tl-time strong { font-size:.75rem; }
+ .itinerary-page .tl-time { font-size:.72rem; }
  .itinerary-page .tl-time strong { display:block;white-space:nowrap; }
- .itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:64px minmax(0,1fr) 44px;gap:8px;padding:10px 0; }
+ .itinerary-page .tl-card,.itinerary-page .tl-card--meal,.itinerary-page .tl-card--overnight { grid-template-columns:84px minmax(0,1fr) 44px;gap:10px;padding:12px 0; }
  .itinerary-page .tl-card__actions .save-square { width:44px;height:44px; }
  .itinerary-page .tl-card__media { grid-column:auto;aspect-ratio:1; }
  .itinerary-page .tl-card h4 { font-size:.84rem; }
- .itinerary-page .tl-card__what,.itinerary-page .tl-card__meta,.itinerary-page .tl-card__note { font-size:.74rem; }
+ .itinerary-page .tl-card__what,.itinerary-page .tl-card__meta,.itinerary-page .tl-card__note { font-size:.8rem; }
 }
 @media print {
  .itinerary-page .itin-tools,.itinerary-page .itin-mobile-map,.itinerary-page .itin-banner__saved { display:none; }
  .itinerary-page .tl-card { break-inside:avoid; }
 }
+
+/* Readable labels and tags: 12 px at the least. */
+.itinerary-page .tl-card__label { font-size:.75rem; }
+.itinerary-page .photo-illustration-tag--card,.itinerary-page .sample-tag { font-size:.75rem; }
+.itinerary-page .itin-map-note,.itinerary-page .itin-map-position { font-size:.78rem; }
+.itinerary-page .tl-card__media img { object-position:center; }
+/* Targets of 44 px for a finger: the picture or link may look smaller, the area that answers a tap is not. */
+@media (pointer:coarse), (max-width:640px) {
+ .itinerary-page .itin-pin::after { content:'';position:absolute;inset:-8px; }
+ .itinerary-page .itin-vector-pin.itin-pin--origin::after { inset:-11px; }
+ .itinerary-page .tl-card .swap-toggle { width:44px;height:44px; }
+ .itinerary-page .tl-card h4 a { display:inline-block;padding-block:8px;margin-block:-6px; }
+ .itinerary-page .itin-around__edit { display:inline-flex;align-items:center;min-height:44px; }
+ .itinerary-page .itin-banner summary,.itinerary-page .tl-ideas__toggle { min-height:44px; }
+}
+/* On a small photo the "Illustration" label would sit under the accreditation mark: it goes to the top corner instead. */
+.itinerary-page .tl-card__media .photo-illustration-tag--card { top:6px;bottom:auto;left:6px;max-width:calc(100% - 12px); }
