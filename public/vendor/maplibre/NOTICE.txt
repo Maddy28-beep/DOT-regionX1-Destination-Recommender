@@ -1,0 +1,14 @@
+MapLibre GL JS 5.13.0 (BSD-3-Clause)
+Source: https://unpkg.com/maplibre-gl@5.13.0/dist/
+License: LICENSE.txt
+
+Noto Sans Regular SDF glyphs (SIL Open Font License 1.1)
+Source: https://demotiles.maplibre.org/font/Noto%20Sans%20Regular/
+License: fonts/OFL.txt
+Only the Latin and punctuation ranges needed for local map labels are bundled.
+
+The custom ExploreDVO style uses OSM Shortbread v1 vector tiles.
+Provider URL is configurable in config/maps.php (ITINERARY_VECTOR_TILEJSON).
+https://operations.osmfoundation.org/policies/vector/
+Keep attribution visible; no offline/bulk tile downloads. Public service is best-effort.
+This renderer does not change the existing OSRM route requests or itinerary schedule.

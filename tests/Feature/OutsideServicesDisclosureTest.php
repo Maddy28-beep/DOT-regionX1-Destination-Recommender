@@ -129,11 +129,12 @@ class OutsideServicesDisclosureTest extends TestCase
             TripPlannerController::ITINERARY_KEY => $itinerary->id,
         ])->get('/plan/itinerary')->assertOk()->getContent();
 
-        // The same <summary> control, now with the day number in an accurate label.
-        $this->assertMatchesRegularExpression('/<summary class="btn btn-outline"[^>]*>View planned route for Day 1<\/summary>/', $html);
+        // One map for the trip (MapLibre): its directions panel is "Route details", and the day's route data feeds it.
+        $this->assertStringContainsString('<h3 id="itinMapDirectionsTitle">Route details</h3>', $html);
+        $this->assertStringContainsString('Open in Google Maps', $html);
         $this->assertStringNotContainsString('turn-by-turn', strtolower($html));
-        // The route panel and the Google Maps link are still there.
-        $this->assertStringContainsString('id="route-day-1"', $html);
+        // The day's route data (shared with the map) and the Google Maps link are still there.
+        $this->assertStringContainsString('id="route-day-1-result"', $html);
         $this->assertStringContainsString('https://www.google.com/maps/dir/?api=1', $html);
         $this->assertStringContainsString('router.project-osrm.org/route/v1/driving/', $html);
 

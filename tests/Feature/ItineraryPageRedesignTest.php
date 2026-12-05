@@ -78,7 +78,7 @@ class ItineraryPageRedesignTest extends TestCase
         [$trip, $pref] = $this->plan();
 
         $this->page($trip, $pref)->assertOk()
-            ->assertSee('Your adventure is ready!')
+            ->assertSee('2-day Davao Region trip')
             ->assertSee('2 days')
             ->assertSee('Starting from Davao City centre')
             ->assertSee('Nature &amp; Adventure', false)
@@ -90,7 +90,7 @@ class ItineraryPageRedesignTest extends TestCase
             ->assertDontSee('data-invite-key="dvo-save-itinerary-', false)
             ->assertSee('href="#keep"', false)
             ->assertSee('Open this trip again')
-            ->assertSee('Not saved yet')
+            ->assertDontSee('Not saved yet')
             ->assertDontSee('itin-banner__unsaved', false);
     }
 
@@ -228,6 +228,8 @@ class ItineraryPageRedesignTest extends TestCase
         $this->assertSame(['Philippine Eagle Center'], array_column($days[1]['stops'], 'label'));
         $this->assertSame(['JKM Mini Zoo'], array_column($days[2]['stops'], 'label'));
         $this->assertSame(1, $days[1]['count']);
+        $this->assertSame('10:00 AM', $days[1]['stops'][0]['time'], 'A repeated meal at the same place keeps the first arrival time.');
+        $this->assertSame(0, $days[1]['unmapped']);
         $this->assertStringContainsString('maps/dir', $days[1]['gmaps'].$days[2]['gmaps'].'maps/dir');
 
         // What the traveller told us is in the banner, not in a list beside the plan.
@@ -256,6 +258,22 @@ class ItineraryPageRedesignTest extends TestCase
 
         $this->assertStringNotContainsString('id="itinDayMap"', $html);
         $this->assertStringContainsString('data-day-tab="1"', $html);
+        $this->assertStringContainsString('data-google-routes=', $html);
+        $this->assertSame(1, substr_count($html, 'id="itinDayGmaps"'));
+    }
+
+    public function test_a_stop_without_coordinates_stays_in_the_external_route_and_schedule(): void
+    {
+        [$trip, $pref, $eagle] = $this->plan();
+        $unknown = $this->place('Unmapped garden', ['latitude' => null, 'longitude' => null]);
+        $this->row($trip, 7, 1, 'activity', ['destination_id' => $unknown->id, 'starts_at' => '14:00:00']);
+        $html = $this->page($trip, $pref)->assertOk()->getContent();
+        preg_match("/data-days='([^']+)'/", $html, $matches);
+        $days = json_decode(html_entity_decode($matches[1]), true);
+        $this->assertSame(1, $days[1]['unmapped']);
+        $this->assertSame([$eagle->displayName()], array_column($days[1]['stops'], 'label'));
+        $this->assertStringContainsString('Unmapped garden', urldecode($days[1]['gmaps']));
+        $this->assertStringContainsString('Unmapped garden', $html);
     }
 
     // ---- what must still be there
@@ -266,13 +284,15 @@ class ItineraryPageRedesignTest extends TestCase
 
         $this->page($trip, $pref)->assertOk()
             ->assertSee('How was this made?')
-            ->assertSee('Open Day 1 in Google Maps')
+            ->assertSee('Open in Google Maps')
+            ->assertDontSee('Open Day 1 in Google Maps')
+            ->assertDontSee('View planned route for Day')
             ->assertSee('Other places that fit you')
             ->assertSee('Your itinerary, your way')
             ->assertSee('Regenerate itinerary')
             ->assertSee('match-list', false)
             ->assertSee('How your plan was built')
-            ->assertSee('Not saved yet');
+            ->assertDontSee('Not saved yet');
     }
 
     /** The old closing panel is now a Davo card; it must still lead to the exit survey, with a picture that exists. */

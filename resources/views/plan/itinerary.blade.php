@@ -41,6 +41,8 @@
 
 <link rel="stylesheet" href="{{ asset('css/itinerary-page.css') }}?v={{ filemtime(public_path('css/itinerary-page.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/itinerary-redesign.css') }}?v={{ filemtime(public_path('css/itinerary-redesign.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/itinerary-editorial.css') }}?v={{ filemtime(public_path('css/itinerary-editorial.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/itinerary-map-navigation.css') }}?v={{ filemtime(public_path('css/itinerary-map-navigation.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/early-arrival-stays.css') }}?v={{ filemtime(public_path('css/early-arrival-stays.css')) }}">
 <div class="dash-shell itinerary-page itin">
     <div class="dash-body">
@@ -55,10 +57,7 @@
                 <img class="itin-banner__davo" src="{{ asset('images/davo-adventure-ready.webp') }}" alt="Davo celebrating with a travel map" width="450" height="478">
 
                 <div class="itin-banner__copy">
-                    <h1 class="itin-banner__title">Your adventure is ready!</h1>
-                    @if ($itinerary->title || $itinerary->package)
-                        <p class="itin-banner__name">{{ $itinerary->title ?: $itinerary->package->name }}</p>
-                    @endif
+                    <h1 class="itin-banner__title">{{ $itinerary->title ?: ($itinerary->package?->name ?: $itinerary->total_days.'-day Davao Region trip') }}</h1>
                     <p class="itin-banner__sub">
                         {{ $itinerary->total_days }} {{ \Illuminate\Support\Str::plural('day', $itinerary->total_days) }}
                         @if ($itinerary->package)
@@ -118,11 +117,11 @@
                         @unless ($itinerary->package)
                             <a href="{{ route('plan.edit') }}" class="btn btn-outline"><x-icon name="filter" /> Edit preferences</a>
                         @endunless
-                        <a href="#keep" class="btn btn-primary" @if ($itinerary->edit_token_hash) data-keep-manage aria-controls="keep" aria-expanded="{{ session('show_keep_panel') ? 'true' : 'false' }}" @else data-keep-open @endif><x-icon :name="$itinerary->edit_token_hash ? 'check' : 'heart'" /> {{ $itinerary->edit_token_hash ? 'Saved · Manage link' : 'Keep this plan' }}</a>
+                        <a href="#keep" class="btn btn-primary" @if ($itinerary->edit_token_hash) data-keep-manage aria-controls="keep" aria-expanded="{{ session('show_keep_panel') ? 'true' : 'false' }}" @else data-keep-open @endif><x-icon :name="$itinerary->edit_token_hash ? 'link' : 'heart'" /> {{ $itinerary->edit_token_hash ? 'Manage link' : 'Keep this plan' }}</a>
                     </div>
-                    @unless ($itinerary->edit_token_hash)
-                        <p class="itin-banner__keep-state">Not saved yet</p>
-                    @endunless
+                    @if ($itinerary->edit_token_hash)
+                        <p class="itin-banner__saved"><x-icon name="check" /> Saved</p>
+                    @endif
                 </div>
             </section>
 
@@ -142,6 +141,8 @@
                     @if (data_get($itinerary->day_themes, 'summary.regrouped'))
                         <span class="plan-badge plan-badge--ai itin-bar__theme" title="A pretrained embedding model grouped similar places into the same day, without adding more than a quarter to the travelling."><span aria-hidden="true">&#10024;</span> Days grouped by theme</span>
                     @endif
+                    <details class="itin-tools" data-itinerary-tools open>
+                        <summary><x-icon name="sliders" /> Plan tools <x-icon name="chevron-down" /></summary>
                         <div class="itin-bar__links">
                             @unless ($itinerary->package)
                             <button type="button" class="itinerary-explainer-trigger" id="itineraryExplainerOpen"
@@ -157,6 +158,7 @@
                                 <x-icon name="calendar" /> Add to calendar
                             </a>
                         </div>
+                    </details>
                 </div>
 
             @if ($itemsByDay->isNotEmpty() && ! $itinerary->package)
@@ -275,6 +277,9 @@
                                     </div>
                                 </header>
 
+                                @if ($plottable)
+                                    <a href="#itinDayMapTitle" class="itin-mobile-map"><x-icon name="map-pin" /> View map</a>
+                                @endif
                                 @php $dayTravelMax = (int) $items->where('kind', 'travel')->sum('travel_max_minutes'); @endphp
                                 @if (! $itinerary->package && $dayTravelMax > $longDayMinutes)
                                     <p class="itin-longday" role="note">
@@ -324,33 +329,18 @@
                                 </div>
 
                                 @if ($stops)
-                                    <div class="day-actions">
-                                        @if ($mapsUrl)
-                                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline ext-link">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                                    <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
-                                                </svg>
-                                                Open Day {{ $day }} in Google Maps
-                                                <span class="sr-only">(opens all {{ count($stops) }} stops as a route in a new tab)</span>
-                                            </a>
-                                        @endif
-
-                                        @if (count($plottable) >= 2)
-                                            <details>
-                                                <summary class="btn btn-outline" style="display:inline-block; cursor:pointer;">View planned route for Day {{ $day }}</summary>
-                                                <div style="margin-top:12px;">
-                                                    @include('partials.route-map', ['stops' => $plottable, 'mapId' => 'route-day-'.$day])
-                                                </div>
-                                            </details>
-                                        @endif
-                                    </div>
+                                    @if (count($plottable) >= 2)
+                                        {{-- Data only: the single MapLibre view consumes the same routing results. --}}
+                                        <div class="itin-route-data" data-day-route hidden>
+                                            @include('partials.route-map', ['stops' => $plottable, 'mapId' => 'route-day-'.$day])
+                                        </div>
+                                    @endif
 
                                     {{-- Say which stops the inline map is missing rather than
                                          quietly drawing an incomplete day. --}}
                                     @if ($unplottable->isNotEmpty())
                                         <p class="sub day-unmapped">
-                                            Not on the map above &mdash; we don't hold coordinates for
+                                            Not shown on the map &mdash; we don't hold coordinates for
                                             {{ $unplottable->join(', ', ' and ') }}.
                                             The Google Maps link includes {{ $unplottable->count() === 1 ? 'it' : 'them' }}.
                                         </p>
@@ -583,8 +573,10 @@
 <script src="{{ asset('js/itinerary-swap.js') }}?v={{ filemtime(public_path('js/itinerary-swap.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-pairing.js') }}?v={{ filemtime(public_path('js/itinerary-pairing.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-ideas.js') }}?v={{ filemtime(public_path('js/itinerary-ideas.js')) }}" defer></script>
-<script src="{{ asset('js/early-arrival-stays.js') }}?v={{ filemtime(public_path('js/early-arrival-stays.js')) }}" defer></script>
+<script src="{{ asset('js/itinerary-vector-map.js') }}?v={{ filemtime(public_path('js/itinerary-vector-map.js')) }}" defer></script>
 <script src="{{ asset('js/itinerary-days.js') }}?v={{ filemtime(public_path('js/itinerary-days.js')) }}" defer></script>
+<script src="{{ asset('js/itinerary-editorial.js') }}?v={{ filemtime(public_path('js/itinerary-editorial.js')) }}" defer></script>
+<script src="{{ asset('js/early-arrival-stays.js') }}?v={{ filemtime(public_path('js/early-arrival-stays.js')) }}" defer></script>
 <script>
     /*
      * Regenerating takes a fresh position if the traveller allows it, so a plan
