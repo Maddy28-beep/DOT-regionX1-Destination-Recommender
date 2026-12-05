@@ -94,6 +94,40 @@ class DestinationEmbeddingService
     }
 
     /**
+     * Embeds only the given destinations, and only those whose text changed (or that have no vector yet). This is what keeps a
+     * destination's vector current when DOT adds or edits it (see PendingDestinationEmbeddings).
+     *
+     * @param  array<int, int>  $ids
+     * @return array{embedded: int, unchanged: int}
+     */
+    public function refreshFor(array $ids): array
+    {
+        $destinations = Destination::with('tags')->whereIn('id', $ids)->orderBy('id')->get();
+        $existing = DestinationEmbedding::whereIn('destination_id', $ids)->pluck('text_hash', 'destination_id');
+
+        $pending = [];
+        foreach ($destinations as $destination) {
+            $text = $this->textFor($destination);
+            $hash = sha1($this->model().'|'.$text);
+            if (($existing[$destination->id] ?? null) !== $hash) {
+                $pending[] = ['destination' => $destination, 'text' => $text, 'hash' => $hash];
+            }
+        }
+
+        foreach (array_chunk($pending, 8) as $chunk) {
+            $vectors = $this->embed(array_column($chunk, 'text'));
+            foreach ($chunk as $i => $row) {
+                DestinationEmbedding::updateOrCreate(
+                    ['destination_id' => $row['destination']->id],
+                    ['model' => $this->model(), 'dimensions' => count($vectors[$i]), 'text_hash' => $row['hash'], 'vector' => $vectors[$i]],
+                );
+            }
+        }
+
+        return ['embedded' => count($pending), 'unchanged' => $destinations->count() - count($pending)];
+    }
+
+    /**
      * Embeds every destination whose text changed (or all of them with $force)
      * and stores the result.
      *

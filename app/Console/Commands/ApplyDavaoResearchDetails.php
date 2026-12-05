@@ -106,7 +106,11 @@ class ApplyDavaoResearchDetails extends Command
                     if (! File::put(storage_path('app/davao-42-details-'.now()->format('Ymd-His-u').'.json'),
                         json_encode($plan, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES))) throw new RuntimeException('Cannot write recovery journal.');
                     foreach ($plan as $p) {
-                        if ($p['after']) DB::table('destinations')->where('id', $p['id'])->update($p['after']);
+                        if ($p['after']) {
+                            DB::table('destinations')->where('id', $p['id'])->update($p['after']);
+                            // A query like this fires no model event, so the vector is asked for here.
+                            app(\App\Support\PendingDestinationEmbeddings::class)->add($p['id']);
+                        }
                         foreach ($p['amenities_added'] as $label) DestinationTag::firstOrCreate([
                             'destination_id' => $p['id'], 'kind' => 'amenity', 'value' => $label,
                         ]);

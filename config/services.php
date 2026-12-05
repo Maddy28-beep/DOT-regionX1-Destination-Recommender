@@ -57,6 +57,9 @@ return [
         'url' => env('EMBEDDINGS_URL', 'http://localhost:11434'),
         'model' => env('EMBEDDINGS_MODEL', 'nomic-embed-text'),
         'timeout' => env('EMBEDDINGS_TIMEOUT', 120),
+        // Embed a destination by itself when it is added or edited (see PendingDestinationEmbeddings). On in production
+        // only unless EMBEDDINGS_AUTO says otherwise: a computer without Ollama, and the tests, should not try to reach it.
+        'auto' => filter_var(env('EMBEDDINGS_AUTO', env('APP_ENV') === 'production'), FILTER_VALIDATE_BOOLEAN),
     ],
 
     /*
