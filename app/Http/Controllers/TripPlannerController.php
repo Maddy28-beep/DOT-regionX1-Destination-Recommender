@@ -398,7 +398,19 @@ class TripPlannerController extends Controller
 
         $keep = app(\App\Services\Itineraries\ItineraryKeep::class)->links($itinerary, $request->session()->get(\App\Services\Itineraries\ItineraryKeep::SESSION_KEY));
 
-        return view('plan.itinerary', compact('itinerary', 'preference', 'provenance', 'swap', 'ideas', 'operators', 'keep'));
+        // An arrival before dawn: the hotels nearest to the starting point, as advice beside the arrival rest (nothing in the plan changes).
+        $scheduledArrival = $itinerary->items->where('day_number', 1)->firstWhere('kind', 'baseline')?->starts_at;
+        $earlyArrival = $itinerary->package_id ? null
+            : app(\App\Services\Recommendation\EarlyArrivalStaySuggestions::class)->forPreference($preference, $scheduledArrival);
+        if ($earlyArrival !== null) {
+            // Where the traveller sleeps on the night of Day 1, so the panel can say whether it is one of the suggested hotels.
+            $night = $itinerary->items->where('day_number', 1)->firstWhere('kind', 'overnight');
+            $suggested = $earlyArrival['stays']->pluck('stay.id')->all();
+            $earlyArrival['tonight'] = $night?->accommodation_id && in_array($night->accommodation_id, $suggested, true) ? (int) $night->accommodation_id : null;
+            $earlyArrival['tonight_name'] = $night?->accommodation?->name;
+        }
+
+        return view('plan.itinerary', compact('itinerary', 'preference', 'provenance', 'swap', 'ideas', 'operators', 'keep', 'earlyArrival'));
     }
 
     /**
