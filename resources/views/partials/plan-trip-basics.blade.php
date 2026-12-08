@@ -63,7 +63,7 @@
 @endphp
 
 <div class="plan-section pc-block pc-trip-companions">
-    <header class="pc-block__head"><h3>Who&rsquo;s coming</h3></header>
+    <header class="pc-block__head"><h3>Who&rsquo;s coming <span class="field-required-hint">Required</span></h3></header>
     <fieldset class="pc-group">
         <legend class="sr-only">Who are you traveling with?</legend>
         <div class="pc-cards pc-cards--5">
@@ -83,19 +83,19 @@
      arrival date, arrival time or finish-by to fill in. The days follow from these two moments (public/js/plan-trip-window.js
      shows the length as you type; the server checks it again). The wizard places this block after the pick-up location. --}}
 <div class="plan-section pc-block pc-trip-dates pc-trip-window" data-trip-window data-min-hours="{{ $tripMinHours }}" data-max-days="{{ $tripMaxDays }}" data-now="{{ $nowManilaInput }}" data-allow-past="{{ $allowPastStart ? '1' : '0' }}">
-    <header class="pc-block__head"><h3>When is your trip?</h3><p>Philippine time · From pick-up to your return.</p></header>
+    <header class="pc-block__head"><h3>When is your trip?</h3><p>Philippine time · When your trip begins and when it ends.</p></header>
     @if ($startHasPassed)
         <p class="pc-hint is-error" role="alert" data-start-passed>Your saved trip started on {{ $savedStart->format('D, j M Y, g:i A') }} (Philippine time), which has passed. Please choose a new start and end date and time.</p>
     @endif
     <div class="pc-grid">
         <div class="field pc-field pc-col-6">
-            <label for="start_at">Start date &amp; time</label>
+            <label for="start_at">Start date &amp; time <span class="field-required-hint">Required</span></label>
             <input type="datetime-local" id="start_at" name="start_at" value="{{ $startAtValue }}" step="60" required @unless ($allowPastStart) min="{{ $nowManilaInput }}" @endunless>
             @error('start_at')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
-            <p class="pc-hint">Ready for pick-up at this time.</p>
+            <p class="pc-hint">Your trip begins at this time.</p>
         </div>
         <div class="field pc-field pc-col-6">
-            <label for="end_at">End date &amp; time
+            <label for="end_at">End date &amp; time <span class="field-required-hint">Required</span>
                 <span class="field-help" tabindex="0" title="The moment your trip has to be finished. Your last stop ends early enough to get you back to your pick-up location, with {{ $departureBufferText }} to spare, a planning allowance and not a routed time." aria-label="The moment your trip has to be finished. Your last stop ends early enough to get you back to your pick-up location, with {{ $departureBufferText }} to spare."><x-icon name="info" /></span>
             </label>
             <input type="datetime-local" id="end_at" name="end_at" value="{{ $endAtValue }}" step="60" required>
@@ -282,7 +282,7 @@
         @endif
 
         <fieldset class="pc-group pc-field pc-col-8" @if ($v2) data-visitor-types @endif>
-            <legend>{{ $v2 ? 'Is this your first visit to Davao Region?' : 'Is this your first visit to Davao?' }}</legend>
+            <legend>{{ $v2 ? 'Which describes you?' : 'Is this your first visit to Davao?' }} <span class="field-required-hint">Required</span></legend>
             <div class="pc-cards pc-cards--3 pc-cards--rows" @if ($v2) data-visitor-type-grid style="--visitor-columns: {{ $residentEligible ? 3 : 2 }}" @endif>
                 @foreach ($visitorTypes as $type)
                     @php $residentChoice = $v2 && $type === \App\Support\VisitorType::RESIDENT; @endphp

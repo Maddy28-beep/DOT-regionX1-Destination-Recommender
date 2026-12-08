@@ -19,7 +19,7 @@ class PlanChooseTest extends TestCase
             ->assertSee('Personalized Itinerary')
             ->assertSee('Tour Packages')
             ->assertSee('About 2 minutes')
-            ->assertSee('4 planning steps')
+            ->assertSee('5 planning steps')
             ->assertSee('For travelers who want a flexible, personalized plan.')
             ->assertSee(route('plan.edit'), false)
             ->assertSee(route('packages.index'), false);

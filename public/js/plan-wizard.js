@@ -28,13 +28,13 @@
     const next = document.getElementById('planNext');
     const submit = form.querySelector('[type="submit"]');
     const status = document.getElementById('planStepStatus');
-    const headings = ['Tell us about your trip.', 'What would you love to do?', 'Where will you rest, and what’s your budget?', 'How will you get around?'];
+    const headings = ['Tell us about your trip.', 'What would you love to do?', 'Where will you rest, and what’s your budget?', 'How far, and how will you travel?'];
     const descriptions = [
         tripWindow
             ? 'Who is coming, your dates, and your starting point.'
             : 'The basics — when you’re coming and who’s coming with you.',
         'Choose the interests you’d like your trip to include.',
-        'Two quick choices. A budget and a place to stay are already picked, so you can go straight on.',
+        'We picked a budget and a kind of stay for you. Change them if you like, or go straight on.',
         'How far you’d like to explore, and how you’ll get from your starting point.'
     ];
     const steps = headings.map((title, index) => {
@@ -63,7 +63,10 @@
     steps[1].append(interests);
     steps[2].append(budget);
     steps[3].append(travel);
-    function optionalGroup(label, fields) {
+    // The purpose of travel is about the traveller, not an interest: it sits with who is coming.
+    const purpose = interests.querySelector('.plan-purpose');
+    if (purpose) steps[0].insertBefore(purpose, style.nextSibling);
+    function optionalGroup(label, fields, target = steps[3]) {
         const options = document.createElement('details');
         options.className = 'plan-optional';
         const summary = document.createElement('summary');
@@ -72,7 +75,7 @@
         // Keep consent after both notes fields in the visual, reading and keyboard order.
         const consent = options.querySelector('.consent-check');
         if (consent) options.append(consent);
-        steps[3].append(options);
+        target.append(options);
         if ([...options.querySelectorAll('input,textarea')].some(el => el.type === 'checkbox' ? el.checked : el.value.trim())) options.open = true;
     }
     // Amenities is no longer wrapped in its own optional accordion here: it
@@ -80,7 +83,23 @@
     // already lives correctly inside `interests`, appended into steps[1]
     // above -- collapsing a required field behind a closed "optional"
     // disclosure would hide the very thing validation is about to demand.
-    optionalGroup('Health, accessibility & other needs · optional', [health, form.querySelector('#accessibility_notes').closest('.field')]);
+    // The travel-time comparison is long on a phone: its heading stays, the figures fold behind a button.
+    const compare = form.querySelector('[data-transport-compare]');
+    if (compare) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'pc-compare__toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Show travel times';
+        toggle.addEventListener('click', () => {
+            const open = compare.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? 'Hide travel times' : 'Show travel times';
+        });
+        compare.querySelector('.pc-compare__head').after(toggle);
+    }
+    optionalGroup('Health & access needs · optional', [health, form.querySelector('#accessibility_notes').closest('.field')]);
+    optionalGroup('More preferences · amenities and food · optional', [...interests.querySelectorAll('.pc-amenities, .plan-cuisine')], steps[1]);
     sections.forEach(section => section.classList.add('plan-section-group'));
     // Move the original elements rather than cloning them: names, values,
     // address-picker listeners and health consent all retain their behavior.
@@ -88,16 +107,37 @@
     nav.hidden = false;
     status.hidden = false;
     form.noValidate = true;
-    const last = steps.length - 1;
+    // The first block is long, so it is shown as two screens of the same element: who is travelling, then when and where from.
+    // Nothing moves and no id changes, so every field, style and listener that looks for #plan-step-0 still finds it.
+    const firstPage = [visit, style, purpose].filter(Boolean);
+    const secondPage = [basics, origin];
+    const pages = [
+        {step: steps[0], blocks: firstPage, heading: 'Tell us about you.', intro: 'Where you are from, who is coming, and why you are visiting.'},
+        {step: steps[0], blocks: secondPage, heading: 'When and where does your trip start?', intro: tripWindow ? 'Your dates and the place you will start from.' : 'When you arrive and where you will start each day.'},
+        {step: steps[1], heading: headings[1], intro: descriptions[1]},
+        {step: steps[2], heading: headings[2], intro: descriptions[2]},
+        {step: steps[3], heading: headings[3], intro: descriptions[3]}
+    ];
+    const pageOf = field => {
+        const step = field.closest('.plan-wizard-step');
+        const index = pages.findIndex(page => page.step === step && (!page.blocks || page.blocks.some(block => block.contains(field))));
+        return index < 0 ? Math.max(0, steps.indexOf(step)) : index;
+    };
+    const fieldsOf = page => [...(page.blocks ? page.blocks.flatMap(block => [...block.querySelectorAll('input,select,textarea')]) : page.step.querySelectorAll('input,select,textarea'))];
+    const last = pages.length - 1;
     let current = 0;
     let busy = false;
     function show(index, focus = false) {
         if (root.hasAttribute('data-origin-pending')) index = 0;
         const stepChanged = current !== index;
         current = index;
-        steps[0].querySelector('h2').textContent = root.hasAttribute('data-origin-pending') ? 'Where are you traveling from?' : headings[0];
-        steps[0].querySelector('.plan-step-intro').textContent = root.hasAttribute('data-origin-pending') ? 'Choose one to get started.' : descriptions[0];
-        steps.forEach((step, i) => { step.hidden = i !== index; });
+        const page = pages[index];
+        const pending = root.hasAttribute('data-origin-pending');
+        page.step.querySelector('h2').textContent = pending ? 'Where are you traveling from?' : page.heading;
+        page.step.querySelector('.plan-step-intro').textContent = pending ? 'Choose one to get started.' : page.intro;
+        steps.forEach(step => { step.hidden = step !== page.step; });
+        root.querySelectorAll('.plan-side__checklist--trip [data-page]').forEach(item => item.toggleAttribute('data-page-hidden', Number(item.dataset.page) !== index));
+        [...firstPage, ...secondPage].forEach(block => block.toggleAttribute('data-page-hidden', !page.blocks || !page.blocks.includes(block)));
         nav.querySelectorAll('[data-plan-step]').forEach((button, i) => {
             button.classList.toggle('is-complete', i < index);
             if (i === index) button.setAttribute('aria-current', 'step');
@@ -106,18 +146,18 @@
         back.hidden = index === 0;
         next.hidden = index === last;
         submit.hidden = index !== last;
-        next.textContent = ['Next: your interests →', 'Next: stay & budget →', 'Next: getting around →'][index] || 'Next →';
-        status.textContent = `Step ${index + 1} of ${steps.length}`;
+        next.textContent = ['Next: dates & start →', 'Next: your interests →', 'Next: stay & budget →', 'Next: getting around →'][index] || 'Next →';
+        status.textContent = `Step ${index + 1} of ${pages.length}`;
         if (stepChanged) document.dispatchEvent(new CustomEvent('davo:planner-step-change'));
         saveDraft();
         if (focus) {
-            steps[index].querySelector('h2').focus({preventScroll: true});
+            page.step.querySelector('h2').focus({preventScroll: true});
             nav.scrollIntoView({block: 'start'});
         }
     }
     function validate(indices) {
         for (const index of indices) {
-            const invalid = [...steps[index].querySelectorAll('input,select,textarea')].find(el => !el.checkValidity());
+            const invalid = fieldsOf(pages[index]).find(el => !el.checkValidity());
             if (invalid) {
                 show(index);
                 const details = invalid.closest('details');
@@ -163,7 +203,7 @@
         if (current < last) { await advance(current + 1); return; }
         if (window.confirmVisitorOrigin && !await window.confirmVisitorOrigin()) { show(0, true); return; }
         if (busy) return;
-        if (!validate(steps.map((_, i) => i))) return;
+        if (!validate(pages.map((_, i) => i))) return;
         busy = true;
         errorBox.hidden = true;
         root.classList.add('is-building');
@@ -185,7 +225,7 @@
                 const errors = data.errors || {};
                 const field = [...form.elements].find(el => Object.keys(errors).some(key => key.split('.')[0] === el.name.replace(/\[\]$/, '')));
                 if (field) {
-                    show(Math.max(0, steps.indexOf(field.closest('.plan-wizard-step'))));
+                    show(pageOf(field));
                     const details = field.closest('details');
                     if (details) details.open = true;
                 }
@@ -226,7 +266,7 @@
         draftNames.forEach(name => {
             values[name] = draftFields.filter(el => el.name === name && (!['checkbox', 'radio'].includes(el.type) || el.checked)).map(el => el.value);
         });
-        try { localStorage.setItem(draftKey, JSON.stringify({savedAt: Date.now(), step: current, values})); } catch (_) {}
+        try { localStorage.setItem(draftKey, JSON.stringify({savedAt: Date.now(), step: current, pages: pages.length, values})); } catch (_) {}
     }
     form.addEventListener('input', event => { if (draftFields.includes(event.target)) { draftDirty = true; saveDraft(); } });
     form.addEventListener('change', event => { if (draftFields.includes(event.target)) { draftDirty = true; saveDraft(); } });
@@ -258,7 +298,9 @@
         });
         leaveResume();
         draftDirty = true;
-        show(Number.isInteger(draft.step) ? Math.max(0, Math.min(last, draft.step)) : 0, true);
+        // A draft saved before the first block became two screens counts four steps: everything after the first moves on by one.
+        const saved = Number.isInteger(draft.step) ? (draft.pages === pages.length || draft.step < 1 ? draft.step : draft.step + 1) : 0;
+        show(Math.max(0, Math.min(last, saved)), true);
         draft = null;
     });
     document.getElementById('planResumeDiscard').addEventListener('click', () => {
@@ -277,8 +319,7 @@
     if (badField) {
         const details = badField.closest('details');
         if (details) details.open = true;
-        const index = steps.indexOf(badField.closest('.plan-wizard-step'));
-        show(Math.max(0, index));
+        show(pageOf(badField));
         badField.setAttribute('aria-invalid', 'true');
     } else show(0);
     function offerResume() {

@@ -33,8 +33,7 @@
 @endphp
 
 <div class="plan-section">
-    <h3 class="plan-section__title"><x-icon name="target" /> Distance &amp; getting around</h3>
-
+    
     <fieldset class="pc-group">
         <legend>How far will you go?</legend>
         {{-- The distance is the recommender's own gate (RANGE_RADIUS_KM, COMMUTABLE_RADIUS_KM), not a number written here, so what a

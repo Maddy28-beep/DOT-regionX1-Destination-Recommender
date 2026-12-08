@@ -208,3 +208,17 @@
     .plan-loading-kicker { font-size: .75rem; }
     body:has(#planWizard.is-building) #chatbot-widget { visibility: hidden; }
 }
+[data-page-hidden]{display:none!important}
+
+/* On a tablet or a narrow window the Back/Next bar runs to the right edge: lift the chat button above it. */
+@media (min-width: 641px) and (max-width: 1280px) {
+    body:has(#planWizard:not(.is-building)) #chatbot-widget { bottom: 96px; }
+}
+
+/* Travel-time comparison: folded on a phone, always open elsewhere. */
+.pc-compare__toggle { display: none; }
+@media (max-width: 640px) {
+    .pc-compare__toggle { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 0 0; padding: 0 14px; border: 1px solid #0b6b4f; border-radius: 10px; background: #fff; color: #0b6b4f; font: 600 .86rem 'Poppins', sans-serif; cursor: pointer; }
+    .pc-compare:not(.is-open) :is(.pc-compare__grid, .pc-compare__foot, .pc-compare__tip) { display: none; }
+}
+

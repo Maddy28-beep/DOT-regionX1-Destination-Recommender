@@ -43,7 +43,7 @@
                     </div>
                     <ul class="pcx-meta">
                         <li>About 2 minutes</li>
-                        <li>4 planning steps</li>
+                        <li>5 planning steps</li>
                     </ul>
                     <ul class="pcx-get">
                         <li>{!! $tick !!} Places matched to your interests</li>

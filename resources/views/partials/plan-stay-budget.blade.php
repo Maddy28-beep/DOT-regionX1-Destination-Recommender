@@ -32,10 +32,9 @@
 @endphp
 
 <div class="plan-section">
-    <h3 class="plan-section__title"><x-icon name="tag" /> Budget &amp; stay</h3>
-
+    
     <fieldset class="pc-group">
-        <legend>Spending style</legend>
+        <legend>Your budget</legend>
         <p class="pc-help">Used to match stays, dining and activities to your budget.</p>
         <div class="pc-cards pc-budget-options">
             @foreach ($budgetNotes as $value => $note)

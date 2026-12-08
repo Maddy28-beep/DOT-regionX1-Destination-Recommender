@@ -80,3 +80,6 @@
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-confirm-origin-status] { grid-row: 7; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-confirm-origin] { grid-row: 8; width: 100%; }
 }
+
+/* Until the starting country or province is chosen, nothing else on the first screen shows. */
+.plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .plan-purpose { display: none; }

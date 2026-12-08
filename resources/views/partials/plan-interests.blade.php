@@ -27,7 +27,7 @@
 @endphp
 
 <fieldset class="pc-group plan-purpose">
-    <legend>Purpose of travel</legend>
+    <legend>Purpose of travel <span class="field-required-hint">Required</span></legend>
     <div class="pc-chips">
         @foreach ($travelPurposes as $purpose)
             {{-- "Other" is not offered: it told the planner nothing, and sat alone on a second row. The server still accepts it. --}}
@@ -61,7 +61,7 @@
 
 <div class="field pc-group pc-amenities" role="group" aria-labelledby="pcAmenitiesHeading">
     <div class="pc-interest-heading">
-        <h3 class="pc-legend" id="pcAmenitiesHeading">Preferred amenities <span class="field-required-hint">Optional · Choose what would make your trip more comfortable.</span></h3>
+        <h3 class="pc-legend" id="pcAmenitiesHeading">Preferred amenities <span class="field-required-hint">Choose what would make your trip more comfortable.</span></h3>
         <span class="pc-selection-count" data-selection-count="amenities" hidden></span>
     </div>
     <div class="pc-checks">
@@ -79,7 +79,7 @@
 @php $cuisineChips = \App\Support\CategoryChips::cuisines(); $chosenCuisine = old('food_cuisine', $preference->food_cuisine); @endphp
 @if ($cuisineChips->isNotEmpty())
 <fieldset class="pc-group plan-cuisine">
-    <legend>Food you would like <span class="field-required-hint">Optional &middot; Used to choose between restaurants that are about as close.</span></legend>
+    <legend>Food you would like <span class="field-required-hint">Helps us pick where you eat.</span></legend>
     <div class="pc-chips">
         <label class="pc-chip">
             <input type="radio" name="food_cuisine" value="" @checked(blank($chosenCuisine))>

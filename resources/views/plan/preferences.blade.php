@@ -12,7 +12,7 @@
     $activityOptions = ['Beach & Island', 'Nature & Adventure', 'Cultural Heritage', 'Wildlife', 'Food Tourism', 'Shopping & Souvenirs', 'Hiking & Trekking', 'Relaxation & Wellness'];
     // The same list every listing ticks its amenities from, so what a traveller asks for is what a place can carry.
     $amenityOptions = \App\Support\Amenities::plannerLabels();
-    $travelTypes = ['Solo' => 'Solo', 'Couple' => 'Couple', 'Family' => 'Family', 'Friends' => 'Friends / Group', 'Business' => 'Business'];
+    $travelTypes = ['Solo' => 'Solo', 'Couple' => 'Couple', 'Family' => 'Family', 'Friends' => 'Friends / Group', 'Business' => 'Work colleagues'];
     $travelPurposes = ['Leisure', 'Business', 'Visiting Friends/Family', 'Educational', 'Medical', 'Religious/Pilgrimage', 'Other'];
     $visitorTypes = \App\Support\VisitorType::options(\App\Support\Features::tripLocation());
 @endphp
@@ -65,22 +65,22 @@
                     <p class="plan-side__text plan-side__origin-copy">Let’s plan your Davao adventure. I’ll guide you along the way.</p>
                     <p class="plan-side__text plan-side__guidance--trip">Tell me who’s coming, your dates and where we’ll start in Davao.</p>
                     <p class="plan-side__text plan-side__guidance--interests">Choose at least one interest so I know what you enjoy. Amenities are optional—pick the comforts that matter to you.</p>
-                    <p class="plan-side__text plan-side__guidance--stay">Tell me your spending style and where you’d like to stay. If you choose a resort, you can pick its setting too.</p>
+                    <p class="plan-side__text plan-side__guidance--stay">Tell me your budget and where you’d like to stay. If you choose a resort, you can pick its setting too.</p>
                     <p class="plan-side__text plan-side__guidance--transport">Choose how far you’d like to explore and how you’ll travel. You can also tell me about any access needs before creating your plan.</p>
                 </div>
                 <ol class="plan-side__checklist plan-side__checklist--trip" aria-label="Your trip basics">
-                    <li>Say where you’re traveling from</li>
-                    <li>Choose your companions</li>
-                    <li>Set your trip dates</li>
-                    <li>Pick your pick-up point</li>
+                    <li data-page="0">Say where you’re traveling from</li>
+                    <li data-page="0">Choose your companions</li>
+                    <li data-page="0">Say why you’re visiting</li>
+                    <li data-page="1">Set when your trip begins and ends</li>
+                    <li data-page="1">Pick where your trip starts</li>
                 </ol>
                 <ol class="plan-side__checklist plan-side__checklist--interests" aria-label="Choosing your interests">
-                    <li>Choose your travel purpose</li>
                     <li>Pick your interests</li>
                     <li>Add preferred amenities, if any</li>
                 </ol>
                 <ol class="plan-side__checklist plan-side__checklist--stay" aria-label="Choosing your stay and budget">
-                    <li>Choose your spending style</li>
+                    <li>Choose your budget</li>
                     <li>Pick a type of stay</li>
                     <li>For resorts, explore the settings</li>
                 </ol>
@@ -92,10 +92,11 @@
             </aside>
 
             <nav class="plan-wizard-steps" aria-label="Trip planning steps" hidden>
-                <button type="button" data-plan-step="0" aria-controls="plan-step-0"><b class="plan-step-num" aria-hidden="true">1</b> Your trip</button>
-                <button type="button" data-plan-step="1" aria-controls="plan-step-1"><b class="plan-step-num" aria-hidden="true">2</b> Your interests</button>
-                <button type="button" data-plan-step="2" aria-controls="plan-step-2"><b class="plan-step-num" aria-hidden="true">3</b> Stay &amp; budget</button>
-                <button type="button" data-plan-step="3" aria-controls="plan-step-3"><b class="plan-step-num" aria-hidden="true">4</b> Getting around</button>
+                <button type="button" data-plan-step="0" aria-controls="plan-step-0"><b class="plan-step-num" aria-hidden="true">1</b> About you</button>
+                <button type="button" data-plan-step="1" aria-controls="plan-step-0"><b class="plan-step-num" aria-hidden="true">2</b> Dates &amp; start</button>
+                <button type="button" data-plan-step="2" aria-controls="plan-step-1"><b class="plan-step-num" aria-hidden="true">3</b> Your interests</button>
+                <button type="button" data-plan-step="3" aria-controls="plan-step-2"><b class="plan-step-num" aria-hidden="true">4</b> Stay &amp; budget</button>
+                <button type="button" data-plan-step="4" aria-controls="plan-step-3"><b class="plan-step-num" aria-hidden="true">5</b> Getting around</button>
             </nav>
 
             <div class="plan-main">
@@ -159,8 +160,7 @@
                         @include('partials.plan-getting-around')
 
                         <div class="plan-section">
-                            <h3 class="plan-section__title"><x-icon name="star" /> Interests &amp; Amenities</h3>
-
+                            
                             @include('partials.plan-interests')
 
                             <div class="field pc-other-needs" style="margin-top:18px;">
@@ -314,7 +314,7 @@
                         <div class="plan-wizard-actions">
                             <button type="button" class="btn btn-outline" id="planBack" hidden>&larr; Back</button>
                             <span id="planStepStatus" role="status" hidden></span>
-                            <button type="button" class="btn plan-next" id="planNext" hidden>Next: your interests &rarr;</button>
+                            <button type="button" class="btn plan-next" id="planNext" hidden>Next: dates &amp; start &rarr;</button>
                             <button type="submit" class="btn plan-next plan-submit">Create my itinerary &rarr;</button>
                         </div>
                     </form>
