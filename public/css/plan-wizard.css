@@ -222,3 +222,67 @@
     .pc-compare:not(.is-open) :is(.pc-compare__grid, .pc-compare__foot, .pc-compare__tip) { display: none; }
 }
 
+
+/* The chat button sat on top of the form's cards (the "0 selected" count, the right-hand cards). On the planner it is
+   smaller, and on a tablet or laptop the form keeps a gutter on its right for it, so nothing of the form is under it. */
+body:has(#planWizard:not(.is-building)) #chatbot-toggle { width: 56px; height: 56px; }
+body:has(#planWizard:not(.is-building)) #chatbot-toggle .chatbot-avatar { border-width: 3px; }
+body:has(#planWizard:not(.is-building)) #chatbot-toggle .chatbot-toggle-badge { width: 24px; height: 24px; right: -3px; bottom: -3px; }
+body:has(#planWizard:not(.is-building)) #chatbot-toggle .chatbot-toggle-badge svg { width: 13px; height: 13px; }
+body:has(#planWizard:not(.is-building)) #chatbot-hint { right: 70px; bottom: 10px; }
+@media (min-width: 641px) and (max-width: 1440px) {
+    .plan-wizard:not(.is-building) .plan-frame { padding-right: 76px; }
+}
+
+/* "Tick the box so we can use what you selected" under the health consent box: full width, in the warning colour. */
+.plan-wizard [data-health-consent-hint] { grid-column: 1 / -1; margin: 6px 0 0; color: var(--warning-dark, #92400e); font-weight: 600; }
+
+/* "For playgrounds, restrooms and first aid" under "Traveling with young children": says how it differs from "Family". */
+.plan-wizard .pc-health-hint { display: block; margin-top: 2px; font-size: .7rem; font-weight: 500; color: var(--muted, #5b6b63); line-height: 1.3; }
+
+/* The last block of a step sits right above the Back/Next bar: no divider or extra space under it. */
+.plan-wizard.is-wizard #plan-step-0.has-trip-window .pc-trip-start:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+.plan-wizard.is-wizard #plan-step-2 > .plan-section:last-child { margin-bottom: 0; }
+/* "Purpose of travel" is a question like "Who's coming", so it gets the same heading size. */
+.plan-wizard.is-wizard:not([data-origin-pending]) #plan-step-0.has-trip-window .plan-purpose > legend { font-size: 15px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+.plan-wizard #plan-step-0 .plan-purpose > legend .field-required-hint { font-size: 12px; }
+@media (max-width: 640px) {
+    /* Less empty space between the form and the footer on phones; the sticky Next bar keeps its own room. */
+    .plan-wizard.is-wizard .section-tight { padding-bottom: 12px; }
+}
+/* "Change" stays beside the origin on phones instead of dropping to its own line. */
+.plan-wizard #plan-step-0 .pc-origin-summary { flex-wrap: nowrap; align-items: center; gap: 10px; }
+.plan-wizard #plan-step-0 .pc-origin-summary > span { flex: 1 1 auto; min-width: 0; }
+.plan-wizard #plan-step-0 .pc-origin-summary > [data-origin-change] { flex: none; }
+
+/* Choosing a card: the icon pops, glows and sends out one soft ripple, and the card lifts a little. Plays once per choice. */
+#planWizard.plan-wizard.is-wizard .pc-card > .pc-card__icon { position: relative; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+#planWizard.plan-wizard.is-wizard .pc-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+#planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11, 107, 79, .12); }
+#planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) > .pc-card__icon {
+    background: linear-gradient(135deg, #12836f 0%, #0b6b4f 55%, #084d39 100%);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(8, 77, 57, .28);
+    animation: pc-icon-pop .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+#planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) > .pc-card__icon::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 0 rgba(18, 131, 111, .45);
+    animation: pc-icon-ripple .7s ease-out;
+}
+@keyframes pc-icon-pop {
+    0% { transform: scale(.78) rotate(-8deg); }
+    60% { transform: scale(1.14) rotate(3deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+@keyframes pc-icon-ripple {
+    0% { box-shadow: 0 0 0 0 rgba(18, 131, 111, .45); }
+    100% { box-shadow: 0 0 0 12px rgba(18, 131, 111, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #planWizard.plan-wizard.is-wizard .pc-card,
+    #planWizard.plan-wizard.is-wizard .pc-card > .pc-card__icon { transition: none; }
+    #planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) { transform: none; }
+    #planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) > .pc-card__icon,
+    #planWizard.plan-wizard.is-wizard .pc-card:has(> input:checked) > .pc-card__icon::after { animation: none; }
+}

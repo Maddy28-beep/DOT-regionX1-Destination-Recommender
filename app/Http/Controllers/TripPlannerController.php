@@ -413,7 +413,10 @@ class TripPlannerController extends Controller
             $earlyArrival['tonight_name'] = $night?->accommodation?->name;
         }
 
-        return view('plan.itinerary', compact('itinerary', 'preference', 'provenance', 'swap', 'ideas', 'operators', 'keep', 'earlyArrival'));
+        // Well-ranked places left out of the days, each with the stop it could replace.
+        $otherPlaces = \App\Support\OtherPlacesThatFit::for($itinerary, $itinerary->distinctTopMatches(30), $preference);
+
+        return view('plan.itinerary', compact('itinerary', 'preference', 'provenance', 'swap', 'ideas', 'operators', 'keep', 'earlyArrival', 'otherPlaces'));
     }
 
     /**

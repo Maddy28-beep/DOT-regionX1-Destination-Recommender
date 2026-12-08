@@ -76,7 +76,9 @@
         const consent = options.querySelector('.consent-check');
         if (consent) options.append(consent);
         target.append(options);
-        if ([...options.querySelectorAll('input,textarea')].some(el => el.type === 'checkbox' ? el.checked : el.value.trim())) options.open = true;
+        // Open only when something in it is already chosen. A radio is chosen when it is checked and is not the blank
+        // "No preference" (reading every radio's value used to open the group every time).
+        if ([...options.querySelectorAll('input,textarea')].some(el => ['checkbox', 'radio'].includes(el.type) ? el.checked && el.value !== '' : el.value.trim())) options.open = true;
     }
     // Amenities is no longer wrapped in its own optional accordion here: it
     // became a required field (see TripPlannerController::update()) and
@@ -300,7 +302,13 @@
         draftDirty = true;
         // A draft saved before the first block became two screens counts four steps: everything after the first moves on by one.
         const saved = Number.isInteger(draft.step) ? (draft.pages === pages.length || draft.step < 1 ? draft.step : draft.step + 1) : 0;
-        show(Math.max(0, Math.min(last, saved)), true);
+        // The draft never keeps the purpose of the trip (it can be sensitive), dates or the pick-up, so open the first step
+        // that still has a required answer missing instead of a later one that Next would send back from.
+        // (validity is read, not checkValidity(), which would fire "invalid" and open the date picker.)
+        const gap = [...form.elements].find(el => el.willValidate && !el.validity.valid && !el.closest('[data-origin-field]'));
+        const gapPage = gap ? pageOf(gap) : -1;
+        const target = gapPage >= 0 && gapPage < saved ? gapPage : saved;
+        show(Math.max(0, Math.min(last, target)), true);
         draft = null;
     });
     document.getElementById('planResumeDiscard').addEventListener('click', () => {

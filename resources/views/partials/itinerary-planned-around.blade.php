@@ -20,6 +20,9 @@
     $distanceNames = ['near' => 'Close Proximity', 'moderate' => 'Commutable', 'far' => 'Remote'];
     $radius = \App\Services\Recommendation\ContentBasedRecommendationService::radiusKm($preference?->distance_pref, $preference?->transport_pref);
     $transport = $preference?->transport_pref;
+    // The consented health & access needs this plan was ranked and paced for (HealthNeeds), or the access note.
+    $healthProfile = $preference?->exists ? $preference->healthProfile()->with('conditions')->first() : null;
+    $healthLine = \App\Support\HealthNeeds::summary($healthProfile) ?? (filled($preference?->accessibility_notes) ? 'your access needs' : null);
 @endphp
 
 @if (($operators ?? collect())->isNotEmpty())
@@ -68,7 +71,7 @@
     </section>
 @endif
 
-@if ($preference && (isset($distanceNames[$preference->distance_pref]) || $stayLabel || filled($transport)))
+@if ($preference && (isset($distanceNames[$preference->distance_pref]) || $stayLabel || filled($transport) || $healthLine))
     <section class="itin-side__card itin-around" aria-labelledby="itin-around-title">
         <header class="itin-around__head">
             <h2 id="itin-around-title">Planned around</h2>
@@ -81,6 +84,9 @@
             @endif
             @if (filled($transport))<span class="itin-around__chip">{{ TransportMode::label($transport) }}</span>@endif
         </p>
+        @if ($healthLine)
+            <p class="itin-around__note itin-around__health"><x-icon name="shield-check" /> Planned with {{ $healthLine }} in mind: places with helpful facilities first, as far as each place's record shows. Check with the place before you go.</p>
+        @endif
         <p class="itin-around__note"><x-icon name="info" /> Check opening hours before you go.</p>
     </section>
 @endif

@@ -27,6 +27,16 @@
     ];
     $stayNames = ['Any' => 'Any', 'Hotel' => 'Hotel', 'Resort' => 'Resort', 'Homestay' => 'Homestay / Self-catering'];
     $budgetIcons = ['Budget-Friendly' => 'tag', 'Mid-range' => 'heart', 'Premium' => 'sparkles'];
+    // A rough room price for each level, from the same allowances the stay cards use (config/stay-pricing.php),
+    // so "Mid-range" means something in pesos. A guide only: the planner matches by level, not by amount.
+    $budgetPrices = [];
+    foreach (config('stay-pricing.tier_estimates', []) as $tier => [$low, $high]) {
+        $budgetPrices[$tier] = 'Stays '.match ($tier) {
+            'Budget-Friendly' => 'under ₱'.number_format($high),
+            'Premium' => 'from ₱'.number_format($low),
+            default => '₱'.number_format($low).'–'.number_format($high),
+        }.' a night';
+    }
     $stayIcons = ['Any' => 'map', 'Hotel' => 'building', 'Resort' => 'umbrella', 'Homestay' => 'home'];
     $settingIcons = ['Beach' => 'umbrella', 'Mountain' => 'mountain', 'Inland' => 'leaf', 'Island' => 'map-pin', 'Lake' => 'pool', 'Hot Spring' => 'sun', 'All-Inclusive' => 'sparkles'];
 @endphp
@@ -35,13 +45,13 @@
     
     <fieldset class="pc-group">
         <legend>Your budget</legend>
-        <p class="pc-help">Used to match stays, dining and activities to your budget.</p>
+        <p class="pc-help">Used to match stays, dining and activities to your budget. Room prices are a rough guide per room.</p>
         <div class="pc-cards pc-budget-options">
             @foreach ($budgetNotes as $value => $note)
                 <label class="pc-card">
                     <input type="radio" name="budget" value="{{ $value }}" @checked($budgetNow === $value) required>
                     <span class="pc-card__icon" aria-hidden="true"><x-icon :name="$budgetIcons[$value]" /></span>
-                    <span class="pc-card__text"><strong>{{ $value }}</strong><small>{{ $note }}</small></span>
+                    <span class="pc-card__text"><strong>{{ $value }}</strong><small>{{ $note }}</small>@isset($budgetPrices[$value])<span class="pc-card__price">{{ $budgetPrices[$value] }}</span>@endisset</span>
                     <span class="pc-card__tick" aria-hidden="true"><x-icon name="check" /></span>
                 </label>
             @endforeach

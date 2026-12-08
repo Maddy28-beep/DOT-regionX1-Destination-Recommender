@@ -18,8 +18,9 @@
     background: #fff; border-radius: 12px; padding: 8px 14px;
 }
 .tourism-strip img { display: block; height: auto; object-fit: contain; }
-.tourism-strip__davao { width: 84px; }
-.tourism-strip__dot { width: 40px; }
+/* Matched sizes, so the wordmark and the seal read as a pair; the round seal gets a little extra to look as big. */
+.tourism-strip .tourism-strip__davao { width: auto; height: 40px; }
+.tourism-strip .tourism-strip__dot { width: auto; height: 44px; }
 .tourism-strip__love { width: 92px; }
 .site-footer .tourism-strip { margin: 18px 0 0; }
 .portal-poster .tourism-strip { margin-top: 14px; }
@@ -257,12 +258,14 @@ body.hero-page .site-header:not(.scrolled) .header-weather svg { color: #fff; }
 @media (min-width: 1500px) {
     body .site-topbar .site-header .container.bar { grid-template-columns: auto auto minmax(0, 1fr) auto; }
     .header-partners {
-        display: inline-flex; align-items: center; gap: 14px; flex: none; margin: 0; padding: 0;
+        /* Kept close to each other and to the ExploreDVO logo, so the marks read as one group. */
+        display: inline-flex; align-items: center; gap: 6px; flex: none; margin: 0 -12px 0 0; padding: 0;
         border-radius: 0; background: transparent; box-shadow: none;
     }
     .header-partners img { display: block; height: auto; object-fit: contain; }
-    .header-partners__davao { width: 72px; }
-    .header-partners__dot { width: 28px; }
+    /* Sized by height so the three marks line up: the seal matches the round ExploreDVO emblem (36px), the wordmark is a touch lower. */
+    .header-partners .header-partners__davao { width: auto; height: 34px; }
+    .header-partners .header-partners__dot { width: auto; height: 36px; }
     body.hero-page .poster-hero .hero-tourism-brands { display: none; }
 }
 

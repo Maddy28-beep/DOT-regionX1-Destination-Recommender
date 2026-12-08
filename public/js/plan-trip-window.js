@@ -55,7 +55,11 @@
 
         line.classList.toggle('is-error', Boolean(startMessage || endMessage));
         if (startMessage || endMessage) line.textContent = startMessage || endMessage;
-        else if (s !== null && e !== null) line.textContent = `Your trip is ${text(e - s)} long.`;
+        else if (s !== null && e !== null) {
+            // Calendar days and nights, the way travellers count a trip ("3 days, 2 nights"); a same-day trip gives its hours.
+            const days = dayNumber(end.value) - dayNumber(start.value) + 1;
+            line.textContent = days <= 1 ? `Your trip is a day trip, ${text(e - s)} long.` : `Your trip is ${plural(days, 'day')}, ${plural(days - 1, 'night')}.`;
+        }
         else line.textContent = 'Choose a start and an end to see how long your trip is.';
     };
 

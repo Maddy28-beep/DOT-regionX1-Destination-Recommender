@@ -54,6 +54,13 @@ class ClarityOmissionReasonTest extends TestCase
         $budget = OmissionReason::sentence(['attempts' => [['day' => 3, 'cause' => 'drive_budget_reached', 'minutes' => 345, 'limit' => 300, 'fresh' => false]]]);
         $this->assertSame('On day 3 it would have taken the day to about 5 h 45 min of driving, over the 5 h limit for your range.', $budget);
 
+        // A limit cut for a gentler pace (a consented health need) says so.
+        $gentle = OmissionReason::sentence(['attempts' => [['day' => 2, 'cause' => 'drive_budget_reached', 'minutes' => 300, 'limit' => 225, 'fresh' => false]]]);
+        $this->assertSame('On day 2 it would have taken the day to about 5 h of driving, over the 3 h 45 min limit for your range and the gentler pace you asked for.', $gentle);
+
+        $departure = OmissionReason::sentence(['attempts' => [['day' => 3, 'cause' => 'would_miss_departure', 'minutes' => null, 'limit' => null, 'fresh' => false]]]);
+        $this->assertSame('On day 3 there was not enough time to visit it and still get to where your trip ends on time.', $departure);
+
         $this->assertSame('Days 1 and 2 already held 2 places.', OmissionReason::sentence(['attempts' => [
             ['day' => 1, 'cause' => 'day_full', 'minutes' => null, 'limit' => 2, 'fresh' => false], ['day' => 2, 'cause' => 'day_full', 'minutes' => null, 'limit' => 2, 'fresh' => false]]]));
         $this->assertSame('Day 1 already held 1 place; days 2 and 3 already held 2 places.', OmissionReason::sentence(['attempts' => [

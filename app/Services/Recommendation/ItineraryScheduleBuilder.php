@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * same logic instead of needing a template each.
  *
  * Every row records what it is (`kind`), so the schedule can print a real
- * distance against a journey and "On-site Activity" or "Within Accommodation"
+ * distance against a journey and "At this stop" or "At your stay"
  * against everything else.
  */
 class ItineraryScheduleBuilder
@@ -234,6 +234,7 @@ class ItineraryScheduleBuilder
         $this->foodCuisine = filled($preference->food_cuisine) ? (string) $preference->food_cuisine : null;
         $this->usedRestaurants = [];
         $this->remoteTrip = $preference->distance_pref === 'far';
+        $this->gentlerPace = null;
         $this->softDriveBudget = $this->driveBudget($preference);
         $this->pendingActivityNote = null;
         $this->mealRestaurants = null;
@@ -754,10 +755,19 @@ class ItineraryScheduleBuilder
         return null;
     }
 
-    /** Minutes a day may spend driving, by the traveller's distance preference. */
+    /**
+     * Minutes a day may spend driving, by the traveller's distance preference. A consented health need that calls for a
+     * gentler pace (limited mobility, a senior, a heart or respiratory condition, pregnancy) allows a quarter less, so
+     * the days hold fewer and closer stops (HealthNeeds::GENTLER_PACE).
+     */
     private function driveBudget(TouristPreference $preference): int
     {
-        return self::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? self::DEFAULT_DRIVE_BUDGET_MINUTES;
+        $minutes = self::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? self::DEFAULT_DRIVE_BUDGET_MINUTES;
+        if ($this->gentlerPace === null) {
+            $this->gentlerPace = \App\Support\HealthNeeds::gentlerPace(\App\Support\HealthNeeds::conditions($preference->healthProfile()->with('conditions')->first()));
+        }
+
+        return $this->gentlerPace ? (int) round($minutes * \App\Support\HealthNeeds::GENTLER_DRIVE_SHARE) : $minutes;
     }
 
     /** Arrival day opens where the traveller lands; every other day opens with breakfast. */
@@ -1149,7 +1159,7 @@ class ItineraryScheduleBuilder
         } else {
             $attributes += [
                 'title' => $meal.' break'.($phase === 'road' ? ' on the way' : '').' (your choice)',
-                'note' => 'No accredited restaurant within '.self::MEAL_SEARCH_KM.' km that is open then. Choose where to eat.',
+                'note' => 'No accredited restaurant within '.self::MEAL_SEARCH_KM.' km is open at this time, so eat wherever you like nearby.',
             ];
         }
 
@@ -1786,6 +1796,9 @@ class ItineraryScheduleBuilder
 
     /** Whether the current build() is planning a Remote (distance_pref 'far') trip. */
     private bool $remoteTrip = false;
+
+    /** Whether the current build() keeps a gentler pace for a consented health need (null: not looked up yet). */
+    private ?bool $gentlerPace = null;
 
     /** Warning to put on the next sightseeing row (a stop whose drive alone is over the daily ceiling). */
     private ?string $pendingActivityNote = null;

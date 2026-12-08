@@ -196,6 +196,13 @@ class TripStartEndTest extends TestCase
         $this->assertSame($calendarDays, TripWindow::calendarDays($s, $e));
     }
 
+    public function test_the_itinerary_counts_the_trip_in_days_and_nights_like_the_form(): void
+    {
+        $this->assertSame('3 days, 2 nights', TripWindow::daysAndNights(TripWindow::parse('2026-12-15T09:00'), TripWindow::parse('2026-12-17T17:00')));
+        $this->assertSame('2 days, 1 night', TripWindow::daysAndNights(TripWindow::parse('2026-12-01T22:00'), TripWindow::parse('2026-12-02T03:00')));
+        $this->assertSame('a day trip, 9 hours', TripWindow::daysAndNights(TripWindow::parse('2026-12-15T08:00'), TripWindow::parse('2026-12-15T17:00')));
+    }
+
     public function test_the_two_moments_and_what_follows_from_them_are_stored(): void
     {
         $this->post(route('plan.update'), $this->form())->assertSessionHasNoErrors();
@@ -291,7 +298,8 @@ class TripStartEndTest extends TestCase
     {
         $js = file_get_contents(public_path('js/plan-trip-window.js'));
 
-        $this->assertStringContainsString('Your trip is ${text(e - s)} long.', $js);
+        $this->assertStringContainsString("Your trip is \${plural(days, 'day')}, \${plural(days - 1, 'night')}.", $js);
+        $this->assertStringContainsString('Your trip is a day trip, ${text(e - s)} long.', $js);
         $this->assertStringContainsString("'End must be after the start.'", $js);
         $this->assertStringContainsString('End must be at least ${minHours} hours after the start.', $js);
         $this->assertStringContainsString('Start must be in the future (Philippine time).', $js);
@@ -382,7 +390,7 @@ class TripStartEndTest extends TestCase
         ]))->assertSessionHasNoErrors();
 
         $this->get(route('plan.itinerary'))->assertOk()->assertSee(
-            'From Cebu City, Cebu, Philippines · Pick-up at Davao International Airport · Tue, 1 Dec 2026, 2:00 PM PHT → Thu, 3 Dec 2026, 10:00 AM PHT (1 day, 20 hours)',
+            'From Cebu City, Cebu, Philippines · Pick-up at Davao International Airport · Tue, 1 Dec 2026, 2:00 PM PHT → Thu, 3 Dec 2026, 10:00 AM PHT (3 days, 2 nights)',
             false
         );
     }

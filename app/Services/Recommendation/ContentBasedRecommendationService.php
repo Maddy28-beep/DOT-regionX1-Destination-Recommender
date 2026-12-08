@@ -361,6 +361,9 @@ class ContentBasedRecommendationService
         $selectedActivities = $preference->activities->pluck('activity')->all();
         $selectedAmenities = $preference->amenities->pluck('amenity')->all();
         $healthProfile = $preference->healthProfile()->with('conditions')->first();
+        // A traveller with a condition where exertion is a risk (and who did not pick Hiking & Trekking) gets strenuous
+        // places last: still there if nothing else is in range, but never ahead of a gentler one. Outside the DRS.
+        $avoidStrenuous = \App\Support\HealthNeeds::avoidsStrenuous(\App\Support\HealthNeeds::conditions($healthProfile), $preference);
 
         // How well each place matches the picked interests by meaning (the embedding model), or null when
         // the vectors are not there, in which case the keyword method below is used for everything.
@@ -369,7 +372,7 @@ class ContentBasedRecommendationService
         $this->visitShare = $this->visitShares($candidates);
 
         return $candidates
-            ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit) {
+            ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit, $avoidStrenuous) {
                 $pm = $this->preferenceMatch($destination, $preference, $selectedActivities, $healthProfile, $semanticFit?->get($destination->id));
                 $rs = $this->ratingsScore($destination, $catalogueMean);
                 $ps = $this->popularityScore($destination, $maxReviewCount);
@@ -383,6 +386,7 @@ class ContentBasedRecommendationService
                     + ($as * self::DRS_WEIGHTS['as']);
 
                 return [
+                    'strenuous' => $avoidStrenuous && \App\Support\HealthNeeds::isStrenuous($destination),
                     // How well this place fits the interests the traveller picked (1 when none were
                     // picked). Not part of the DRS; it orders the ranking, see the sort below.
                     'interest_fit' => $semanticFit?->get($destination->id) ?? $this->interestSimilarity(
@@ -430,6 +434,7 @@ class ContentBasedRecommendationService
                  * mattered and left no room for the other answers (purpose, visitor type, stay length, budget,
                  * distance) to change the order of places that fit the interests about equally well.
                  */
+                fn (array $a, array $b) => $a['strenuous'] <=> $b['strenuous'],
                 fn (array $a, array $b) => $this->interestTier($b['interest_fit']) <=> $this->interestTier($a['interest_fit']),
                 fn (array $a, array $b) => $b['drs'] <=> $a['drs'],
                 fn (array $a, array $b) => $this->tieBreak($a['destination'], $preference)
@@ -570,19 +575,14 @@ class ContentBasedRecommendationService
         };
     }
 
+    /**
+     * The PM "Health & accessibility" category. No need stated: 1. Otherwise each consented condition looks for the
+     * amenities that help with it (1 when one is recorded, 0.3 when none is), and a strenuous place scores 0 for the
+     * conditions where exertion is a risk. An access note alone looks for step-free access, as before. See HealthNeeds.
+     */
     private function healthAccessibilitySimilarity(Destination $destination, TouristPreference $preference, ?TouristHealthProfile $healthProfile): float
     {
-        $hasStructuredNeed = $healthProfile
-            && $healthProfile->consent
-            && ($healthProfile->conditions->isNotEmpty() || filled($healthProfile->other_text));
-
-        if (blank($preference->accessibility_notes) && ! $hasStructuredNeed) {
-            return 1.0; // no condition stated anywhere, fully compatible
-        }
-        $hasRamp = $destination->tags->where('kind', 'amenity')->pluck('value')
-            ->contains(fn ($v) => str_contains(strtolower($v), 'accessibility'));
-
-        return $hasRamp ? 1.0 : 0.3;
+        return \App\Support\HealthNeeds::similarity($destination, $preference, $healthProfile);
     }
 
     /**

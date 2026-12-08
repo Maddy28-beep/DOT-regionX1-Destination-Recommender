@@ -180,7 +180,8 @@ class TransportAndResortSettingTest extends TestCase
 
         $this->assertMatchesRegularExpression('/plan-step-num[^>]*>5<\/b> Getting around/', $html);
         $this->assertMatchesRegularExpression('/plan-step-num[^>]*>4<\/b> Stay &amp; budget/', $html);
-        $this->assertStringContainsString('name="travel_type" value="Solo" checked', $html, 'Solo is picked until they choose.');
+        $this->assertDoesNotMatchRegularExpression('/name="travel_type" value="[^"]+" checked/', $html, 'Who is coming is asked, not pre-picked as Solo.');
+        $this->assertMatchesRegularExpression('/name="travel_type" value="Solo"[^>]*required/', $html);
         $this->assertStringContainsString('data-arrival-slots', $html);
         $this->assertStringContainsString('data-stepper', $html);
         $this->assertMatchesRegularExpression('/name="budget" value="Mid-range" checked/', $html);

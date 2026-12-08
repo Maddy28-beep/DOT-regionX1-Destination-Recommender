@@ -141,6 +141,21 @@ final class TripWindow
     }
 
     /**
+     * The length as travellers count it, the same words the trip form shows (plan-trip-window.js): "3 days, 2 nights"
+     * by the calendar days the trip touches, and a same-day trip by its hours ("a day trip, 9 hours").
+     */
+    public static function daysAndNights(Carbon $start, Carbon $end): string
+    {
+        $days = self::calendarDays($start, $end);
+        if ($days <= 1) {
+            return 'a day trip, '.self::text($start, $end);
+        }
+        $nights = $days - 1;
+
+        return $days.' days, '.$nights.' '.($nights === 1 ? 'night' : 'nights');
+    }
+
+    /**
      * The length stored for queries and reports: the calendar days the trip touches, so it matches the Day 1, 2, 3 tabs
      * (1 Dec 14:00 to 3 Dec 10:00 is 3). The exact length ("1 day, 20 hours") is shown separately by text().
      */

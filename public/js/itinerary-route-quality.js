@@ -12,7 +12,7 @@
                 return {ok:false,reason:'invalid-route',message:'Driving directions are unavailable for these stops. Open Google Maps to check the route.'};
             }
             if ((waypoints||[]).some(function (point) { return point.distance>2000; })) {
-                return {ok:false,reason:'distant-snap',message:'A stop could not be matched to a nearby road. Check its location or open Google Maps.'};
+                return {ok:false,reason:'distant-snap',message:'We could not draw the road to one of the stops. Use Directions to see the route.'};
             }
             for (var i=0;i<route.legs.length;i++) {
                 var leg=route.legs[i], direct=metres(stops[i],stops[i+1]);

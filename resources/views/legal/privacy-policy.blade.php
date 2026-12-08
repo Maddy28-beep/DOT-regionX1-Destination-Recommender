@@ -43,7 +43,7 @@
                         <li><strong>Health or accessibility information (optional)</strong> &mdash; if you
                             choose to answer the accessibility questions in the trip planner, that
                             information is saved so the recommendation engine can favor suitable
-                            destinations. It is only ever attached to that one trip plan, never to an
+                            destinations, put strenuous places last and plan lighter days where that helps. It is only ever attached to that one trip plan, never to an
                             identity, and is only collected if you give consent on that screen. It is
                             deleted together with the trip plan, or at once if you keep the plan with a
                             private link (see &ldquo;Keeping a plan with a private link&rdquo; below).</li>

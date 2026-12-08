@@ -1,6 +1,9 @@
 /* Compact trip basics. All controls, values and wizard validation stay in the existing form. */
 .plan-side__trip-title { display: none; }
 .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-frame { max-width: 1150px; grid-template-columns: 235px minmax(0, 1fr); gap: 12px 22px; align-items: start; }
+/* Steps 3 to 5 use the same frame as steps 1 and 2, so the form does not shift when the step changes. */
+.plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window[hidden]) .plan-frame { max-width: 1150px; grid-template-columns: 235px minmax(0, 1fr); gap: 12px 22px; align-items: start; }
+.plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window[hidden]) .plan-side__title { font-size: 20px; }
 .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-side { position: sticky; gap: 16px; }
 .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-side__bubble { order: 0; padding: 16px; }
 .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-side__bubble::before { top: auto; bottom: -10px; left: 50%; transform: rotate(225deg); }
@@ -124,3 +127,14 @@
     .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window[hidden]) .plan-side__davo { grid-column: 1; grid-row: 1; width: 76px; margin-top: 12px; }
     .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window[hidden]) .plan-side__saved { display: none; }
 }
+
+/* Quick pick with names: the location button and the four arrival points sit in one row UNDER the search box, each with
+   its name under the icon, so nobody has to guess which icon is the airport. (Overrides the icon-only row above.) */
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-trip-start > .pc-grid { grid-template-columns: minmax(0, 1fr); }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-trip-start > .pc-grid > .pc-location-actions { grid-column: 1 / -1; align-self: start; }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-trip-start .pc-location-actions { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 8px; }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-trip-start .pc-location-actions:has(#origin-btn[hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-location-actions .pc-arrivals > .pc-label { grid-column: 1 / -1; }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-location-actions #origin-btn,
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-location-actions .pc-quick [data-start-pick] { grid-column: auto; grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: auto; min-height: 58px; padding: 7px 4px; border-radius: 10px; }
+#planWizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-location-actions .pc-quick__name { font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; color: #394841; }

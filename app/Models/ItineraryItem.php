@@ -97,12 +97,18 @@ class ItineraryItem extends Model
     {
         return match ($this->kind) {
             'travel' => $this->describeTravel(),
-            'baseline' => 'Baseline Location',
-            'overnight' => 'Within Accommodation',
-            'meal' => $this->accommodation_id ? 'Within Accommodation' : 'Within Destination',
-            'departure' => 'End of Itinerary',
+            // Plain words for the traveller (these read as jargon: "Baseline Location", "Within Destination").
+            'baseline' => 'Your starting point',
+            'overnight' => 'At your stay',
+            'meal' => match (true) {
+                (bool) $this->accommodation_id => 'At your stay',
+                (bool) $this->restaurant_id => 'At the restaurant',
+                (bool) $this->destination_id => 'At this stop',
+                default => 'Your choice, nearby',
+            },
+            'departure' => 'Trip ends',
             'free' => 'Location of your choice',
-            default => 'On-site Activity',
+            default => 'At this stop',
         };
     }
 

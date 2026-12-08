@@ -114,11 +114,11 @@ class TripPlannerTest extends TestCase
         $this->assertStringContainsString('name="activities[]"', $html);
         $this->assertStringContainsString('name="amenities[]"', $html);
 
-        // And the required ones must be fields a browser will actually submit
-        // -- a required radio group needs several choices and one of them already picked,
-        // so the browser has a value to send even if the traveller never touches it.
+        // And the required ones must be fields a browser will actually ask for: travel_type offers its choices,
+        // none pre-picked, and is required so the browser stops the form until one is chosen.
         $this->assertGreaterThanOrEqual(5, preg_match_all('/<input type="radio" name="travel_type"/', $html), 'travel_type must offer its choices.');
-        $this->assertMatchesRegularExpression('/<input type="radio" name="travel_type" value="Solo"[^>]*checked/', $html, 'travel_type must come with a choice picked.');
+        $this->assertMatchesRegularExpression('/<input type="radio" name="travel_type" value="Solo"[^>]*required/', $html, 'travel_type must be required.');
+        $this->assertDoesNotMatchRegularExpression('/<input type="radio" name="travel_type" value="[^"]+"[^>]*checked/', $html, 'No companion is pre-picked.');
     }
 
     /**
@@ -504,7 +504,7 @@ class TripPlannerTest extends TestCase
 
         $first = $items->first();
         $this->assertSame('baseline', $first->kind, 'A trip opens where the traveller arrives.');
-        $this->assertSame('Baseline Location', $first->travelSummary());
+        $this->assertSame('Your starting point', $first->travelSummary());
 
         $travel = $items->firstWhere('kind', 'travel');
         $this->assertNotNull($travel, 'Journeys are rows in their own right.');
@@ -512,12 +512,12 @@ class TripPlannerTest extends TestCase
         $this->assertMatchesRegularExpression('/^Approx\. [\d.]+ km, \d+(–\d+)? mins$/u', $travel->travelSummary());
 
         $activity = $items->firstWhere('kind', 'activity');
-        $this->assertSame('On-site Activity', $activity->travelSummary());
+        $this->assertSame('At this stop', $activity->travelSummary());
         $this->assertNotNull($activity->ends_at, 'An on-site visit is a time range, not a moment.');
         $this->assertStringContainsString('–', $activity->timeLabel());
 
         $this->assertSame('departure', $items->last()->kind, 'A trip ends by leaving.');
-        $this->assertSame('End of Itinerary', $items->last()->travelSummary());
+        $this->assertSame('Trip ends', $items->last()->travelSummary());
     }
 
     /**
@@ -1574,5 +1574,35 @@ class TripPlannerTest extends TestCase
 
         $this->assertSame('Ramped Park', $top->destination->name,
             'A stated mobility need must push the accessible destination to the top.');
+    }
+
+    /** A heart condition puts the hike last, even when the hike is the better-rated place; the itinerary says it was planned for it. */
+    public function test_a_condition_where_exertion_is_a_risk_puts_strenuous_places_last(): void
+    {
+        $region = Region::create(['name' => 'Davao City']);
+
+        foreach ([['peak-trail', 'Peak Trail', 'Adventure & Hiking', 5.0], ['garden-walk', 'Garden Walk', 'Nature & Leisure', 4.0]] as [$slug, $name, $type, $rating]) {
+            Destination::create([
+                'slug' => $slug, 'name' => $name, 'location' => 'Davao City',
+                'region_id' => $region->id, 'type' => $type,
+                'is_accredited' => true, 'rating' => $rating, 'review_count' => 50,
+                'price_tier' => 'Mid-range', 'latitude' => 7.07, 'longitude' => 125.61,
+                'distance_km' => 20,
+            ]);
+        }
+
+        $this->post('/plan', $this->surveyPayload([
+            'activities' => ['Nature & Adventure'],
+            'health_conditions' => ['cardiac'],
+            'health_consent' => '1',
+        ]));
+
+        $itinerary = Itinerary::with('matches.destination')->sole();
+        $order = $itinerary->matches->sortBy('rank')->pluck('destination.name')->values()->all();
+
+        $this->assertSame('Garden Walk', $order[0], 'The gentler place comes first for a heart condition.');
+        $this->assertSame('Peak Trail', end($order), 'The hike is still there, but last.');
+
+        $this->get(route('plan.itinerary'))->assertOk()->assertSee('Planned with a heart condition in mind', false);
     }
 }

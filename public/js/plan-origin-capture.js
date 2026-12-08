@@ -24,7 +24,9 @@
         confirmed = null;
         forget();
         root?.setAttribute('data-origin-pending', '');
-        status.textContent = 'Your origin changed. Confirm it again to continue.';
+        // No message: a change can only be made on the origin screen itself, where Continue is right there. (A warning here
+        // read as if something had gone wrong.)
+        status.textContent = '';
         document.dispatchEvent(new CustomEvent('visitor-origin-invalidated'));
     }
     fields.forEach(field => {
@@ -82,7 +84,7 @@
         if (!summary) {
             summary = document.createElement('p');
             summary.className = 'pc-origin-summary';
-            summary.innerHTML = '<span>Travelling from <strong data-origin-summary-text></strong></span> <button type="button" data-origin-change>Change</button>';
+            summary.innerHTML = '<span>Traveling from <strong data-origin-summary-text></strong></span> <button type="button" data-origin-change>Change</button>';
             // Last, not first: the first screen's layout counts on the question's own label being the first child.
             field.append(summary);
             // Change goes back to the first screen with the answer filled in. Pressing Continue without changing it carries straight

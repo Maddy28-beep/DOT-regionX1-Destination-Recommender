@@ -207,6 +207,8 @@
 .plan-wizard #plan-step-2 .pc-card:has(input:checked) .pc-card__icon { color: var(--primary); background: transparent; }
 .plan-wizard #plan-step-2 .pc-card strong { font-size: .83rem; }
 .plan-wizard #plan-step-2 .pc-card small { font-size: .74rem; line-height: 1.5; }
+/* The rough room price under each budget level. */
+.plan-wizard #plan-step-2 .pc-card__price { display: block; margin-top: 4px; font-size: .74rem; font-weight: 700; color: var(--primary-dark, #0b5a3f); }
 .plan-wizard #plan-step-2 .pc-card__tick { width: 18px; height: 18px; top: 10px; right: 10px; }
 .plan-wizard #plan-step-2 input[type="radio"] { width: 1px; height: 1px; left: 8px; top: 8px; }
 .plan-wizard #plan-step-2 .pc-group:has(.pc-stay-options) { padding-top: 18px; border-top: 1px solid var(--border); }

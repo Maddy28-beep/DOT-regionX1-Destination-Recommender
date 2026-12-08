@@ -41,6 +41,12 @@
     };
     suggestion?.querySelector('[data-suggest-airport-use]')?.addEventListener('click', () => { airport?.click(); suggest(); });
     pickup?.addEventListener('input', suggest);
+    pickup?.addEventListener('change', suggest);
+    pickup?.addEventListener('focusout', suggest);
+    // A quick pick, a suggestion or Clear fills or empties the box from a script, which fires no input event: look again after it.
+    document.addEventListener('click', event => {
+        if (event.target.closest?.('[data-start-pick], #origin-clear, #origin-suggestions')) setTimeout(suggest, 0);
+    });
 
     const sync = () => {
         suggest();

@@ -127,7 +127,6 @@
                     @endif
                     @if ($realPhoto)
                         <img src="{{ $realPhoto->url() }}" alt="" loading="lazy" decoding="async">
-                        @include('partials.photo-scope-label', ['photo' => $realPhoto])
                         @if ($realPhoto->isIllustration())
                             <span class="photo-illustration-tag photo-illustration-tag--card">Illustration</span>
                         @endif
@@ -148,6 +147,21 @@
                             $kind === 'activity' && $item->destination_id => $listing->type ?? null,
                             default => null,
                         };
+                        // A stay's kind of place sits in this line too ("Overnight stay · Hotel"), not on a line of its own.
+                        if ($isStay && $listing instanceof \App\Models\Accommodation && filled($listing->type) && filled($label)) {
+                            $label .= ' · '.$listing->type;
+                        }
+                        // A restaurant's cuisine goes in the same line ("Lunch · Filipino & International").
+                        $isRestaurantMeal = $kind === 'meal' && ! $merged && $listing instanceof \App\Models\Restaurant;
+                        if ($isRestaurantMeal && filled($listing->cuisine_type) && filled($label)) {
+                            $label .= ' · '.$listing->cuisine_type;
+                        }
+                        // Only what the listing records: a part with no data is left out, never "N/A".
+                        // The town only (the last part of the address), not the full street address.
+                        $placeTown = $listing ? collect(explode(',', (string) $listing->location))->map(fn ($part) => trim($part))
+                            ->reject(fn ($part) => $part === '' || strcasecmp($part, 'Philippines') === 0 || preg_match('/^\d+$/', $part))->last() : null;
+                        $placeRating = $listing && (float) $listing->rating > 0 ? number_format((float) $listing->rating, 1) : null;
+                        $placeReviews = $listing ? (int) $listing->review_count : 0;
                     @endphp
                     @if (filled($label))<p class="tl-card__label">{{ $label }}</p>@endif
                     @if ($kind === 'activity' && ! $item->destination_id)
@@ -168,6 +182,24 @@
                         {{-- The night's stay is named, like every other stop, instead of only "Overnight stay". --}}
                         <h4><a href="{{ route($route, $listing) }}">{{ $listing->displayName() }}</a></h4>
                         <x-provenance-badge :ok="$accreditationOk" :label="$accreditationLabel" />
+                        @if ($listing instanceof \App\Models\Accommodation)
+                            @php
+                                $stayCheckIn = filled($listing->check_in) ? \Illuminate\Support\Carbon::parse($listing->check_in)->format('g:i A') : null;
+                                $stayRate = $listing->nightlyPricing();
+                                $stayNight = ($stayNights ?? [])[($stay ?? $item)->id] ?? null;
+                            @endphp
+                            @include('partials.itinerary-place-line')
+                            @if ($stayCheckIn || filled($stayRate['amount'] ?? null))
+                                <p class="tl-card__meta">
+                                    @if ($stayCheckIn)<x-icon name="key" /> Check-in {{ $stayCheckIn }}@endif
+                                    @if ($stayCheckIn && filled($stayRate['amount'] ?? null)) &middot; @endif
+                                    @if (filled($stayRate['amount'] ?? null))<x-icon name="wallet" /> About &#8369;{{ $stayRate['amount'] }} a night @endif
+                                </p>
+                            @endif
+                            @if ($stayNight && $stayNight[1] > 1)
+                                <p class="tl-card__meta tl-card__night-count">Night {{ $stayNight[0] }} of {{ $stayNight[1] }} here</p>
+                            @endif
+                        @endif
                         @if ($merged)
                             <p class="tl-card__what"><x-icon name="building" /> Dinner {{ $start?->format('g:i A') }} &middot; check in for the night</p>
                         @endif
@@ -180,6 +212,9 @@
                     @elseif ($kind === 'meal' && $route && $listing)
                         <h4><a href="{{ route($route, $listing) }}">{{ $listing->displayName() }}</a></h4>
                         <x-provenance-badge :ok="$accreditationOk" :label="$accreditationLabel" />
+                        @if ($isRestaurantMeal)
+                            @include('partials.itinerary-place-line')
+                        @endif
                     @else
                         <h4>{{ \App\Support\SampleData::displayName($item->title) }}</h4>
                         <p class="tl-card__what">{{ $item->travelSummary() }}</p>
@@ -187,6 +222,9 @@
 
                     @if ($item->durationShort() && in_array($kind, ['activity', 'meal'], true))
                         <p class="tl-card__meta"><x-icon name="timer" /> About {{ $item->durationShort() }}</p>
+                    @endif
+                    @if ($isRestaurantMeal && filled($listing->price_tier))
+                        <p class="tl-card__meta"><x-icon name="wallet" /> {{ $listing->price_tier }}</p>
                     @endif
                     @if ($hours && $kind === 'activity')
                         <p class="tl-card__meta"><x-icon name="clock" /> Open {{ $hours }}</p>
@@ -311,6 +349,10 @@
                         <small>{{ $item->travelSummary() }}</small>
                         @if ($item->note)
                             <small>{{ $item->note }}</small>
+                        @endif
+                        {{-- A meal with no restaurant found (ItineraryScheduleBuilder): somewhere to start looking. --}}
+                        @if ($kind === 'meal' && ! $item->restaurant_id && str_starts_with((string) $item->note, 'No accredited restaurant'))
+                            <small><a href="{{ route('restaurants.index') }}">Browse restaurants</a></small>
                         @endif
                     @endif
                 </span>
