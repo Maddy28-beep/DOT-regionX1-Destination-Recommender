@@ -7,15 +7,21 @@
 @endsection
 @section('content')
 <div class="adm-origin">
-    <form method="GET" class="adm-toolbar adm-expenditure-filters" aria-label="Filter expenditure responses">
+    <form method="GET" class="adm-filterbar" aria-label="Filter expenditure responses">
+        <div class="adm-filterbar__fields">
         <label>From date<input type="date" name="from" value="{{ $filters['from'] }}"></label>
         <label>To date<input type="date" name="to" value="{{ $filters['to'] }}"></label>
         @foreach (['residency' => ['Residency', $residencyOptions], 'visitor_type' => ['Visit type', $visitorTypeOptions], 'purpose' => ['Travel purpose', $purposeOptions]] as $key => [$label, $options])
             <label>{{ $label }}<select name="{{ $key }}"><option value="">All</option>@foreach ($options as $option)<option value="{{ $option }}" @selected($filters[$key] === $option)>{{ $option }}</option>@endforeach</select></label>
         @endforeach
-        <label class="adm-expenditure-demo"><input type="checkbox" name="include_simulated" value="1" @checked($includeSimulated)>Include simulated responses</label>
-        <button class="btn btn-primary" type="submit"><x-icon name="filter" />Apply filters</button>
-        @if ($hasActiveFilters || $includeSimulated)<a class="btn btn-outline" href="{{ route('admin.expenditure') }}">Reset</a>@endif
+        </div>
+        <div class="adm-filterbar__foot">
+            <label class="adm-filterbar__check"><input type="checkbox" name="include_simulated" value="1" @checked($includeSimulated)><span title="Demo data only, not real spending">Include simulated</span></label>
+            <div class="adm-filterbar__actions">
+                @if ($hasActiveFilters || $includeSimulated)<a class="btn btn-outline" href="{{ route('admin.expenditure') }}">Reset</a>@endif
+                <button class="btn btn-primary" type="submit"><x-icon name="filter" />Apply filters</button>
+            </div>
+        </div>
     </form>
     @if ($includeSimulated)
         <x-banner tone="warn">These results include simulated demo responses. They demonstrate the report and must not be presented as observed tourist spending.</x-banner>

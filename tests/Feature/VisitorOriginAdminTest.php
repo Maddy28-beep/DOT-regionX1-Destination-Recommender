@@ -175,8 +175,8 @@ class VisitorOriginAdminTest extends TestCase
 
         $html = $this->actingAs($this->admin(), 'admin')->get(route('admin.visitor-origin'))->assertOk()->getContent();
 
-        // The Apply button, the optional clear-filters icon, then the Export CSV button, in one toolbar row.
-        $this->assertMatchesRegularExpression('#<button class="btn btn-primary btn-sm" type="submit">.*?Apply filters</button>\s*(?:<a class="adm-icon-btn"[^>]*>.*?</a>\s*)?<a class="btn btn-outline btn-sm" data-origin-export#s', $html);
+        // The optional clear-filters icon, the Export CSV button, then the Apply button, together in one actions group.
+        $this->assertMatchesRegularExpression('#adm-filterbar__actions">\s*(?:<a class="adm-icon-btn"[^>]*>.*?</a>\s*)?<a class="btn btn-outline" data-origin-export.*?<button class="btn btn-primary" type="submit">.*?Apply filters</button>#s', $html);
     }
 
     public function test_the_page_states_the_counting_rule_and_that_the_counts_are_kept(): void
@@ -220,7 +220,7 @@ class VisitorOriginAdminTest extends TestCase
 
         $html = $this->actingAs($this->admin(), 'admin')->get(route('admin.visitor-origin'))->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('#South Korea</td><td>6</td>#', $html, '3 + 3 reaches the minimum of 5 only when added');
+        $this->assertMatchesRegularExpression('#South Korea</td><td class="num">6</td>#', $html, '3 + 3 reaches the minimum of 5 only when added');
     }
 
     public function test_a_bad_date_is_refused(): void
@@ -241,7 +241,7 @@ class VisitorOriginAdminTest extends TestCase
         preg_match('/Philippine visitors by province.*?By city or municipality/s', $html, $m);
 
         $this->assertStringContainsString('Ilocos Norte', $m[0]);
-        $this->assertMatchesRegularExpression('#Ilocos Norte</td><td>6</td>#', $m[0], 'only the 6 Philippine rows are counted, not 12');
+        $this->assertMatchesRegularExpression('#Ilocos Norte</td><td class="num">6</td>#', $m[0], 'only the 6 Philippine rows are counted, not 12');
     }
 
     public function test_the_menu_link_shows_only_with_the_switch_on(): void

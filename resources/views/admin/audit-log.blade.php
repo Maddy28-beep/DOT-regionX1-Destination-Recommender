@@ -31,7 +31,14 @@
                     <td><code>{{ $log->action }}</code></td>
                     <td>
                         @if ($log->affected_table)
-                            {{ $log->affected_table }}@if ($log->affected_record_id) #{{ $log->affected_record_id }}@endif
+                            @php
+                                $labels = ['users' => 'Admin account', 'admin_users' => 'Admin account', 'establishments' => 'Establishment', 'establishment_users' => 'Partner account', 'support_requests' => 'Help request'];
+                                $tbl = $log->affected_table;
+                                $label = $labels[$tbl] ?? \Illuminate\Support\Str::headline(\Illuminate\Support\Str::singular($tbl));
+                                $id = (string) $log->affected_record_id;
+                                $short = $id === '' ? null : (strlen($id) > 8 ? '…'.substr($id, -6) : '#'.$id);
+                            @endphp
+                            <span class="audit-record" @if ($id !== '') title="{{ $tbl }} {{ $id }}" @endif>{{ $label }}@if ($short)<small>{{ $short }}</small>@endif</span>
                         @else
                             <span class="cell-muted">&mdash;</span>
                         @endif

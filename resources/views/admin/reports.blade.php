@@ -37,7 +37,7 @@
         </div>
     </div>
     <div class="panel-body">
-        <div class="chip-row" style="margin-bottom:14px;">
+        <div class="chip-row adm-presets">
             @foreach ($presets as $label => [$presetFrom, $presetTo])
                 <a href="{{ route('admin.reports', ['from' => $presetFrom, 'to' => $presetTo, 'report_type' => $reportType] + ($includeSimulated ? ['include_simulated' => 1] : [])) }}"
                    class="chip {{ $activePreset === $label ? 'active' : '' }}">{{ $label }}</a>
@@ -46,7 +46,7 @@
                   title="Set the From and To dates below">Custom</span>
         </div>
 
-        <form method="GET" class="filter-inline">
+        <form method="GET" class="filter-inline adm-filter-form">
             <div class="field">
                 <label for="from">From date</label>
                 <input type="date" id="from" name="from" value="{{ $from }}">
@@ -63,9 +63,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="field">
-                <label for="include_simulated">Simulated rows</label>
-                <label class="check-inline" style="font-weight:400;">
+            <div class="field xs-sim">
+                <label class="check-inline" for="include_simulated">
                     <input type="checkbox" id="include_simulated" name="include_simulated" value="1" @checked($includeSimulated)>
                     Include simulated survey rows
                 </label>

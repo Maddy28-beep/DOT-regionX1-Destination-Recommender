@@ -31,7 +31,18 @@
     <div class="adm-alert accreditation-alert" role="alert">
         <x-icon name="alert-triangle" />
         <details class="adm-alert__detail">
-            <summary><strong>Accreditation follow-up</strong><span>{{ $accreditationAlert['expired'] }} hidden &middot; {{ $accreditationAlert['expiring'] }} flagged for review</span></summary>
+            <summary>
+                <strong>Accreditation follow-up</strong>
+                <span class="adm-alert__chips">
+                    @if ($accreditationAlert['expired'] > 0)
+                        <span class="adm-chip adm-chip--bad">{{ $accreditationAlert['expired'] }} hidden from tourists</span>
+                    @endif
+                    @if ($accreditationAlert['expiring'] > 0)
+                        <span class="adm-chip adm-chip--warn">{{ $accreditationAlert['expiring'] }} flagged for review</span>
+                    @endif
+                </span>
+                <em class="adm-alert__more">Details</em>
+            </summary>
             <div>
             <strong>Accreditation needs attention.</strong>
             @if ($accreditationAlert['expired'] > 0)
@@ -42,7 +53,7 @@
             @endif
             </div>
         </details>
-        <a href="{{ route('admin.accreditation', ['status' => $accreditationAlert['expired'] > 0 ? 'Expired' : 'Expiring Soon']) }}" class="btn btn-outline">Review &amp; renew</a>
+        <a href="{{ route('admin.accreditation', ['status' => $accreditationAlert['expired'] > 0 ? 'Expired' : 'Expiring Soon']) }}" class="btn btn-primary adm-alert__action">Review &amp; renew</a>
     </div>
 @endif
 

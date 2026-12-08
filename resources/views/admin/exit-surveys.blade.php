@@ -20,7 +20,7 @@
 
 <div class="panel xs-filters">
     <div class="panel-body">
-        <form method="GET" class="filter-inline" aria-label="Filter survey responses">
+        <form method="GET" class="filter-inline adm-filter-form" aria-label="Filter survey responses">
             <div class="field">
                 <label for="from">From date</label>
                 <input type="date" id="from" name="from" value="{{ $filters['from'] }}">
