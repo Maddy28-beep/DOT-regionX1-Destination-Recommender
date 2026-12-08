@@ -38,7 +38,8 @@ final class TripSpan
         $pickup = $preference->startLabel();
 
         $label = fn (?Carbon $moment) => $moment ? $moment->format('D, j M Y, g:i A').' PHT' : 'not set';
-        $duration = $start && $end ? TripWindow::text($start, $end) : null;
+        // "3 days, 2 nights", as on the trip form; "2 days, 8 hours" read as a different trip.
+        $duration = $start && $end ? TripWindow::daysAndNights($start, $end) : null;
 
         $parts = array_filter([
             $from ? 'From '.$from : null,

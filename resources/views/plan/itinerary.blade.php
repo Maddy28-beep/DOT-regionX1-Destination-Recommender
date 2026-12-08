@@ -5,6 +5,17 @@
 @section('content')
 @php
     $itemsByDay = $itinerary->items->sortBy(['day_number', 'sort_order'])->groupBy('day_number');
+    // "Night 2 of 3 here": consecutive nights at the same place, counted across the whole trip.
+    $stayNights = [];
+    $nightRun = [];
+    foreach ($itinerary->items->where('kind', 'overnight')->sortBy(['day_number', 'sort_order'])->values() as $night) {
+        if ($nightRun !== [] && end($nightRun)->accommodation_id !== $night->accommodation_id) {
+            foreach ($nightRun as $n => $row) { $stayNights[$row->id] = [$n + 1, count($nightRun)]; }
+            $nightRun = [];
+        }
+        $nightRun[] = $night;
+    }
+    foreach ($nightRun as $n => $row) { $stayNights[$row->id] = [$n + 1, count($nightRun)]; }
     // At least 5, but never fewer than the destinations actually scheduled
     // below -- a fixed take(5) let the day-by-day plan use a 6th (or later)
     // ranked destination that then never appeared in this summary table at
@@ -15,6 +26,8 @@
     // one of these slots.
     $scheduledDestinationCount = $itinerary->items->pluck('destination_id')->filter()->unique()->count();
     $topMatches = $itinerary->distinctTopMatches(max(5, $scheduledDestinationCount));
+    // The ranking includes the places this plan already uses: those are tagged "In your plan", so they don't read as new ideas.
+    $plannedDestinationIds = $itinerary->items->pluck('destination_id')->filter()->map(fn ($id) => (int) $id)->unique()->all();
     $routeStops = $itinerary->routeStops();
 
     // How the traveller said they get around, for the strip, the pick-up rows and the long-day note.
@@ -150,7 +163,7 @@
                                 <x-icon name="info" />
                                 How was this made?
                             </button>
-                            <a href="#itinerary-recommendations" class="itin-more"><x-icon name="compass" /> More ideas</a>
+                            <a href="#itinerary-recommendations" class="itin-more"><x-icon name="compass" /> Your matches</a>
                             @endunless
                             <button type="button" class="itin-more" data-print aria-label="Print or save as PDF"><x-icon name="printer" /> Print / PDF</button>
                             <a href="{{ route('plan.itinerary.calendar') }}" class="itin-more"
@@ -327,7 +340,7 @@
                                         @if ($byOperator && $item->id === $pickupBeforeId)
                                             @include('partials.itinerary-pickup-row', ['at' => $pickupAt, 'transport' => $transport])
                                         @endif
-                                        @include('partials.itinerary-timeline-row', ['item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
+                                        @include('partials.itinerary-timeline-row', ['item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
                                     @endforeach
                                 </div>
 
@@ -375,35 +388,87 @@
                     </form>
                 </div>
             </section>
+            @php $otherPlaces = $otherPlaces ?? []; @endphp
             <div class="panel itinerary-support-panel">
                 <div class="panel-head">
                     <div>
-                        <h2 id="itinerary-recommendations">Other places that fit you</h2>
-                        <p>Ranked by your interests first, then by score.</p>
+                        @if ($otherPlaces !== [])
+                            <h2 id="itinerary-recommendations">Other places that fit you</h2>
+                            <p>Good matches for your interests that didn't make it into your days.</p>
+                        @else
+                            <h2 id="itinerary-recommendations">Places that fit you</h2>
+                            <p>Ranked by your interests first, then by score. Places marked “In your plan” are already in your days.</p>
+                        @endif
                     </div>
                 </div>
                 <div class="panel-body">
-                    {{-- The first three are always shown; "See all" opens the rest (the list stays one list, so it reads in order). --}}
-                    <div class="itinerary-matches">
+                    @if ($otherPlaces !== [])
+                        {{-- Each place names the stop it would replace. The swap rebuilds the whole schedule, so the new place may land on another day; the toast says what changed. --}}
+                        <ul class="other-places">
+                            @foreach ($otherPlaces as $other)
+                                @php
+                                    $otherPhoto = $other['destination']->coverPhoto();
+                                    $otherPhoto = $otherPhoto && ! str_ends_with(strtolower($otherPhoto->path), '.svg') ? $otherPhoto : null;
+                                    $otherTown = collect(explode(',', (string) $other['destination']->location))->map(fn ($part) => trim($part))
+                                        ->reject(fn ($part) => $part === '' || strcasecmp($part, 'Philippines') === 0 || preg_match('/^\d+$/', $part))->last();
+                                @endphp
+                                <li class="other-place">
+                                    <a class="other-place__photo" href="{{ route('destinations.show', $other['destination']) }}" tabindex="-1" aria-hidden="true">
+                                        @if ($otherPhoto)
+                                            <img src="{{ $otherPhoto->url() }}" alt="" loading="lazy" decoding="async">
+                                        @else
+                                            <img src="{{ $other['destination']->posterUrl() }}" alt="" loading="lazy" decoding="async">
+                                        @endif
+                                    </a>
+                                    <div class="other-place__info">
+                                        <a class="other-place__name" href="{{ route('destinations.show', $other['destination']) }}">{{ \App\Support\SampleData::displayName($other['destination']->name) }}</a>
+                                        @if ($other['matched'] !== [])
+                                            <p class="other-place__meta"><x-icon name="heart" /> Matches: {{ implode(', ', $other['matched']) }}</p>
+                                        @endif
+                                        @if (filled($otherTown))
+                                            <p class="other-place__meta"><x-icon name="map-pin" /> {{ $otherTown }}</p>
+                                        @endif
+                                        @if ($other['original'])
+                                            <p class="other-place__meta other-place__replaces"><x-icon name="swap" /> Instead of {{ \App\Support\SampleData::displayName($other['original']->name) }} · Day {{ $other['day'] }}</p>
+                                        @endif
+                                    </div>
+                                    @if ($other['original'])
+                                    <form method="POST" action="{{ route('plan.swap') }}" class="other-place__swap">
+                                        @csrf
+                                        <input type="hidden" name="original_id" value="{{ $other['original']->id }}">
+                                        <input type="hidden" name="replacement_id" value="{{ $other['destination']->id }}">
+                                        <button type="submit" class="btn btn-outline other-place__btn" aria-label="Swap {{ \App\Support\SampleData::displayName($other['destination']->name) }} in instead of {{ \App\Support\SampleData::displayName($other['original']->name) }}"><x-icon name="swap" /><span>Swap in<span class="other-place__btn-for"> for {{ \App\Support\SampleData::displayName($other['original']->name) }} (Day {{ $other['day'] }})</span></span></button>
+                                    </form>
+                                    @else
+                                        <div class="other-place__swap"><a class="btn btn-outline other-place__btn" href="{{ route('destinations.show', $other['destination']) }}">View</a></div>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    {{-- The ranking itself (the Destination Recommendation Score), kept for anyone who wants the numbers. --}}
+                    <div class="itinerary-matches{{ $otherPlaces !== [] ? ' itinerary-matches--folded' : '' }}">
                     <ul class="match-list">
                         @foreach ($topMatches as $match)
                             @php $tier = $match->match_score >= 3.5 ? 'strong' : 'fair'; @endphp
-                            <li class="match-row{{ $loop->index >= 3 ? ' match-row--more' : '' }}">
+                            <li class="match-row{{ $otherPlaces !== [] || $loop->index >= 3 ? ' match-row--more' : '' }}">
                                 <span class="match-rank">{{ $match->rank }}</span>
                                 <div class="match-info">
                                     <a href="{{ route('destinations.show', $match->destination) }}">{{ \App\Support\SampleData::displayName($match->destination->name) }}</a>
+                                    @if (in_array((int) $match->destination_id, $plannedDestinationIds, true))<span class="match-in-plan">In your plan</span>@endif
                                     @if (app(\App\Support\SampleData::class)->isSample($match->destination))<x-sample-tag label="Sample data" title="Sample data, not DOT-verified: this place's accreditation number is a placeholder, not an official DOT number." />@endif
                                     <div class="match-bar-track">
                                         <div class="match-bar-fill match-bar-fill--{{ $tier }}" style="width: {{ min(100, max(0, $match->match_score / 5 * 100)) }}%;"></div>
                                     </div>
                                 </div>
-                                <span class="match-score"><span class="sr-only">Match Score: </span>{{ number_format($match->match_score, 2) }} / 5.00</span>
+                                {{-- A word first ("Strong match"), the score beside it for anyone who wants the number. --}}
+                                <span class="match-score"><span class="match-score__word">{{ $tier === 'strong' ? 'Strong match' : 'Fair match' }}</span> <span class="sr-only">Match Score: </span><small>{{ number_format($match->match_score, 2) }} / 5.00</small></span>
                             </li>
                         @endforeach
                     </ul>
-                    @if ($topMatches->count() > 3)
+                    @if ($otherPlaces !== [] || $topMatches->count() > 3)
                         <details class="itinerary-more-matches">
-                            <summary><span>See all {{ $topMatches->count() }} matches</span><span class="itinerary-disclosure-chevron" aria-hidden="true"></span></summary>
+                            <summary><span>{{ $otherPlaces !== [] ? 'See how all '.$topMatches->count().' places scored' : 'See all '.$topMatches->count().' matches' }}</span><span class="itinerary-disclosure-chevron" aria-hidden="true"></span></summary>
                         </details>
                     @endif
                     </div>

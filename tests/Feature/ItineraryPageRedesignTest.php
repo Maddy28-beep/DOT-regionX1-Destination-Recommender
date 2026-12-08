@@ -287,7 +287,7 @@ class ItineraryPageRedesignTest extends TestCase
             ->assertSee('Open in Google Maps')
             ->assertDontSee('Open Day 1 in Google Maps')
             ->assertDontSee('View planned route for Day')
-            ->assertSee('Other places that fit you')
+            ->assertSee('Places that fit you')
             ->assertSee('Your itinerary, your way')
             ->assertSee('Regenerate itinerary')
             ->assertSee('match-list', false)

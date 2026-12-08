@@ -135,8 +135,9 @@ body .tourism-strip { gap: 20px; padding: 6px 0; background: transparent; border
 .site-footer .footer-social nav a:hover { background: #234d3a; }
 .site-footer .footer-partner-marks { justify-self: end; }
 .site-footer .footer-support .tourism-strip { margin: 0; gap: 24px; }
-.site-footer .footer-support .tourism-strip__davao { width: 110px; }
-.site-footer .footer-support .tourism-strip__dot { width: 56px; }
+.site-footer .footer-support .tourism-strip__davao { width: auto; height: 52px; }
+/* A round seal looks smaller than a wordmark of the same height, so it gets a little extra to look the same size. */
+.site-footer .footer-support .tourism-strip__dot { width: auto; height: 58px; }
 .site-footer .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 0; padding-top: 20px; padding-right: 72px; border-color: #ffffff24; text-align: left; }
 .site-footer .footer-copyright { order: -1; color: #c3d4c9; font-size: .78rem; }
 .site-footer .footer-legal { flex-direction: row; gap: 8px 18px; margin: 0; padding: 0; justify-content: flex-start; }

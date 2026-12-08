@@ -33,7 +33,8 @@
     $tripMaxDays = \App\Support\TripWindow::maxDays();
     $typeIcons = ['Solo' => 'user', 'Couple' => 'users', 'Family' => 'family', 'Friends' => 'group', 'Business' => 'briefcase'];
     $visitorIcons = ['First-time Visitor' => 'plane', 'Returning Visitor' => 'repeat', 'Regular / Local' => 'home', 'Davao Region Resident' => 'home'];
-    $chosenType = old('travel_type', $preference->travel_type) ?: 'Solo';
+    // No companion is picked for a new trip, like the other questions on this step: a ready-made "Solo" was easy to miss.
+    $chosenType = old('travel_type', $preference->travel_type);
     $chosenVisitor = old('visitor_type', $preference->visitor_type);
     $visitorCountry = old('visitor_origin_country', $preference->visitor_origin_country_code);
     $visitorProvince = old('visitor_origin_province', $preference->visitor_origin_province);

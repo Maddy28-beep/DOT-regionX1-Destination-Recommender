@@ -312,7 +312,7 @@ class ArrivalRuleTest extends TestCase
         $response->assertSee('Breakfast');
         $response->assertSee('You might rest or eat; nothing is arranged.');
         $response->assertSee('Location of your choice');
-        $response->assertDontSee('On-site Activity', false);
+        $response->assertDontSee('At this stop', false);
         $response->assertDontSee('Rest, freshen up', false);
         $response->assertDontSee('No arrival time provided');
     }

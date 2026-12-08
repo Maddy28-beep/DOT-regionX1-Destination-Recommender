@@ -47,10 +47,12 @@ class OmissionReason
             'would_reach_stay_after_2000' => "on $days the outing, dinner and return journey would have reached your accommodation after ".ItineraryScheduleBuilder::LATEST_ARRIVAL_HOME,
             'would_end_after_cutoff' => "on $days the visit would have ended after the ".ItineraryScheduleBuilder::LAST_ACTIVITY_END." sightseeing cutoff$fresh",
             'would_return_after_2000' => "on $days the journey back would have reached your starting point at or after ".ItineraryScheduleBuilder::LATEST_ARRIVAL_HOME."$fresh",
-            'would_miss_departure' => "on $days there was not enough time to visit it and still reach your departure point before your departure$fresh",
+            'would_miss_departure' => "on $days there was not enough time to visit it and still get to where your trip ends on time$fresh",
             'closed_that_day' => "it is closed on $days$fresh",
             'outside_opening_hours' => "on $days it would not have been open long enough for a visit$fresh",
-            'drive_budget_reached' => 'on '.$days.' it would have taken the day to about '.self::duration((int) ($first['minutes'] ?? 0)).' of driving, over the '.self::duration((int) ($first['limit'] ?? 0)).' limit for your range',
+            // A limit that is not one of the plain range limits was cut for a gentler pace (HealthNeeds): say so.
+            'drive_budget_reached' => 'on '.$days.' it would have taken the day to about '.self::duration((int) ($first['minutes'] ?? 0)).' of driving, over the '.self::duration((int) ($first['limit'] ?? 0)).' limit for your range'
+                .(in_array((int) ($first['limit'] ?? 0), ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES, true) || (int) ($first['limit'] ?? 0) === ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES ? '' : ' and the gentler pace you asked for'),
             'day_full' => "$days already held ".((int) ($first['limit'] ?? 0)).' '.((int) ($first['limit'] ?? 0) === 1 ? 'place' : 'places'),
             'no_sightseeing_time_that_day' => "$days had no sightseeing time after your arrival",
             default => null,

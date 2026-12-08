@@ -11,6 +11,10 @@
         const m = parse(value); if (!m) return 'Select date & time';
         return `${dateOf(value).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'})} · ${+m[4]%12 || 12}:${m[5]} ${+m[4]<12?'AM':'PM'}`;
     };
+    const toDate = value => { const m = parse(value); return m ? new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]) : null; };
+    const toValue = date => `${dayValue(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    const shift = (value, {days=0}) => { const d = toDate(value); if(!d) return value; d.setDate(d.getDate()+days); return toValue(d); };
+    const wholeHour = value => { const d = toDate(value); if(!d) return value; if(d.getMinutes()) { d.setMinutes(0); d.setHours(d.getHours()+1); } return toValue(d); };
     const fire = input => ['input','change'].forEach(type => input.dispatchEvent(new Event(type, {bubbles:true})));
     const dialog = document.createElement('dialog');
     dialog.className = 'dtp'; dialog.id = 'trip-datetime-picker'; dialog.setAttribute('aria-labelledby','dtp-title');
@@ -46,8 +50,9 @@
     };
     const position = () => {
         if(!dialog.open || matchMedia('(max-width:600px)').matches) return;
-        const r = trigger.getBoundingClientRect(), w=dialog.offsetWidth, h=dialog.offsetHeight;
-        dialog.style.left = `${Math.max(12,Math.min(r.left,innerWidth-w-12))}px`;
+        // Centred across the page for both the start and the end, so the end picker never hangs off the right edge.
+        const r = trigger.getBoundingClientRect(), w=dialog.offsetWidth, h=dialog.offsetHeight, width=document.documentElement.clientWidth || innerWidth;
+        dialog.style.left = `${Math.max(12,(width-w)/2)}px`;
         const below = r.bottom+8;
         dialog.style.top = `${Math.max(12, below+h<=innerHeight-12 ? below : r.top-h-8>=12 ? r.top-h-8 : (innerHeight-h)/2)}px`;
     };
@@ -55,7 +60,12 @@
         if(dialog.open) return;
         active=input; trigger=document.getElementById(input.id+'-picker');
         const fallback=input.min || document.querySelector('[data-trip-window]').dataset.now;
-        const value=input.value || fallback, parts=parse(value);
+        // Nothing chosen yet: the end starts one day after the start, and any other time is rounded up to the next whole
+        // hour (8:00, not 8:10). Only a suggestion: nothing is filled in until Apply.
+        const start=document.getElementById('start_at');
+        let value=input.value;
+        if(!value) value = input.id==='end_at' && start?.value && parse(start.value) ? shift(start.value,{days:1}) : wholeHour(fallback);
+        const parts=parse(value);
         selected=dateOf(value) || new Date(); month=new Date(selected.getFullYear(),selected.getMonth(),1,12);
         const h=parts?+parts[4]:9; hour.value=h%12||12; minute.value=parts?parts[5]:'00'; period=h<12?'AM':'PM';
         dialog.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));

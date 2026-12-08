@@ -96,8 +96,9 @@ class SimilarDestinationService
      *
      * @return Collection<int, array{destination: Destination, similarity: float, distance_km: ?float, interest_fit: ?float}>
      *                                                                                                          interest_fit is null when the traveller picked no interests
+     *                                                                                                          (or when $labelInterests is false)
      */
-    public function alternatives(Destination $original, Itinerary $itinerary, int $limit = 3): Collection
+    public function alternatives(Destination $original, Itinerary $itinerary, int $limit = 3, bool $labelInterests = true): Collection
     {
         $originalVector = DestinationEmbedding::where('destination_id', $original->id)->value('vector');
 
@@ -130,7 +131,8 @@ class SimilarDestinationService
         }
 
         $vectors = DestinationEmbedding::whereIn('destination_id', $candidates->keys())->get()->keyBy('destination_id');
-        $interestFit = $this->interestFit($itinerary, $candidates);
+        // The interest label never changes the order, so a caller that only needs the list can skip that scoring.
+        $interestFit = $labelInterests ? $this->interestFit($itinerary, $candidates) : null;
 
         return $candidates
             ->map(function (Destination $candidate) use ($original, $originalVector, $vectors, $interestFit) {

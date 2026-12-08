@@ -69,7 +69,8 @@
                     <p class="plan-side__text plan-side__guidance--transport">Choose how far you’d like to explore and how you’ll travel. You can also tell me about any access needs before creating your plan.</p>
                 </div>
                 <ol class="plan-side__checklist plan-side__checklist--trip" aria-label="Your trip basics">
-                    <li data-page="0">Say where you’re traveling from</li>
+                    {{-- Where they travel from is asked (and answered) on the screen before, so it is not listed again here. --}}
+                    <li data-page="0">Say if you’ve visited Davao before</li>
                     <li data-page="0">Choose your companions</li>
                     <li data-page="0">Say why you’re visiting</li>
                     <li data-page="1">Set when your trip begins and ends</li>
@@ -125,7 +126,7 @@
                 <div class="plan-resume-copy">
                     <span class="plan-resume-eyebrow"><x-icon name="check" /> Trip draft saved</span>
                     <h2 id="planResumeTitle">Ready to pick up where you left off?</h2>
-                    <p>Your trip basics and interests are saved on this device.</p>
+                    <p>Your trip basics and interests are saved on this device. You'll just need to pick your purpose, dates and starting point again.</p>
                     <p class="plan-resume-picks-label">Your saved picks</p>
                     <div class="plan-resume-summary" id="planResumeSummary">
                         <span hidden><x-icon name="calendar" /><span></span></span>
@@ -164,8 +165,9 @@
                             @include('partials.plan-interests')
 
                             <div class="field pc-other-needs" style="margin-top:18px;">
-                                <label for="accessibility_notes">Anything else we should know? <span class="field-optional-hint">Optional</span></label>
-                                <textarea id="accessibility_notes" name="accessibility_notes" rows="3" placeholder="e.g. traveling with young children, prefer slower-paced itineraries">{{ old('accessibility_notes', $preference->accessibility_notes) }}</textarea>
+                                <label for="accessibility_notes">Anything about access we should know? <span class="field-optional-hint">Optional</span></label>
+                                {{-- Read by the planner as a request for step-free places (HealthNeeds::similarity), so it asks about access. --}}
+                                <textarea id="accessibility_notes" name="accessibility_notes" rows="3" placeholder="e.g. uses a wheelchair, can't climb stairs, needs step-free entrances">{{ old('accessibility_notes', $preference->accessibility_notes) }}</textarea>
                             </div>
                         </div>
 
@@ -231,7 +233,7 @@
                                 </div>
 
                                 <div class="field pc-field pc-col-4 pc-location-actions">
-                                    <button type="button" class="btn btn-outline pc-locate" id="origin-btn" title="Use my current location" aria-label="Use my current location" @if (\App\Support\Features::tripLocation()) data-region-xi="{{ \App\Support\Geo\RegionXi::json() }}" @endif><x-icon name="pin-ring" aria-hidden="true" /><span class="sr-only">Use my current location</span></button>
+                                    <button type="button" class="btn btn-outline pc-locate" id="origin-btn" title="Use my current location" aria-label="Use my current location" @if (\App\Support\Features::tripLocation()) data-region-xi="{{ \App\Support\Geo\RegionXi::json() }}" @endif><x-icon name="pin-ring" aria-hidden="true" /><span class="pc-quick__name" aria-hidden="true">My location</span></button>
 
                                 {{-- Where most visitors arrive. A tap fills the box and the two hidden coordinates, so the plan never depends on
                                      a lookup finding the place by name (the geocoder does not know all of them). The
@@ -240,10 +242,10 @@
                                 <div class="pc-arrivals" data-arrival-points hidden>
                                     <span class="pc-label" id="arrivalPointsLabel">Quick pick</span>
                                     <div class="pc-quick" role="group" aria-labelledby="arrivalPointsLabel">
-                                        <button type="button" title="Davao Airport" aria-label="Davao Airport" data-start-pick="Davao International Airport" data-lat="7.130" data-lng="125.645"><x-icon name="plane" aria-hidden="true" /><span class="sr-only">Davao Airport</span></button>
-                                        <button type="button" title="Bus terminal" aria-label="Bus terminal" data-start-pick="Davao City Overland Transport Terminal, Ecoland" data-lat="7.056" data-lng="125.602"><x-icon name="bus" aria-hidden="true" /><span class="sr-only">Bus terminal</span></button>
-                                        <button type="button" title="Seaport" aria-label="Seaport" data-start-pick="Port of Sasa" data-lat="7.127" data-lng="125.663"><x-icon name="ship" aria-hidden="true" /><span class="sr-only">Seaport</span></button>
-                                        <button type="button" title="City centre" aria-label="City centre" data-start-pick="San Pedro Street, Davao City" data-lat="7.066" data-lng="125.607"><x-icon name="building" aria-hidden="true" /><span class="sr-only">City centre</span></button>
+                                        <button type="button" title="Davao Airport" aria-label="Davao Airport" data-start-pick="Davao International Airport" data-lat="7.130" data-lng="125.645"><x-icon name="plane" aria-hidden="true" /><span class="pc-quick__name">Davao Airport</span></button>
+                                        <button type="button" title="Bus terminal" aria-label="Bus terminal" data-start-pick="Davao City Overland Transport Terminal, Ecoland" data-lat="7.056" data-lng="125.602"><x-icon name="bus" aria-hidden="true" /><span class="pc-quick__name">Bus terminal</span></button>
+                                        <button type="button" title="Seaport" aria-label="Seaport" data-start-pick="Port of Sasa" data-lat="7.127" data-lng="125.663"><x-icon name="ship" aria-hidden="true" /><span class="pc-quick__name">Seaport</span></button>
+                                        <button type="button" title="City centre" aria-label="City centre" data-start-pick="San Pedro Street, Davao City" data-lat="7.066" data-lng="125.607"><x-icon name="building" aria-hidden="true" /><span class="pc-quick__name">City centre</span></button>
                                     </div>
                                 </div>
                                 </div>
@@ -251,7 +253,7 @@
                                 <div class="pc-col-12 pc-start-notes">
                                 @if ($pickupV2)
                                     {{-- Shown by plan-origin-select.js to visitors travelling from outside Davao Region while no pick-up is chosen. It only offers the airport; the visitor still taps it. --}}
-                                    <p class="pc-hint pc-suggest-airport" data-suggest-airport hidden>Arriving from outside Davao Region? <button type="button" class="pc-suggest-airport__use" data-suggest-airport-use>Start from the airport</button></p>
+                                    <p class="pc-hint pc-suggest-airport" data-suggest-airport hidden>Flying in? Most visitors from outside Davao Region start here. <button type="button" class="pc-suggest-airport__use" data-suggest-airport-use>Start from the airport</button></p>
                                 @endif
                                         <span class="sr-only" id="origin-status" role="status">
                                             @if ($pickupLabel)
@@ -264,7 +266,7 @@
                                 </div>
                             </div>
                             @if ($pickupV2)
-                                <p class="plan-davo-tip"><x-icon name="info" /> Confirm pick-up with your provider. This itinerary does not book transport.</p>
+                                <p class="plan-davo-tip"><x-icon name="info" /> This plan does not book any transport. Arrange your own pick-up with your hotel, tour operator or driver.</p>
                             @endif
                         </div>
 
@@ -283,8 +285,10 @@
                                 <div class="privacy-note">
                                     <x-icon name="shield-check" />
                                     <p>
-                                        If you tell us, we will favour places that can accommodate you. Kept with this trip
-                                        plan only, never linked to your name, and removed the moment you untick the box below.
+                                        If you tell us, places with helpful facilities rank higher, hikes and other strenuous stops go
+                                        last when exertion is a risk, and the days are lighter. We go by what each place has on record,
+                                        so check with the place before you go. Kept with this trip plan only, never linked to your name,
+                                        and removed the moment you untick the box below.
                                     </p>
                                 </div>
                                 <div class="chip-checkbox-grid pc-health-grid">
@@ -292,23 +296,27 @@
                                         <label class="field-check">
                                             <input type="checkbox" name="health_conditions[]" value="{{ $key }}" @checked(in_array($key, old('health_conditions', $selectedConditions)))>
                                             <span class="pc-health-icon" aria-hidden="true"><x-icon :name="$healthIcons[$key] ?? 'shield-check'" /></span>
-                                            <span class="pc-health-name">{{ $label }}</span>
+                                            <span class="pc-health-name">{{ $label }}@if ($key === 'child')<small class="pc-health-hint">For playgrounds, restrooms and first aid</small>@endif</span>
                                         </label>
                                     @endforeach
                                 </div>
                             </div>
 
                             <div class="field pc-health-other" style="margin-top:14px;">
-                                <label for="health_other">Anything else about access needs? <span class="field-optional-hint">Optional</span></label>
+                                <label for="health_other">Any other health condition? <span class="field-optional-hint">Optional</span></label>
                                 <input type="text" id="health_other" name="health_other" maxlength="300"
                                        value="{{ old('health_other', $healthProfile->other_text ?? '') }}"
-                                       placeholder="e.g. needs step-free access to the shoreline">
+                                       placeholder="e.g. diabetes, recent surgery, tires easily">
                             </div>
 
-                            <label class="field-check consent-check" style="margin-top:12px;">
+                            <label class="field-check consent-check" style="margin-top:12px;" data-health-consent data-had-profile="{{ $healthProfile ? '1' : '0' }}">
                                 <input type="checkbox" name="health_consent" value="1" @checked(old('health_consent', (bool) $healthProfile))>
                                 <span>Use this to tailor my itinerary. I can clear it any time by unticking this box.</span>
                             </label>
+                            {{-- Without this tick nothing chosen above is used (TripPlannerController), so say so instead of dropping it
+                                 quietly (public/js/plan-health-consent.js). The box is never ticked for them: it is their consent. --}}
+                            <p class="pc-hint is-warning" data-health-consent-hint role="status" hidden></p>
+                            <script src="{{ asset('js/plan-health-consent.js') }}?v={{ filemtime(public_path('js/plan-health-consent.js')) }}" defer></script>
                         </div>
 
                         <div class="plan-wizard-actions">

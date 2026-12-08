@@ -36,7 +36,8 @@
     const title = box.querySelector('[data-compare-title]');
     const cards = box.querySelectorAll('[data-compare-mode]');
     const tip = box.querySelector('[data-compare-tip]');
-    const names = { near: 'Around the city', moderate: 'Neighbouring city', far: 'Across the region' };
+    // The figures are for one sample trip, so the line under the heading says so ("Neighbouring city · About 55 km" read as a place).
+    const names = { near: 'a stop around the city', moderate: 'a stop in a neighbouring town', far: 'a far stop across the region' };
 
     function chosenMode() {
         const transport = checked('transport_pref')?.value;
@@ -55,7 +56,7 @@
         const distance = checked('distance_pref')?.value || 'moderate';
         const km = samples[distance] || samples.moderate;
         const mine = chosenMode();
-        title.textContent = `${names[distance] || names.moderate} · About ${km} km`;
+        title.textContent = `Example: ${names[distance] || names.moderate}, about ${km} km from your starting point`;
 
         cards.forEach(card => {
             const key = card.dataset.compareMode;
