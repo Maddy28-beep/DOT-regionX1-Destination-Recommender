@@ -300,3 +300,46 @@
     .portal-signin__card { box-shadow: 0 6px 24px #193e3014; }
 }
 
+
+/* Sign-in: one form for staff and partners. */
+.portal-signin--login .portal-signin__main { display: flex; flex-direction: column; justify-content: center; max-width: 480px; margin-inline: auto; width: 100%; }
+.portal-signin--login h1 { margin: 6px 0 4px; font-size: clamp(2rem, 3vw, 2.5rem); }
+.portal-signin--login .portal-signin__subtitle { margin-bottom: 26px; font-size: 1rem; color: #3f5a4e; }
+.portal-signin--login .field { margin-bottom: 18px; }
+.portal-signin--login .field label { display: block; margin-bottom: 7px; font-weight: 600; font-size: .92rem; }
+.portal-signin--login .portal-signin__input input { min-height: 54px; font-size: 1rem; border: 1.5px solid #cfdcd5; background: #fff; }
+.portal-signin--login .portal-signin__input input:focus { border-color: var(--portal-green); outline: 3px solid #0b6b4f26; outline-offset: 0; }
+.portal-signin--login .portal-signin__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: -4px 0 4px; font-size: .88rem; }
+.portal-signin--login .portal-signin__row a { color: var(--portal-dark); font-weight: 600; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+.portal-signin--login .portal-signin__remember { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin: 0; font-weight: 500; cursor: pointer; }
+.portal-signin--login .portal-signin__remember input { width: 18px; height: 18px; accent-color: #0b6b4f; }
+.portal-signin--login .portal-signin__submit { min-height: 54px; margin-top: 10px; font-size: 1rem; background: linear-gradient(135deg, #12836f, #084d39); }
+.portal-signin--login .portal-signin__submit:hover { background: #084d39; }
+.portal-signin--login .portal-signin__alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-top: 26px; padding: 14px 16px; border: 1px solid #dce7e0; border-radius: 12px; background: #f6faf7; font-size: .92rem; color: #3f5a4e; }
+.portal-signin--login .portal-signin__alt-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #0b6b4f; border-radius: 10px; background: #fff; color: #0b6b4f; font-weight: 700; text-decoration: none; }
+.portal-signin--login .portal-signin__alt-link:hover { background: #0b6b4f; color: #fff; }
+.portal-signin--login .portal-signin__help--small { margin-top: 16px; font-size: .86rem; }
+@media (max-width: 640px) {
+    .portal-signin--login .portal-signin__alt { flex-direction: column; align-items: stretch; text-align: center; }
+    .portal-signin--login .portal-signin__alt-link { justify-content: center; }
+}
+
+/* Sign-in: a little more room for the form, a little less for the picture. */
+.portal-signin--login .portal-signin__card { max-width: 1040px; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.portal-signin--login .portal-signin__main { max-width: 540px; }
+@media (max-width: 720px) { .portal-signin--login .portal-signin__card { grid-template-columns: minmax(0, 1fr); } }
+
+.portal-signin__address { user-select: all; overflow-wrap: anywhere; color: #17382c; }
+
+/* Sign-in help form */
+.portal-signin--help .portal-signin__card { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+.portal-signin--help .portal-signin__main { max-width: none; padding: clamp(24px, 4vw, 44px); }
+.portal-help__back { display: inline-flex; align-items: center; min-height: 44px; color: var(--portal-dark); font-weight: 600; font-size: .9rem; text-underline-offset: 3px; }
+.portal-signin--help select, .portal-signin--help textarea { box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1.5px solid #cfdcd5; border-radius: 12px; background: #fff; font: inherit; font-size: 1rem; color: #17382c; }
+.portal-signin--help select { min-height: 54px; }
+.portal-signin--help textarea { resize: vertical; min-height: 120px; }
+.portal-signin--help :is(select, textarea):focus { border-color: var(--portal-green); outline: 3px solid #0b6b4f26; outline-offset: 0; }
+.portal-help__done { text-align: center; padding: 18px 0 8px; }
+.portal-help__done > svg { width: 48px; height: 48px; padding: 10px; border-radius: 50%; background: #e4f1ec; color: #0b6b4f; }
+.portal-help__done p { margin: 0 auto 22px; max-width: 420px; color: #3f5a4e; }
+.portal-signin__address { display: none; }
