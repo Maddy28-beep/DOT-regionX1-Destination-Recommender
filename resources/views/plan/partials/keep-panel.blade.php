@@ -5,7 +5,7 @@
     @if ($keep)
         <header class="keep-plan__heading">
             <span class="keep-plan__check" aria-hidden="true"><x-icon name="check" /></span>
-            <div><h2 id="keepTitle">Your plan is kept</h2><p class="keep-plan__lead">Use your private link to open and edit this plan on any device.</p></div>
+            <div><h2 id="keepTitle">Manage your links</h2><p class="keep-plan__lead">Use your private link to open and edit this plan on any device.</p></div>
         </header>
         <div class="keep-plan__links">
             <div class="keep-plan__field">
@@ -27,7 +27,7 @@
         <footer class="keep-plan__footer"><p><x-icon name="calendar" />Kept for {{ $days }} days after your last visit.</p><form method="POST" action="{{ route('plan.keep.renew') }}" onsubmit="return confirm('Make a new link? The old links will stop working.');">@csrf<button type="submit" class="keep-plan__linkbtn">Replace links</button></form></footer>
         <span class="sr-only" role="status" data-keep-copy-status></span>
     @elseif ($itinerary->edit_token_hash)
-        <header class="keep-plan__heading"><span class="keep-plan__check" aria-hidden="true"><x-icon name="check" /></span><div><h2 id="keepTitle">Your plan is kept</h2><p class="keep-plan__lead">Your private link cannot be shown again in this browser. If you no longer have it, replace the links. The old links will stop working.</p></div></header>
+        <header class="keep-plan__heading"><span class="keep-plan__check" aria-hidden="true"><x-icon name="check" /></span><div><h2 id="keepTitle">Manage your links</h2><p class="keep-plan__lead">Your private link cannot be shown again in this browser. If you no longer have it, replace the links. The old links will stop working.</p></div></header>
         <footer class="keep-plan__footer"><p><x-icon name="calendar" />Kept for {{ $days }} days after your last visit.</p><form method="POST" action="{{ route('plan.keep.renew') }}" onsubmit="return confirm('Make a new link? The old links will stop working.');">@csrf<button type="submit" class="btn btn-outline">Replace links</button></form></footer>
     @else
         <button type="button" class="keep-plan__close" data-keep-dismiss aria-label="Close save confirmation" hidden><x-icon name="x" /></button>

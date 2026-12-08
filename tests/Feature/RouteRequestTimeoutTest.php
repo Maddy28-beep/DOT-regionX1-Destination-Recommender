@@ -53,7 +53,7 @@ class RouteRequestTimeoutTest extends TestCase
         $this->assertStringContainsString('new AbortController()', $html);
         $this->assertStringContainsString('controller.abort(); }, 12000)', $html);
         $this->assertStringContainsString('{ signal: controller.signal }', $html);
-        $this->assertStringContainsString('Step-by-step directions are not available right now.', $html);
+        $this->assertStringContainsString('Driving directions are not available right now. Open Google Maps to check the route.', $html);
         $this->assertStringContainsString('router.project-osrm.org/route/v1/driving/', $html);
 
         Carbon::setTestNow();

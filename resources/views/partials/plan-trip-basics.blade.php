@@ -63,7 +63,7 @@
 @endphp
 
 <div class="plan-section pc-block pc-trip-companions">
-    <header class="pc-block__head"><h3>Who&rsquo;s coming</h3></header>
+    <header class="pc-block__head"><h3>Who&rsquo;s coming <span class="field-required-hint">Required</span></h3></header>
     <fieldset class="pc-group">
         <legend class="sr-only">Who are you traveling with?</legend>
         <div class="pc-cards pc-cards--5">
@@ -83,19 +83,19 @@
      arrival date, arrival time or finish-by to fill in. The days follow from these two moments (public/js/plan-trip-window.js
      shows the length as you type; the server checks it again). The wizard places this block after the pick-up location. --}}
 <div class="plan-section pc-block pc-trip-dates pc-trip-window" data-trip-window data-min-hours="{{ $tripMinHours }}" data-max-days="{{ $tripMaxDays }}" data-now="{{ $nowManilaInput }}" data-allow-past="{{ $allowPastStart ? '1' : '0' }}">
-    <header class="pc-block__head"><h3>When is your trip?</h3><p>Philippine time · From pick-up to your return.</p></header>
+    <header class="pc-block__head"><h3>When is your trip?</h3><p>Philippine time · When your trip begins and when it ends.</p></header>
     @if ($startHasPassed)
         <p class="pc-hint is-error" role="alert" data-start-passed>Your saved trip started on {{ $savedStart->format('D, j M Y, g:i A') }} (Philippine time), which has passed. Please choose a new start and end date and time.</p>
     @endif
     <div class="pc-grid">
         <div class="field pc-field pc-col-6">
-            <label for="start_at">Start date &amp; time</label>
+            <label for="start_at">Start date &amp; time <span class="field-required-hint">Required</span></label>
             <input type="datetime-local" id="start_at" name="start_at" value="{{ $startAtValue }}" step="60" required @unless ($allowPastStart) min="{{ $nowManilaInput }}" @endunless>
             @error('start_at')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
-            <p class="pc-hint">Ready for pick-up at this time.</p>
+            <p class="pc-hint">Your trip begins at this time.</p>
         </div>
         <div class="field pc-field pc-col-6">
-            <label for="end_at">End date &amp; time
+            <label for="end_at">End date &amp; time <span class="field-required-hint">Required</span>
                 <span class="field-help" tabindex="0" title="The moment your trip has to be finished. Your last stop ends early enough to get you back to your pick-up location, with {{ $departureBufferText }} to spare, a planning allowance and not a routed time." aria-label="The moment your trip has to be finished. Your last stop ends early enough to get you back to your pick-up location, with {{ $departureBufferText }} to spare."><x-icon name="info" /></span>
             </label>
             <input type="datetime-local" id="end_at" name="end_at" value="{{ $endAtValue }}" step="60" required>
@@ -127,7 +127,7 @@
         </div>
 
         <div class="field pc-field pc-col-3">
-            <label for="start_date">Arrival date (optional)</label>
+            <label for="start_date">Arrival date <span class="field-optional-hint">Optional</span></label>
             <input type="date" id="start_date" name="start_date" value="{{ old('start_date', optional($preference->start_date)->format('Y-m-d')) }}" @if ($v2) min="{{ $todayManila }}" @endif>
             @if ($v2)
                 @error('start_date')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
@@ -148,7 +148,7 @@
         </div>
 
         <div class="field pc-field pc-col-12" data-arrival>
-            <label for="arrival_time">Arrival time (optional)
+            <label for="arrival_time">Arrival time <span class="field-optional-hint">Optional</span>
                 <span class="field-help" tabindex="0" title="{{ $arrivalHelp }}" aria-label="{{ $arrivalHelp }}"><x-icon name="info" /></span>
             </label>
             {{-- The chips fill the time in; Exact time takes the time input into its own chip. Without JavaScript the
@@ -170,7 +170,7 @@
         {{-- The trip's end. The date is the last day of the trip (arrival date + days - 1) and is only shown; the time is the
              traveller's own "finish by". The allowance before it covers the journey back to where the trip started. --}}
         <div class="field pc-field pc-trip-finish">
-            <label for="end_time">Finish by <span class="pc-hint">(optional)</span>
+            <label for="end_time">Finish by <span class="field-optional-hint">Optional</span>
                 <span class="field-help" tabindex="0" title="The latest you want to be finished on your last day, in Philippine time. We keep {{ $departureBufferText }} free before it for the journey back to where you started, so your last stops end earlier. Leave it blank and your last day ends at its usual time." aria-label="The latest you want to be finished on your last day, in Philippine time. We keep {{ $departureBufferText }} free before it for the journey back to where you started."><x-icon name="info" /></span>
             </label>
             <input type="time" id="end_time" name="end_time" value="{{ $endValue }}">
@@ -227,11 +227,11 @@
             $cityTyped = old('visitor_origin_city', $preference->visitor_origin_city);
         @endphp
         <div class="field pc-field pc-col-12" data-origin-field data-origin-v2 data-region-xi-provinces="{{ json_encode(\App\Support\Geo\PhProvinces::BY_REGION['Region XI (Davao Region)']) }}">
-            <label for="visitor_origin_country"><span data-origin-label>Where are you travelling from?</span>
-                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are travelling from. We keep only the place names, never your position or an address." aria-label="Helps DOT understand where visitors are travelling from. We keep only the place names, never your position or an address."><x-icon name="info" /></span>
+            <label for="visitor_origin_country"><span data-origin-label>Where are you traveling from?</span>
+                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are traveling from. We keep only the place names, never your position or an address." aria-label="Helps DOT understand where visitors are traveling from. We keep only the place names, never your position or an address."><x-icon name="info" /></span>
             </label>
             {{-- Two plain choices come first (public/js/plan-origin-select.js shows them). Without the script the country list below is the whole question. --}}
-            <div class="pc-origin-choice" role="radiogroup" aria-label="Where are you travelling from?" data-origin-choice hidden>
+            <div class="pc-origin-choice" role="radiogroup" aria-label="Where are you traveling from?" data-origin-choice hidden>
                 <button type="button" role="radio" aria-checked="false" data-origin-pick="PH"><x-icon name="map-pin" aria-hidden="true" /><span><strong>Philippines</strong><small class="pc-origin-choice__caption">Choose your province</small></span></button>
                 <button type="button" role="radio" aria-checked="false" data-origin-pick="OTHER"><x-icon name="plane" aria-hidden="true" /><span><strong>Another country</strong><small class="pc-origin-choice__caption">Choose your country</small></span></button>
             </div>
@@ -282,7 +282,7 @@
         @endif
 
         <fieldset class="pc-group pc-field pc-col-8" @if ($v2) data-visitor-types @endif>
-            <legend>{{ $v2 ? 'Is this your first visit to Davao Region?' : 'Is this your first visit to Davao?' }}</legend>
+            <legend>{{ $v2 ? 'Which describes you?' : 'Is this your first visit to Davao?' }} <span class="field-required-hint">Required</span></legend>
             <div class="pc-cards pc-cards--3 pc-cards--rows" @if ($v2) data-visitor-type-grid style="--visitor-columns: {{ $residentEligible ? 3 : 2 }}" @endif>
                 @foreach ($visitorTypes as $type)
                     @php $residentChoice = $v2 && $type === \App\Support\VisitorType::RESIDENT; @endphp
@@ -302,7 +302,7 @@
         @if (! $v2)
         <div class="field pc-field pc-col-4" data-origin-field>
             <label for="place_of_origin"><span data-origin-label>Where are you visiting from?</span>
-                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are travelling from." aria-label="Helps DOT understand where visitors are travelling from."><x-icon name="info" /></span>
+                <span class="field-help" tabindex="0" title="Helps DOT understand where visitors are traveling from." aria-label="Helps DOT understand where visitors are traveling from."><x-icon name="info" /></span>
             </label>
             {{-- A picker over a short list of cities and countries (plan-origin.js), grouped Philippines then abroad.
                  Anything typed is still accepted, so the field never blocks: without JavaScript it is a plain text box.

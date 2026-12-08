@@ -27,7 +27,7 @@
 @endphp
 
 <fieldset class="pc-group plan-purpose">
-    <legend>Purpose of travel</legend>
+    <legend>Purpose of travel <span class="field-required-hint">Required</span></legend>
     <div class="pc-chips">
         @foreach ($travelPurposes as $purpose)
             {{-- "Other" is not offered: it told the planner nothing, and sat alone on a second row. The server still accepts it. --}}
@@ -44,7 +44,7 @@
 <div class="pc-interest-columns">
 <div class="field pc-group" style="margin-top:0;" data-checkbox-group="activities" role="group" aria-labelledby="pcActivitiesHeading">
     <div class="pc-interest-heading">
-        <h3 class="pc-legend" id="pcActivitiesHeading">Interests &amp; activities <span class="field-required-hint">Select at least one</span></h3>
+        <h3 class="pc-legend" id="pcActivitiesHeading">Interests <span class="field-required-hint">Select at least one</span></h3>
         <span class="pc-selection-count" data-selection-count="activities" hidden></span>
     </div>
     <div class="pc-checks">
@@ -61,7 +61,7 @@
 
 <div class="field pc-group pc-amenities" role="group" aria-labelledby="pcAmenitiesHeading">
     <div class="pc-interest-heading">
-        <h3 class="pc-legend" id="pcAmenitiesHeading">Preferred amenities <span class="field-required-hint">Optional · Choose what would make your trip more comfortable.</span></h3>
+        <h3 class="pc-legend" id="pcAmenitiesHeading">Preferred amenities <span class="field-required-hint">Choose what would make your trip more comfortable.</span></h3>
         <span class="pc-selection-count" data-selection-count="amenities" hidden></span>
     </div>
     <div class="pc-checks">
@@ -76,4 +76,22 @@
     </div>
 </div>
 </div>
+@php $cuisineChips = \App\Support\CategoryChips::cuisines(); $chosenCuisine = old('food_cuisine', $preference->food_cuisine); @endphp
+@if ($cuisineChips->isNotEmpty())
+<fieldset class="pc-group plan-cuisine">
+    <legend>Food you would like <span class="field-required-hint">Helps us pick where you eat.</span></legend>
+    <div class="pc-chips">
+        <label class="pc-chip">
+            <input type="radio" name="food_cuisine" value="" @checked(blank($chosenCuisine))>
+            <span>No preference</span>
+        </label>
+        @foreach ($cuisineChips as $cuisine)
+            <label class="pc-chip">
+                <input type="radio" name="food_cuisine" value="{{ $cuisine }}" @checked($chosenCuisine === $cuisine)>
+                <span>{{ $cuisine }}</span>
+            </label>
+        @endforeach
+    </div>
+</fieldset>
+@endif
 <span class="sr-only" data-selection-status role="status" aria-live="polite" aria-atomic="true"></span>

@@ -287,7 +287,10 @@
             <p class="tl-line">
                 <span class="tl-line__icon"><x-icon :name="$icon" /></span>
                 <span>
-                    @if ($kind === 'baseline' && $preference)
+                    @if ($kind === 'baseline' && (int) $item->day_number > 1)
+                        <strong>Start at {{ \App\Support\SampleData::displayName($item->accommodation?->name ?? preg_replace('/^Start at /', '', (string) $item->title)) }}</strong>
+                        <small>Where you stayed last night.</small>
+                    @elseif ($kind === 'baseline' && $preference)
                         <strong>Start in {{ $preference->startLabel() }}</strong>
                         <small>
                             @if (blank($preference->arrival_time))
@@ -304,7 +307,7 @@
                     @if ($kind === 'free' && $item->note === 'Nothing is arranged for this time.')
                         {{-- The free time before dinner: said plainly, and where to spend it. --}}
                         <small>Nothing planned &mdash; rest at your {{ ($preference?->accommodation_pref ?? null) === 'Resort' ? 'resort' : 'stay' }} or explore nearby.</small>
-                    @elseif ($kind !== 'baseline' || ! $preference)
+                    @elseif (($kind !== 'baseline' || ! $preference) && ! ($kind === 'baseline' && (int) $item->day_number > 1))
                         <small>{{ $item->travelSummary() }}</small>
                         @if ($item->note)
                             <small>{{ $item->note }}</small>
@@ -313,6 +316,10 @@
                 </span>
             </p>
 
+            {{-- An arrival before dawn keeps its slim "free time" line; the nearest hotels to rest at sit under it. --}}
+            @if ($kind === 'free' && ($arrivalRest ?? null))
+                @include('plan.partials.early-arrival-stays', ['earlyArrival' => $arrivalRest])
+            @endif
             @if ($kind === 'free' && ! empty($ideas))
                 {{-- Open by default, and a plain section rather than a card: it is empty time, not a booking. Only a
                      shop that really is sample data gets the amber pill; every other idea is an ordinary solid card. --}}

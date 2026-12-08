@@ -3,9 +3,9 @@
 {{--
     Interactive locator for the About-the-Region section.
 
-    Leaflet + OpenStreetMap tiles, both vendored locally -- no API key, no
-    billing account, the same approach the itinerary route maps and the
-    establishment location picker already use.
+    MapLibre GL JS + OpenStreetMap vector tiles through public/js/dvo-map.js --
+    no API key, no billing account, and the same base map as every other map on
+    the site.
 
     It replaces a hand-drawn SVG. The illustration was accurate enough as
     decoration but could not be checked against anything, and a published map
@@ -19,11 +19,12 @@
     region pills beside it already link everywhere the pins do.
 --}}
 @if (!empty($regions))
-    {{-- Leaflet (144 KB of script plus its stylesheet) is NOT loaded with the page any more. This one small map sits far down
-         the landing page, and on a phone those bytes delayed everything above it. The script at the foot of this file
-         loads Leaflet only when the map is about to scroll into view. --}}
+    {{-- The map library (MapLibre, about 1 MB) is NOT loaded with the page. This one small map sits far down the landing
+         page, and on a phone those bytes would delay everything above it. The script at the foot of this file asks
+         DvoMap to fetch it only when the map is about to scroll into view. --}}
+    @include('partials.map-library')
 
-    <div id="region-map" class="region-map" role="img"
+    <div id="region-map" class="region-map" role="region"
          aria-label="Map of the Davao Region showing accredited listings in each province"></div>
 
     <noscript>
@@ -38,113 +39,64 @@
 
             function init() {
                 var el = document.getElementById('region-map');
-                if (!el || !window.L) return;
+                if (!el || !window.DvoMap) return;
 
-                var map = L.map(el, { scrollWheelZoom: false }).setView([7.1, 125.8], 8);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 18,
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                }).addTo(map);
+                DvoMap.create(el, { center: [7.1, 125.8], zoom: 8 }).then(function (map) {
+                    var bounds = [];
+                    regions.forEach(function (r) {
+                        /*
+                         * A circle sized by how much is accredited there, not a pin.
+                         * Davao City holds 244 listings against Davao Occidental's 1;
+                         * identical markers would flatten a 200-fold difference that is
+                         * the single most useful thing this map can show. Square-rooted
+                         * so the area rather than the radius tracks the count.
+                         */
+                        var radius = 8 + Math.sqrt(r.total) * 1.6;
+                        var count = r.total + ' accredited listing' + (r.total === 1 ? '' : 's');
+                        var dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.className = 'region-dot';
+                        dot.style.width = dot.style.height = (radius * 2) + 'px';
+                        dot.title = r.name;
+                        dot.setAttribute('aria-label', r.name + ', ' + count);
 
-                var bounds = [];
-                regions.forEach(function (r) {
-                    /*
-                     * A circle sized by how much is accredited there, not a pin.
-                     * Davao City holds 244 listings against Davao Occidental's 1;
-                     * identical markers would flatten a 200-fold difference that is
-                     * the single most useful thing this map can show. Square-rooted
-                     * so the area rather than the radius tracks the count.
-                     */
-                    var radius = 8 + Math.sqrt(r.total) * 1.6;
+                        var pop = DvoMap.el('div', 'region-pop');
+                        pop.appendChild(DvoMap.el('strong', null, r.name));
+                        pop.appendChild(DvoMap.el('div', 'region-pop__total', count));
+                        r.links.forEach(function (l) {
+                            var link = DvoMap.el('a', 'region-pop__link', l.label + ' ');
+                            link.href = l.url;
+                            link.appendChild(DvoMap.el('span', null, String(l.count)));
+                            pop.appendChild(link);
+                        });
+                        if (r.approximate) {
+                            // Say so rather than imply the pin is surveyed. This region has no listing with
+                            // coordinates, so it sits on its provincial capital.
+                            pop.appendChild(DvoMap.el('div', 'region-pop__note',
+                                'Pin shows the provincial capital — we do not hold coordinates for this area yet.'));
+                        }
 
-                    var marker = L.circleMarker([r.lat, r.lng], {
-                        radius: radius,
-                        color: '#0b6b4f',
-                        weight: 2,
-                        fillColor: '#12836f',
-                        fillOpacity: .45
-                    }).addTo(map);
-
-                    var html = '<div class="region-pop">'
-                        + '<strong>' + escapeHtml(r.name) + '</strong>'
-                        + '<div class="region-pop__total">' + r.total + ' accredited listing'
-                        + (r.total === 1 ? '' : 's') + '</div>';
-
-                    r.links.forEach(function (l) {
-                        html += '<a class="region-pop__link" href="' + l.url + '">'
-                             + escapeHtml(l.label) + ' <span>' + l.count + '</span></a>';
+                        new maplibregl.Marker({ element: dot, anchor: 'center' })
+                            .setLngLat([r.lng, r.lat])
+                            .setPopup(DvoMap.popup(pop, radius))
+                            .addTo(map);
+                        bounds.push([r.lat, r.lng]);
                     });
 
-                    if (r.approximate) {
-                        // Say so rather than imply the pin is surveyed. This region
-                        // has no listing with coordinates, so it sits on its
-                        // provincial capital.
-                        html += '<div class="region-pop__note">Pin shows the provincial capital &mdash;'
-                             + ' we do not hold coordinates for this area yet.</div>';
-                    }
-
-                    marker.bindPopup(html + '</div>');
-                    marker.bindTooltip(r.name, { direction: 'top' });
-                    bounds.push([r.lat, r.lng]);
-                });
-
-                if (bounds.length) {
                     /*
-                     * invalidateSize() first, and fit on the next frame.
-                     * fitBounds measures the container to decide the zoom, and
-                     * this map sits inside a <figure> that has not always been
-                     * laid out when the script runs -- against a 0x0 viewport
-                     * Leaflet concluded everything fit and clamped to zoom 18,
-                     * i.e. a street corner instead of the region.
-                     *
-                     * maxZoom is a floor under that whole class of bug: even if
-                     * the measurement is wrong again, the map can never land
-                     * closer than provincial scale.
+                     * Fit on the next frame: this map sits inside a <figure> that has not always been laid out when
+                     * the script runs, and a fit against a 0x0 box lands on a street corner instead of the region.
+                     * maxZoom is a floor under that whole class of bug: the map never lands closer than provincial scale.
                      */
-                    requestAnimationFrame(function () {
-                        map.invalidateSize();
-                        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 9 });
-                    });
-                }
-
-                // The section can be scrolled past before the map has laid out;
-                // re-measuring on resize keeps the tiles from tearing.
-                window.addEventListener('resize', function () { map.invalidateSize(); });
-            }
-
-            function escapeHtml(s) {
-                return String(s).replace(/[&<>"']/g, function (c) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-                });
-            }
-
-            // Load Leaflet (script and stylesheet) when the map is about to be seen, then draw it.
-            var leafletCss = {!! Illuminate\Support\Js::from(asset('vendor/leaflet/leaflet.css')) !!};
-            var leafletJs = {!! Illuminate\Support\Js::from(asset('vendor/leaflet/leaflet.js')) !!};
-
-            function loadLeaflet(done) {
-                if (window.L) { done(); return; }
-                var pending = 2;
-                var one = function () { if (--pending === 0) done(); };
-
-                var link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = leafletCss;
-                link.onload = one;
-                link.onerror = one;
-                document.head.appendChild(link);
-
-                var script = document.createElement('script');
-                script.src = leafletJs;
-                script.onload = one;
-                script.onerror = function () { /* no map; the province links beside it still work */ };
-                document.head.appendChild(script);
+                    requestAnimationFrame(function () { DvoMap.fit(map, bounds, { padding: 36, maxZoom: 9, singleZoom: 9 }); });
+                    window.addEventListener('resize', function () { map.resize(); });
+                }).catch(function () { /* no map; the province links beside it still work */ });
             }
 
             function watch() {
                 var el = document.getElementById('region-map');
                 if (!el) return;
-                var start = function () { loadLeaflet(init); };
+                var start = function () { init(); };
 
                 if ('IntersectionObserver' in window) {
                     new IntersectionObserver(function (entries, observer) {

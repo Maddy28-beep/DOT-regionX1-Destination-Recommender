@@ -14,8 +14,8 @@ use Tests\TestCase;
  *   - the hero clip (0.6 MB) started downloading beside the stylesheets and the poster, so on a phone connection it delayed
  *     the first paint; on a phone it now starts after the page has loaded (a computer still starts it straight away);
  *   - the hero's poster image was preloaded without a priority, so it queued behind other downloads;
- *   - Leaflet (144 KB of script plus a stylesheet) loaded with the page for one small map near the foot of it; it now loads
- *     when the map is about to scroll into view;
+ *   - the map library loaded with the page for one small map near the foot of it; the map library (now MapLibre, about
+ *     1 MB) is fetched only when the map is about to scroll into view;
  *   - the slideshow dots were 9 px buttons (too small to tap); they are 24 px;
  *   - the map caption was too faint to read;
  *   - the server sent stylesheets and scripts uncompressed and with no cache lifetime (deploy/speed-up-static-files.sh).
@@ -39,13 +39,14 @@ class MobilePerformanceTest extends TestCase
         return $this->get('/')->assertOk()->getContent();
     }
 
-    public function test_the_landing_page_no_longer_loads_leaflet_up_front(): void
+    public function test_the_landing_page_does_not_load_the_map_library_up_front(): void
     {
         $html = $this->home();
 
-        $this->assertDoesNotMatchRegularExpression('/<(?:script|link)\b[^>]*leaflet[^>]*>/i', $html);
-        // It is fetched by the map's own script when the map is about to be seen.
-        $this->assertStringContainsString('function loadLeaflet', $html);
+        // Neither map library is a <script> or <link> of the page: MapLibre is fetched by DvoMap when the map is about to
+        // be seen, and Leaflet is not used any more.
+        $this->assertDoesNotMatchRegularExpression('/<(?:script|link)[^>]*(?:leaflet|maplibre-gl)[^>]*>/i', $html);
+        $this->assertStringContainsString('js/dvo-map.js', $html);
         $this->assertStringContainsString('IntersectionObserver', $html);
     }
 

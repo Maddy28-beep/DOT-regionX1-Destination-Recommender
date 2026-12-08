@@ -1,0 +1,167 @@
+/* Map presentation only: the schedule and external route URL remain the source of truth. */
+.itinerary-page .itin-layout { grid-template-columns:minmax(0,1fr) 400px;gap:28px; }
+.itinerary-page .itin-side__card.itin-daymap { min-width:0;scroll-margin-top:12px;padding:12px;border:1px solid #dfe6df;border-radius:12px;background:#fff; }
+.itin-daymap [hidden] { display:none !important; }
+.itinerary-page .itin-daymap__head { align-items:center;flex-wrap:nowrap;gap:10px;margin-bottom:12px; }
+.itin-daymap__heading { flex:1;min-width:0; }
+.itinerary-page .itin-daymap__head h2 { font-size:1rem;line-height:1.4;margin:0; }
+.itinerary-page .itin-daymap__head #itinDayMapMeta { display:block;font-size:.78rem;line-height:1.5;white-space:normal;margin-top:2px; }
+.itin-map-switch { display:flex;border:1px solid #dfe6df;border-radius:8px;padding:3px;background:#fff;gap:4px; }
+.itin-map-switch { flex:none;width:150px; }
+.itin-map-switch button { flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px; }
+.itin-map-switch svg { width:16px;height:16px; }
+.itin-daymap button { font-family:inherit;cursor:pointer; }
+.itin-map-switch button,.itin-map-controls button,.itin-map-stepper button { min-height:44px;border:0;border-radius:6px;background:transparent;color:#084d39;font-size:.8rem;font-weight:600; }
+.itin-map-switch button[aria-pressed=true] { background:#0b6b4f;color:#fff; }
+.itin-map-controls { position:absolute;top:10px;right:10px;z-index:1200;display:flex;gap:6px;margin:0; }
+.itin-map-controls button { padding:6px 10px;background:#fff;border:1px solid #dfe6df;box-shadow:0 1px 5px #14352820; }
+.itin-map-controls button { display:flex;align-items:center;justify-content:center;gap:5px;font-size:.76rem; }
+.itin-map-controls svg { width:18px;height:18px; }
+#itinMapExpand { width:44px;padding:8px; }
+#itinMapExpand .itin-close-icon,.is-expanded #itinMapExpand .itin-expand-icon { display:none; }
+.is-expanded #itinMapExpand .itin-close-icon { display:block; }
+.itin-map-canvas { position:relative;min-width:0;isolation:isolate;overflow-anchor:none;scroll-margin-top:90px; }
+.itin-map-canvas .maplibregl-ctrl-top-right { top:58px; }
+.itin-vector-pin { border:0;padding:0;background:none;width:32px;height:32px;display:grid;place-items:center;cursor:pointer; }
+.itin-vector-pin.itin-pin--origin { width:22px;height:22px; }
+.itin-vector-pin:focus-visible { outline:3px solid #0b6b4f;outline-offset:3px;border-radius:50%; }
+.itin-map-canvas .maplibregl-ctrl-group { border:1px solid #dfe6df;box-shadow:0 2px 6px #14352820; }
+.itin-map-canvas .maplibregl-ctrl-attrib { font-size:10px; }
+.itin-map-canvas .itin-turn-popup { z-index:10; }
+.itin-map-canvas .itin-route-hover-popup { z-index:9;pointer-events:none; }
+.itin-route-hover-popup .maplibregl-popup-content { padding:12px 14px;border:1px solid #dfe6df;border-radius:10px;box-shadow:0 2px 10px #14352830;font-family:'Poppins',sans-serif; }
+.itin-route-hover strong { color:#084d39;font-size:.8rem; }
+.itin-route-hover p { margin:5px 0;color:#172c24;font-size:.78rem;line-height:1.5; }
+.itin-route-hover small { color:#526058;font-size:.72rem; }
+.itin-turn-popup .maplibregl-popup-content { padding:16px 14px 12px;border-radius:12px;border:1px solid #dfe6df;box-shadow:0 3px 15px #14352840;font-family:'Poppins',sans-serif; }
+.itin-turn-popup .maplibregl-popup-close-button { min-width:44px;min-height:44px;font-size:24px;color:#084d39; }
+.itin-turn-card > strong { display:block;padding-right:28px;font-size:.75rem;color:#0b6b4f; }
+.itin-turn-card p { margin:8px 0;font-size:.86rem;line-height:1.5;color:#172c24; }
+.itin-turn-card p.itin-turn-distance { font-size:.75rem;color:#526058; }
+.itin-turn-controls { display:flex;gap:8px;border-top:1px solid #dfe6df; }
+.itin-turn-controls button { flex:1;min-height:44px;border:0;border-radius:6px;background:#fff;color:#084d39;font:600 .73rem 'Poppins',sans-serif;cursor:pointer; }
+.itin-turn-controls button:disabled { opacity:.5;cursor:default; }
+.route-steps [data-step-open] { display:block;width:100%;min-height:44px;padding:6px 5px;text-align:left;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer; }
+.route-steps [data-step-open]:hover,.route-steps [data-step-open][aria-current] { background:#edf4ef;color:#084d39; }
+.route-steps [data-step-open]:focus-visible { outline:3px solid #0b6b4f;outline-offset:1px; }
+.itinerary-page .itin-daymap__map { height:320px;border-radius:8px;border:1px solid #dfe6df; }
+.itin-map-selection { border:0;border-radius:0;background:#fff;padding:12px 0 0; }
+.itin-map-selection__place { display:flex;align-items:center;gap:10px;min-height:52px; }
+.itin-map-selection__place img { flex:none;width:52px;height:52px;object-fit:cover;border-radius:7px; }
+.itin-map-selection__copy { flex:1;min-width:0; }
+.itin-map-selection__copy small { display:block;font-size:.65rem;color:#526058;line-height:1.4; }
+.itin-map-position { flex:none;font-size:.7rem;color:#526058;align-self:flex-start;padding-top:4px; }
+.itin-map-selection__place strong { display:block;font-size:.88rem;line-height:1.5;color:#084d39;overflow-wrap:anywhere; }
+.itin-map-selection__place p { margin:3px 0 0;color:#526058;font-size:.78rem; }
+.itin-map-stepper { display:flex;margin-top:10px;border-top:1px solid #dfe6df;gap:8px;padding-top:8px; }
+.itin-map-stepper button { flex:1;padding:7px 3px;border:1px solid #dfe6df;background:#fff; }
+.itin-map-stepper button:not(:disabled) { background:#0b6b4f;color:#fff;border-color:#0b6b4f; }
+.itin-map-stepper button:disabled { background:#f2f4f2;opacity:1; }
+.itin-map-stepper button:disabled { color:#69736d;cursor:default;text-decoration:none;opacity:.65; }
+.itin-map-stepper button:not(:disabled):hover { background:#084d39; }
+.itin-map-controls button:hover { background:#edf4ef; }
+.itin-map-stops { margin:0;padding:0;list-style:none;max-height:340px;overflow:auto;border:1px solid #dfe6df;border-radius:10px 10px 0 0;background:#fff; }
+.itin-map-stops li + li { border-top:1px solid #dfe6df; }
+.itin-map-stops button { display:flex;align-items:center;gap:12px;width:100%;min-height:70px;text-align:left;border:0;padding:12px;background:#fff;color:#084d39; }
+.itin-map-stops button[aria-pressed=true] { background:#e6f0e9;box-shadow:inset 3px 0 #0b6b4f; }
+.itin-map-stops strong { display:block;font-size:.85rem;line-height:1.5; }
+.itin-map-stops small { display:block;margin-top:2px;font-size:.75rem;color:#526058; }
+.itin-map-stop-number { display:grid;place-items:center;flex:none;min-width:32px;min-height:32px;border:1px solid #0b6b4f;border-radius:50%;font-size:.7rem;font-weight:600;padding:3px; }
+.itin-map-stops button[aria-pressed=true] .itin-map-stop-number { background:#0b6b4f;color:#fff; }
+.itin-pin.is-selected span { background:#0b6b4f;outline:3px solid #084d39;outline-offset:3px; }
+.itinerary-page .itin-daymap__buttons { grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:8px;margin-top:10px; }
+.itinerary-page .itin-daymap__buttons:has(#itinDayDirections[hidden]) { grid-template-columns:1fr; }
+.itinerary-page .itin-daymap__buttons .btn { padding:8px 6px;font-size:.74rem;line-height:1.4;min-height:44px; }
+.itinerary-page .itin-daymap__buttons #itinDayGmaps { background:#0b6b4f;color:#fff;border-color:#0b6b4f;min-height:46px; }
+.itinerary-page .itin-daymap__buttons #itinDayDirections { border:1px solid #0b6b4f;background:#fff;text-decoration:none;font-weight:600;box-shadow:none; }
+.itin-map-note { margin:8px 0 0;font-size:.72rem;line-height:1.6;color:#526058;overflow-wrap:anywhere; }
+.itin-map-note.is-warning { padding:9px;border:1px solid #e3ca89;border-radius:8px;background:#fff7e6;color:#705019; }
+.itin-map-directions { position:absolute;z-index:1300;top:12px;bottom:12px;left:12px;width:300px;display:flex;flex-direction:column;margin:0;padding:12px;border:1px solid #dfe6df;border-radius:12px;background:#fff;box-shadow:0 3px 14px #14352830; }
+.itin-map-directions__head { display:flex;align-items:center;gap:8px;flex:none; }
+.itin-map-directions h3 { flex:1;margin:0;font:600 .95rem/1.4 'Poppins',sans-serif;color:#084d39; }
+.itin-map-directions__head button { flex:none;min-width:44px;min-height:44px;padding:6px;border:0;border-radius:6px;background:transparent;color:#084d39;font-size:1.5rem; }
+#itinDirectionsToggle { display:none;font-size:.75rem;font-weight:600; }
+#itinMapDirectionsContent { display:flex;flex-direction:column;min-height:0;flex:1; }
+.itin-map-directions .route-summary { flex:none;margin:4px 0 10px!important;padding:9px;background:#edf4ef;border-radius:6px;font-size:.78rem;line-height:1.6;color:#084d39; }
+.itin-map-directions .route-steps { min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding-left:24px;line-height:1.6;margin:0; }
+#itinMapDirectionsAction { flex:none;padding-top:10px; }
+#itinMapDirectionsAction .btn { display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px;width:100%;font-size:.8rem; }
+#itinMapDirectionsAction svg { width:16px;height:16px; }
+.itin-directions-credit { flex:none;margin-top:7px;font-size:.6rem;color:#526058; }
+.itin-directions-credit a { color:#084d39; }
+.has-directions .itin-map-selection,.has-directions .itin-daymap__buttons { display:none!important; }
+.itin-daymap button:focus-visible,.itin-daymap a:focus-visible { outline:3px solid #0b6b4f;outline-offset:3px; }
+.itinerary-page .itin-daymap.is-expanded { position:fixed;inset:20px;z-index:3000;background:#f6f4ee;box-shadow:0 0 0 100vmax #143528a6;padding:20px;overflow:auto;border:1px solid #dfe6df;border-radius:12px;max-width:1100px;margin:auto; }
+.itinerary-page .itin-side.has-expanded-map { z-index:10000; }
+body:has(.itin-daymap.is-expanded) { overflow:hidden; }
+.itinerary-page .itin-daymap.is-expanded .itin-daymap__map { height:clamp(240px,45vh,600px); }
+.itinerary-page .itin-daymap.has-directions .itin-daymap__map { height:600px; }
+.itinerary-page .itin-daymap.is-expanded.has-directions .itin-daymap__map { height:calc(100dvh - 200px);min-height:390px; }
+.itin-daymap.is-expanded .itin-map-stops { max-height:45vh; }
+@media(max-width:1100px) { .itinerary-page .itin-layout { grid-template-columns:minmax(0,1fr) 350px;gap:22px; } }
+@media(max-width:960px) {
+ .itinerary-page .itin-layout { grid-template-columns:1fr; }
+ .itinerary-page .itin-daymap__map { height:360px; }
+}
+@media(max-width:640px) {
+ .itinerary-page .itin-daymap__buttons { grid-template-columns:1fr;gap:6px; }
+ .itinerary-page .itin-daymap__buttons .btn { font-size:.8rem; }
+ .itin-map-switch { width:142px; }
+ .itinerary-page .itin-daymap__head h2 { font-size:.94rem; }
+ .itin-map-canvas .maplibregl-ctrl-group button { width:44px;height:44px; }
+ .itinerary-page .itin-daymap__map { height:320px; }
+ .itinerary-page .itin-daymap.is-expanded { inset:8px;padding:12px; }
+ .itin-map-selection__place strong { font-size:.84rem; }
+ .itin-map-switch button,.itin-map-controls button,.itin-map-stepper button { font-size:.78rem; }
+ .itinerary-page .itin-daymap.has-directions .itin-daymap__map,.itinerary-page .itin-daymap.is-expanded.has-directions .itin-daymap__map { height:clamp(480px,75dvh,680px);min-height:0; }
+ .itin-map-directions { top:auto;bottom:0;left:0;right:0;width:auto;height:58%;padding:10px 12px;border-radius:16px 16px 0 0; }
+ .itin-map-directions::before { content:'';flex:none;align-self:center;width:38px;height:4px;border-radius:4px;background:#a5afa9;margin-bottom:3px; }
+ #itinDirectionsToggle { display:block; }
+ .itin-map-directions.is-collapsed { height:auto; }
+ .itin-map-directions.is-collapsed .route-steps,.itin-map-directions.is-collapsed #itinMapDirectionsAction { display:none; }
+ .itin-map-directions .route-summary { padding:6px 8px;margin-bottom:0!important;font-size:.72rem; }
+ .itin-map-directions .route-steps { margin-top:8px;font-size:.76rem; }
+}
+@media print { .itin-map-switch,.itin-map-controls,.itin-map-selection,.itin-map-stops,.itin-map-directions { display:none !important; } }
+@media print { .itinerary-page .itin-route-data[hidden] { display:block!important; } }
+
+/* The selected stop names itself on the map. */
+.itin-vector-pin::before { content:none; }
+.itin-vector-pin.is-selected::before { content:attr(data-label);position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);max-width:190px;padding:4px 10px;border-radius:999px;background:#fff;color:#084d39;font:600 .75rem/1.4 'Poppins',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 5px rgba(0,0,0,.28);pointer-events:none; }
+.itin-vector-pin.is-selected.label-end::before { left:auto;right:-6px;transform:none; }
+.itin-vector-pin.is-selected.label-start::before { left:-6px;transform:none; }
+
+/* Map card: one white card with the map, the current stop, the actions and what the plan was built around. */
+.itinerary-page .itin-side__card.itin-daymap,.itinerary-page .itin-side__card.itin-around { padding:18px;border:1px solid #eceae2;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(20,40,30,.08); }
+.itinerary-page .itin-side { gap:14px; }
+.itinerary-page .itin-daymap__head h2 { font-size:1.12rem;font-weight:800;color:#15261d; }
+.itinerary-page .itin-daymap__head #itinDayMapMeta { font-size:.8rem;font-weight:600;color:#6b766f; }
+.itin-map-switch { border:0;padding:0;background:none;gap:6px;width:auto; }
+.itin-map-switch button { flex:none;min-height:44px;padding:0 14px;border:1.5px solid #e3e0d6;border-radius:999px;background:#fff;color:#53604f; }
+.itin-map-switch button[aria-pressed=true] { background:#0b6b4f;border-color:#0b6b4f;color:#fff; }
+.itinerary-page .itin-daymap__map { height:268px;border:0;border-radius:16px;background:#eef2ea; }
+.itin-map-selection { margin-top:14px;padding:0;background:none; }
+.itin-map-selection__place { padding:10px 12px;border-radius:14px;background:#f7f8f4; }
+.itin-map-selection__place img { width:50px;height:50px;border-radius:12px; }
+.itin-map-selection__place:has(img[hidden])::before { content:'';flex:none;width:50px;height:50px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6b4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/26px no-repeat; }
+.itin-map-position { align-self:center;padding:3px 10px;border:1px solid #e3e0d6;border-radius:999px;background:#fff;font-size:.75rem;font-weight:600;white-space:nowrap; }
+.itin-map-stepper { margin-top:14px;padding-top:0;border-top:0;gap:10px; }
+.itin-map-stepper button { border-radius:12px;min-height:46px;font-size:.85rem; }
+.itinerary-page .itin-daymap__buttons,.itinerary-page .itin-daymap__buttons:has(#itinDayDirections[hidden]) { grid-template-columns:1fr;gap:10px;margin-top:14px; }
+.itinerary-page .itin-daymap__buttons .btn { min-height:48px;border-radius:12px;font-size:.88rem;font-weight:700; }
+.itinerary-page .itin-daymap__buttons #itinDayDirections { background:#fff;color:#0b6b4f;border:1.5px solid #0b6b4f; }
+.itinerary-page .itin-daymap__buttons #itinDayDirections:hover { background:#e6f0e9; }
+.itinerary-page .itin-map-note#itinMapRouteNote { text-align:center;color:#6b766f; }
+.itinerary-page .itin-around__head { margin:0; }
+.itinerary-page .itin-around__edit { color:#0b6b4f;font-size:.85rem; }
+.itinerary-page .itin-around__chip { padding:5px 10px;border-radius:7px;background:#f0efe8;color:#53604f;font-weight:600;font-size:.78rem; }
+@media (max-width:640px) { .itinerary-page .itin-daymap__map { height:300px; } .itin-map-switch button { padding:0 10px; } }
+.itinerary-page .itin-daymap__head { gap:8px; }
+.itin-map-switch { gap:4px; }
+.itin-map-switch button { padding:0 10px;font-size:.78rem; }
+.itinerary-page .itin-daymap__head h2 { font-size:1.05rem; }
+
+/* Fit route and Expand are one control: a single pill with a hairline between the two actions. */
+.itin-map-canvas .itin-map-controls { gap:0;overflow:hidden;border:1px solid #dfe6df;border-radius:10px;background:#fff;box-shadow:0 1px 5px #14352820; }
+.itin-map-canvas .itin-map-controls button { border:0;border-radius:0;background:transparent;box-shadow:none; }
+.itin-map-canvas .itin-map-controls #itinMapExpand { border-left:1px solid #dfe6df; }

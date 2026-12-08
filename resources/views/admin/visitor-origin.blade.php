@@ -6,17 +6,23 @@
 
 @section('content')
 <div class="adm-origin" data-visitor-origin>
-    <form method="get" class="adm-toolbar" aria-label="Date range">
+    <form method="get" class="adm-filterbar" aria-label="Date range">
+        <div class="adm-filterbar__fields">
         <label>Measure <select name="metric">
             <option value="responses" @selected($metric === 'responses')>Confirmed origins</option>
             <option value="generated" @selected($metric === 'generated')>Origins with a generated itinerary</option>
         </select></label>
         <label>From <input type="date" name="from" value="{{ $from }}"></label>
         <label>To <input type="date" name="to" value="{{ $to }}"></label>
-        <button class="btn btn-primary btn-sm" type="submit"><x-icon name="filter" />Apply filters</button>
-        @if ($from || $to)<a class="adm-icon-btn" href="{{ route('admin.visitor-origin', ['metric' => $metric]) }}" title="Clear date filters" aria-label="Clear date filters"><x-icon name="x" /></a>@endif
-        <a class="btn btn-outline btn-sm" data-origin-export href="{{ route('admin.visitor-origin.export', array_filter(['from' => $from, 'to' => $to, 'metric' => $metric])) }}"><x-icon name="arrow-up-right" />Export CSV</a>
-        <span class="adm-toolbar__note">Dates are in Philippine time; "To" includes the whole day. New responses use their confirmation day.</span>
+        </div>
+        <div class="adm-filterbar__foot">
+            <span class="adm-filterbar__note">Dates are in Philippine time; "To" includes the whole day. New responses use their confirmation day.</span>
+            <div class="adm-filterbar__actions">
+                @if ($from || $to)<a class="adm-icon-btn" href="{{ route('admin.visitor-origin', ['metric' => $metric]) }}" title="Clear date filters" aria-label="Clear date filters"><x-icon name="x" /></a>@endif
+                <a class="btn btn-outline" data-origin-export href="{{ route('admin.visitor-origin.export', array_filter(['from' => $from, 'to' => $to, 'metric' => $metric])) }}"><x-icon name="arrow-up-right" />Export CSV</a>
+                <button class="btn btn-primary" type="submit"><x-icon name="filter" />Apply filters</button>
+            </div>
+        </div>
     </form>
 
     <div class="adm-origin-summary"><strong>{{ $tables['By country']['total'] }}</strong><span>{{ $metric === 'generated' ? 'origin responses with a generated itinerary' : 'confirmed origin responses' }} in this period</span><small>Groups need {{ $min }} responses to appear separately.</small></div>
@@ -41,10 +47,11 @@
                     </p>
                 @else
                     <table class="adm-table">
-                        <thead><tr><th scope="col">Place</th><th scope="col">Responses</th></tr></thead>
+                        <thead><tr><th scope="col">Place</th><th scope="col" class="num">Responses</th><th scope="col" class="share-col">Share</th></tr></thead>
                         <tbody>
                             @foreach ($t['rows'] as $row)
-                                <tr><td>{{ $row['label'] }}</td><td>{{ $row['count'] }}</td></tr>
+                                @php $pct = $t['total'] > 0 ? round($row['count'] / $t['total'] * 100) : 0; @endphp
+                                <tr><td>{{ $row['label'] }}</td><td class="num">{{ $row['count'] }}</td><td class="share-col"><span class="origin-share"><i style="width: {{ $pct }}%"></i></span><b>{{ $pct }}%</b></td></tr>
                             @endforeach
                         </tbody>
                     </table>

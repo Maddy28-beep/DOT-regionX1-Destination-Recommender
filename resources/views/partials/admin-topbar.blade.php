@@ -14,10 +14,6 @@
     $envLabel = $isLive ? 'Live' : ucfirst($env);
     $initials = collect(preg_split('/\s+/', trim((string) ($admin->full_name ?: $admin->email))))->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
     $role = ucfirst(str_replace('_', ' ', (string) $admin->role));
-    $listingKinds = [
-        'destinations' => ['Destination', 'map-pin'], 'accommodations' => ['Accommodation', 'building'], 'restaurants' => ['Restaurant', 'utensils'],
-        'packages' => ['Package', 'package'], 'souvenir-centers' => ['Souvenir Center', 'bag'], 'tour-operators' => ['Tour Operator', 'van'],
-    ];
 @endphp
 
 <header class="adm-top" role="banner">
@@ -37,20 +33,6 @@
     </div>
 
     <div class="adm-top__right">
-        <div class="adm-menu" data-menu>
-            <button type="button" class="btn btn-primary adm-new" data-menu-btn aria-haspopup="menu" aria-expanded="false" title="Create a listing or content" aria-label="Create a listing or content"><x-icon name="plus" /><span class="adm-hide-sm">Create</span><x-icon name="chevron-down" class="adm-caret" /></button>
-            <div class="adm-pop adm-pop--new" role="menu" aria-label="Add something new" hidden>
-                <div class="adm-pop__group" role="presentation">Listings</div>
-                @foreach ($listingKinds as $type => [$label, $icon])
-                    <a role="menuitem" href="{{ route('admin.listings.create', $type) }}" data-modal-form data-title="Add {{ $label }}"><x-icon :name="$icon" />{{ $label }}</a>
-                @endforeach
-                <div class="adm-pop__group" role="presentation">Content</div>
-                <a role="menuitem" href="{{ route('admin.advisories.create') }}" data-modal-form data-title="Post advisory"><x-icon name="alert-triangle" />Advisory</a>
-                <a role="menuitem" href="{{ route('admin.events.create') }}" data-modal-form data-title="Add event"><x-icon name="calendar" />Event</a>
-                <a role="menuitem" href="{{ route('admin.postcard-slides.create') }}" data-modal-form data-title="Add slide"><x-icon name="camera" />Homepage slide</a>
-            </div>
-        </div>
-
         <div class="adm-menu" data-menu>
             <button type="button" class="adm-icon-btn adm-bell" data-menu-btn aria-haspopup="dialog" aria-expanded="false"
                     aria-label="{{ $attention === [] ? 'Nothing needs attention' : 'Needs attention: '.count($attention).' '.\Illuminate\Support\Str::plural('thing', count($attention)) }}">

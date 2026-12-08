@@ -9,10 +9,7 @@
 @endpush
 
 @section('content')
-@php
-    $portal = request('portal', old('portal', 'establishment')) === 'admin' ? 'admin' : 'establishment';
-@endphp
-<div class="portal-signin">
+<div class="portal-signin portal-signin--login">
     <div class="portal-signin__card" data-portal-signin>
         <aside class="portal-poster portal-poster--photo" aria-label="ExploreDVO partner network">
             <img class="portal-poster__art" src="{{ asset('images/postcards/mountain-peak-enhanced.webp') }}" alt="" width="1254" height="1254" decoding="async">
@@ -22,7 +19,7 @@
                 </a>
                 <span class="portal-poster__badge">DOT Region XI · Davao</span>
                 <p class="portal-poster__headline">Your gateway to Davao’s tourism network.</p>
-                <p class="portal-poster__copy">Manage your listing and help travelers discover the Davao Region.</p>
+                <p class="portal-poster__copy">Manage listings and accreditation, and help travelers discover the Davao Region.</p>
                 @include('partials.tourism-logos')
             </div>
             <div class="portal-poster__network">
@@ -38,17 +35,8 @@
 
         <section class="portal-signin__main" aria-labelledby="portal-signin-title">
             <span class="portal-signin__welcome">welcome back</span>
-            <h1 id="portal-signin-title">Partner Portal Sign&nbsp;In</h1>
-            <p class="portal-signin__subtitle">DOT Region XI Partners &amp; Administrators</p>
-
-            <nav class="portal-signin__tabs" data-portal-tabs aria-label="Account type">
-                <a id="portal-tab-establishment" href="{{ route('portal.login', ['portal' => 'establishment']) }}" data-portal="establishment" @if ($portal === 'establishment') aria-current="page" @endif>
-                    <x-icon name="briefcase" aria-hidden="true" /> Partner / Operator
-                </a>
-                <a id="portal-tab-admin" href="{{ route('portal.login', ['portal' => 'admin']) }}" data-portal="admin" @if ($portal === 'admin') aria-current="page" @endif>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/></svg> DOT Admin
-                </a>
-            </nav>
+            <h1 id="portal-signin-title">Sign in</h1>
+            <p class="portal-signin__subtitle">For DOT Region XI staff and accredited partners.</p>
 
             <div id="portal-signin-panel">
                 @if ($errors->any())
@@ -61,7 +49,6 @@
 
                 <form method="POST" action="{{ route('portal.login') }}" data-busy-submit data-busy-label="Signing you in…">
                     @csrf
-                    <input type="hidden" name="portal" value="{{ $portal }}">
 
                     <div class="field">
                         <label for="identifier">Email address</label>
@@ -72,10 +59,7 @@
                     </div>
 
                     <div class="field">
-                        <div class="field-label-row">
-                            <label for="password">Password</label>
-                            <a class="field-label-row__aside" href="mailto:{{ config('dot.contact_email') }}?subject={{ rawurlencode('ExploreDVO portal - password reset request') }}">Forgot password?</a>
-                        </div>
+                        <label for="password">Password</label>
                         <div class="portal-signin__input password-field">
                             <x-icon name="lock" aria-hidden="true" />
                             <input type="password" id="password" name="password" required autocomplete="current-password">
@@ -83,21 +67,23 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="portal-signin__submit" data-portal-submit data-busy-label="Signing in…">
-                        Log In as {{ $portal === 'admin' ? 'DOT Admin' : 'Partner / Operator' }}
-                    </button>
+                    <div class="portal-signin__row">
+                        <label class="portal-signin__remember"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Keep me signed in</label>
+                        <a href="{{ route('portal.help', ['topic' => 'password']) }}">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="portal-signin__submit" data-busy-label="Signing in…">Sign in</button>
                 </form>
 
-                <p class="portal-signin__help" data-portal-help="admin" @if ($portal !== 'admin') hidden @endif>
-                    DOT Region XI staff only. Trouble signing in?
-                    <a href="mailto:{{ config('dot.contact_email') }}?subject={{ rawurlencode('ExploreDVO admin portal - sign-in help') }}">Contact the system administrator</a>
-                </p>
-                <p class="portal-signin__help" data-portal-help="establishment" @if ($portal !== 'establishment') hidden @endif>
-                    Not an accredited establishment yet? <a href="{{ route('portal.establishment.register') }}">Request a partner account</a>
+                <div class="portal-signin__alt">
+                    <span>New partner?</span>
+                    <a class="portal-signin__alt-link" href="{{ route('portal.establishment.register') }}">Request a partner account</a>
+                </div>
+                <p class="portal-signin__help portal-signin__help--small">
+                    Trouble signing in? <a href="{{ route('portal.help') }}">Contact the system administrator</a>
                 </p>
             </div>
         </section>
     </div>
 </div>
-<script src="{{ asset('js/portal-login.js') }}?v={{ filemtime(public_path('js/portal-login.js')) }}" defer></script>
 @endsection

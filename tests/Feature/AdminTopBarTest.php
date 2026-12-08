@@ -52,13 +52,12 @@ class AdminTopBarTest extends TestCase
 
     // ---- the bar
 
-    public function test_the_bar_has_the_search_new_menu_bell_and_account_menu(): void
+    public function test_the_bar_has_the_search_bell_and_account_menu(): void
     {
         $html = $this->page();
 
         $this->assertStringContainsString('id="admSearchInput"', $html);
         $this->assertStringContainsString('data-url="'.route('admin.search').'"', $html);
-        $this->assertStringContainsString('aria-label="Add something new"', $html);
         $this->assertStringContainsString('aria-label="Needs attention"', $html);
         $this->assertStringContainsString('aria-label="Your account"', $html);
         $this->assertStringContainsString('admin-topbar.js', $html);
@@ -76,15 +75,16 @@ class AdminTopBarTest extends TestCase
         $this->assertStringContainsString('seen by travellers', $html);
     }
 
-    public function test_the_new_menu_opens_each_add_form_in_the_modal_and_links_to_it(): void
+    public function test_the_top_bar_has_no_create_menu_and_each_list_keeps_its_own_add_link(): void
     {
         $html = $this->page();
 
-        foreach (['destinations', 'accommodations', 'restaurants', 'packages', 'souvenir-centers', 'tour-operators'] as $type) {
-            $this->assertStringContainsString('href="'.route('admin.listings.create', $type).'" data-modal-form', $html);
-        }
-        foreach ([route('admin.advisories.create'), route('admin.events.create'), route('admin.postcard-slides.create')] as $url) {
-            $this->assertStringContainsString('href="'.$url.'" data-modal-form', $html);
+        $this->assertStringNotContainsString('adm-new', $html);
+        $this->assertStringNotContainsString('Add something new', $html);
+
+        foreach (['advisories', 'events', 'postcard-slides'] as $list) {
+            $this->actingAs(\App\Models\AdminUser::first(), 'admin')->get("/portal/admin/{$list}")->assertOk()
+                ->assertSee(route("admin.{$list}.create"), false);
         }
     }
 

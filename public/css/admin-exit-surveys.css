@@ -66,7 +66,7 @@
 .xs-fill.is-low { background: var(--xs-red); }
 .xs-bar.is-empty .xs-bar__name, .xs-bar.is-empty .xs-bar__val { color: var(--xs-muted); font-weight: 500; }
 .xs-bar.is-empty .xs-track { background: #F7F7F4; border: 1px dashed var(--xs-border); }
-.xs-pill { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid; border-radius: 999px; font-size: .72rem; font-weight: 600; background: transparent; }
+.xs-pill { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid; border-radius: 999px; font-size: .75rem; font-weight: 600; background: transparent; }
 .xs-pill.is-good { border-color: var(--xs-leaf); color: var(--xs-leaf-dark); }
 .xs-pill.is-low { border-color: var(--xs-red); color: var(--xs-red); }
 

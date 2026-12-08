@@ -63,7 +63,7 @@
             <thead>
                 <tr>
                     <th class="col-check"><input type="checkbox" data-bulk-all aria-label="Select all rows"></th>
-                    <th>Accreditation #</th><th>Establishment</th><th>Type</th><th>Issued</th><th>Expires</th><th>Verified By</th><th>Status</th><th>Renew</th>
+                    <th>Accreditation #</th><th>Establishment</th><th class="cell-type">Type</th><th>Issued</th><th>Expires</th><th>Verified By</th><th>Status</th><th>Renew</th>
                 </tr>
             </thead>
             <tbody>
@@ -79,7 +79,7 @@
                                 <x-sample-tag label="Sample data" title="This accreditation number is a placeholder, not an official DOT number." />
                             @endif
                         </td>
-                        <td class="cell-muted">{{ ucfirst(str_replace('_', ' ', $r->listing_kind)) }}</td>
+                        <td class="cell-muted cell-type">{{ ucfirst(str_replace('_', ' ', $r->listing_kind)) }}</td>
                         <td class="cell-muted cell-date">{{ $r->issue_date?->format('M d, Y') }}</td>
                         <td class="cell-muted cell-date">{{ $r->expiration_date?->format('M d, Y') }}</td>
                         <td class="cell-muted">{{ $r->verifiedBy?->full_name ?? '—' }}</td>

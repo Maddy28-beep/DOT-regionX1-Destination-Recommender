@@ -180,7 +180,7 @@ class FreeTimeIdeasTest extends TestCase
 
         [$itinerary, $preference] = $this->trip('04:00');
 
-        $early = $itinerary->items->where('day_number', 1)->firstWhere('title', 'Free time until 8:00 AM');
+        $early = $itinerary->items->where('day_number', 1)->firstWhere('title', 'Free time until 7:00 AM');
         $this->assertNotNull($early, 'a 04:00 arrival has the early free time');
 
         $this->assertNotContains($early->id, array_keys($this->ideas($itinerary, $preference)));
@@ -441,7 +441,7 @@ class FreeTimeIdeasTest extends TestCase
 
         $page = $this->planPage('04:00');
 
-        $page->assertSee('Free time until 8:00 AM');
+        $page->assertSee('Free time until 7:00 AM');
         $this->assertSame(1, substr_count($page->getContent(), 'data-ideas'), 'only the evening row carries ideas');
     }
 

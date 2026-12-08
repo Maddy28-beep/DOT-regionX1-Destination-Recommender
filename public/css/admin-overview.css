@@ -3,7 +3,7 @@
 .adm-flow .adm-kpis { align-items: stretch; }
 .adm-flow .adm-kpi { align-items: flex-start; }
 .adm-flow .adm-kpi__val { min-height: 1.6rem; }
-.adm-kpi__trend { margin-top: 2px; font-size: .68rem; font-weight: 600; color: var(--muted); }
+.adm-kpi__trend { margin-top: 2px; font-size: .75rem; font-weight: 600; color: var(--muted); }
 .adm-kpi__trend.is-up { color: var(--primary); }
 .adm-kpi__trend.is-down { color: #c2410c; }
 
@@ -22,7 +22,7 @@
 .adm-chart__empty span { font-size: .76rem; color: var(--muted); }
 
 .adm-range { display: inline-flex; flex: none; }
-.adm-range button { height: 28px; padding: 0 11px; border: 1px solid var(--border); background: var(--white); color: var(--muted); font: inherit; font-size: .72rem; font-weight: 600; cursor: pointer; }
+.adm-range button { height: 28px; padding: 0 11px; border: 1px solid var(--border); background: var(--white); color: var(--muted); font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
 .adm-range button:first-child { border-radius: 999px 0 0 999px; }
 .adm-range button:last-child { border-radius: 0 999px 999px 0; }
 .adm-range button + button { border-left: 0; }

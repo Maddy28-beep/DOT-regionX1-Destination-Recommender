@@ -95,7 +95,7 @@ async function setup(withDraft = false) {
     // The planner's own required-answer validation is covered separately; simulate valid answers here
     // to exercise the asynchronous final-submit lock introduced by the confirmation gate.
     Array.from(form.elements).forEach(field => { field.checkValidity = () => true; });
-    d.querySelector('[data-plan-step="3"]').click();
+    d.querySelector('[data-plan-step="4"]').click();
     await flush();
     let finishBuild;
     c.respond(() => new Promise(resolve => { finishBuild = resolve; }));

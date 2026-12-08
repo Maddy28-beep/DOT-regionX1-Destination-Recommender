@@ -181,10 +181,10 @@ class ArrivalBaselineTest extends TestCase
     {
         return [
             'blank (planned as an 08:00 arrival)' => [null, '08:30', '10:00', '08:45', ['baseline']],
-            '04:00' => ['04:00', '08:00', '09:30', '08:15', ['baseline', 'free']],
-            '05:59' => ['05:59', '08:00', '09:30', '08:15', ['baseline', 'free']],
-            '06:00 (was: departed 06:30, outing at 08:00)' => ['06:00', '08:00', '09:30', '08:15', ['baseline', 'free']],
-            '06:01 (was: departed 06:31)' => ['06:01', '08:00', '09:30', '08:15', ['baseline', 'free']],
+            '04:00' => ['04:00', '08:00', '09:30', '08:15', ['baseline', 'free', 'meal']],
+            '05:59' => ['05:59', '08:00', '09:30', '08:15', ['baseline', 'free', 'meal']],
+            '06:00 (was: departed 06:30, outing at 08:00)' => ['06:00', '08:00', '09:30', '08:15', ['baseline', 'free', 'meal']],
+            '06:01 (was: departed 06:31)' => ['06:01', '08:00', '09:30', '08:15', ['baseline', 'free', 'meal']],
             '06:30 (ready 07:00: breakfast 07:00-07:45, then the 08:00 floor)' => ['06:30', '08:00', '09:30', '08:15', ['baseline', 'meal']],
             '07:00 (breakfast first, 07:30-08:15)' => ['07:00', '08:15', '09:45', '08:30', ['baseline', 'meal']],
             '07:29 (breakfast first, 08:00-08:45)' => ['07:29', '08:45', '10:15', '09:00', ['baseline', 'meal']],
@@ -251,11 +251,12 @@ class ArrivalBaselineTest extends TestCase
         $day1 = $this->day($this->generate($this->preference('04:00')), 1);
 
         $this->assertSame(['kind' => 'baseline', 'title' => 'Planned arrival', 'start' => '04:00', 'end' => null, 'accommodation' => null], $day1[0]);
-        $this->assertSame(['kind' => 'free', 'title' => 'Free time until 8:00 AM', 'start' => '04:00', 'end' => '08:00', 'accommodation' => null], $day1[1]);
-        $this->assertSame('travel', $day1[2]['kind']);
-        $this->assertSame('08:00', $day1[2]['start'], 'the free time ends exactly when the first journey starts');
+        $this->assertSame(['kind' => 'free', 'title' => 'Free time until 7:00 AM', 'start' => '04:00', 'end' => '07:00', 'accommodation' => null], $day1[1]);
+        $this->assertSame(['meal', '07:00'], [$day1[2]['kind'], $day1[2]['start']], 'breakfast follows the free time, near the starting point');
+        $this->assertSame('travel', $day1[3]['kind']);
+        $this->assertSame('08:00', $day1[3]['start'], 'the first journey starts at the 08:00 floor');
 
-        $this->assertNotContains('meal', array_column(array_slice($day1, 0, 3), 'kind'), 'no meal is assumed');
+        $this->assertNull($day1[2]['accommodation'], 'no accommodation is implied');
         $this->assertSame([null, null], array_column(array_slice($day1, 0, 2), 'accommodation'), 'no accommodation is implied');
     }
 
@@ -264,9 +265,9 @@ class ArrivalBaselineTest extends TestCase
         $this->longLegFixture();
         $day1 = $this->day($this->generate($this->preference('06:00')), 1);
 
-        $this->assertSame(['baseline', 'free', 'travel'], [$day1[0]['kind'], $day1[1]['kind'], $day1[2]['kind']]);
-        $this->assertSame(['06:00', '06:00', '08:00'], [$day1[0]['start'], $day1[1]['start'], $day1[2]['start']]);
-        $this->assertSame('08:00', $day1[1]['end']);
+        $this->assertSame(['baseline', 'free', 'meal', 'travel'], [$day1[0]['kind'], $day1[1]['kind'], $day1[2]['kind'], $day1[3]['kind']]);
+        $this->assertSame(['06:00', '06:00', '07:00', '08:00'], [$day1[0]['start'], $day1[1]['start'], $day1[2]['start'], $day1[3]['start']]);
+        $this->assertSame('07:00', $day1[1]['end']);
     }
 
     public function test_a_blank_arrival_is_planned_as_an_0800_arrival_and_says_so(): void
@@ -291,9 +292,12 @@ class ArrivalBaselineTest extends TestCase
         foreach (['04:00', '06:00', '09:00', null] as $arrival) {
             $day2 = $this->day($this->generate($this->preference($arrival)), 2);
 
-            $this->assertSame('meal', $day2[0]['kind'], "arrival {$arrival}");
-            $this->assertSame('Breakfast break (your choice)', $day2[0]['title']);
-            $this->assertSame('07:00', $day2[0]['start']);
+            // The day starts where the traveller slept, then breakfast.
+            $this->assertSame('baseline', $day2[0]['kind'], "arrival {$arrival}");
+            $this->assertStringStartsWith('Start at ', $day2[0]['title']);
+            $this->assertSame('meal', $day2[1]['kind'], "arrival {$arrival}");
+            $this->assertSame('Breakfast break (your choice)', $day2[1]['title']);
+            $this->assertSame('07:00', $day2[1]['start']);
         }
     }
 

@@ -519,7 +519,7 @@ class TripStartEndTest extends TestCase
 
     public function test_the_origin_label_keeps_travelling_from_and_the_old_script_leaves_it_alone(): void
     {
-        $this->get(route('plan.edit'))->assertOk()->assertSee('Where are you travelling from?', false);
+        $this->get(route('plan.edit'))->assertOk()->assertSee('Where are you traveling from?', false);
 
         // app.js used to overwrite the label with "visiting from" for everyone; it must skip the new origin block.
         $js = file_get_contents(public_path('js/app.js'));

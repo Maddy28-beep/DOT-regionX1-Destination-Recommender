@@ -82,7 +82,7 @@
                     </ul>
                     @if (\App\Support\Features::tripLocation())
                         <p data-origin-privacy><strong>Where you travel from:</strong> if you say
-                            where you are travelling from (a country, a province and a city or municipality),
+                            where you are traveling from (a country, a province and a city or municipality),
                             the answer is kept in two separate ways. With
                             your trip plan it is deleted or cleared automatically together with the rest of the
                             plan after 30&nbsp;days. Separately, we keep an <strong>anonymous count</strong> for
@@ -164,8 +164,8 @@
                 <div class="panel-head"><div><h2>4. Outside services and where data is stored</h2></div></div>
                 <div class="panel-body legal-content">
                     <ul>
-                        <li><strong>Map images (OpenStreetMap).</strong> The maps on the site are drawn
-                            from small map images loaded from OpenStreetMap's public tile servers. Your
+                        <li><strong>Map data (OpenStreetMap).</strong> The maps on the site are drawn in your
+                            browser from small pieces of map data loaded from OpenStreetMap's public tile servers. Your
                             browser contacts those servers directly; ExploreDVO does not pass the request
                             through its own server. Each request tells OpenStreetMap your IP address, your
                             browser type, the website the request came from (the site's address, not the

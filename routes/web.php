@@ -189,6 +189,8 @@ Route::prefix('portal')->name('portal.')->group(function () {
     Route::get('/login', [PortalAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [PortalAuthController::class, 'login'])->middleware('throttle:login');
     Route::post('/logout', [PortalAuthController::class, 'logout'])->name('logout');
+    Route::get('/help', [\App\Http\Controllers\Auth\PortalHelpController::class, 'show'])->name('help');
+    Route::post('/help', [\App\Http\Controllers\Auth\PortalHelpController::class, 'store'])->middleware('throttle:5,10')->name('help.store');
 
     Route::get('/register', [EstablishmentRegistrationController::class, 'showRegister'])->name('establishment.register');
     Route::post('/register', [EstablishmentRegistrationController::class, 'register'])->middleware('throttle:register');
@@ -224,6 +226,8 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
     Route::get('/exit-surveys/qr.svg', [QrCodeController::class, 'exitSurveyImage'])->name('exit-survey-qr.svg');
     Route::get('/association-rules', [AdminDashboardController::class, 'associationRules'])->name('association-rules');
     Route::get('/audit-log', [\App\Http\Controllers\Admin\AdminAuditLogController::class, 'index'])->name('audit-log');
+    Route::get('/support-requests', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'index'])->name('support-requests');
+    Route::post('/support-requests/{supportRequest}/resolve', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'resolve'])->whereNumber('supportRequest')->name('support-requests.resolve');
     Route::get('/search', \App\Http\Controllers\Admin\AdminSearchController::class)->middleware('throttle:90,1')->name('search');
     Route::get('/visitor-origin', [\App\Http\Controllers\Admin\AdminVisitorOriginController::class, 'index'])->name('visitor-origin');
     Route::get('/visitor-origin/export.csv', [\App\Http\Controllers\Admin\AdminVisitorOriginController::class, 'export'])->middleware('throttle:30,1')->name('visitor-origin.export');

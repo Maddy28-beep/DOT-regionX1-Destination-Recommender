@@ -15,7 +15,7 @@
     $closedByStatus = $destination->isClosedByStatus(now());
     $openNow = \App\Support\OpeningHours::isOpenNow($hoursText);
     $pill = $closedByStatus ? 'closed' : ($openNow === true ? 'open' : ($openNow === false ? 'closed' : null));
-    $spend = \App\Support\OpeningHours::spendLabel($destination->visit_duration) ?? 'Half day';
+    $spend = \App\Support\OpeningHours::spendLabel($destination->visit_duration) ?? 'Not confirmed';
 @endphp
 
 @include('partials.listing-visit-card', [
@@ -26,7 +26,7 @@
     'title' => 'Plan your visit',
     'guide' => true,
     'rows' => [
-        ['icon' => 'sun', 'label' => 'Best time', 'value' => $destination->best_time ?: 'Year-round'],
+        ['icon' => 'sun', 'label' => 'Best time', 'value' => $destination->best_time ?: 'Not confirmed'],
         ['icon' => 'clock', 'label' => 'Hours', 'value' => $hoursText ?? 'Contact establishment', 'pill' => $pill],
         ['icon' => 'timer', 'label' => 'Plan to spend', 'value' => $spend],
     ],

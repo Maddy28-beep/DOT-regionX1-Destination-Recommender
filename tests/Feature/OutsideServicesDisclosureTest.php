@@ -34,7 +34,7 @@ class OutsideServicesDisclosureTest extends TestCase
         $text = $this->text(route('legal.privacy'));
 
         $approved = [
-            'Map images (OpenStreetMap). The maps on the site are drawn from small map images loaded from OpenStreetMap\'s public tile servers. Your browser contacts those servers directly; ExploreDVO does not pass the request through its own server. Each request tells OpenStreetMap your IP address, your browser type, the website the request came from (the site\'s address, not the specific page) and which part of the map you are looking at. If your itinerary map is centred to include your starting point, that area is what is requested; the starting point itself is not sent as coordinates.',
+            'Map data (OpenStreetMap). The maps on the site are drawn in your browser from small pieces of map data loaded from OpenStreetMap\'s public tile servers. Your browser contacts those servers directly; ExploreDVO does not pass the request through its own server. Each request tells OpenStreetMap your IP address, your browser type, the website the request came from (the site\'s address, not the specific page) and which part of the map you are looking at. If your itinerary map is centred to include your starting point, that area is what is requested; the starting point itself is not sent as coordinates.',
             'Routes and directions (OSRM). When you open the directions for a day on an itinerary page, your browser asks the public routing server of the OSRM project (router.project-osrm.org) for the route. The request contains the map coordinates of that day\'s planned places, in order: the attractions, and also the meals, shops and lodging that the itinerary lists for that day. For Day 1, if you chose a starting point, the request also contains the coordinates of that starting point, as the first place on the route. It does not contain your name or anything else about you. As with any request, the routing server also sees your IP address, your browser type and the website the request came from. This is a free public server run by others; ExploreDVO does not control it and cannot guarantee that it is available.',
             'Fonts (Google Fonts). The text styles used on the site (Poppins, Alfa Slab One and Caveat) are loaded from Google\'s font servers on every page. Your browser contacts those servers directly and they receive your IP address, your browser type, the website the request came from and the font files requested.',
             'Google Maps links (only if you click). Each day of an itinerary has an "Open Day N in Google Maps" link. Nothing is sent to Google until you click it. When you do, Google Maps opens in a new tab and receives, in the link, the coordinates of that day\'s planned places (or the name and address of a place that has no coordinates) in order. For Day 1, if you chose a starting point, the link also carries the coordinates of that starting point as the first place, and nothing else about you; it does not carry your name. Google handles that under its own terms.',
@@ -129,11 +129,12 @@ class OutsideServicesDisclosureTest extends TestCase
             TripPlannerController::ITINERARY_KEY => $itinerary->id,
         ])->get('/plan/itinerary')->assertOk()->getContent();
 
-        // The same <summary> control, now with the day number in an accurate label.
-        $this->assertMatchesRegularExpression('/<summary class="btn btn-outline"[^>]*>View planned route for Day 1<\/summary>/', $html);
+        // One map for the trip (MapLibre): its directions panel is "Route details", and the day's route data feeds it.
+        $this->assertStringContainsString('<h3 id="itinMapDirectionsTitle">Route details</h3>', $html);
+        $this->assertStringContainsString('Open in Google Maps', $html);
         $this->assertStringNotContainsString('turn-by-turn', strtolower($html));
-        // The route panel and the Google Maps link are still there.
-        $this->assertStringContainsString('id="route-day-1"', $html);
+        // The day's route data (shared with the map) and the Google Maps link are still there.
+        $this->assertStringContainsString('id="route-day-1-result"', $html);
         $this->assertStringContainsString('https://www.google.com/maps/dir/?api=1', $html);
         $this->assertStringContainsString('router.project-osrm.org/route/v1/driving/', $html);
 

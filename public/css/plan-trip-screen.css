@@ -45,7 +45,8 @@
 .plan-wizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-suggest-airport { margin: 0; padding: 9px 11px; border-radius: 8px; background: #fff5dd; font-size: 11px; }
 .plan-wizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-cards--5 { gap: 8px; }
 .plan-wizard:not([data-origin-pending]) #plan-step-0.has-trip-window .pc-trip-companions .pc-card { padding: 8px 5px; min-height: 55px; font-size: 12px; }
-.plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-wizard-actions { padding: 12px 0; margin-top: 0; }
+.plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-wizard-actions { padding: 14px 28px 16px; margin-top: 0; }
+.plan-wizard:not([data-origin-pending]) .plan-wizard-step { padding-bottom: 18px; }
 @media (max-width: 899px) {
     .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-frame { grid-template-columns: minmax(0, 1fr); grid-template-areas: "steps" "side" "main"; gap: 0; }
     .plan-wizard:not([data-origin-pending]):has(#plan-step-0.has-trip-window:not([hidden])) .plan-side { position: static; grid-template-columns: 76px minmax(0, 1fr); align-items: start; margin-bottom: 14px; gap: 12px; }

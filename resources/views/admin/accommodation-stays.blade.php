@@ -8,7 +8,8 @@
 @section('content')
 <div class="adm-origin">
     @if ($errors->any())<div class="alert alert-error" role="alert">{{ $errors->first() }}</div>@endif
-    <form method="GET" class="adm-toolbar adm-expenditure-filters" aria-label="Filter reported stays">
+    <form method="GET" class="adm-filterbar" aria-label="Filter reported stays">
+        <div class="adm-filterbar__fields">
         <label>From date<input type="date" name="from" value="{{ $filters['from'] }}"></label>
         <label>To date<input type="date" name="to" value="{{ $filters['to'] }}"></label>
         <label>Directory status<select name="status">
@@ -16,8 +17,14 @@
             <option value="directory_match" @selected($filters['status'] === 'directory_match')>Directory matches</option>
             <option value="all" @selected($filters['status'] === 'all')>All reported properties</option>
         </select></label>
-        <button class="btn btn-primary" type="submit"><x-icon name="filter" />Apply filters</button>
-        <a class="btn btn-outline" href="{{ route('admin.accommodation-stays') }}">Reset</a>
+        </div>
+        <div class="adm-filterbar__foot">
+            <span></span>
+            <div class="adm-filterbar__actions">
+                <a class="btn btn-outline" href="{{ route('admin.accommodation-stays') }}">Reset</a>
+                <button class="btn btn-primary" type="submit"><x-icon name="filter" />Apply filters</button>
+            </div>
+        </div>
     </form>
     <p class="adm-origin__note">Real survey responses only. Demo, test and imported itinerary transactions are excluded.</p>
     <section class="adm-card adm-expenditure" aria-labelledby="stays-report-title">

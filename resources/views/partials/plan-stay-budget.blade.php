@@ -32,10 +32,9 @@
 @endphp
 
 <div class="plan-section">
-    <h3 class="plan-section__title"><x-icon name="tag" /> Budget &amp; stay</h3>
-
+    
     <fieldset class="pc-group">
-        <legend>Spending style</legend>
+        <legend>Your budget</legend>
         <p class="pc-help">Used to match stays, dining and activities to your budget.</p>
         <div class="pc-cards pc-budget-options">
             @foreach ($budgetNotes as $value => $note)
@@ -65,7 +64,7 @@
 
         @if ($resortSettings !== [])
             <div class="pc-sub" data-resort-setting-field @unless ($stayNow === 'Resort') hidden @endunless>
-                <strong>What kind of resort? <span class="field-optional-hint">(optional)</span></strong>
+                <strong>What kind of resort? <span class="field-optional-hint">Optional</span></strong>
                 <span class="pc-help">Only settings we have resorts for are shown.</span>
                 <div class="pc-chips">
                     <label class="pc-chip">

@@ -158,7 +158,7 @@ class TransportAndResortSettingTest extends TestCase
         $this->assertGreaterThan($car->first()->travel_max_minutes, $jeep->first()->travel_max_minutes);
     }
 
-    // ── Transport: a tour operator, and the four-step form ───────────────
+    // ── Transport: a tour operator, and the five-step form ───────────────
 
     public function test_a_tour_operator_pick_up_is_a_private_vehicle_with_a_little_more_overhead(): void
     {
@@ -174,12 +174,12 @@ class TransportAndResortSettingTest extends TestCase
         $this->assertFalse(TransportMode::isKnown('venue_commute'), 'The old "commute from venue" mode is gone.');
     }
 
-    public function test_the_form_has_four_steps_and_a_choice_already_made_for_the_required_questions(): void
+    public function test_the_form_has_five_steps_and_a_choice_already_made_for_the_required_questions(): void
     {
         $html = $this->get('/plan')->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('/plan-step-num[^>]*>4<\/b> Getting around/', $html);
-        $this->assertMatchesRegularExpression('/plan-step-num[^>]*>3<\/b> Stay &amp; budget/', $html);
+        $this->assertMatchesRegularExpression('/plan-step-num[^>]*>5<\/b> Getting around/', $html);
+        $this->assertMatchesRegularExpression('/plan-step-num[^>]*>4<\/b> Stay &amp; budget/', $html);
         $this->assertStringContainsString('name="travel_type" value="Solo" checked', $html, 'Solo is picked until they choose.');
         $this->assertStringContainsString('data-arrival-slots', $html);
         $this->assertStringContainsString('data-stepper', $html);

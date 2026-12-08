@@ -343,14 +343,14 @@ class FreeTimeBeforeDinnerTest extends TestCase
 
         $rows = $this->rows($this->generate('04:00'), 1);
 
-        $this->assertSame(['baseline', 'free', 'travel'], [$rows[0]->kind, $rows[1]->kind, $rows[2]->kind]);
-        $this->assertSame('Free time until 8:00 AM', $rows[1]->title);
-        $this->assertSame(['04:00', '08:00'], [$this->hhmm($rows[1]->starts_at), $this->hhmm($rows[1]->ends_at)]);
+        $this->assertSame(['baseline', 'free', 'meal', 'travel'], [$rows[0]->kind, $rows[1]->kind, $rows[2]->kind, $rows[3]->kind]);
+        $this->assertSame('Free time until 7:00 AM', $rows[1]->title);
+        $this->assertSame(['04:00', '07:00'], [$this->hhmm($rows[1]->starts_at), $this->hhmm($rows[1]->ends_at)]);
         $this->assertSame('You might rest or eat; nothing is arranged.', $rows[1]->note);
 
         // The same day can also end with the evening one: they never share a title.
         $titles = array_map(fn ($r) => $r->title, array_filter($rows, fn ($r) => $r->kind === 'free'));
-        $this->assertSame(['Free time until 8:00 AM', self::TITLE], array_values($titles));
+        $this->assertSame(['Free time until 7:00 AM', self::TITLE], array_values($titles));
     }
 
     public function test_the_page_shows_the_free_time(): void
