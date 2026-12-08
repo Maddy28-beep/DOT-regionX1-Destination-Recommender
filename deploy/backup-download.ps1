@@ -23,7 +23,7 @@
   Needs: OpenSSH (ssh, scp) -- included with Windows 10/11.
 #>
 param(
-    [string]$Server = "209.97.174.246",
+    [string]$Server = "159.65.0.231",
     [string]$User   = "root",
     [string]$Key    = "$env:USERPROFILE\.ssh\exploredvo_do",
     [string]$Folder = "$env:USERPROFILE\Documents\ExploreDVO-backups",
