@@ -15,25 +15,32 @@
         return node;
     }
     function initMap() {
-        if (map) { map.invalidateSize(); return; }
-        if (!window.L) { status.textContent = 'The map could not load. Switch to Grid to browse destination details.'; return; }
-        map = L.map('destinationExplorerMap', {scrollWheelZoom:false}).setView([7.19,125.45],9);
-        new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('destinationExplorerMap'));
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).on('tileerror', () => { status.textContent = 'Some map tiles could not load. Switch to Grid to browse destinations.'; }).addTo(map);
-        places.filter(hasCoordinates).forEach(p => {
-            const popup = element('div', null, 'explorer-popup');
-            const link = element('a', 'View details →'); link.href = p.url;
-            popup.append(element('strong', p.name), link);
-            const marker = L.marker([Number(p.latitude),Number(p.longitude)], {title:p.name, alt:p.name}).addTo(map).bindPopup(popup);
-
-            markers.set(p.id,marker);
+        if (map === 'loading') return;
+        if (map) { map.resize(); return; }
+        if (!window.DvoMap) { status.textContent = 'The map could not load. Switch to Grid to browse destination details.'; return; }
+        map = 'loading';
+        DvoMap.create(mapContainer, {center:[7.19,125.45], zoom:9, onError: () => {
+            status.textContent = 'Some map tiles could not load. Switch to Grid to browse destinations.';
+        }}).then(created => {
+            map = created;
+            new ResizeObserver(() => map.resize()).observe(mapContainer);
+            const points = [];
+            places.filter(hasCoordinates).forEach(p => {
+                const popup = element('div', null, 'explorer-popup');
+                const link = element('a', 'View details →'); link.href = p.url;
+                popup.append(element('strong', p.name), link);
+                const lat = Number(p.latitude), lng = Number(p.longitude);
+                markers.set(p.id, DvoMap.pin(map, lat, lng, {title:p.name, popup}));
+                points.push([lat, lng]);
+            });
+            DvoMap.fit(map, points, {padding:30, maxZoom:13});
+            if (!places.length) { status.textContent = 'No destinations match your filters. Try clearing a filter.'; return; }
+            const missing = places.length - markers.size;
+            status.textContent = `${markers.size} ${markers.size === 1 ? 'place' : 'places'} mapped.${missing ? ` ${missing} ${missing === 1 ? 'place has' : 'places have'} no usable coordinates and ${missing === 1 ? 'appears' : 'appear'} only in Grid view.` : ''}`;
+        }).catch(() => {
+            map = null;
+            status.textContent = 'The map could not load. Switch to Grid to browse destination details.';
         });
-        if (markers.size) map.fitBounds(L.featureGroup([...markers.values()]).getBounds(), {padding:[30,30],maxZoom:13});
-        if (!places.length) { status.textContent = 'No destinations match your filters. Try clearing a filter.'; return; }
-        const missing = places.length - markers.size;
-        status.textContent = `${markers.size} ${markers.size === 1 ? 'place' : 'places'} mapped.${missing ? ` ${missing} ${missing === 1 ? 'place has' : 'places have'} no usable coordinates and ${missing === 1 ? 'appears' : 'appear'} only in Grid view.` : ''}`;
     }
     function showView(view) {
         const isMap = view === 'map';

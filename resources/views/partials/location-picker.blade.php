@@ -11,14 +11,11 @@
     those from a good hit. The business is the only party that actually knows
     where it is, and placing itself takes one click.
 
-    Leaflet + OpenStreetMap, both already vendored locally for the itinerary's
-    route map, so this adds no new dependency and still needs no API key.
+    MapLibre GL JS + OpenStreetMap vector tiles through public/js/dvo-map.js, the
+    same base map as every other map on the site, so it still needs no API key.
 --}}
 
-@once
-    <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}" />
-    <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
-@endonce
+@include('partials.map-library')
 
 @php
     $bounds = \App\Http\Controllers\Establishment\EstablishmentDashboardController::REGION_BOUNDS;
@@ -49,8 +46,8 @@
 
     {{--
         .listing-map (public listing pages, map-embed.blade.php) already
-        carries isolation:isolate specifically because Leaflet's own panes
-        and controls use a z-index stack up to ~700, which -- without a
+        carries isolation:isolate specifically because the map's own controls
+        and popups use their own z-index stack, which -- without a
         contained stacking context -- can paint over the site header
         (z-index 50) while scrolling past the map. This picker never got
         that same containment, so it had the identical failure mode; reusing
@@ -73,7 +70,7 @@
 <script>
     (function () {
         var el = document.getElementById('location-picker');
-        if (!el || typeof L === 'undefined') return;
+        if (!el || !window.DvoMap) return;
 
         var latInput = document.getElementById('picker-lat');
         var lngInput = document.getElementById('picker-lng');
@@ -85,85 +82,84 @@
         var start = @json($hasPoint ? ['lat' => (float) $lat, 'lng' => (float) $lng] : $fallback);
         var placed = @json($hasPoint);
 
-        // scrollWheelZoom: false -- same reasoning as partials/map-embed.blade.php:
-        // without it, scrolling the page while the cursor happens to be over the
-        // map hijacks the scroll into a zoom instead, which can fling the view
-        // out to a whole different country in a couple of wheel ticks.
-        var map = L.map(el, { scrollWheelZoom: false }).setView([start.lat, start.lng], placed ? 16 : 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
+        // Scrolling the page with the pointer over the map scrolls the page (DvoMap turns scroll-zoom off): otherwise a
+        // couple of wheel ticks could fling the view out to a whole different country.
+        DvoMap.create(el, { center: [start.lat, start.lng], zoom: placed ? 16 : 11, maxZoom: 19 }).then(function (map) {
+            var marker = null;
 
-        var marker = null;
-
-        function inRegion(lat, lng) {
-            return lat >= bounds.lat[0] && lat <= bounds.lat[1]
-                && lng >= bounds.lng[0] && lng <= bounds.lng[1];
-        }
-
-        function place(lat, lng, announce) {
-            if (!inRegion(lat, lng)) {
-                // Refused here as well as server-side, so the mistake is
-                // visible while the map is still in front of them.
-                status.textContent = 'That point is outside the Davao Region — pick a spot inside it.';
-                return;
+            function inRegion(lat, lng) {
+                return lat >= bounds.lat[0] && lat <= bounds.lat[1]
+                    && lng >= bounds.lng[0] && lng <= bounds.lng[1];
             }
 
-            latInput.value = lat.toFixed(6);
-            lngInput.value = lng.toFixed(6);
+            function place(lat, lng, announce) {
+                if (!inRegion(lat, lng)) {
+                    // Refused here as well as server-side, so the mistake is
+                    // visible while the map is still in front of them.
+                    status.textContent = 'That point is outside the Davao Region — pick a spot inside it.';
+                    if (marker) {
+                        // A pin dragged out of the region goes back to the last accepted point.
+                        marker.setLngLat([Number(lngInput.value), Number(latInput.value)]);
+                    }
+                    return;
+                }
 
-            if (marker) {
-                marker.setLatLng([lat, lng]);
+                latInput.value = lat.toFixed(6);
+                lngInput.value = lng.toFixed(6);
+
+                if (marker) {
+                    marker.setLngLat([lng, lat]);
+                } else {
+                    marker = DvoMap.pin(map, lat, lng, { draggable: true, title: 'Your position' });
+                    marker.on('dragend', function () {
+                        var p = marker.getLngLat();
+                        place(p.lat, p.lng);
+                    });
+                }
+
+                clearBtn.hidden = false;
+                status.textContent = announce || ('Pinned at ' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '. Save to keep it.');
+            }
+
+            if (placed) {
+                place(start.lat, start.lng, 'Pinned at ' + start.lat.toFixed(5) + ', ' + start.lng.toFixed(5) + '.');
+            }
+
+            map.on('click', function (e) { place(e.lngLat.lat, e.lngLat.lng); });
+
+            clearBtn.addEventListener('click', function () {
+                latInput.value = '';
+                lngInput.value = '';
+                if (marker) { marker.remove(); marker = null; }
+                clearBtn.hidden = true;
+                status.textContent = 'No pin set. Save to clear it.';
+            });
+
+            if (!navigator.geolocation) {
+                locateBtn.disabled = true;
             } else {
-                marker = L.marker([lat, lng], { draggable: true }).addTo(map);
-                marker.on('dragend', function () {
-                    var p = marker.getLatLng();
-                    place(p.lat, p.lng, true);
+                locateBtn.addEventListener('click', function () {
+                    locateBtn.disabled = true;
+                    status.textContent = 'Finding you…';
+                    navigator.geolocation.getCurrentPosition(
+                        function (pos) {
+                            locateBtn.disabled = false;
+                            map.jumpTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 17 });
+                            place(pos.coords.latitude, pos.coords.longitude);
+                        },
+                        function () {
+                            locateBtn.disabled = false;
+                            status.textContent = 'Could not get your location — click the map instead.';
+                        },
+                        { timeout: 8000, maximumAge: 300000 }
+                    );
                 });
             }
 
-            clearBtn.hidden = false;
-            status.textContent = announce || ('Pinned at ' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '. Save to keep it.');
-        }
-
-        if (placed) {
-            place(start.lat, start.lng, 'Pinned at ' + start.lat.toFixed(5) + ', ' + start.lng.toFixed(5) + '.');
-        }
-
-        map.on('click', function (e) { place(e.latlng.lat, e.latlng.lng); });
-
-        clearBtn.addEventListener('click', function () {
-            latInput.value = '';
-            lngInput.value = '';
-            if (marker) { map.removeLayer(marker); marker = null; }
-            clearBtn.hidden = true;
-            status.textContent = 'No pin set. Save to clear it.';
+            // The picker can be laid out inside a modal that is still opening; measure again once it has settled.
+            setTimeout(function () { map.resize(); }, 200);
+        }).catch(function () {
+            status.textContent = 'The map could not load. Please try again later.';
         });
-
-        if (!navigator.geolocation) {
-            locateBtn.disabled = true;
-        } else {
-            locateBtn.addEventListener('click', function () {
-                locateBtn.disabled = true;
-                status.textContent = 'Finding you…';
-                navigator.geolocation.getCurrentPosition(
-                    function (pos) {
-                        locateBtn.disabled = false;
-                        map.setView([pos.coords.latitude, pos.coords.longitude], 17);
-                        place(pos.coords.latitude, pos.coords.longitude);
-                    },
-                    function () {
-                        locateBtn.disabled = false;
-                        status.textContent = 'Could not get your location — click the map instead.';
-                    },
-                    { timeout: 8000, maximumAge: 300000 }
-                );
-            });
-        }
-
-        // Leaflet mis-measures a map that was laid out inside a panel before
-        // tiles loaded; this settles it once the page is done.
-        setTimeout(function () { map.invalidateSize(); }, 200);
     })();
 </script>

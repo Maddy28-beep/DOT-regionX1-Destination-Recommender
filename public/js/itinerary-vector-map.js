@@ -1,36 +1,8 @@
 /* Presentation adapter only. Schedule, stop order, routing and Maps URLs are supplied unchanged. */
 (function () {
     'use strict';
-    function style(tilejson, glyphs) {
-        var source = 'osm', font = ['Noto Sans Regular'];
-        var name = ['coalesce', ['get', 'name_en'], ['get', 'name']];
-        var major = ['in', ['get', 'kind'], ['literal', ['motorway','motorway_link','trunk','trunk_link','primary','primary_link']]];
-        var width = ['interpolate',['linear'],['zoom'],6,.5,11,2,14,5,18,15];
-        function layer(id, type, sourceLayer, paint, extra) {
-            return Object.assign({id:id,type:type,source:source,'source-layer':sourceLayer,paint:paint},extra || {});
-        }
-        return {
-            version:8, glyphs:glyphs,
-            sources:{osm:{type:'vector',url:tilejson,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}},
-            layers:[
-                {id:'background',type:'background',paint:{'background-color':'#f1f3f4'}},
-                layer('land','fill','land',{'fill-color':['match',['get','kind'],'forest','#d9e7d1','park','#dcebd5','residential','#f1f3f4','industrial','#e9e9e7','#e5eddd']}),
-                layer('ocean','fill','ocean',{'fill-color':'#b8d6ec'}),
-                layer('water','fill','water_polygons',{'fill-color':'#b8d6ec'}),
-                layer('waterways','line','water_lines',{'line-color':'#b8d6ec','line-width':['interpolate',['linear'],['zoom'],9,1,16,4]}),
-                layer('sites','fill','sites',{'fill-color':'#e5ebdf','fill-opacity':.65},{minzoom:13}),
-                layer('buildings','fill','buildings',{'fill-color':'#e4e5e7','fill-outline-color':'#d7d9dc'},{minzoom:14}),
-                layer('boundaries','line','boundaries',{'line-color':'#bbc1c6','line-width':1,'line-dasharray':[3,3]},{filter:['<=',['get','admin_level'],6]}),
-                layer('road-outline','line','streets',{'line-color':'#d9dcdf','line-width':['interpolate',['linear'],['zoom'],6,2,11,3.5,14,6.5,18,16.5]},{minzoom:9,layout:{'line-cap':'round','line-join':'round'},filter:['!=',['get','rail'],true]}),
-                layer('roads','line','streets',{'line-color':['case',major,'#f9d978','#ffffff'],'line-width':width},{layout:{'line-cap':'round','line-join':'round'},filter:['!=',['get','rail'],true]}),
-                layer('rail','line','streets',{'line-color':'#bdc2c6','line-width':1,'line-dasharray':[3,3]},{minzoom:12,filter:['==',['get','rail'],true]}),
-                layer('ferries','line','ferries',{'line-color':'#76a4c7','line-width':1,'line-dasharray':[2,3]}),
-                layer('road-labels','symbol','street_labels',{'text-color':'#59636a','text-halo-color':'#ffffff','text-halo-width':1.5},{minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':300,'text-field':name,'text-font':font,'text-size':['interpolate',['linear'],['zoom'],12,10,17,13],'text-max-angle':30}}),
-                layer('water-labels','symbol','water_polygons_labels',{'text-color':'#44718e','text-halo-color':'#dbeaf5','text-halo-width':1},{minzoom:10,layout:{'text-field':name,'text-font':font,'text-size':12,'text-max-width':8}}),
-                layer('places','symbol','place_labels',{'text-color':'#4b555d','text-halo-color':'#ffffff','text-halo-width':1.8},{filter:['in',['get','kind'],['literal',['city','town','village','suburb']]],layout:{'text-field':name,'text-font':font,'text-size':['match',['get','kind'],'city',17,'town',14,11],'text-max-width':9,'text-padding':8}})
-            ]
-        };
-    }
+    // The base map is the site's shared style (public/js/dvo-map.js), so the itinerary looks like every other map.
+    function style(tilejson, glyphs) { return window.DvoMap.style(tilejson, glyphs); }
     // A small white chevron that points along the route, so the order of the stops reads without the numbers.
     function arrowImage() {
         var size = 32, canvas = document.createElement('canvas');

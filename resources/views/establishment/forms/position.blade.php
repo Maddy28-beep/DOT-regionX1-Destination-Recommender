@@ -1,4 +1,4 @@
-{{-- The map position, on its own: the existing picker (Leaflet, bounded to the Davao Region). Expects $listing. --}}
+{{-- The map position, on its own: the existing picker (MapLibre, bounded to the Davao Region). Expects $listing. --}}
 <form method="POST" action="{{ route('establishment.listing.update') }}">
     @csrf
     @method('PUT')

@@ -21,7 +21,6 @@
 #itinMapExpand .itin-close-icon,.is-expanded #itinMapExpand .itin-expand-icon { display:none; }
 .is-expanded #itinMapExpand .itin-close-icon { display:block; }
 .itin-map-canvas { position:relative;min-width:0;isolation:isolate;overflow-anchor:none;scroll-margin-top:90px; }
-.itin-map-canvas .leaflet-top.leaflet-right { top:58px; }
 .itin-map-canvas .maplibregl-ctrl-top-right { top:58px; }
 .itin-vector-pin { border:0;padding:0;background:none;width:32px;height:32px;display:grid;place-items:center;cursor:pointer; }
 .itin-vector-pin.itin-pin--origin { width:22px;height:22px; }
@@ -110,7 +109,6 @@ body:has(.itin-daymap.is-expanded) { overflow:hidden; }
  .itin-map-switch { width:142px; }
  .itinerary-page .itin-daymap__head h2 { font-size:.94rem; }
  .itin-map-canvas .maplibregl-ctrl-group button { width:44px;height:44px; }
- .itin-map-canvas .leaflet-control-zoom a { width:44px;height:44px;line-height:44px; }
  .itinerary-page .itin-daymap__map { height:320px; }
  .itinerary-page .itin-daymap.is-expanded { inset:8px;padding:12px; }
  .itin-map-selection__place strong { font-size:.84rem; }

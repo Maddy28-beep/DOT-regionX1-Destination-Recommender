@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/admin-shell.css') }}?v={{ filemtime(public_path('css/admin-shell.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/partner-shell.css') }}?v={{ filemtime(public_path('css/partner-shell.css')) }}">
     {{-- The map-position form opens in the modal, where a script tag arriving with the form would not run, so the map
-         library is loaded with the page. --}}
-    <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
-    <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
+         library's loader is included with the page (it fetches MapLibre itself when the picker is opened). --}}
+    @include('partials.map-library')
 </head>
 <body class="admin partner">
     <a class="skip-link" href="#admin-main">Skip to main content</a>

@@ -2,9 +2,9 @@
 
 {{--
     Multi-marker map for a listing grid (Destinations, and any other index
-    page that adopts it later) -- Leaflet + OpenStreetMap tiles, the same
-    vendored, no-API-key approach region-map.blade.php already uses for the
-    homepage locator. This one plots individual listings on the current page
+    page that adopts it later) -- MapLibre GL JS + OpenStreetMap vector tiles
+    through public/js/dvo-map.js, the same base map every other map on the
+    site uses. This one plots individual listings on the current page
     rather than one circle per region.
 
     Only listings with real coordinates get a marker. A listing without one
@@ -20,12 +20,9 @@
     $unmappedCount = $listings->count() - $mappable->count();
 @endphp
 
-@once
-    <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}" />
-    <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
-@endonce
+@include('partials.map-library')
 
-<div id="{{ $id }}" class="results-map" role="img" aria-label="Map of the listings shown on this page"></div>
+<div id="{{ $id }}" class="results-map" role="region" aria-label="Map of the listings shown on this page"></div>
 
 @if ($unmappedCount > 0)
     <p class="results-map__note">
@@ -47,71 +44,48 @@
 
         function init() {
             var el = document.getElementById({{ Illuminate\Support\Js::from($id) }});
-            if (!el || !window.L || el.dataset.mapInit) return;
+            if (!el || !window.DvoMap || el.dataset.mapInit) return;
             el.dataset.mapInit = '1';
 
-            var map = L.map(el, { scrollWheelZoom: false }).setView([7.1, 125.8], 8);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
+            DvoMap.create(el, { center: [7.1, 125.8], zoom: 8 }).then(function (map) {
+                var bounds = [];
+                points.forEach(function (p) {
+                    var pop = DvoMap.el('div', 'region-pop');
+                    pop.appendChild(DvoMap.el('strong', null, p.name));
+                    pop.appendChild(DvoMap.el('div', 'region-pop__total', p.meta));
+                    var link = DvoMap.el('a', 'region-pop__link', 'View details');
+                    link.href = p.url;
+                    pop.appendChild(link);
+                    DvoMap.pin(map, p.lat, p.lng, { title: p.name, popup: pop });
+                    bounds.push([p.lat, p.lng]);
+                });
 
-            var bounds = [];
-            points.forEach(function (p) {
-                var marker = L.marker([p.lat, p.lng]).addTo(map);
-                var html = '<div class="region-pop"><strong>' + escapeHtml(p.name) + '</strong>'
-                    + '<div class="region-pop__total">' + escapeHtml(p.meta) + '</div>'
-                    + '<a class="region-pop__link" href="' + p.url + '">View details</a></div>';
-                marker.bindPopup(html);
-                bounds.push([p.lat, p.lng]);
-            });
+                function fitToBounds() { DvoMap.fit(map, bounds, { padding: 36, maxZoom: 14 }); }
+                window.addEventListener('resize', function () { map.resize(); });
 
-            function fitToBounds() {
-                map.invalidateSize();
-                if (bounds.length === 1) {
-                    map.setView(bounds[0], 13);
-                } else if (bounds.length > 1) {
-                    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
-                }
-            }
+                /*
+                 * The container starts hidden (Map View isn't the default panel), so a fit made now would measure a
+                 * 0x0 box. Fit the first time the panel is actually visible.
+                 */
+                new IntersectionObserver(function (entries, observer) {
+                    if (entries[0].isIntersecting) { observer.disconnect(); fitToBounds(); }
+                }, { threshold: 0.01 }).observe(el);
+            }).catch(function () { el.dataset.mapInit = ''; });
+        }
 
-            if (bounds.length) {
-                requestAnimationFrame(fitToBounds);
-            }
-
-            window.addEventListener('resize', function () { map.invalidateSize(); });
-
-            /*
-             * The container starts hidden (Map View isn't the default panel),
-             * so the fitToBounds() call above ran against a 0x0 box and every
-             * marker's screen position was computed from that -- garbage
-             * coordinates, not just a wrong zoom level. invalidateSize() alone
-             * only makes Leaflet re-render tiles for the now-real size; it
-             * does not know the earlier fitBounds/setView was meaningless and
-             * so never recomputes where a marker actually belongs on screen.
-             * Re-running fitToBounds() the first time the panel is actually
-             * visible is what fixes the marker positions themselves, not just
-             * the tiles under them.
-             */
-            var fitted = false;
-            new IntersectionObserver(function (entries) {
-                if (entries[0].isIntersecting && !fitted) {
-                    fitted = true;
-                    fitToBounds();
-                }
+        // MapLibre is fetched only when the map panel is first shown.
+        function watch() {
+            var el = document.getElementById({{ Illuminate\Support\Js::from($id) }});
+            if (!el) return;
+            new IntersectionObserver(function (entries, observer) {
+                if (entries[0].isIntersecting) { observer.disconnect(); init(); }
             }, { threshold: 0.01 }).observe(el);
         }
 
-        function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, function (c) {
-                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-            });
-        }
-
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
+            document.addEventListener('DOMContentLoaded', watch);
         } else {
-            init();
+            watch();
         }
     })();
 </script>

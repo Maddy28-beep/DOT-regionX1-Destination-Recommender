@@ -2725,7 +2725,7 @@ select.site-dropdown-native {
 
 /* ---------- About the Region ---------- */
 /* Premium "Discover Davao Region" editorial section: intro copy, province
-   links, and the interactive Leaflet locator. Every class here (.about-*) is
+   links, and the interactive map locator. Every class here (.about-*) is
    used exclusively in this one section of welcome.blade.php (confirmed via
    a repo-wide search before touching any of it), so nothing here reaches
    another page or another section. */
@@ -2835,9 +2835,9 @@ select.site-dropdown-native {
 */
 .about-map {
     position: relative;
-    /* Leaflet's own panes/controls/popups carry z-index values from 400 up
-       to 1000+ (see .listing-map elsewhere in this file, which already
-       isolates for the same reason). Without isolation, position:relative
+    /* The map's own controls and popups carry their own z-index values
+       (see .listing-map elsewhere in this file, which already isolates for
+       the same reason). Without isolation, position:relative
        alone does not create a new stacking context, so those high z-index
        values compete in the page's root stacking context instead of being
        contained to this figure -- which is exactly what let the map render
@@ -2854,7 +2854,7 @@ select.site-dropdown-native {
 }
 
 /* ---- Interactive region map --------------------------------------------
-   Replaces the SVG locator that used to fill this figure. Leaflet needs an
+   Replaces the SVG locator that used to fill this figure. The map needs an
    explicit height -- its container has no intrinsic size, so a percentage or
    `auto` collapses it to zero and the tiles never appear.
 
@@ -2864,8 +2864,8 @@ select.site-dropdown-native {
    viewport from 320px to 1920px, rather than jumping between two fixed
    numbers. min-height stops it going unusably short in a narrow column;
    max-height stops it growing absurdly tall in a wide one. aspect-ratio
-   still resolves to a definite pixel height before Leaflet reads the
-   container's size, so L.map()'s zero-height-container failure mode (see
+   still resolves to a definite pixel height before the map reads the
+   container's size, so the zero-height-container failure mode (see
    the comment above) does not apply here.
 */
 .region-map {
@@ -2874,13 +2874,13 @@ select.site-dropdown-native {
     min-height: 280px;
     max-height: 520px;
     border-radius: var(--radius-md);
-    /* Sits under the popups and tooltips Leaflet appends, but above the figure
+    /* Sits under the popups the map appends, but above the figure
        background, which would otherwise show through the tile seams. */
     background: var(--bg);
 }
 .region-map__fallback { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
 /* The figure's caption is absolutely positioned so it could overlay the SVG
-   this map replaced. Over a Leaflet map it lands on the attribution bar, which
+   this map replaced. Over the map it lands on the attribution bar, which
    is both unreadable and a licence notice that must stay legible. Put it back
    in flow for this variant and drop the padding that reserved the overlay
    space. */
@@ -2891,7 +2891,7 @@ select.site-dropdown-native {
     margin-top: 10px;
     text-align: center;
 }
-/* Leaflet writes its own popup shell, so these style the content we put inside it. */
+/* MapLibre writes its own popup shell, so these style the content we put inside it. */
 .region-pop { min-width: 178px; font-family: 'Poppins', sans-serif; }
 .region-pop strong { display: block; font-size: .92rem; color: var(--ink); }
 .region-pop__total { font-size: .78rem; color: var(--muted); margin: 2px 0 8px; }
@@ -2905,6 +2905,21 @@ select.site-dropdown-native {
     color: var(--primary);
     border-top: 1px solid var(--border);
 }
+/* Region locator circles (partials/region-map): sized in the script by how many listings the province holds. */
+.region-dot {
+    padding: 0;
+    border: 2px solid #0b6b4f;
+    border-radius: 50%;
+    background: rgba(18, 131, 111, .45);
+    cursor: pointer;
+}
+.region-dot:hover { background: rgba(18, 131, 111, .6); }
+.region-dot:focus-visible { outline: 3px solid #0b6b4f; outline-offset: 2px; }
+/* The site's maps (public/js/dvo-map.js): readable popup text and 44 px close and zoom targets. */
+.maplibregl-popup-content { padding: 12px 14px; border-radius: 10px; font-family: 'Poppins', sans-serif; }
+.maplibregl-popup-close-button { min-width: 32px; min-height: 32px; font-size: 20px; }
+.maplibregl-marker[role="button"]:focus-visible { outline: 3px solid #0b6b4f; outline-offset: 2px; border-radius: 50%; }
+
 .region-pop__link span { color: var(--muted); font-weight: 400; }
 .region-pop__link:hover { color: var(--primary-dark); }
 .region-pop__note {
@@ -3857,11 +3872,10 @@ body:has(.catalog-layout) .section-tight:has(.catalog-layout) { padding-top: 12p
 .btn-poster-ghost:hover { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--muted); }
 
 
-/* Leaflet's internal panes/controls use their own z-index stack (up to
-   ~700) that, without a contained stacking context, can paint over the
-   site header (z-index 50) while scrolling past the map. isolation:isolate
-   gives the wrapper its own stacking context so nothing inside it can
-   escape upward regardless of Leaflet's internal z-index values. */
+/* The map's controls and popups use their own z-index stack that, without a
+   contained stacking context, can paint over the site header (z-index 50)
+   while scrolling past the map. isolation:isolate gives the wrapper its own
+   stacking context so nothing inside it can escape upward. */
 .listing-map {
     position: relative;
     isolation: isolate;
