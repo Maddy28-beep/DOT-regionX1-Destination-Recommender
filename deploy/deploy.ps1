@@ -17,14 +17,14 @@
   Usage (from the project folder, D:\Downloads\ExploreDVO):
     .\deploy\deploy.ps1
     .\deploy\deploy.ps1 -Key "$env:USERPROFILE\.ssh\exploredvo_teammate"
-    .\deploy\deploy.ps1 -Server 209.97.174.246 -Yes        # skip the confirmation question
+    .\deploy\deploy.ps1 -Server www.exploredavao.com -Yes        # skip the confirmation question
     .\deploy\deploy.ps1 -RefreshEmbeddings                 # code AND load the shipped embedding vectors
     .\deploy\deploy.ps1 -CheckOnly                         # only check that these scripts match origin/main
 
   Needs: git and OpenSSH (ssh, scp) -- both come with Windows 10/11 + Git for Windows.
 #>
 param(
-    [string]$Server = "209.97.174.246",
+    [string]$Server = "www.exploredavao.com",
     [string]$User   = "root",
     [string]$Key    = "$env:USERPROFILE\.ssh\exploredvo_do",
     [string]$Branch = "main",
