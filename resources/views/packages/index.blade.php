@@ -60,6 +60,8 @@
                     </div>
 
                     @include('partials.pagination', ['paginator' => $packages])
+                @elseif (! empty($closest))
+                    @include('partials.closest-alternatives', ['closest' => $closest])
                 @else
                     <x-davo-empty-state :adjust-filters="true" title="No packages match your filters" message="Try another category or clear your filters to explore more options." :action-url="route('packages.index')" action-label="Clear filters" />
                 @endif

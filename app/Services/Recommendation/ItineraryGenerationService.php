@@ -183,6 +183,8 @@ class ItineraryGenerationService
         }
         // The best places for the trip, except that an interest the traveller chose gets a stop when anything can offer one.
         $topRanked = (new InterestCoverage())->select($distinctRanked, $maxStops, $preference->activities->pluck('activity')->all());
+        // Every morning of the trip gets a place that is open in it, when the ranked pool has one.
+        $topRanked = $this->ensureMorningStops($topRanked, $distinctRanked, $preference);
 
         // The next few places in the ranking: used only to fill a day that would otherwise have no stop at all.
         $chosenIds = $topRanked->pluck('destination.id')->all();
@@ -226,6 +228,8 @@ class ItineraryGenerationService
         if ($themes !== null) {
             $sequence = $themes['sequence'];
         }
+        // A day must not open with a place that is shut until the afternoon while one that is open sits later in the same day.
+        $sequence = $this->leadEachDayWithAnOpenPlace($sequence, $dayCapacities, $preference);
 
         /*
          * Apriori accommodation pick moved here, ahead of the transaction: it
@@ -980,6 +984,120 @@ class ItineraryGenerationService
         }
 
         return $valid;
+    }
+
+    /**
+     * A trip whose chosen places all open in the afternoon would start with hours of nothing. Where fewer chosen places
+     * are open in the morning than the trip has mornings, the best-ranked place that is open takes the position of the
+     * lowest-ranked chosen place that is not open then and that no interest depends on. Nothing else about the choice
+     * changes, and with no such place in the pool the choice is left alone.
+     *
+     * @param  \Illuminate\Support\Collection<int, array{destination: Destination}>  $chosen
+     * @param  \Illuminate\Support\Collection<int, array{destination: Destination}>  $pool  every candidate, best first
+     * @return \Illuminate\Support\Collection<int, array{destination: Destination}>
+     */
+    private function ensureMorningStops(\Illuminate\Support\Collection $chosen, \Illuminate\Support\Collection $pool, TouristPreference $preference): \Illuminate\Support\Collection
+    {
+        $needed = \App\Support\MorningAccess::mornings($preference);
+
+        if ($needed <= 0 || $chosen->isEmpty()) {
+            return $chosen;
+        }
+
+        $date = $preference->start_date->copy()->startOfDay();
+        // A morning anchor is open in the morning AND within a day's driving there and back: a place the schedule would
+        // drop for the drive budget leaves the morning as empty as one that is still closed.
+        $open = fn (array $row): bool => \App\Support\MorningAccess::opensInMorning($row['destination'], $date)
+            && $this->fitsDrivingDay($row['destination'], $preference);
+        $interests = array_values(array_unique(array_filter($preference->activities->pluck('activity')->all())));
+
+        while ($chosen->filter($open)->count() < min($needed, $chosen->count())) {
+            $chosenIds = $chosen->pluck('destination.id')->all();
+            $incoming = $pool->first(fn (array $row) => ! in_array($row['destination']->id, $chosenIds, true) && $open($row));
+
+            if ($incoming === null) {
+                break;
+            }
+
+            $out = null;
+            for ($i = $chosen->count() - 1; $i >= 0; $i--) {
+                if ($open($chosen[$i])) {
+                    continue;
+                }
+                $others = $chosen->reject(fn ($row, $k) => $k === $i);
+                $needsIt = collect($interests)->contains(fn ($interest) => InterestCoverage::covers($chosen[$i]['destination'], $interest)
+                    && ! $others->contains(fn ($row) => InterestCoverage::covers($row['destination'], $interest)));
+                if (! $needsIt) {
+                    $out = $i;
+                    break;
+                }
+            }
+
+            if ($out === null) {
+                break;
+            }
+
+            $chosen = $chosen->map(fn ($row, $i) => $i === $out ? $incoming : $row)->values();
+        }
+
+        return $chosen;
+    }
+
+    /**
+     * Within each day's share of the sequence, a stop that is open in the morning (and reachable within the day's driving)
+     * goes first when the stop that would have been first is not: the schedule waits for the first attraction to open, and
+     * would otherwise leave hours of "free time" at the start of the day. Only the order inside a day changes, and only when
+     * that day has an open stop; a day that opens the trip after 11:00 is left as it is.
+     *
+     * @param  array<int, array{row: array, distance_km: float|null}>  $sequence
+     * @param  array<int, array<int, string>>  $dayCapacities
+     * @return array<int, array{row: array, distance_km: float|null}>
+     */
+    private function leadEachDayWithAnOpenPlace(array $sequence, array $dayCapacities, TouristPreference $preference): array
+    {
+        if ($preference->start_date === null || $sequence === []) {
+            return $sequence;
+        }
+
+        $arrivalHour = $this->arrivalHour($preference);
+        $offset = 0;
+        $result = [];
+
+        foreach ($dayCapacities as $day => $slots) {
+            $chunk = array_slice($sequence, $offset, count($slots));
+            $offset += count($slots);
+
+            $morningStart = ! ($day === array_key_first($dayCapacities) && $arrivalHour !== null && $arrivalHour >= \App\Support\MorningAccess::LAST_MORNING_ARRIVAL_HOUR);
+            if ($morningStart && count($chunk) > 1) {
+                $date = $preference->start_date->copy()->startOfDay()->addDays((int) $day - 1);
+                $anchor = fn (array $entry): bool => \App\Support\MorningAccess::opensInMorning($entry['row']['destination'], $date)
+                    && $this->fitsDrivingDay($entry['row']['destination'], $preference);
+
+                if (! $anchor($chunk[0])) {
+                    foreach ($chunk as $i => $entry) {
+                        if ($anchor($entry)) {
+                            array_splice($chunk, $i, 1);
+                            array_unshift($chunk, $entry);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            array_push($result, ...$chunk);
+        }
+
+        // Stops beyond the days' capacity (the schedule drops or ignores them) keep their order.
+        array_push($result, ...array_slice($sequence, $offset));
+
+        return $result;
+    }
+
+    /** Whether a day's driving to this place and back stays within the trip's own drive budget, as the schedule will judge it. */
+    private function fitsDrivingDay(Destination $destination, TouristPreference $preference): bool
+    {
+        return $this->contentBased->roundTripMinutes($destination, $preference)
+            <= min(ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES, $this->schedule->driveBudget($preference));
     }
 
     /**

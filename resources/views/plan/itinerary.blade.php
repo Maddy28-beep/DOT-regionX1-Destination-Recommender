@@ -198,6 +198,24 @@
                             $lastDay = $itemsByDay->keys()->max();
                             $freeDays = $itemsByDay->filter(fn ($items, $d) => $d !== 1 && $d !== $lastDay && $items->where('kind', 'activity')->isEmpty())->count();
                         @endphp
+                        @if (! empty($provenance['beyond_distance']))
+                            @php $beyond = $provenance['beyond_distance']; @endphp
+                            <div class="itin-notice itin-notice--fit" id="beyond-distance-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
+                                <strong>Some places are farther than the {{ $beyond['radius_km'] }} km you asked for.</strong>
+                                Not enough open places fit inside {{ $beyond['radius_km'] }} km of where you start, so we added the closest available ones, about
+                                {{ $beyond['nearest_km'] }}{{ $beyond['furthest_km'] !== $beyond['nearest_km'] ? '–'.$beyond['furthest_km'] : '' }} km away:
+                                {{ collect($beyond['stops'])->pluck('name')->implode(', ') }}. They are marked &ldquo;Beyond your distance&rdquo; below.
+                            </div>
+                        @endif
+
+                        @if (! empty($provenance['interest_fit']) && ! $itinerary->package)
+                            @php $fit = $provenance['interest_fit']; @endphp
+                            <div class="itin-notice itin-notice--fit" id="interest-fit-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
+                                <strong>Nothing in your range fully matches {{ collect($fit['missing'])->implode(', ') }}.</strong>
+                                These are the closest available places, not an exact match for that interest.
+                            </div>
+                        @endif
+
                         @if (($provenance['range_capped_places'] ?? 0) > 0 && ! $itinerary->package)
                             <div class="itin-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
                                 <strong>Some distant places were left out because they are too far for a single day. Choose 'Remote' to include them.</strong>
@@ -340,7 +358,7 @@
                                         @if ($byOperator && $item->id === $pickupBeforeId)
                                             @include('partials.itinerary-pickup-row', ['at' => $pickupAt, 'transport' => $transport])
                                         @endif
-                                        @include('partials.itinerary-timeline-row', ['item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
+                                        @include('partials.itinerary-timeline-row', ['beyondKm' => collect($provenance['beyond_distance']['stops'] ?? [])->pluck('km', 'id')->all(), 'item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
                                     @endforeach
                                 </div>
 

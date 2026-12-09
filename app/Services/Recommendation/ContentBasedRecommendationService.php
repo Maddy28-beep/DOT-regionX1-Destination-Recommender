@@ -678,6 +678,20 @@ class ContentBasedRecommendationService
         return self::NEUTRAL_SCORE + ($observed - self::NEUTRAL_SCORE) * $confidence;
     }
 
+    /** Whether enough of these places are open in the morning for each morning the trip has (always true without a start date). */
+    private function hasEnoughMornings(Collection $eligible, TouristPreference $preference): bool
+    {
+        $needed = \App\Support\MorningAccess::mornings($preference);
+
+        if ($needed <= 0) {
+            return true;
+        }
+
+        $date = $preference->start_date->copy()->startOfDay();
+
+        return $eligible->filter(fn (Destination $d) => \App\Support\MorningAccess::opensInMorning($d, $date))->count() >= $needed;
+    }
+
     /**
      * Stage 1 of the pipeline: which destinations are even in play, given the
      * traveller's baseline and how far they said they are willing to go.
@@ -718,7 +732,9 @@ class ContentBasedRecommendationService
                     return $distance === null || $distance['km'] <= $radius;
                 })->values();
 
-            if ($eligible->count() >= $target || $radius === null) {
+            // A range that holds enough places is still too small when too few of them are open in the morning: the
+            // trip would start with empty hours. Widen then too, so the nearest places that are open take part.
+            if (($eligible->count() >= $target && $this->hasEnoughMornings($eligible, $preference)) || $radius === null) {
                 $this->lastRangeTierUsed = $tier;
                 $this->lastRangeWidened = $i > $start;
 
@@ -744,7 +760,7 @@ class ContentBasedRecommendationService
     }
 
     /** Slow-end driving time there and back from where the traveller starts, by their way of getting about; 0 when the place cannot be measured. */
-    private function roundTripMinutes(Destination $destination, TouristPreference $preference): int
+    public function roundTripMinutes(Destination $destination, TouristPreference $preference): int
     {
         $distance = $this->distanceKmFor($destination, $preference);
 

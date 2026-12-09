@@ -14,6 +14,21 @@ class RestaurantController extends Controller
 {
     public function index(Request $request): View
     {
+        $query = $this->listing($request);
+
+        $restaurants = $query->paginate(12)->withQueryString();
+        \App\Support\SearchLog::record($request, 'restaurants', $restaurants->total());
+        $closest = $restaurants->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
+
+        $regions = Region::orderBy('name')->get();
+        $cuisineTypes = \App\Support\CategoryChips::cuisines($request->input('cuisine_type'));
+
+        return view('restaurants.index', compact('restaurants', 'regions', 'cuisineTypes', 'closest'));
+    }
+
+    /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
+    private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
+    {
         $query = Restaurant::publiclyVisible()->with('region', 'photos')->withCount('reviews');
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
@@ -67,13 +82,7 @@ class RestaurantController extends Controller
         // Last, so rows that tie on the chosen sort keep one fixed order: without it a page can repeat or skip a place.
         $query->orderBy('id');
 
-        $restaurants = $query->paginate(12)->withQueryString();
-        \App\Support\SearchLog::record($request, 'restaurants', $restaurants->total());
-
-        $regions = Region::orderBy('name')->get();
-        $cuisineTypes = \App\Support\CategoryChips::cuisines($request->input('cuisine_type'));
-
-        return view('restaurants.index', compact('restaurants', 'regions', 'cuisineTypes'));
+        return $query;
     }
 
     public function show(Restaurant $restaurant): View

@@ -68,6 +68,8 @@
                     </div>
 
                     @include('partials.pagination', ['paginator' => $tourOperators, 'panel' => 'grid'])
+                @elseif (! empty($closest))
+                    @include('partials.closest-alternatives', ['closest' => $closest])
                 @else
                     <x-davo-empty-state :adjust-filters="true" title="No tour operators match your filters" message="Try another category or clear your filters to explore more options." :action-url="route('tour-operators.index')" action-label="Clear filters" />
                 @endif

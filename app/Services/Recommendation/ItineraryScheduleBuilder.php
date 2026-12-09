@@ -760,7 +760,7 @@ class ItineraryScheduleBuilder
      * gentler pace (limited mobility, a senior, a heart or respiratory condition, pregnancy) allows a quarter less, so
      * the days hold fewer and closer stops (HealthNeeds::GENTLER_PACE).
      */
-    private function driveBudget(TouristPreference $preference): int
+    public function driveBudget(TouristPreference $preference): int
     {
         $minutes = self::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? self::DEFAULT_DRIVE_BUDGET_MINUTES;
         if ($this->gentlerPace === null) {

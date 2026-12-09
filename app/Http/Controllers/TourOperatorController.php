@@ -11,6 +11,22 @@ class TourOperatorController extends Controller
 {
     public function index(Request $request): View
     {
+        $query = $this->listing($request);
+
+        $tourOperators = $query->paginate(12)->withQueryString();
+        \App\Support\SearchLog::record($request, 'tour-operators', $tourOperators->total());
+        $closest = $tourOperators->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
+
+        $regions = Region::orderBy('name')->get();
+        // "Tour Operator" is what every one of them is, not a kind; the catch-all "General Travel & Tours" goes after the specific kinds.
+        $specializations = \App\Support\CategoryChips::visible(TourOperator::publiclyVisible(), 'specialization', $request->input('specialization'), ['Tour Operator'], ['General Travel & Tours']);
+
+        return view('tour-operators.index', compact('tourOperators', 'regions', 'specializations', 'closest'));
+    }
+
+    /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
+    private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
+    {
         $query = TourOperator::publiclyVisible()->with('region', 'photos')->withCount('reviews')->withCount(['packages' => fn ($q) => $q->whereNull('archived_at')->where('is_accredited', true)]);
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
@@ -43,14 +59,7 @@ class TourOperatorController extends Controller
         // Last, so rows that tie on the chosen sort keep one fixed order: without it a page can repeat or skip a place.
         $query->orderBy('id');
 
-        $tourOperators = $query->paginate(12)->withQueryString();
-        \App\Support\SearchLog::record($request, 'tour-operators', $tourOperators->total());
-
-        $regions = Region::orderBy('name')->get();
-        // "Tour Operator" is what every one of them is, not a kind; the catch-all "General Travel & Tours" goes after the specific kinds.
-        $specializations = \App\Support\CategoryChips::visible(TourOperator::publiclyVisible(), 'specialization', $request->input('specialization'), ['Tour Operator'], ['General Travel & Tours']);
-
-        return view('tour-operators.index', compact('tourOperators', 'regions', 'specializations'));
+        return $query;
     }
 
     public function show(TourOperator $tourOperator): View
