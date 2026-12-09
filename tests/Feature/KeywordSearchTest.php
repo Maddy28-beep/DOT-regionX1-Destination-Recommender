@@ -26,10 +26,11 @@ class KeywordSearchTest extends TestCase
 
     private function names(string $q, array $extra = []): array
     {
-        $html = $this->get(route('destinations.index', ['q' => $q] + $extra))->assertOk()->getContent();
+        // The exact matches the page lists, not its HTML: a search with no match also shows the closest alternatives.
+        $listed = $this->get(route('destinations.index', ['q' => $q] + $extra))->assertOk()->viewData('destinations')->pluck('name')->all();
         $found = [];
         foreach (['Hagimit Falls', 'Kaputian Beach Park', 'Mati Surf Beach', 'San Pedro Cathedral', 'Eden Nature Park'] as $name) {
-            if (str_contains($html, $name)) {
+            if (in_array($name, $listed, true)) {
                 $found[] = $name;
             }
         }

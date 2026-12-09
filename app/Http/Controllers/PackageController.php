@@ -34,6 +34,23 @@ class PackageController extends Controller
 
     public function index(Request $request): View
     {
+        $query = $this->listing($request);
+
+        $packages = $query->paginate(12)->withQueryString();
+        \App\Support\SearchLog::record($request, 'packages', $packages->total());
+        $closest = $packages->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
+
+        $regions = Region::orderBy('name')->get();
+        $types = \App\Support\CategoryChips::visible(Package::publiclyVisible(), 'type', $request->input('type'));
+        // Category chips only once there are enough packages for a category to mean something.
+        $showCategories = Package::publiclyVisible()->count() > \App\Support\CategoryChips::PACKAGES_NEEDED || $request->filled('type');
+
+        return view('packages.index', compact('packages', 'regions', 'types', 'showCategories', 'closest'));
+    }
+
+    /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
+    private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
+    {
         $query = Package::publiclyVisible()->with('region', 'photos', 'tourOperator')->withCount('reviews');
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
@@ -106,15 +123,7 @@ class PackageController extends Controller
         // Last, so rows that tie on the chosen sort keep one fixed order: without it a page can repeat or skip a place.
         $query->orderBy('id');
 
-        $packages = $query->paginate(12)->withQueryString();
-        \App\Support\SearchLog::record($request, 'packages', $packages->total());
-
-        $regions = Region::orderBy('name')->get();
-        $types = \App\Support\CategoryChips::visible(Package::publiclyVisible(), 'type', $request->input('type'));
-        // Category chips only once there are enough packages for a category to mean something.
-        $showCategories = Package::publiclyVisible()->count() > \App\Support\CategoryChips::PACKAGES_NEEDED || $request->filled('type');
-
-        return view('packages.index', compact('packages', 'regions', 'types', 'showCategories'));
+        return $query;
     }
 
     public function show(Package $package): View

@@ -277,20 +277,23 @@ class DiscoveryCardTest extends TestCase
             ]);
         }
 
+        // Exact matches only (the page also offers the closest alternatives when there are none).
+        $matches = fn (string $url): array => $this->get($url)->assertOk()->viewData('packages')->pluck('name')->all();
+
         // One traveller: 1,200 and 3,200. Two travellers: 2,400 and 6,400.
-        $one = $this->get('/packages?price_min=1000&price_max=2499.99')->assertOk()->getContent();
-        $this->assertStringContainsString('Day Tour', $one);
-        $this->assertStringNotContainsString('Grand Tour', $one);
+        $one = $matches('/packages?price_min=1000&price_max=2499.99');
+        $this->assertContains('Day Tour', $one);
+        $this->assertNotContains('Grand Tour', $one);
 
-        $two = $this->get('/packages?price_min=2000&price_max=2999.99&travelers=2')->assertOk()->getContent();
-        $this->assertStringContainsString('Day Tour', $two, '1,200 x 2 = 2,400 is inside the range.');
-        $this->assertStringNotContainsString('Grand Tour', $two);
+        $two = $matches('/packages?price_min=2000&price_max=2999.99&travelers=2');
+        $this->assertContains('Day Tour', $two, '1,200 x 2 = 2,400 is inside the range.');
+        $this->assertNotContains('Grand Tour', $two);
 
-        $big = $this->get('/packages?price_min=6000&travelers=2')->assertOk()->getContent();
-        $this->assertStringContainsString('Grand Tour', $big, '3,200 x 2 = 6,400.');
-        $this->assertStringNotContainsString('Day Tour', $big);
+        $big = $matches('/packages?price_min=6000&travelers=2');
+        $this->assertContains('Grand Tour', $big, '3,200 x 2 = 6,400.');
+        $this->assertNotContains('Day Tour', $big);
 
-        $this->assertStringNotContainsString('Grand Tour', $this->get('/packages?price_min=6000')->assertOk()->getContent(), 'For one traveller 3,200 is below 6,000.');
+        $this->assertNotContains('Grand Tour', $matches('/packages?price_min=6000'), 'For one traveller 3,200 is below 6,000.');
     }
 
     // ---- Kind of stay ---------------------------------------------------------------------------------

@@ -69,6 +69,8 @@
                     </div>
 
                     @include('partials.pagination', ['paginator' => $restaurants, 'panel' => 'grid'])
+                @elseif (! empty($closest))
+                    @include('partials.closest-alternatives', ['closest' => $closest])
                 @else
                     <x-davo-empty-state :adjust-filters="true" title="No restaurants match your filters" message="Try another category or clear your filters to explore more options." :action-url="route('restaurants.index')" action-label="Clear filters" />
                 @endif

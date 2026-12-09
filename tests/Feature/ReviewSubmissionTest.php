@@ -109,7 +109,14 @@ class ReviewSubmissionTest extends TestCase
         $this->checkIn($token, $destination);
 
         $this->postReview($token, $destination);
-        $this->postReview($token, $destination, ['rating' => 1])->assertSessionHasErrors('rating');
+        // PostgreSQL aborts the surrounding transaction when the unique index refuses the row (SQLite does not), so the
+        // second post runs inside a savepoint that is rolled back; nothing was written by it.
+        \Illuminate\Support\Facades\DB::beginTransaction();
+        try {
+            $this->postReview($token, $destination, ['rating' => 1])->assertSessionHasErrors('rating');
+        } finally {
+            \Illuminate\Support\Facades\DB::rollBack();
+        }
 
         $this->assertSame(1, Review::count(), 'The unique index should stop a second review.');
         $this->assertSame(5, (int) Review::sole()->rating, 'The original review must not be overwritten.');

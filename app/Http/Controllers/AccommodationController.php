@@ -14,6 +14,33 @@ class AccommodationController extends Controller
 
     public function index(Request $request): View
     {
+        $query = $this->listing($request);
+
+        $accommodations = $query->paginate(12)->withQueryString();
+        \App\Support\SearchLog::record($request, 'accommodations', $accommodations->total());
+        $closest = $accommodations->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
+
+        $regions = Region::orderBy('name')->get();
+        $selectedType = $request->input('type');
+        $baseTypes = \App\Support\CategoryChips::visible(Accommodation::publiclyVisible(), 'type', $selectedType);
+        // The resort kinds ("Beach Resort", "Lake Resort"...) come from each resort's setting; one with too few resorts is left out.
+        $resortCategoryTypes = collect(Accommodation::RESORT_SETTINGS)
+            ->map(fn ($s) => ($s === 'All-Inclusive' ? 'All Inclusive' : $s).' Resort' === $selectedType
+                ? [$s, PHP_INT_MAX]
+                : [$s, Accommodation::publiclyVisible()->whereIn('type', ['Resort', 'Beach Resort'])->withResortSetting($s)->count()])
+            ->filter(fn ($pair) => $pair[1] >= \App\Support\CategoryChips::MIN)
+            ->map(fn ($pair) => ($pair[0] === 'All-Inclusive' ? 'All Inclusive' : $pair[0]).' Resort');
+        $types = $baseTypes->merge($resortCategoryTypes)->unique()->values();
+
+        // The Deals chip is only offered while some visible stay has a live promo (or while it is the chosen filter).
+        $dealsCount = Accommodation::publiclyVisible()->whereIn('id', \App\Models\Promotion::listingIdsWithDeal('accommodation'))->count();
+
+        return view('accommodations.index', compact('accommodations', 'regions', 'types', 'dealsCount', 'closest'));
+    }
+
+    /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
+    private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
+    {
         $query = Accommodation::publiclyVisible()->with('region', 'photos')->withCount('reviews');
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
@@ -95,25 +122,7 @@ class AccommodationController extends Controller
         // Last, so rows that tie on the chosen sort keep one fixed order: without it a page can repeat or skip a place.
         $query->orderBy('id');
 
-        $accommodations = $query->paginate(12)->withQueryString();
-        \App\Support\SearchLog::record($request, 'accommodations', $accommodations->total());
-
-        $regions = Region::orderBy('name')->get();
-        $selectedType = $request->input('type');
-        $baseTypes = \App\Support\CategoryChips::visible(Accommodation::publiclyVisible(), 'type', $selectedType);
-        // The resort kinds ("Beach Resort", "Lake Resort"...) come from each resort's setting; one with too few resorts is left out.
-        $resortCategoryTypes = collect(Accommodation::RESORT_SETTINGS)
-            ->map(fn ($s) => ($s === 'All-Inclusive' ? 'All Inclusive' : $s).' Resort' === $selectedType
-                ? [$s, PHP_INT_MAX]
-                : [$s, Accommodation::publiclyVisible()->whereIn('type', ['Resort', 'Beach Resort'])->withResortSetting($s)->count()])
-            ->filter(fn ($pair) => $pair[1] >= \App\Support\CategoryChips::MIN)
-            ->map(fn ($pair) => ($pair[0] === 'All-Inclusive' ? 'All Inclusive' : $pair[0]).' Resort');
-        $types = $baseTypes->merge($resortCategoryTypes)->unique()->values();
-
-        // The Deals chip is only offered while some visible stay has a live promo (or while it is the chosen filter).
-        $dealsCount = Accommodation::publiclyVisible()->whereIn('id', \App\Models\Promotion::listingIdsWithDeal('accommodation'))->count();
-
-        return view('accommodations.index', compact('accommodations', 'regions', 'types', 'dealsCount'));
+        return $query;
     }
 
     public function show(Accommodation $accommodation): View

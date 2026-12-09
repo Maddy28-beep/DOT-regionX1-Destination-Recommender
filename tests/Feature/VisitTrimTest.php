@@ -35,10 +35,10 @@ class VisitTrimTest extends TestCase
     }
 
     /** One park 15 minutes from the start, on day 1 of a two-day trip (so it is not the last day's shortened visit). @return array{start: ?string, end: ?string}|null the visit, or null when none was planned */
-    private function visitWhenArriving(string $arrival): ?array
+    private function visitWhenArriving(string $arrival, string $slug = 'near-park'): ?array
     {
         $park = Destination::create([
-            'slug' => 'near-park', 'name' => 'Near Park', 'location' => 'Davao City', 'region_id' => Region::firstOrCreate(['name' => 'Davao City'])->id,
+            'slug' => $slug, 'name' => 'Near Park', 'location' => 'Davao City', 'region_id' => Region::firstOrCreate(['name' => 'Davao City'])->id,
             'type' => 'Nature & Leisure', 'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'latitude' => 7.0489 + 0.002, 'longitude' => 125.5736,
         ]);
         $preference = TouristPreference::create([
@@ -88,11 +88,10 @@ class VisitTrimTest extends TestCase
     public function test_no_visit_ever_ends_after_the_cutoff(): void
     {
         foreach (['10:00', '13:00', '14:30', '15:00', '15:30', '16:00'] as $arrival) {
-            $this->refreshApplication();
-            Carbon::setTestNow('2026-10-20 12:00:00');
-            $this->artisan('migrate:fresh', ['--force' => true]);
-
-            $visit = $this->visitWhenArriving($arrival);
+            // A place of its own for each arrival. Rebuilding the application and the database here instead opened a second
+            // connection outside the test's transaction on PostgreSQL, so everything created after it was committed and
+            // stayed behind for the tests that run next.
+            $visit = $this->visitWhenArriving($arrival, 'near-park-'.str_replace(':', '', $arrival));
 
             if ($visit !== null) {
                 $this->assertLessThanOrEqual('18:00', $visit['end'], "arrival {$arrival}");

@@ -376,7 +376,8 @@ class TransportAndResortSettingTest extends TestCase
 
     public function test_an_operator_can_be_called_from_the_card(): void
     {
-        $this->operator('Near Tours', 7.071, 125.611, 'Davao City', ['contact_number' => '0917 158 8309 / (082) 224-7284']);
+        // The contact column holds 20 characters, so two numbers are given in the short form the card still splits on.
+        $this->operator('Near Tours', 7.071, 125.611, 'Davao City', ['contact_number' => '0917 158 8309/2247']);
 
         $html = $this->planThenGet('tour_operator');
 

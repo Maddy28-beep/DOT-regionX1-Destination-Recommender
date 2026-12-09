@@ -12,6 +12,32 @@ class DestinationController extends Controller
 {
     public function index(Request $request): View
     {
+        $query = $this->listing($request);
+
+        // Map results use the same filters, across all pages of the catalogue.
+        $sampleData = app(\App\Support\SampleData::class);
+        $mapDestinations = (clone $query)->get()->map(fn (Destination $destination) => [
+            'id' => $destination->id,
+            'name' => $sampleData->labelledName($destination),
+            'location' => $destination->location,
+            'type' => $destination->type,
+            'latitude' => $destination->latitude,
+            'longitude' => $destination->longitude,
+            'url' => route('destinations.show', $destination),
+        ]);
+        $destinations = $query->paginate(12)->withQueryString();
+        \App\Support\SearchLog::record($request, 'destinations', $destinations->total());
+        $closest = $destinations->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
+
+        $regions = Region::orderBy('name')->get();
+        $types = \App\Support\CategoryChips::visible(Destination::publiclyVisible(), 'type', $request->input('type'));
+
+        return view('destinations.index', compact('destinations', 'regions', 'types', 'mapDestinations', 'closest'));
+    }
+
+    /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
+    private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
+    {
         $query = Destination::publiclyVisible()->with('region', 'tags', 'photos')->withCount('reviews');
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
@@ -74,24 +100,7 @@ class DestinationController extends Controller
         // Last, so rows that tie on the chosen sort keep one fixed order: without it a page can repeat or skip a place.
         $query->orderBy('id');
 
-        // Map results use the same filters, across all pages of the catalogue.
-        $sampleData = app(\App\Support\SampleData::class);
-        $mapDestinations = (clone $query)->get()->map(fn (Destination $destination) => [
-            'id' => $destination->id,
-            'name' => $sampleData->labelledName($destination),
-            'location' => $destination->location,
-            'type' => $destination->type,
-            'latitude' => $destination->latitude,
-            'longitude' => $destination->longitude,
-            'url' => route('destinations.show', $destination),
-        ]);
-        $destinations = $query->paginate(12)->withQueryString();
-        \App\Support\SearchLog::record($request, 'destinations', $destinations->total());
-
-        $regions = Region::orderBy('name')->get();
-        $types = \App\Support\CategoryChips::visible(Destination::publiclyVisible(), 'type', $request->input('type'));
-
-        return view('destinations.index', compact('destinations', 'regions', 'types', 'mapDestinations'));
+        return $query;
     }
 
     public function show(Destination $destination): View

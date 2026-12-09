@@ -185,7 +185,7 @@ class DestinationDetailRedesignTest extends TestCase
     public function test_a_stay_shows_price_per_night_and_a_plan_your_stay_card_with_check_in_and_out(): void
     {
         $stay = $this->stay([
-            'price_per_night' => 3500, 'distance_km' => 2.5, 'check_in' => '2:00 PM', 'check_out' => '12:00 NN',
+            'price_per_night' => 3500, 'distance_km' => 2.5, 'check_in' => '14:00', 'check_out' => '12:00', // the columns are TIME: PostgreSQL rejects free text such as '12:00 NN'
             'latitude' => 7.07, 'longitude' => 125.61,
         ]);
 
@@ -197,8 +197,9 @@ class DestinationDetailRedesignTest extends TestCase
         $this->assertStringContainsString('2.5 km', $html);
         $this->assertStringNotContainsString('stat-strip__meter', $html, 'Premium is a word; there is no row of peso symbols.');
         $this->assertStringContainsString('Plan your stay', $html);
-        $this->assertStringContainsString('2:00 PM', $html);
-        $this->assertStringContainsString('12:00 NN', $html);
+        // The page prints the stored time as it is (14:00 on SQLite, 14:00:00 on PostgreSQL), so match the part both share.
+        $this->assertStringContainsString('14:00', $html);
+        $this->assertStringContainsString('12:00', $html);
         $this->assertStringContainsString('visit-card__map', $html);
         $this->assertStringContainsString('Property type', $html);
         $this->assertStringContainsString('<span class="good-for__chip">4-star</span>', $html);

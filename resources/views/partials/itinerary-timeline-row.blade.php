@@ -229,6 +229,9 @@
                     @if ($hours && $kind === 'activity')
                         <p class="tl-card__meta"><x-icon name="clock" /> Open {{ $hours }}</p>
                     @endif
+                    @if ($kind === 'activity' && $item->destination_id && isset(($beyondKm ?? [])[$item->destination_id]))
+                        <p class="tl-card__tags"><span class="tl-tag tl-tag--beyond" title="Farther than the distance you chose"><x-icon name="info" /> Beyond your distance &middot; about {{ $beyondKm[$item->destination_id] }} km</span></p>
+                    @endif
 
                     @if ($item->note)
                         <p class="tl-card__note">{{ $item->note }}</p>
