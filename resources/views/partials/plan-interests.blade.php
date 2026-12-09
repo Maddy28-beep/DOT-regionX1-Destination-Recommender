@@ -94,4 +94,5 @@
     </div>
 </fieldset>
 @endif
+@include('partials.plan-food-restrictions')
 <span class="sr-only" data-selection-status role="status" aria-live="polite" aria-atomic="true"></span>

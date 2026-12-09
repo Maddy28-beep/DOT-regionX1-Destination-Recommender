@@ -7,7 +7,7 @@
     $draft = $drafts->current($establishment)?->load('changes');
     $waiting = \App\Models\ListingSubmission::where('establishment_account_id', $establishment->id)->where('status', \App\Models\ListingSubmission::PENDING)->with('changes')->latest('id')->get();
     $returned = \App\Models\ListingSubmission::where('establishment_account_id', $establishment->id)->where('status', \App\Models\ListingSubmission::RETURNED)->with('changes')->latest('id')->get();
-    $labels = ['details' => 'details', 'hours' => 'opening hours', 'position' => 'map position', 'amenities' => 'amenities', 'photo' => 'photo', 'promotion' => 'offer'];
+    $labels = ['details' => 'details', 'hours' => 'opening hours', 'position' => 'map position', 'amenities' => 'amenities', 'dietary' => 'dietary information', 'photo' => 'photo', 'promotion' => 'offer'];
     $summary = fn ($submission) => $submission->changes->groupBy('kind')
         ->map(fn ($group, $kind) => ($kind === 'photo' || $kind === 'promotion') ? $group->count().' '.\Illuminate\Support\Str::plural($labels[$kind], $group->count()) : $labels[$kind])
         ->implode(', ');

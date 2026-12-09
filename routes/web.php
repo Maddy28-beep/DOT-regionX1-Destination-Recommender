@@ -2,6 +2,8 @@
 
 \Illuminate\Support\Facades\Route::post('/plan/origin-confirmation', [\App\Http\Controllers\TripPlannerController::class, 'confirmOrigin'])
     ->middleware('throttle:30,1')->name('plan.origin-confirmation');
+\Illuminate\Support\Facades\Route::post('/plan/food-interpretation', [\App\Http\Controllers\TripPlannerController::class, 'foodInterpretation'])
+    ->middleware('throttle:60,1')->name('plan.food-interpretation');
 
 use App\Http\Controllers\AccommodationController;
 use App\Http\Controllers\AddressSuggestionController;

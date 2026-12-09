@@ -121,6 +121,7 @@ class EstablishmentDashboardController extends Controller
         'status' => ['Operating status', 'Tell travellers whether you are open'],
         'hours' => ['Opening hours', 'Shown to travellers and used when they plan a day'],
         'amenities' => ['Amenities', 'What is really there. Travellers and the trip planner use this.'],
+        'dietary' => ['Dietary information', 'Halal, vegan, vegetarian, gluten-free, dairy-free, pork-free and allergen information. Travellers and the trip planner use this.'],
         'position' => ['Pin your place on the map', 'Travellers use this to find you and to plan the route between places'],
     ];
 
@@ -176,6 +177,8 @@ class EstablishmentDashboardController extends Controller
         abort_if($section === 'status' && ! method_exists($listing, 'operatingNotice'), 404);
         abort_if($section === 'hours' && ! $hoursColumn, 404);
         abort_if($section === 'amenities' && ! $this->hasAmenityList($establishment->listing_kind), 404);
+        // Only a place that serves food has dietary information.
+        abort_if($section === 'dietary' && $establishment->listing_kind !== 'restaurant', 404);
 
         $data = [
             'establishment' => $establishment,
@@ -187,6 +190,13 @@ class EstablishmentDashboardController extends Controller
 
         if ($section === 'amenities') {
             $data['ticked'] = $drafts->payload($drafts->current($establishment)?->load('changes'), 'amenities')['amenities'] ?? app(AmenityStore::class)->keys($establishment->listing_kind, $listing);
+        }
+
+        if ($section === 'dietary') {
+            $staged = $drafts->payload($drafts->current($establishment)?->load('changes'), 'dietary');
+            $data['current'] = \App\Support\DietaryInformation::current($listing);
+            $data['staged'] = $staged['attributes'] ?? [];
+            $data['description'] = $staged['description'] ?? $listing->dietary_description;
         }
 
         if ($section === 'hours') {
@@ -227,6 +237,17 @@ class EstablishmentDashboardController extends Controller
             app(ListingDraft::class)->stage($establishment, 'amenities', ['amenities' => $data['amenities'] ?? [], 'names' => $data['amenity_names'] ?? []]);
 
             return $this->savedTo($request, route('establishment.listing.edit'), Toast::success('Amenities saved to your draft', 'Send your draft to DOT when you are ready. Travelers keep seeing your approved page until then.'));
+        }
+
+        if ($section === 'dietary') {
+            // Only a restaurant serves food. The owner declares; nothing here can mark information verified, and nothing goes live before DOT reviews it.
+            abort_if($establishment->listing_kind !== 'restaurant', 404);
+            $declared = \App\Support\DietaryInformation::validated($request, false);
+            $allowed = array_flip(['support', 'evidence', 'certifier', 'certificate_reference', 'expires_on']);
+            $declared['attributes'] = array_map(fn ($row) => array_intersect_key($row, $allowed), $declared['attributes']);
+            app(ListingDraft::class)->stage($establishment, 'dietary', $declared);
+
+            return $this->savedTo($request, route('establishment.listing.edit'), Toast::success('Dietary information saved to your draft', 'Send your draft to DOT when you are ready. Travelers keep seeing your approved page until then.'));
         }
 
         if ($section === 'hours') {

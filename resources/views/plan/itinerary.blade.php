@@ -213,6 +213,32 @@
                             </div>
                         @endif
 
+                        @if (! empty($provenance['food_restrictions']) && ! $itinerary->package)
+                            @php $food = $provenance['food_restrictions']; @endphp
+                            <div class="itin-notice itin-notice--fit" id="food-restrictions-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#eef6ee; border:1px solid #9cc79c;">
+                                <strong>Your food restrictions:
+                                    {{ collect([...$food['mandatory'], ...$food['other']])->implode(', ') ?: 'none that must be met' }}.</strong>
+                                @if ($food['unmatched_meals'] > 0)
+                                    No restaurant is currently confirmed to accommodate them for {{ $food['unmatched_meals'] === 1 ? 'one meal' : $food['unmatched_meals'].' meals' }},
+                                    so {{ $food['unmatched_meals'] === 1 ? 'it is' : 'they are' }} left for you to choose, with nearby restaurants listed that are <em>not confirmed</em>. Contact the establishment directly before visiting.
+                                @elseif ($food['matched_meals'] > 0)
+                                    Every meal below is at a restaurant listed as meeting them.
+                                @endif
+                                @if ($food['mandatory'] !== [] || $food['other'] !== [])
+                                    A restaurant known to go against a restriction is never chosen or listed. We cannot guarantee allergy safety: always tell the restaurant.
+                                @endif
+                                @if ($food['other'] !== [])
+                                    We kept &ldquo;{{ collect($food['other'])->implode('&rdquo;, &ldquo;') }}&rdquo; as you wrote it, but cannot check it against restaurants.
+                                @endif
+                                @if ($food['flexible'] !== [])
+                                    Noted as a preference, not a rule: {{ collect($food['flexible'])->implode(', ') }}.
+                                @endif
+                                @if ($food['demo'] || config('food_restrictions.demo_mode'))
+                                    <strong>Demonstration mode:</strong> dietary information for some restaurants is made-up sample data, not verified.
+                                @endif
+                            </div>
+                        @endif
+
                         @if (($provenance['range_capped_places'] ?? 0) > 0 && ! $itinerary->package)
                             <div class="itin-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
                                 <strong>Some distant places were left out because they are too far for a single day. Choose 'Remote' to include them.</strong>

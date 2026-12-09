@@ -47,6 +47,12 @@
                             identity, and is only collected if you give consent on that screen. It is
                             deleted together with the trip plan, or at once if you keep the plan with a
                             private link (see &ldquo;Keeping a plan with a private link&rdquo; below).</li>
+                        <li><strong>Food restrictions (optional)</strong> &mdash; if you tick halal, vegan or vegetarian,
+                            or type an allergy or other food restriction in your own words, it is saved with that one
+                            trip plan so meals are chosen at restaurants that do not go against it, and so the plan can say
+                            when a restaurant's ability to meet it could not be verified. Your words are read by the site
+                            itself and are not sent to any outside service. It is never attached to an identity and is
+                            deleted with the trip plan, like the health and accessibility answers above.</li>
                         <li><strong>An anonymous browser token</strong> &mdash; a random identifier stored in
                             a cookie on your device for up to one year, used only to (a) stop the same
                             visitor's QR check-in from being counted twice in one day at the same place,

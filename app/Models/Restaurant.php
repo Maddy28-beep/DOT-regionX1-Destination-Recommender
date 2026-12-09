@@ -16,8 +16,21 @@ class Restaurant extends Model
 
     const UPDATED_AT = null;
 
+    /**
+     * Demonstration restaurants exist only in demonstration mode (config food_restrictions.demo_mode). Outside it they are
+     * invisible to every query: the planner, the public pages, search and the chatbot cannot reach them.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('demonstration', function (\Illuminate\Database\Eloquent\Builder $query) {
+            if (! config('food_restrictions.demo_mode')) {
+                $query->where($query->getModel()->getTable().'.is_demonstration', false);
+            }
+        });
+    }
+
     protected $fillable = [
-        'slug', 'name', 'location', 'region_id', 'cuisine_type', 'description',
+        'slug', 'name', 'location', 'region_id', 'cuisine_type', 'description', 'dietary_description', 'is_demonstration',
         'image_path', 'is_accredited', 'rating', 'review_count', 'price_tier',
         'opening_hours', 'contact_number', 'latitude', 'longitude',
         'website_url', 'facebook_url', 'instagram_url', 'tiktok_url',

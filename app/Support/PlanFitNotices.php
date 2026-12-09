@@ -78,6 +78,49 @@ final class PlanFitNotices
         return $missing === [] ? null : ['missing' => $missing, 'unmatched_stops' => $unmatched];
     }
 
+    /**
+     * What the plan's meals mean for the traveller's food restrictions, or null when they declared none. Counted from the saved meals, so
+     * it describes the plan on screen: meals at a restaurant that is a confirmed match, and meals where no restaurant could be confirmed
+     * (the meal is the traveller's own choice, with unverified alternatives listed).
+     *
+     * @return array{mandatory: list<string>, flexible: list<string>, other: list<string>, meals: int, matched_meals: int, unmatched_meals: int, demo: bool}|null
+     */
+    public static function foodRestrictions(Itinerary $itinerary, TouristPreference $preference): ?array
+    {
+        $all = FoodRestrictions::for($preference);
+
+        if ($all === []) {
+            return null;
+        }
+
+        $mandatory = FoodRestrictions::mandatory($all);
+        $matched = $unmatched = 0;
+        $demo = false;
+        $meals = $itinerary->items()->where('kind', 'meal')->with('restaurant')->get();
+        $states = $mandatory === [] ? [] : DietaryInformation::statesFor($meals->pluck('restaurant_id')->filter()->unique()->values()->all());
+
+        foreach ($mandatory === [] ? [] : $meals as $meal) {
+            $fit = $meal->restaurant ? FoodRestrictions::fit($meal->restaurant, $mandatory, $states[$meal->restaurant_id] ?? []) : null;
+
+            if ($fit && $fit['full'] && ! $fit['conflict']) {
+                $matched++;
+                $demo = $demo || in_array('demonstration', $fit['basis'], true);
+            } else {
+                $unmatched++;
+            }
+        }
+
+        return [
+            'mandatory' => array_column(array_filter($mandatory, fn ($r) => $r['kind'] !== 'other'), 'label'),
+            'flexible' => array_column(array_filter($all, fn ($r) => ! $r['mandatory']), 'label'),
+            'other' => array_column(array_filter($all, fn ($r) => $r['kind'] === 'other'), 'label'),
+            'meals' => $meals->count(),
+            'matched_meals' => $matched,
+            'unmatched_meals' => $unmatched,
+            'demo' => $demo,
+        ];
+    }
+
     /** @return \Illuminate\Support\Collection<int, Destination> the sightseeing stops of the plan, each place once */
     private static function stops(Itinerary $itinerary): \Illuminate\Support\Collection
     {

@@ -334,6 +334,19 @@
 
     @include('admin.listings._amenities', ['type' => $type, 'listing' => $listing])
 
+    {{-- Dietary information: only for a place that serves food. Anything entered here is independently verified information and needs proof. --}}
+    @if ($type === 'restaurants')
+        <fieldset class="field" style="border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin:18px 0;">
+            <legend style="padding:0 6px; font-weight:600;">Dietary information (verified)</legend>
+            <input type="hidden" name="dietary_form" value="1">
+            @include('partials.dietary-fields', [
+                'mode' => 'verify',
+                'current' => $listing->exists ? \App\Support\DietaryInformation::current($listing) : collect(\App\Models\RestaurantFoodPreference::attributes())->map(fn () => ['support' => 'unknown', 'origin' => null, 'row' => null])->all(),
+                'description' => $listing->dietary_description ?? '',
+            ])
+        </fieldset>
+    @endif
+
     @include('admin.listings.online-presence', ['listing' => $listing])
 
     @if (in_array($type, ['destinations', 'accommodations', 'restaurants', 'souvenir-centers', 'souvenir_centers'], true))

@@ -236,6 +236,7 @@
                     @if ($item->note)
                         <p class="tl-card__note">{{ $item->note }}</p>
                     @endif
+                    @include('partials.diet-alternatives', ['item' => $item])
 
                     @php
                         $pairing = $item->ruleFacts($provenance['transactions_demo'] ?? null, $provenance['transactions'] ?? null);
@@ -353,6 +354,7 @@
                         @if ($item->note)
                             <small>{{ $item->note }}</small>
                         @endif
+                        @include('partials.diet-alternatives', ['item' => $item])
                         {{-- A meal with no restaurant found (ItineraryScheduleBuilder): somewhere to start looking. --}}
                         @if ($kind === 'meal' && ! $item->restaurant_id && str_starts_with((string) $item->note, 'No accredited restaurant'))
                             <small><a href="{{ route('restaurants.index') }}">Browse restaurants</a></small>

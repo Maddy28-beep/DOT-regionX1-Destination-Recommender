@@ -166,6 +166,11 @@ class ListingDraft
                     app(AmenityStore::class)->sync($submission->listing_kind, $listing, $payload['amenities'] ?? [], $payload['names'] ?? []);
                 }
                 break;
+            case 'dietary':
+                if ($listing instanceof \App\Models\Restaurant) {
+                    \App\Support\DietaryInformation::applyDeclaration($listing, $payload);
+                }
+                break;
             case 'photo':
                 if ($photo = ListingPhoto::withoutGlobalScopes()->find($payload['id'] ?? 0)) {
                     $photo->update(['review_status' => null]);

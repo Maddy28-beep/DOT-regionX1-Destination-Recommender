@@ -109,6 +109,7 @@ class TripPlannerController extends Controller
             : null;
 
         return view('plan.preferences', [
+            'foodInterpretation' => $request->session()->get('food_interpretation'),
             'preference' => $preference,
             'healthProfile' => $healthProfile,
             'healthOptions' => self::HEALTH_CONDITIONS,
@@ -189,6 +190,15 @@ class TripPlannerController extends Controller
             'resort_setting' => ['nullable', Rule::in(Accommodation::RESORT_SETTINGS)],
             // The kind of food they would like (a cuisine chip); optional, and only an offered chip is kept.
             'food_cuisine' => ['nullable', 'string', 'max:40'],
+            // Food restrictions: ticked options and an optional line of the traveller's own words (see FoodRestrictions).
+            'food_restrictions' => ['nullable', 'array', 'max:4'],
+            'food_restrictions.*' => ['string', Rule::in(array_keys(\App\Support\FoodRestrictions::OPTIONS))],
+            'food_restrictions_note' => ['nullable', 'string', 'max:'.\App\Support\FoodRestrictions::NOTE_MAX],
+            // The traveller's confirmation of how their typed words were read (see the check after validation).
+            'food_interpretation_hash' => ['nullable', 'string', 'max:64'],
+            'food_interpretation_ok' => ['nullable', 'boolean'],
+            'food_confirmed' => ['nullable', 'array'],
+            'food_confirmed.*' => ['string', 'max:80'],
             'distance_pref' => ['required', 'in:near,moderate,far'],
             // How they will get around. Optional: no answer plans as a personal car, as every trip did before this.
             'transport_pref' => ['nullable', Rule::in(TransportMode::keys())],
@@ -220,6 +230,36 @@ class TripPlannerController extends Controller
             'health_other' => ['nullable', 'string', 'max:300'],
         ]);
 
+        /*
+         * Food restrictions typed in the traveller's own words are read by rules and shown back before anything is built. The plan is
+         * only built from words the traveller has seen read and confirmed (or corrected: unticked items are dropped, and an edit
+         * changes the hash, which asks again). A conflict ("vegan" and "I eat pork") is never accepted: it has to be fixed first.
+         */
+        $note = \App\Support\FoodRestrictions::cleanNote($data['food_restrictions_note'] ?? null);
+        $interpretation = \App\Support\FoodRestrictions::interpret((array) ($data['food_restrictions'] ?? []), $note);
+        $confirmedFood = null;
+
+        if ($note !== null) {
+            $confirmed = $request->boolean('food_interpretation_ok')
+                && $interpretation['conflicts'] === []
+                && hash_equals($interpretation['hash'], (string) ($data['food_interpretation_hash'] ?? ''));
+
+            if (! $confirmed) {
+                // The planner page checks this before it submits (plan.food-interpretation); this is the guard for a request that skipped it.
+                if ($request->expectsJson()) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'food_restrictions_note' => 'Please check how we read your food restrictions and confirm them before your itinerary is built.',
+                    ]);
+                }
+
+                return redirect()->to(route('plan.edit').'#food-interpretation')->withInput()->with('food_interpretation', $interpretation);
+            }
+
+            $typed = array_column(array_filter($interpretation['items'], fn ($r) => $r['typed']), 'key');
+            $confirmedFood = array_values(array_intersect((array) ($data['food_confirmed'] ?? []), $typed));
+        }
+        unset($data['food_interpretation_hash'], $data['food_interpretation_ok'], $data['food_confirmed']);
+
         if ($v2 && VisitorType::isLocal($data['visitor_type'])) {
             if (!VisitorType::hasDavaoOrigin($data['visitor_origin_country'] ?? null, $data['visitor_origin_province'] ?? null)) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
@@ -249,6 +289,10 @@ class TripPlannerController extends Controller
         // A setting only means something for a resort, and an unanswered field must clear a previous answer.
         $data['resort_setting'] = $data['accommodation_pref'] === 'Resort' ? ($data['resort_setting'] ?? null) : null;
         $data['transport_pref'] = $data['transport_pref'] ?? null;
+        // "None" only counts on its own, and an unanswered field clears an earlier answer. Nothing ticked and nothing typed is no answer.
+        $data['food_restrictions'] = \App\Support\FoodRestrictions::normalise($data['food_restrictions'] ?? []) ?: null;
+        $data['food_restrictions_note'] = $note;
+        $data['food_restrictions_confirmed'] = $confirmedFood;
         $data['food_cuisine'] = filled($data['food_cuisine'] ?? null) && \App\Support\CategoryChips::cuisines()->contains($data['food_cuisine']) ? $data['food_cuisine'] : null;
 
         $preference = $this->currentPreference($request) ?? new TouristPreference();
@@ -326,6 +370,25 @@ class TripPlannerController extends Controller
             ->with(Toast::success('Preferences saved', 'Your itinerary is ready below.'));
     }
 
+    /** How the traveller's food restrictions are read, as the page shows it before the itinerary is built. Nothing is saved. */
+    public function foodInterpretation(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $data = $request->validate([
+            'food_restrictions' => ['nullable', 'array', 'max:4'],
+            'food_restrictions.*' => ['string', Rule::in(array_keys(\App\Support\FoodRestrictions::OPTIONS))],
+            'food_restrictions_note' => ['nullable', 'string', 'max:'.\App\Support\FoodRestrictions::NOTE_MAX],
+        ]);
+        $note = \App\Support\FoodRestrictions::cleanNote($data['food_restrictions_note'] ?? null);
+        $reading = \App\Support\FoodRestrictions::interpret((array) ($data['food_restrictions'] ?? []), $note);
+
+        return response()->json([
+            'needed' => $note !== null,
+            'blocked' => $reading['conflicts'] !== [],
+            'hash' => $reading['hash'],
+            'html' => $note === null ? '' : view('partials.plan-food-interpretation', ['foodInterpretation' => $reading, 'note' => $note])->render(),
+        ]);
+    }
+
     public function confirmOrigin(Request $request): \Illuminate\Http\JsonResponse
     {
         abort_unless(Features::tripLocation(), 404);
@@ -378,6 +441,7 @@ class TripPlannerController extends Controller
             'range_capped_places' => (int) $itinerary->range_capped_places,
             'beyond_distance' => \App\Support\PlanFitNotices::beyondDistance($itinerary, $preference),
             'interest_fit' => \App\Support\PlanFitNotices::interestFit($itinerary, $preference),
+            'food_restrictions' => \App\Support\PlanFitNotices::foodRestrictions($itinerary, $preference),
         ];
 
         // The timeline shows each stop's photo and opening hours, so load them together rather than per row.
