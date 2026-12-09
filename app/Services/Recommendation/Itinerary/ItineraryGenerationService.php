@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Itinerary;
 
 use App\Models\Accommodation;
 use App\Support\AccreditationGrace;
@@ -9,6 +9,10 @@ use App\Models\Itinerary;
 use App\Models\TouristPreference;
 use App\Support\TravelWindow;
 use Illuminate\Support\Facades\DB;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Travel\TravelTimeEstimator;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
+use App\Services\Recommendation\Apriori\AprioriService;
 
 /**
  * AI-Driven Itinerary Generation module (manuscript Sec. 2.3.4, "AI-Driven Itinerary
@@ -90,7 +94,6 @@ class ItineraryGenerationService
         private readonly AprioriService $apriori,
         private readonly ItineraryScheduleBuilder $schedule,
         private readonly ThemeDayGrouper $themeDays,
-        private readonly ?AiSkeletonAdvisor $aiSkeleton = null,
     ) {}
 
     /**
@@ -222,8 +225,6 @@ class ItineraryGenerationService
          */
         $routeSequence = $sequence;
         $themes = $this->themeDays->group($sequence, $dayCapacities, $origin);
-        $themeSkip = $this->themeDays->skipReason(); // set (and logged) when a missing or unusable vector kept the plain order
-        $guardReverted = false; // set below when the Theme Guard puts the plain order back
         $themedSequence = ($themes !== null && $themes['sequence'] !== $routeSequence) ? $themes['sequence'] : null;
         if ($themes !== null) {
             $sequence = $themes['sequence'];
@@ -253,21 +254,7 @@ class ItineraryGenerationService
                 : $this->pickAccommodation($routeSequence, $preference))
             : null;
 
-        /*
-         * AI-assisted skeleton (optional, advisory). Asked before the transaction so no database lock is held while
-         * waiting for the outside service. Returns a plan only when the answer is valid, differs from the planner's own
-         * grouping and stays within its travelling limit; the transaction below still has to prove the built plan is no
-         * worse before it is kept. Disabled, failed, slow or invalid: $aiPlan stays null and nothing below changes.
-         */
-        // Ties this generation's AI evaluation (if any) to its log line. Random, carries nothing about the traveller.
-        $correlationId = (string) \Illuminate\Support\Str::uuid();
-        $ai = ($this->aiSkeleton ?? app(AiSkeletonAdvisor::class))->advise($preference, $sequence, $routeSequence, $dayCapacities, $origin);
-        $aiPlan = $ai['plan'];
-        $aiStays = $aiPlan === null ? null : ($totalDays >= 2
-            ? $this->pickStays($aiPlan['sequence'], $dayCapacities, $preference, $origin)
-            : $this->pickAccommodation($aiPlan['sequence'], $preference));
-
-        return DB::transaction(function () use (&$guardReverted, $themeSkip, $correlationId, $ai, $aiPlan, $aiStays, $routeAccommodationPick, $reserve, $preference, $totalDays, $ranked, $sequence, $dayCapacities, $origin, $rangeTierUsed, $rangeWidened, $rangeCapped, $accommodationPick, $swaps, $themes, $routeSequence, $themedSequence) {
+        return DB::transaction(function () use ($routeAccommodationPick, $reserve, $preference, $totalDays, $ranked, $sequence, $dayCapacities, $origin, $rangeTierUsed, $rangeWidened, $rangeCapped, $accommodationPick, $swaps, $themes, $routeSequence, $themedSequence) {
             // The schedule builder keeps why it turned each place away, per build; start this trip with none.
             $this->schedule->forgetRecordedAttempts();
 
@@ -348,7 +335,6 @@ class ItineraryGenerationService
                     || ($preference->distance_pref === 'far' && $themedPlaced === $routePlaced && $this->feasibilityCost($itinerary) > $routeCost);
 
                 if ($routeWins) {
-                    $guardReverted = true;
                     $itinerary->items()->delete();
                     $itinerary->unsetRelation('items');
                     $stays = $routeStays;
@@ -363,12 +349,6 @@ class ItineraryGenerationService
                     $summary['types_per_day_after'] = $summary['types_per_day_before'] ?? null;
                     $itinerary->update(['day_themes' => ['days' => [], 'summary' => $summary]]);
                 }
-            }
-
-            $aiApplied = false;
-            $aiGuard = null;
-            if ($aiPlan !== null) {
-                $aiApplied = $this->tryAiSkeleton($itinerary, $build, $stays, $built, $sequence, $aiPlan, $aiStays, $aiGuard);
             }
 
             if ($totalDays >= 2 && $this->stayMode($preference) === 'far') {
@@ -395,152 +375,8 @@ class ItineraryGenerationService
                 }
             }
 
-            if ($ai['attempted']) {
-                $this->recordAiSkeleton($itinerary, $ai, $aiApplied ? $aiPlan : null);
-                $this->logAiEvaluation($correlationId, $itinerary, $ai, $aiApplied, $aiGuard, [
-                    'engine' => $themes === null ? 'route_order' : 'theme_day_grouper',
-                    'ran' => $themes !== null,
-                    'regrouped' => $themedSequence !== null,
-                    'reverted_by_guard' => $guardReverted,
-                    'skipped_for' => $themeSkip,
-                    'stops' => count($routeSequence),
-                ]);
-            }
-
             return $itinerary->load(['matches.destination', 'items.destination', 'items.accommodation']);
         });
-    }
-
-    /**
-     * Builds the AI-suggested grouping on top of the plan already built, and keeps it only if it places at least as many
-     * stops and is no less feasible (late check-ins, empty days, days over the driving ceiling). Otherwise the plan
-     * that was there is put back row for row. The schedule builder applies every rule to the suggestion exactly as it
-     * does to the planner's own order; this only decides which of the two built plans stays.
-     *
-     * @param  array<string, mixed>  $aiPlan
-     * @param  array<int, array<string, mixed>>  $sequence  replaced by the AI sequence when it is kept
-     */
-    private function tryAiSkeleton(Itinerary $itinerary, callable $build, ?array &$stays, array &$built, array &$sequence, array $aiPlan, ?array $aiStays, ?array &$guard = null): bool
-    {
-        $snapshot = $itinerary->items()->orderBy('id')->get()->map(fn ($r) => $r->getAttributes())->all();
-        $placed = fn (): int => $itinerary->items()->whereNotNull('destination_id')->distinct()->count('destination_id');
-        $plannerPlaced = $placed();
-        $plannerCost = $this->feasibilityCost($itinerary);
-
-        $itinerary->items()->delete();
-        $itinerary->unsetRelation('items');
-        $plannerStays = $stays;
-        $stays = $aiStays;
-        $build($aiPlan['sequence']);
-
-        $aiPlaced = $placed();
-        $aiCost = $this->feasibilityCost($itinerary);
-        $guard = [
-            'stops_placed' => ['planner' => $plannerPlaced, 'ai' => $aiPlaced],
-            'feasibility_cost' => ['planner' => $plannerCost, 'ai' => $aiCost],
-        ];
-
-        if ($aiPlaced >= $plannerPlaced && $aiCost <= $plannerCost) {
-            $built = $aiPlan['sequence'];
-            $sequence = $aiPlan['sequence'];
-
-            return true;
-        }
-
-        $itinerary->items()->delete();
-        $itinerary->unsetRelation('items');
-        foreach (array_chunk($snapshot, 50) as $chunk) {
-            \App\Models\ItineraryItem::insert($chunk);
-        }
-        $stays = $plannerStays;
-
-        return false;
-    }
-
-    /**
-     * One structured line per AI evaluation (storage/logs/ai-skeleton-*.log): accepted or rejected, every reason it was
-     * rejected for, whether the deterministic plan was used instead, what was checked, and when. Written only when the
-     * outside service was actually asked, so it is empty while AI grouping is off. It holds no origin, coordinates,
-     * dates, times, browser token, preference id or anything the visitor typed, and never the prompt or the answer.
-     * A failure to write the line must never cost the traveller their itinerary.
-     *
-     * @param  array<string, mixed>  $ai  the advisor's result
-     * @param  array<string, mixed>|null  $guard  the built-plan comparison, when the suggestion got that far
-     * @param  array<string, mixed>  $grouping  what the deterministic ThemeDayGrouper did for this trip (it runs whether or not the AI is asked)
-     */
-    private function logAiEvaluation(string $correlationId, Itinerary $itinerary, array $ai, bool $applied, ?array $guard, array $grouping): void
-    {
-        $reasons = [];
-        $decidedBy = 'advisor';
-        if ($applied) {
-            $decidedBy = 'planner_guard';
-        } elseif ($ai['plan'] === null) {
-            $reasons[] = $ai['reason'];
-        } else {
-            $decidedBy = 'planner_guard';
-            if (($guard['stops_placed']['ai'] ?? 0) < ($guard['stops_placed']['planner'] ?? 0)) {
-                $reasons[] = 'fewer_stops_placed';
-            }
-            if (($guard['feasibility_cost']['ai'] ?? 0) > ($guard['feasibility_cost']['planner'] ?? 0)) {
-                $reasons[] = 'less_feasible';
-            }
-        }
-
-        AiSkeletonEvaluationLog::record([
-            'correlation_id' => $correlationId,
-            'itinerary_id' => $itinerary->id,
-            'evaluated_at' => now()->toIso8601String(),
-            'outcome' => $applied ? 'accepted' : 'rejected',
-            'decided_by' => $decidedBy,
-            'reasons' => $reasons,
-            'fallback_used' => ! $applied,
-            // The model asked, and how long the call took (null when it never got as far as a reply).
-            'model' => (string) config('services.groq.model'),
-            'call_seconds' => $ai['seconds'],
-            // The embedding grouping is the planner's own and is not switched off by the AI: whether it ran, and whether it was kept.
-            'deterministic_grouping' => $grouping,
-            'comparison' => [
-                // Travel between the stops of the planner's grouping and the AI's (km, with the limit the AI had to stay within).
-                'travel_km' => $ai['checks']['travel_km'] ?? null,
-                // Stops the planner chose, and how many each built plan placed once the schedule rules were applied.
-                'stops_chosen' => $grouping['stops'],
-                'stops_placed' => $guard['stops_placed'] ?? null,
-                // Late check-ins + empty days + days over the driving ceiling; lower is better.
-                'feasibility_cost' => $guard['feasibility_cost'] ?? null,
-            ],
-            'validation' => ($ai['checks'] ?? []) + ($guard !== null ? ['built_plan' => $guard] : []),
-        ]);
-    }
-
-    /**
-     * Writes down, on the itinerary itself, whether the AI suggestion shaped it. ml_skeleton_applied is true only when it
-     * did (false when it was asked and not used, null when never asked); the day labels and the page note come from
-     * day_themes['ai_skeleton'], which exists only for a plan the suggestion actually shaped.
-     *
-     * @param  array<string, mixed>  $ai
-     */
-    private function recordAiSkeleton(Itinerary $itinerary, array $ai, ?array $applied): void
-    {
-        $update = ['ml_skeleton_applied' => $applied !== null, 'ml_skeleton_seconds' => $ai['seconds']];
-
-        if ($applied !== null) {
-            $themes = $itinerary->day_themes ?? ['days' => [], 'summary' => null];
-            $days = [];
-            foreach ($applied['days'] as $day => $entry) {
-                $days[$day] = ['label' => $entry['theme'], 'similarity' => null, 'stops' => $entry['stops']];
-            }
-            $themes['days'] = $days;
-            // The embedding grouping's before/after figures describe a grouping that is no longer the plan's.
-            $themes['summary'] = null;
-            $themes['ai_skeleton'] = ['applied' => true, 'days' => array_map(fn (array $d) => $d['theme'], $applied['days'])];
-            $summaries = array_filter(array_map(fn (array $d) => $d['summary'] ?? null, $applied['days']));
-            if ($summaries !== []) {
-                $themes['ai_skeleton']['summaries'] = $summaries;
-            }
-            $update['day_themes'] = $themes;
-        }
-
-        $itinerary->update($update);
     }
 
     /**
@@ -1890,19 +1726,25 @@ class ItineraryGenerationService
             $notices[] = ['type' => 'no_single_stay_covers_trip'];
         }
 
-        // A night spent above the traveller's spending style: only possible when no accredited stay of the asked type fitted
-        // it on that night (StayBudget::apply keeps the cheapest then), so the plan says so instead of passing it off as a fit.
-        $ceiling = $preference !== null ? \App\Support\StayBudget::ceiling($preference->budget) : null;
-        if ($ceiling !== null && $final['stays'] !== []) {
+        // A night outside the traveller's spending style. Above it: no accredited stay of the asked type was within the
+        // ceiling on that night (StayBudget::apply keeps the cheapest then). Below it: no stay of the asked band was
+        // available, so one of the next band down is planned (a Premium traveller given a Mid-range stay). Either way the
+        // plan says so instead of passing it off as a fit.
+        $budget = $preference?->budget;
+        $ceiling = \App\Support\StayBudget::ceiling($budget);
+        if (in_array($budget, \App\Support\StayBudget::BANDS, true) && $final['stays'] !== []) {
             $chosen = Accommodation::whereIn('id', array_values(array_unique($final['stays'])))->get()->keyBy('id');
             foreach ($final['stays'] as $night => $stayId) {
                 $stay = $chosen->get($stayId);
-                if ($stay !== null && ! \App\Support\StayBudget::fits($stay, $ceiling)) {
-                    $notices[] = [
-                        'type' => 'stay_over_budget', 'night' => $night, 'name' => $stay->name, 'budget' => $preference->budget,
-                        'limit' => (int) $ceiling, 'nightly_from' => (int) round(\App\Support\StayBudget::lowestNightly($stay)),
-                    ];
+                if ($stay === null || \App\Support\StayBudget::inBand($stay, $budget)) {
+                    continue;
                 }
+                $over = ! \App\Support\StayBudget::fits($stay, $ceiling);
+                $notices[] = [
+                    'type' => $over ? 'stay_over_budget' : 'stay_below_budget', 'night' => $night, 'name' => $stay->name, 'budget' => $budget,
+                    'limit' => $ceiling !== null ? (int) $ceiling : null, 'band' => \App\Support\StayBudget::bandLabel($budget),
+                    'nightly_from' => (int) round(\App\Support\StayBudget::lowestNightly($stay)),
+                ];
             }
         }
 
@@ -1985,8 +1827,6 @@ class ItineraryGenerationService
         $wanted = ($wanted && $wanted !== 'Any') ? $wanted : null;
         $setting = $this->wantedResortSetting($preference);
         $mappedStops = $this->mappedStopCoordinates($dayStops);
-        $ceiling = \App\Support\StayBudget::ceiling($preference->budget);
-
         foreach ($dayStops as $stop) {
             $destination = $stop['row']['destination'];
             $suggestions = $this->apriori->suggestionsFor('destination', $destination->id, 3, 'accommodation')
@@ -2007,8 +1847,9 @@ class ItineraryGenerationService
                 // Past travellers pairing a stay with the FIRST stop says nothing about the other days: a stay more than
                 // this far from any stop of the trip is passed over for one chosen by distance below.
                 ->filter(fn ($rule) => ! $this->tooFarFromTrip($rule['listing'], $mappedStops))
-                // The spending style is a limit too: past travellers pairing a stay with this stop does not make it affordable.
-                ->filter(fn ($rule) => \App\Support\StayBudget::fits($rule['listing'], $ceiling))
+                // The spending style decides too: past travellers pairing a stay with this stop does not put it in the asked
+                // price band (neither a dearer one for a Budget-Friendly traveller nor a cheaper one for a Premium one).
+                ->filter(fn ($rule) => \App\Support\StayBudget::inBand($rule['listing'], $preference->budget))
                 ->values();
 
             if ($suggestions->isNotEmpty()) {
@@ -2054,7 +1895,7 @@ class ItineraryGenerationService
          * unlocatable stay is still offered rather than none at all.
          */
         $mapped = $mappedStops->isNotEmpty() ? (clone $query)->whereNotNull('latitude')->whereNotNull('longitude')->get() : null;
-        // Only stays that fit the spending style are weighed by distance; when none does, the cheapest ones are.
+        // Only stays of the asked price band are weighed by distance; when none is, the next band down, then the cheapest.
         $mapped = $mapped !== null ? \App\Support\StayBudget::apply($mapped, $preference->budget)['stays'] : null;
         $withinBudget = fn ($q) => \App\Support\StayBudget::apply($q->orderByDesc('rating')->get(), $preference->budget)['stays']->first();
         // The same limit as every other path; if nothing is within it, the closest stay is still offered.

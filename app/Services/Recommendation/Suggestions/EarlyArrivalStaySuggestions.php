@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Suggestions;
 
 use App\Models\Accommodation;
 use App\Models\TouristPreference;

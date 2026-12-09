@@ -383,7 +383,7 @@ class TripPlannerTest extends TestCase
         // Driven through the service rather than two HTTP posts: the session
         // carries one plan at a time, so posting twice would edit the same
         // preference instead of comparing two starting points.
-        $service = app(\App\Services\Recommendation\ItineraryGenerationService::class);
+        $service = app(\App\Services\Recommendation\Itinerary\ItineraryGenerationService::class);
 
         $firstStop = function (float $lat, float $lng) use ($service) {
             $preference = TouristPreference::create([
@@ -755,7 +755,7 @@ class TripPlannerTest extends TestCase
             ]);
         }
 
-        $apriori = app(\App\Services\Recommendation\AprioriService::class);
+        $apriori = app(\App\Services\Recommendation\Apriori\AprioriService::class);
 
         $before = $apriori->suggestionsFor('destination', $eden->id, 5)
             ->where('listing_kind', 'accommodation')->pluck('listing.name');
@@ -801,7 +801,7 @@ class TripPlannerTest extends TestCase
         $visit([$eden]);
         $visit([$eden]);
 
-        $apriori = app(\App\Services\Recommendation\AprioriService::class);
+        $apriori = app(\App\Services\Recommendation\Apriori\AprioriService::class);
 
         $rule = $apriori->topRules()
             ->first(fn (array $r) => $r['a_id'] === $eden->id && $r['b_id'] === $eagle->id);
@@ -954,7 +954,7 @@ class TripPlannerTest extends TestCase
             'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time visitor',
         ])->load('activities', 'amenities');
 
-        $ranked = app(\App\Services\Recommendation\ContentBasedRecommendationService::class)->rank($preference);
+        $ranked = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class)->rank($preference);
 
         $bareScore = $ranked->firstWhere('destination.id', $bare->id)['drs'];
         $documentedScore = $ranked->firstWhere('destination.id', $documented->id)['drs'];
@@ -980,7 +980,7 @@ class TripPlannerTest extends TestCase
             ]);
         }
 
-        $service = app(\App\Services\Recommendation\ContentBasedRecommendationService::class);
+        $service = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class);
 
         $nearestFrom = function (float $lat) use ($service) {
             $preference = TouristPreference::create([
@@ -1021,7 +1021,7 @@ class TripPlannerTest extends TestCase
             ]);
         }
 
-        $service = app(\App\Services\Recommendation\ContentBasedRecommendationService::class);
+        $service = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class);
 
         $topThree = function (int $variation) use ($service) {
             $preference = TouristPreference::create([
@@ -1058,10 +1058,10 @@ class TripPlannerTest extends TestCase
      */
     public function test_accommodation_choice_rotates_between_apriori_suggestions(): void
     {
-        $ref = new \ReflectionClass(\App\Services\Recommendation\ItineraryGenerationService::class);
+        $ref = new \ReflectionClass(\App\Services\Recommendation\Itinerary\ItineraryGenerationService::class);
         $method = $ref->getMethod('weightedPick');
         $method->setAccessible(true);
-        $service = app(\App\Services\Recommendation\ItineraryGenerationService::class);
+        $service = app(\App\Services\Recommendation\Itinerary\ItineraryGenerationService::class);
 
         $suggestions = collect([
             ['listing_id' => 1, 'listing' => 'BlueJaz Beach Resort', 'confidence' => 0.59, 'support' => 0.21, 'co_count' => 19],
@@ -1251,7 +1251,7 @@ class TripPlannerTest extends TestCase
             'origin_lat' => 7.0731, 'origin_lng' => 125.6128,
         ])->load('activities', 'amenities');
 
-        $service = app(\App\Services\Recommendation\ContentBasedRecommendationService::class);
+        $service = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class);
         $ranked = $service->rank($preference);
 
         $names = $ranked->pluck('destination.name')->all();
@@ -1298,7 +1298,7 @@ class TripPlannerTest extends TestCase
             'origin_lat' => 7.0731, 'origin_lng' => 125.6128,
         ])->load('activities', 'amenities');
 
-        $names = app(\App\Services\Recommendation\ContentBasedRecommendationService::class)
+        $names = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class)
             ->rank($preference)->pluck('destination.name')->all();
 
         $this->assertContains('Near Spot', $names, 'The moderate range must still include what is even closer.');
@@ -1332,7 +1332,7 @@ class TripPlannerTest extends TestCase
             'origin_lat' => 7.0731, 'origin_lng' => 125.6128,
         ])->load('activities', 'amenities');
 
-        $names = app(\App\Services\Recommendation\ContentBasedRecommendationService::class)
+        $names = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class)
             ->rank($preference)->pluck('destination.name')->all();
 
         $this->assertContains('Near Here', $names);
@@ -1377,7 +1377,7 @@ class TripPlannerTest extends TestCase
             'origin_label' => 'Mati City, Davao Oriental, Philippines',
         ])->load('activities', 'amenities');
 
-        $service = app(\App\Services\Recommendation\ContentBasedRecommendationService::class);
+        $service = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class);
         $ranked = $service->rank($preference);
 
         $this->assertNotEmpty($ranked, 'A sparse region must still produce an itinerary, not an empty one.');
@@ -1482,7 +1482,7 @@ class TripPlannerTest extends TestCase
             'origin_label' => 'Mati City, Davao Oriental, Philippines',
         ])->load('activities', 'amenities');
 
-        $names = app(\App\Services\Recommendation\ContentBasedRecommendationService::class)
+        $names = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class)
             ->rank($preference)->pluck('destination.name')->all();
 
         $this->assertContains('Near Mati Spot', $names);
@@ -1536,7 +1536,7 @@ class TripPlannerTest extends TestCase
             'origin_lat' => 7.0731, 'origin_lng' => 125.6128,
         ])->load('activities', 'amenities');
 
-        $names = app(\App\Services\Recommendation\ContentBasedRecommendationService::class)
+        $names = app(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class)
             ->rank($preference)->pluck('destination.name')->all();
 
         $this->assertNotContains('Del Norte Farm', $names,

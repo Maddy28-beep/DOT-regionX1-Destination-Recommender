@@ -11,7 +11,7 @@
 @php
     $planned = filled($at ?? null) ? \Illuminate\Support\Carbon::parse($at)->format('g:i A') : null;
     $operatorCount = ($operators ?? collect())->count();
-    $isRentalCar = \App\Services\Recommendation\TransportMode::isRentalCar($transport ?? null);
+    $isRentalCar = \App\Services\Recommendation\Travel\TransportMode::isRentalCar($transport ?? null);
 @endphp
 <div class="tl-row tl-row--pickup">
     <div class="tl-time">

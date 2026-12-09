@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\ContentBased;
 
 /**
  * How well a destination suits three of the traveller's answers that used to be the same for every destination: the

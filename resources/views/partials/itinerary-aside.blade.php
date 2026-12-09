@@ -52,8 +52,8 @@
 
     // Where the traveller starts: the first journey of the first day leaves from here.
     $origin = $itinerary->package ? null : [
-        'lat' => $preference?->origin_lat !== null ? (float) $preference->origin_lat : \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT,
-        'lng' => $preference?->origin_lng !== null ? (float) $preference->origin_lng : \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG,
+        'lat' => $preference?->origin_lat !== null ? (float) $preference->origin_lat : \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT,
+        'lng' => $preference?->origin_lng !== null ? (float) $preference->origin_lng : \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG,
         'label' => $preference?->startLabel() ?? 'Davao City centre',
     ];
     $fmtKm = fn ($km) => rtrim(rtrim(number_format((float) $km, 1), '0'), '.');

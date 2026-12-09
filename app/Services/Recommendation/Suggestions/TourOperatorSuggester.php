@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Suggestions;
 
 use App\Models\TourOperator;
 use Illuminate\Support\Collection;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Travel\TransportMode;
 
 /**
  * Which tour operators to suggest to a traveller who wants to be picked up at their starting point.

@@ -45,9 +45,9 @@
     $slots = ['08:00' => ['Morning', 'about 8 AM'], '12:00' => ['Midday', 'about noon'], '18:00' => ['Evening', 'about 6 PM']];
 
     // Quoted from the scheduler so the help can never disagree with what the planner does.
-    $prepMinutes = \App\Services\Recommendation\ItineraryScheduleBuilder::ARRIVAL_PREPARATION_MINUTES;
-    $earliestStart = \Illuminate\Support\Carbon::parse(\App\Services\Recommendation\ItineraryScheduleBuilder::EARLIEST_DEPARTURE)->format('g:i A');
-    $lastSightseeing = \Illuminate\Support\Carbon::parse(\App\Services\Recommendation\ItineraryScheduleBuilder::LAST_ACTIVITY_END)->format('g:i A');
+    $prepMinutes = \App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder::ARRIVAL_PREPARATION_MINUTES;
+    $earliestStart = \Illuminate\Support\Carbon::parse(\App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder::EARLIEST_DEPARTURE)->format('g:i A');
+    $lastSightseeing = \Illuminate\Support\Carbon::parse(\App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder::LAST_ACTIVITY_END)->format('g:i A');
     // Leaving (optional). The allowance is quoted from configuration, so the help can never disagree with the planner.
     $departureBuffer = (int) config('itinerary.departure.airport_buffer_minutes', 120);
     $departureBufferText = $departureBuffer % 60 === 0 ? ($departureBuffer / 60).' '.($departureBuffer === 60 ? 'hour' : 'hours') : $departureBuffer.' minutes';

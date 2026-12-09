@@ -10,11 +10,11 @@ use App\Models\PreferenceAmenity;
 use App\Models\Region;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\DestinationEmbeddingService;
-use App\Services\Recommendation\AprioriService;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\ItineraryGenerationService;
-use App\Services\Recommendation\ItineraryScheduleBuilder;
-use App\Services\Recommendation\ThemeDayGrouper;
+use App\Services\Recommendation\Apriori\AprioriService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ThemeDayGrouper;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

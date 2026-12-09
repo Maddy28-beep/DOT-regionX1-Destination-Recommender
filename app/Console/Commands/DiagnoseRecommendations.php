@@ -6,8 +6,8 @@ use App\Models\Destination;
 use App\Models\PreferenceActivity;
 use App\Models\PreferenceAmenity;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 

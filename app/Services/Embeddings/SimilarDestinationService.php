@@ -6,7 +6,7 @@ use App\Models\Advisory;
 use App\Models\Destination;
 use App\Models\DestinationEmbedding;
 use App\Models\Itinerary;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 

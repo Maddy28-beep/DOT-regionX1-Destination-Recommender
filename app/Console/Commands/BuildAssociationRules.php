@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Services\Recommendation\AprioriService;
-use App\Services\Recommendation\AssociationRuleBuilder;
+use App\Services\Recommendation\Apriori\AprioriService;
+use App\Services\Recommendation\Apriori\AssociationRuleBuilder;
 use Illuminate\Console\Command;
 
 /**

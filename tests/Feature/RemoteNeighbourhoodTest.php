@@ -6,7 +6,7 @@ use App\Models\Destination;
 use App\Models\PreferenceActivity;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use ReflectionMethod;

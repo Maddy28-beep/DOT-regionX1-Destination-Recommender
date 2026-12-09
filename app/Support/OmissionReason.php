@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 
 /**
  * Turns the recorded reasons a place was left out of a trip (itineraries.stay_plan notices, see

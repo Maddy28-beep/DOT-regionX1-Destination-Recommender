@@ -8,8 +8,8 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 use App\Models\PreferenceActivity;
 use App\Models\PreferenceAmenity;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Support\Facades\DB;
 
 $gen = app(ItineraryGenerationService::class);

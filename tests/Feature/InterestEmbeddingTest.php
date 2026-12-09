@@ -10,7 +10,7 @@ use App\Models\Region;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\DestinationEmbeddingService;
 use App\Services\Embeddings\InterestEmbeddingService;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;

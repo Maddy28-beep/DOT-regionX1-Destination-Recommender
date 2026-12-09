@@ -32,7 +32,7 @@
 
     // How the traveller said they get around, for the strip, the pick-up rows and the long-day note.
     $transport = $preference?->transport_pref;
-    $byOperator = ! $itinerary->package && \App\Services\Recommendation\TransportMode::suggestsOperators($transport);
+    $byOperator = ! $itinerary->package && \App\Services\Recommendation\Travel\TransportMode::suggestsOperators($transport);
     $fmtMinutes = fn (int $m) => $m >= 60 ? intdiv($m, 60).' h'.($m % 60 ? ' '.($m % 60).' min' : '') : $m.' min';
     $longDayMinutes = 240;
 
@@ -114,9 +114,6 @@
                     @endif
                     </div>
                     </details>
-                    @if (data_get($itinerary->day_themes, 'ai_skeleton.applied') === true)
-                        <span class="plan-badge plan-badge--ai" title="An outside AI service suggested which of the already-chosen places share a day, and the day names. The planner checked the suggestion and kept it only because it fit, with no fewer stops and no more travelling than its own plan."><x-icon name="sparkles" aria-hidden="true" /> Day themes suggested with AI assistance</span>
-                    @endif
                 </div>
 
                 <div class="itin-banner__actions">
@@ -321,16 +318,11 @@
                                 <header class="itin-day__head">
                                     <div>
                                         <h3 id="itinerary-day-title-{{ $day }}">Day {{ $day }}@if ($theme && $theme['label']) <span>&middot; {{ $theme['label'] }}</span>@elseif ($dayArea) <span>&middot; {{ $dayArea }}</span>@endif</h3>
-                                        @if (data_get($itinerary->day_themes, 'ai_skeleton.applied') === true && ($theme['label'] ?? null))
-                                            {{-- Only when an AI service named this day: its one-line summary, when it gave one. --}}
-                                            @php $aiSummary = data_get($itinerary->day_themes, 'ai_skeleton.summaries.'.$day); @endphp
-                                            @if ($aiSummary)<p class="itin-day__ai"><em>{{ $aiSummary }}</em></p>@endif
-                                        @endif
                                         <p class="itin-day__tag">
                                             @if ($dayDate){{ $dayDate }} &middot; @endif
                                             @if ($dayStops === 0 && $day !== 1 && $day !== $lastDay)Free day, no sightseeing planned
                                             @else{{ $dayStops }} {{ \Illuminate\Support\Str::plural('stop', $dayStops) }}@endif
-                                            @if ($dayKm > 0) &middot; {{ rtrim(rtrim(number_format($dayKm, 1), '0'), '.') }} km {{ ! $itinerary->package && filled($transport) ? \App\Services\Recommendation\TransportMode::phrase($transport) : 'of travel' }} @endif
+                                            @if ($dayKm > 0) &middot; {{ rtrim(rtrim(number_format($dayKm, 1), '0'), '.') }} km {{ ! $itinerary->package && filled($transport) ? \App\Services\Recommendation\Travel\TransportMode::phrase($transport) : 'of travel' }} @endif
                                             @if ($stayWord) &middot; back at your {{ $stayWord }} by evening @endif
                                             @if ($theme && $theme['label'] && $theme['similarity'] !== null) &middot; these places are {{ $theme['similarity'] }}% alike @endif
                                         </p>
@@ -344,7 +336,7 @@
                                 @if (! $itinerary->package && $dayTravelMax > $longDayMinutes)
                                     <p class="itin-longday" role="note">
                                         <x-icon name="alert-triangle" />
-                                        <span>@if ($dayTravelMax > \App\Support\ItineraryDayNotes::longDrivingMinutes())<strong>Long driving day.</strong> @endif This day has up to {{ $fmtMinutes($dayTravelMax) }} of travel {{ \App\Services\Recommendation\TransportMode::phrase($transport) }}.
+                                        <span>@if ($dayTravelMax > \App\Support\ItineraryDayNotes::longDrivingMinutes())<strong>Long driving day.</strong> @endif This day has up to {{ $fmtMinutes($dayTravelMax) }} of travel {{ \App\Services\Recommendation\Travel\TransportMode::phrase($transport) }}.
                                         You can swap a stop below, or change how you travel in <a href="{{ route('plan.edit') }}">your preferences</a>.</span>
                                     </p>
                                 @endif
@@ -578,7 +570,7 @@
                         <h2>How your plan was built</h2>
                         <ul class="itinerary-method-list">
                             <li><x-icon name="heart" aria-hidden="true" /> <span>Matched to your interests, with nearby stops on the same day.</span></li>
-                            <li><x-icon name="clock" aria-hidden="true" /> <span>Travel times are estimates{{ $preference->transport_pref ? ' for '.\App\Services\Recommendation\TransportMode::label($preference->transport_pref) : '' }}. Check opening hours before you go.</span></li>
+                            <li><x-icon name="clock" aria-hidden="true" /> <span>Travel times are estimates{{ $preference->transport_pref ? ' for '.\App\Services\Recommendation\Travel\TransportMode::label($preference->transport_pref) : '' }}. Check opening hours before you go.</span></li>
                             @if ($provenance['range_widened'])
                                 <li class="is-notice"><x-icon name="info" aria-hidden="true" /> <span>We widened your travel range from {{ $rangeTierLabels[$provenance['range_requested']] ?? $provenance['range_requested'] }} to {{ $rangeTierLabels[$provenance['range_tier_used']] ?? $provenance['range_tier_used'] }} to find enough stops, so some places may be farther than you asked.</span></li>
                             @endif

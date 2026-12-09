@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\ExitSurvey;
-use App\Services\Recommendation\ItineraryBasketImporter;
+use App\Services\Recommendation\Apriori\ItineraryBasketImporter;
 use Illuminate\Console\Command;
 
 class ImportItineraries extends Command

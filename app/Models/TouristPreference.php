@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use App\Support\Features;
 use App\Support\TripWindow;
 use Illuminate\Database\Eloquent\Model;

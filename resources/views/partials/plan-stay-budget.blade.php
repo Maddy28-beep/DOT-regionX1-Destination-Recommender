@@ -22,13 +22,13 @@
 
     $budgetNotes = [
         'Budget-Friendly' => 'Stays under ₱2,500 a night, local eats, free or low-fee attractions.',
-        'Mid-range' => 'Stays under ₱7,000 a night. A comfortable balance of value and experience.',
-        'Premium' => 'Any stay, top-rated ones included, and signature experiences.',
+        'Mid-range' => 'Stays of ₱2,500 to ₱7,000 a night. A comfortable balance of value and experience.',
+        'Premium' => 'Stays of ₱7,000 a night and up, and signature experiences.',
     ];
     $stayNames = ['Any' => 'Any', 'Hotel' => 'Hotel', 'Resort' => 'Resort', 'Homestay' => 'Homestay / Self-catering'];
     $budgetIcons = ['Budget-Friendly' => 'tag', 'Mid-range' => 'heart', 'Premium' => 'sparkles'];
     // A rough room price for each level, from the same allowances the stay cards use (config/stay-pricing.php),
-    // so "Mid-range" means something in pesos. A guide only: the planner matches by level, not by amount.
+    // so "Mid-range" means something in pesos. The planner keeps the planned stay in the chosen level (app/Support/StayBudget.php).
     $budgetPrices = [];
     foreach (config('stay-pricing.tier_estimates', []) as $tier => [$low, $high]) {
         $budgetPrices[$tier] = 'Stays '.match ($tier) {

@@ -8,7 +8,7 @@ use App\Models\PreferenceActivity;
 use App\Models\Region;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\DestinationEmbeddingService;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

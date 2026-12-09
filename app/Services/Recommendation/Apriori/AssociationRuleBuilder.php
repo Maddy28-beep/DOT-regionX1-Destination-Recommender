@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Apriori;
 
 use Illuminate\Support\Facades\DB;
 

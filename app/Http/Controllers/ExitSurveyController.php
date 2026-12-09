@@ -12,7 +12,7 @@ use App\Models\Restaurant;
 use App\Models\SouvenirCenter;
 use App\Models\TourOperator;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;

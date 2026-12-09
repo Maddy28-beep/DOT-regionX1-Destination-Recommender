@@ -8,7 +8,7 @@ use App\Models\DestinationTag;
 use App\Models\Itinerary;
 use App\Models\Region;
 use App\Services\Embeddings\DestinationEmbeddingService;
-use App\Services\Recommendation\ThemeDayGrouper;
+use App\Services\Recommendation\Itinerary\ThemeDayGrouper;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

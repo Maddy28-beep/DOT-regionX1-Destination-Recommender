@@ -8,7 +8,7 @@ use App\Models\Advisory;
 use App\Models\Destination;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;

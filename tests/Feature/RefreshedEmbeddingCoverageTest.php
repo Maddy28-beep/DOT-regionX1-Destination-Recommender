@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Destination;
 use App\Models\DestinationEmbedding;
 use App\Services\Embeddings\DestinationEmbeddingService;
-use App\Services\Recommendation\ThemeDayGrouper;
+use App\Services\Recommendation\Itinerary\ThemeDayGrouper;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

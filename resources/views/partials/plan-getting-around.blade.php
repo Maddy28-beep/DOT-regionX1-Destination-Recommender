@@ -11,7 +11,7 @@
 
     $preference, $distanceRadii, $transportComparison
 --}}
-@use('App\Services\Recommendation\TransportMode')
+@use('App\Services\Recommendation\Travel\TransportMode')
 @php
     $distanceNow = old('distance_pref', $preference->distance_pref) ?: 'moderate';
     $stored = old('transport_pref', $preference->transport_pref);

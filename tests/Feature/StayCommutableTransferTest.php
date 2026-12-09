@@ -9,7 +9,7 @@ use App\Models\Itinerary;
 use App\Models\ItineraryItem;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;

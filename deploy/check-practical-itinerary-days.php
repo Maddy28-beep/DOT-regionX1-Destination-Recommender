@@ -7,8 +7,8 @@ $loader = require $root.'/vendor/autoload.php';
 if (isset($argv[2])) {
     $stage = rtrim($argv[2], '/');
     $loader->addClassMap([
-        App\Services\Recommendation\ItineraryScheduleBuilder::class => $stage.'/ItineraryScheduleBuilder.php',
-        App\Services\Recommendation\ItineraryGenerationService::class => $stage.'/ItineraryGenerationService.php',
+        App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder::class => $stage.'/ItineraryScheduleBuilder.php',
+        App\Services\Recommendation\Itinerary\ItineraryGenerationService::class => $stage.'/ItineraryGenerationService.php',
         App\Support\OmissionReason::class => $stage.'/OmissionReason.php',
     ]);
 }
@@ -19,7 +19,7 @@ use App\Models\Accommodation;
 use App\Models\Destination;
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 use Illuminate\Support\Facades\DB;
 
 $checks = 0;
@@ -35,7 +35,7 @@ $origin = ['lat' => (float) $stay->latitude, 'lng' => (float) $stay->longitude, 
 DB::beginTransaction();
 $failure = null;
 try {
-    config(['ai-skeleton.enabled' => false, 'cache.default' => 'array']);
+    config(['cache.default' => 'array']);
     // Exercise the complete recommender before inserting any artificial catalogue rows.
     foreach (['near', 'moderate', 'far'] as $range) {
         $p = TouristPreference::create([
@@ -47,7 +47,7 @@ try {
         foreach (['Cultural Heritage', 'Nature & Adventure'] as $interest) {
             App\Models\PreferenceActivity::create(['preference_id' => $p->id, 'activity' => $interest]);
         }
-        $generated = app(App\Services\Recommendation\ItineraryGenerationService::class)->generate($p->load('activities', 'amenities'));
+        $generated = app(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class)->generate($p->load('activities', 'amenities'));
         $items = $generated->items()->get();
         $assert($items->where('kind', 'activity')->isNotEmpty(), 'Full '.$range.' plan has no feasible alternatives');
         $assert(! $items->contains(fn ($r) => $r->kind === 'overnight' && str_contains($r->title, 'Late') && $r->starts_at > '20:00:00'), 'Full '.$range.' plan has late overnight return');

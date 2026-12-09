@@ -8,7 +8,6 @@ Facts checked in the code for this list:
 - Start, end and the derived length are stored in `tourist_preferences` (`start_at`, `end_at`, `duration_days`) with the plan, not with a name or token.
 - The pick-up location (`origin_lat`, `origin_lng`, `origin_label`) is the existing "starting location", rounded to about 100 m by the form; the purge job already clears those three columns and `place_of_origin` and the `visitor_origin_*` columns when a plan is kept for an exit survey, and deletes the whole row otherwise (30 days).
 - The purge job does **not** null `start_at`/`end_at`/`duration_days` on a row that is kept for an exit survey. A date and time of a trip with no place attached is not personal on its own (same as the old `start_date`, which it also did not clear), but see decision 1 below.
-- The outside AI service (Groq) receives number of days, distance range, budget, interests and place facts; it does **not** receive the pick-up location, the start/end times or the origin (`AiSkeletonAdvisor` docblock and code).
 - The origin answer is stored on the trip plan of a browser session; submitting again replaces it. The admin "Visitor origin" counts are therefore counts of sessions.
 
 ## 1. Section 1, bullet "Trip preferences" (line ~39)
