@@ -55,3 +55,19 @@
         Check the <a href="{{ route('accommodations.index') }}">accommodation list</a> for the latest, or contact DOT Region XI.
     </div>
 @endif
+
+@php
+    // A night above the traveller's spending style: no accredited stay of the asked type fitted it, so the lowest-priced one is planned.
+    $overBudget = $hasOvernight ? $stayNotices->where('type', 'stay_over_budget')->values() : collect();
+@endphp
+@if ($overBudget->isNotEmpty())
+    @php $first = $overBudget->first(); @endphp
+    <div class="itin-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
+        <strong>We could not keep every night of your stay within your {{ $first['budget'] }} budget.</strong>
+        No DOT-accredited stay under ₱{{ number_format($first['limit']) }} a night was available for your dates and stay type, so the lowest-priced one is planned:
+        @foreach ($overBudget->groupBy('name') as $name => $nights)
+            {{ $name }} (night {{ $nights->pluck('night')->implode(', ') }}, from about ₱{{ number_format($nights->first()['nightly_from']) }} a night){{ $loop->last ? '.' : ';' }}
+        @endforeach
+        Rates are estimates, so confirm the price with the property. Choosing another type of stay, or a higher spending style, may give more choice.
+    </div>
+@endif

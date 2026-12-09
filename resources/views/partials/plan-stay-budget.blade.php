@@ -21,9 +21,9 @@
     }
 
     $budgetNotes = [
-        'Budget-Friendly' => 'Simple stays, local eats, free or low-fee attractions.',
-        'Mid-range' => 'A comfortable balance of value and experience.',
-        'Premium' => 'Top-rated stays and signature experiences.',
+        'Budget-Friendly' => 'Stays under ₱2,500 a night, local eats, free or low-fee attractions.',
+        'Mid-range' => 'Stays under ₱7,000 a night. A comfortable balance of value and experience.',
+        'Premium' => 'Any stay, top-rated ones included, and signature experiences.',
     ];
     $stayNames = ['Any' => 'Any', 'Hotel' => 'Hotel', 'Resort' => 'Resort', 'Homestay' => 'Homestay / Self-catering'];
     $budgetIcons = ['Budget-Friendly' => 'tag', 'Mid-range' => 'heart', 'Premium' => 'sparkles'];
