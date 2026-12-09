@@ -376,6 +376,8 @@ class TripPlannerController extends Controller
             'range_tier_used' => $itinerary->range_tier_used,
             'range_widened' => $itinerary->range_widened,
             'range_capped_places' => (int) $itinerary->range_capped_places,
+            'beyond_distance' => \App\Support\PlanFitNotices::beyondDistance($itinerary, $preference),
+            'interest_fit' => \App\Support\PlanFitNotices::interestFit($itinerary, $preference),
         ];
 
         // The timeline shows each stop's photo and opening hours, so load them together rather than per row.
