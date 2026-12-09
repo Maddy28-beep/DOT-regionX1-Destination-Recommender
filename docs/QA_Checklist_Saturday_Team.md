@@ -120,9 +120,9 @@ Visitor origin (menu: Visitor origin). NEW from the origin-statistics change: th
 ### (b) Clearing QA answers from the permanent counts before the real beta opens
 Answers made during QA go into the permanent counts and are never deleted by the 30-day purge. They must be removed before real visitors are counted.
 **Owner: team lead (Maddy). When: just before the beta opens (first run done 19 Nov, see the status above), and again if QA is repeated after that. If the backup table already exists, use a new name such as `visitor_origin_daily_qa_backup2` in step 1.**
-1. Make a backup copy of the table first (on the server): `ssh -i ~/.ssh/exploredvo_do root@209.97.174.246 "sudo -u postgres psql -d exploredvo -c \"CREATE TABLE visitor_origin_daily_qa_backup AS TABLE visitor_origin_daily\""`
-2. See what is there: `ssh -i ~/.ssh/exploredvo_do root@209.97.174.246 "sudo -u postgres psql -d exploredvo -c \"SELECT day, answer, country_code, province, city, visitors FROM visitor_origin_daily ORDER BY day, country_code\""`
-3. Clear it (everything counted before the beta opened): `ssh -i ~/.ssh/exploredvo_do root@209.97.174.246 "sudo -u postgres psql -d exploredvo -c \"DELETE FROM visitor_origin_daily WHERE day <= '2026-11-15'\""` (change the date to the day before the beta opens; the table is empty again, new visitors are counted from then on).
+1. Make a backup copy of the table first (on the server): `ssh -i ~/.ssh/exploredvo_do root@www.exploredavao.com "sudo -u postgres psql -d exploredvo -c \"CREATE TABLE visitor_origin_daily_qa_backup AS TABLE visitor_origin_daily\""`
+2. See what is there: `ssh -i ~/.ssh/exploredvo_do root@www.exploredavao.com "sudo -u postgres psql -d exploredvo -c \"SELECT day, answer, country_code, province, city, visitors FROM visitor_origin_daily ORDER BY day, country_code\""`
+3. Clear it (everything counted before the beta opened): `ssh -i ~/.ssh/exploredvo_do root@www.exploredavao.com "sudo -u postgres psql -d exploredvo -c \"DELETE FROM visitor_origin_daily WHERE day <= '2026-11-15'\""` (change the date to the day before the beta opens; the table is empty again, new visitors are counted from then on).
 4. Check: the admin Visitor origin page shows "Not enough answers yet: 0 answers so far". If a count was removed by mistake: `INSERT INTO visitor_origin_daily SELECT * FROM visitor_origin_daily_qa_backup` restores it (drop the backup table afterwards).
 
 ## 12. Recommendations: nightly rebuild (new 19 Nov, version c4a4a96)

@@ -1,5 +1,5 @@
 param(
-    [string]$Server = 'root@209.97.174.246',
+    [string]$Server = 'root@www.exploredavao.com',
     [string]$IdentityFile = "$env:USERPROFILE\.ssh\exploredvo_teammate"
 )
 $ErrorActionPreference = 'Stop'

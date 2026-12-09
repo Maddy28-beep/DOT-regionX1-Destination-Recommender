@@ -46,7 +46,7 @@ live commit by file hash first, as on 12 Nov.)
 The deploy script takes `pre-deploy-<timestamp>-<sha>.sql.gz` automatically (step 1 of `server-update.sh`). For an extra,
 named dump before the migration:
 ```bash
-ssh -i ~/.ssh/exploredvo_do root@209.97.174.246
+ssh -i ~/.ssh/exploredvo_do root@www.exploredavao.com
 cd /var/www/exploredvo && sudo -u postgres pg_dump exploredvo | gzip > /var/backups/exploredvo/before-trip-start-end-$(date -u +%Y%m%d-%H%M).sql.gz && ls -la /var/backups/exploredvo | tail -3
 ```
 Expected: a file of a few MB or more. (Use the backup directory the deploy script reports if it differs.)
