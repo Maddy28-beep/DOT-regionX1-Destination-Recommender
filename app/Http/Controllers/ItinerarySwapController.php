@@ -7,7 +7,7 @@ use App\Models\Itinerary;
 use App\Models\ItineraryItem;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\SimilarDestinationService;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use App\Support\OpeningHours;
 use App\Support\Toast;
 use Illuminate\Support\Carbon;

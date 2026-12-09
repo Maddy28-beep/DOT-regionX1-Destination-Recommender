@@ -14,16 +14,16 @@ use App\Models\TouristPreference;
 use App\Services\Geocoding\AddressSuggestionService;
 use App\Services\Privacy\VisitorOriginStats;
 use App\Services\Embeddings\SimilarDestinationService;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\FreeTimeIdeas;
-use App\Services\Recommendation\ItineraryGenerationService;
-use App\Services\Recommendation\TourOperatorSuggester;
-use App\Services\Recommendation\TransportMode;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Suggestions\FreeTimeIdeas;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
+use App\Services\Recommendation\Suggestions\TourOperatorSuggester;
+use App\Services\Recommendation\Travel\TransportMode;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 use App\Support\Features;
 use App\Support\VisitorType;
 use App\Support\TripWindow;
@@ -404,7 +404,7 @@ class TripPlannerController extends Controller
         // An arrival before dawn: the hotels nearest to the starting point, as advice beside the arrival rest (nothing in the plan changes).
         $scheduledArrival = $itinerary->items->where('day_number', 1)->firstWhere('kind', 'baseline')?->starts_at;
         $earlyArrival = $itinerary->package_id ? null
-            : app(\App\Services\Recommendation\EarlyArrivalStaySuggestions::class)->forPreference($preference, $scheduledArrival);
+            : app(\App\Services\Recommendation\Suggestions\EarlyArrivalStaySuggestions::class)->forPreference($preference, $scheduledArrival);
         if ($earlyArrival !== null) {
             // Where the traveller sleeps on the night of Day 1, so the panel can say whether it is one of the suggested hotels.
             $night = $itinerary->items->where('day_number', 1)->firstWhere('kind', 'overnight');

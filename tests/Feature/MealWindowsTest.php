@@ -7,7 +7,7 @@ use App\Models\Itinerary;
 use App\Models\Region;
 use App\Models\Restaurant;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;

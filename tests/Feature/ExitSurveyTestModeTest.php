@@ -7,7 +7,7 @@ use App\Models\ExitSurvey;
 use App\Models\ExitSurveyActivity;
 use App\Models\ExitSurveyVisit;
 use App\Models\Region;
-use App\Services\Recommendation\AprioriService;
+use App\Services\Recommendation\Apriori\AprioriService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

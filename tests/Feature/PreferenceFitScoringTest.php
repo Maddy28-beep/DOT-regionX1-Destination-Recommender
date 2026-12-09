@@ -7,8 +7,8 @@ use App\Models\ExitSurvey;
 use App\Models\ExitSurveyVisit;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\PreferenceFit;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\PreferenceFit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

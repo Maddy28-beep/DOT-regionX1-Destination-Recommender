@@ -11,9 +11,9 @@ use App\Models\ExitSurveyVisit;
 use App\Models\Itinerary;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\AprioriService;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Apriori\AprioriService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use App\Support\SampleData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -277,7 +277,7 @@ class SampleParticipationTest extends TestCase
 
     public function test_the_recommendation_code_never_reads_provenance(): void
     {
-        foreach (array_merge(glob(app_path('Services/Recommendation/*.php')), glob(app_path('Services/Embeddings/*.php'))) as $file) {
+        foreach (array_merge(glob(app_path('Services/Recommendation/*/*.php')), glob(app_path('Services/Embeddings/*.php'))) as $file) {
             $this->assertDoesNotMatchRegularExpression('/SampleData|is_placeholder|isSample|\[SAMPLE\]/', file_get_contents($file),
                 basename($file).' must not look at whether a record is sample data: provenance is only a label');
         }

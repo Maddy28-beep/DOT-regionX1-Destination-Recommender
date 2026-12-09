@@ -142,9 +142,9 @@ class Accommodation extends Model
             || abs((float) $this->latitude) > 90 || abs((float) $this->longitude) > 180) {
             return null;
         }
-        $lat1 = deg2rad(\App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT);
+        $lat1 = deg2rad(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT);
         $lat2 = deg2rad((float) $this->latitude);
-        $dLng = deg2rad((float) $this->longitude - \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG);
+        $dLng = deg2rad((float) $this->longitude - \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG);
         $a = sin(($lat2 - $lat1) / 2) ** 2 + cos($lat1) * cos($lat2) * sin($dLng / 2) ** 2;
 
         return round(6371 * 2 * asin(sqrt(max(0, min(1, $a)))), 1);

@@ -1,7 +1,8 @@
 <?php
 
 namespace Comparison;
-use App\Services\Recommendation\{ContentBasedRecommendationService, InterestCoverage, ItineraryScheduleBuilder};
+use App\Services\Recommendation\ContentBased\{ContentBasedRecommendationService, InterestCoverage};
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 
 use App\Models\Destination;
 use App\Models\Itinerary;

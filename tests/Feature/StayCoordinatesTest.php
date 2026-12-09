@@ -24,8 +24,8 @@ class StayCoordinatesTest extends TestCase
         $this->assertNull($stay->distanceFromCityCentreKm());
         $stay->latitude = 91;
         $this->assertNull($stay->distanceFromCityCentreKm());
-        $stay->latitude = \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT;
-        $stay->longitude = \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG;
+        $stay->latitude = \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT;
+        $stay->longitude = \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG;
         $this->assertSame(0.0, $stay->distanceFromCityCentreKm());
     }
 

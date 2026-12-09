@@ -129,7 +129,7 @@ class PostcardSlide extends Model
         }
 
         if (! empty($filters['interest']) && is_scalar($filters['interest']) && $model === \App\Models\Destination::class) {
-            $query->whereIn('type', \App\Services\Recommendation\ContentBasedRecommendationService::typesForInterest((string) $filters['interest']));
+            $query->whereIn('type', \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::typesForInterest((string) $filters['interest']));
         }
 
         if (! empty($filters['q']) && is_scalar($filters['q'])) {

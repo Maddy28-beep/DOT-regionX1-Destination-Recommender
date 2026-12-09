@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Destination;
-use App\Services\Recommendation\InterestCoverage;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
 use Tests\TestCase;
 
 /**

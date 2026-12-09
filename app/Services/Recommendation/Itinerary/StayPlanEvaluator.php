@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Itinerary;
 
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
 use Illuminate\Support\Collection;
+use App\Services\Recommendation\Travel\TravelTimeEstimator;
 
 /**
  * Measures a built itinerary, and says whether one build is good enough to replace another.

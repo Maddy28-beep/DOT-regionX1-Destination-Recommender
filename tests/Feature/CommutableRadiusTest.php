@@ -5,8 +5,8 @@ namespace Tests\Feature;
 use App\Models\Destination;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService as Recommender;
-use App\Services\Recommendation\TransportMode;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService as Recommender;
+use App\Services\Recommendation\Travel\TransportMode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

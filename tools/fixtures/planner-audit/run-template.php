@@ -25,7 +25,7 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 Illuminate\Support\Carbon::setTestNow(Illuminate\Support\Carbon::parse('2026-11-01 12:00:00','Asia/Manila'));
 require __DIR__.'/CommonAudit.php';
 $shared = new Comparison\ItineraryAudit;
-$native = app(App\Services\Recommendation\ItineraryAudit::class);
+$native = app(App\Services\Recommendation\Itinerary\ItineraryAudit::class);
 $results = [];
 $scenarios = json_decode(file_get_contents(__DIR__.'/scenarios.json'), true);
 foreach ($scenarios as $scenario) {
@@ -44,7 +44,7 @@ foreach ($scenarios as $scenario) {
         foreach ($scenario['activities'] as $interest) $p->activities()->create(['activity'=>$interest]);
         foreach (['Restaurant','Parking Area'] as $amenity) $p->amenities()->create(['amenity'=>$amenity]);
         $p->load('activities','amenities');
-        $trip = app(App\Services\Recommendation\ItineraryGenerationService::class)->generate($p);
+        $trip = app(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class)->generate($p);
         $checks = $shared->audit($trip, $p);
         $nativeChecks = $native->audit($trip, $p);
         $items = $trip->items()->with(['destination','accommodation','restaurant'])->orderBy('day_number')->orderBy('sort_order')->get()->toArray();
@@ -57,7 +57,7 @@ foreach ($scenarios as $scenario) {
     }
     echo $variant,' ',count($results),' ', $scenario['name'],PHP_EOL;
 }
-$summary = ['variant'=>$variant,'generator_file'=>(new ReflectionClass(App\Services\Recommendation\ItineraryGenerationService::class))->getFileName(),'total'=>count($results)];
+$summary = ['variant'=>$variant,'generator_file'=>(new ReflectionClass(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class))->getFileName(),'total'=>count($results)];
 foreach (['shared','native'] as $judge) {
     $summary[$judge] = ['clean'=>0,'fully_verified'=>0,'checks'=>[]];
     foreach ($results as $r) {

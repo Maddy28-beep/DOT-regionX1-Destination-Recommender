@@ -15,9 +15,8 @@ use App\Models\TouristPreference;
 use App\Services\Chatbot\GroqChatbotClient;
 use App\Services\Embeddings\DestinationEmbeddingService;
 use App\Services\Embeddings\EmbeddingDiagnostics;
-use App\Services\Recommendation\AiSkeletonEvaluationLog;
-use App\Services\Recommendation\ItineraryGenerationService;
-use App\Services\Recommendation\ThemeDayGrouper;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ThemeDayGrouper;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Log;
@@ -25,7 +24,7 @@ use Tests\TestCase;
 
 /**
  * The embedding-based theme-based days are the planner's own, deterministic step. These tests pin down that they run
- * whether or not the optional Groq stage is on, that a missing or broken vector is reported rather than silently
+ * with no outside language model involved, that a missing or broken vector is reported rather than silently
  * accepted, that the stored vectors are checked by a read-only diagnostic, and that Edit Preferences / Regenerate treat
  * the variation counter the way the page says they do. Every Groq client is a scripted stand-in.
  */
@@ -39,21 +38,10 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
 
     private Region $region;
 
-    private string $logPath;
-
     protected function setUp(): void
     {
         parent::setUp();
         $this->region = Region::create(['name' => 'Davao City']);
-        $this->logPath = sys_get_temp_dir().DIRECTORY_SEPARATOR.'ai-skeleton-r2-'.bin2hex(random_bytes(4)).'.log';
-        config(['logging.channels.'.AiSkeletonEvaluationLog::CHANNEL => ['driver' => 'single', 'path' => $this->logPath, 'level' => 'info']]);
-        Log::forgetChannel(AiSkeletonEvaluationLog::CHANNEL);
-    }
-
-    protected function tearDown(): void
-    {
-        @unlink($this->logPath);
-        parent::tearDown();
     }
 
     private function place(string $name, ?array $vector, float $lat = 7.10, float $lng = 125.50, ?string $tag = null, array $extra = []): Destination
@@ -159,36 +147,6 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
         return $fake;
     }
 
-    private function reversing(): callable
-    {
-        return function (array $request): string {
-            $ids = array_reverse(array_column($request['candidates'], 'id'));
-            $days = [];
-            $offset = 0;
-            foreach ($request['trip']['stops_per_day'] as $i => $size) {
-                $days[] = ['day' => $i + 1, 'theme' => 'Theme '.($i + 1), 'destination_ids' => array_slice($ids, $offset, $size)];
-                $offset += $size;
-            }
-
-            return json_encode(['days' => $days]);
-        };
-    }
-
-    private function loggedEvents(): array
-    {
-        if (! is_file($this->logPath)) {
-            return [];
-        }
-        $events = [];
-        foreach (file($this->logPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-            if (preg_match('/ai_skeleton\.evaluation (\{.*\})\s*(?:\[\])?\s*$/', $line, $m)) {
-                $events[] = json_decode($m[1], true);
-            }
-        }
-
-        return $events;
-    }
-
     /** What the visitor sees of a trip, for comparing two generations. */
     private function signature(Itinerary $itinerary): array
     {
@@ -202,19 +160,19 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
         ];
     }
 
-    // ---- ThemeDayGrouper stays active, whatever Groq does ------------------------------------------------------
+    // ---- ThemeDayGrouper runs on its own ------------------------------------------------------
 
-    public function test_theme_day_grouper_runs_and_records_its_labels_when_the_ai_stage_is_off(): void
+    public function test_theme_day_grouper_runs_and_records_its_labels_and_no_outside_model_is_asked(): void
     {
         $this->themedCatalogue();
-        config(['services.groq.key' => 'test-key', 'ai-skeleton.enabled' => null]);
-        $groq = $this->fakeGroq($this->reversing());
+        config(['services.groq.key' => 'test-key']);
+        $groq = $this->fakeGroq(fn () => '{}');
         $spy = $this->spyOnGrouper();
 
         $itinerary = app(ItineraryGenerationService::class)->generate($this->preference());
 
-        $this->assertSame(0, $groq->calls, 'Groq is off by default');
-        $this->assertGreaterThanOrEqual(1, $spy->calls, 'turning Groq off does not turn the embedding grouping off');
+        $this->assertSame(0, $groq->calls, 'no outside language model takes part in planning');
+        $this->assertGreaterThanOrEqual(1, $spy->calls, 'the embedding grouping runs on its own');
         $this->assertNotNull($spy->lastResult, 'every stop had a stored vector, so the grouping ran');
         $themes = $itinerary->fresh()->day_themes;
         $this->assertNotNull($themes);
@@ -222,49 +180,6 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
         $this->assertArrayHasKey('summary', $themes);
         $labels = array_filter(array_column($themes['days'], 'label'));
         $this->assertNotEmpty($labels, 'the existing category-based day labels are still produced');
-        $this->assertNull($itinerary->fresh()->ml_skeleton_applied);
-    }
-
-    public function test_enabling_the_ai_stage_leaves_the_grouper_running_and_the_log_says_so(): void
-    {
-        $this->themedCatalogue();
-        config(['services.groq.key' => 'test-key', 'ai-skeleton.enabled' => 'true', 'services.groq.model' => 'test-model-x']);
-        $groq = $this->fakeGroq($this->reversing());
-        $spy = $this->spyOnGrouper();
-
-        app(ItineraryGenerationService::class)->generate($this->preference());
-
-        $this->assertSame(1, $groq->calls);
-        $this->assertGreaterThanOrEqual(1, $spy->calls);
-        $event = $this->loggedEvents()[0];
-        $this->assertSame('test-model-x', $event['model']);
-        $this->assertIsNumeric($event['call_seconds']);
-        $this->assertSame('theme_day_grouper', $event['deterministic_grouping']['engine']);
-        $this->assertTrue($event['deterministic_grouping']['ran']);
-        $this->assertNull($event['deterministic_grouping']['skipped_for']);
-        $this->assertArrayHasKey('reverted_by_guard', $event['deterministic_grouping']);
-        $this->assertGreaterThan(0, $event['comparison']['stops_chosen']);
-        $this->assertArrayHasKey('travel_km', $event['comparison']);
-        $this->assertArrayHasKey('stops_placed', $event['comparison']);
-        $this->assertArrayHasKey('feasibility_cost', $event['comparison']);
-    }
-
-    public function test_the_log_names_the_embedding_reason_when_the_grouping_could_not_run_for_a_trip_the_ai_was_asked_about(): void
-    {
-        $this->themedCatalogue();
-        DestinationEmbedding::query()->delete(); // no stop has a vector, so the grouping cannot run for any trip
-        config(['services.groq.key' => 'test-key', 'ai-skeleton.enabled' => 'true']);
-        $this->fakeGroq($this->reversing());
-        $this->spyOnGrouper();
-
-        app(ItineraryGenerationService::class)->generate($this->preference());
-
-        $event = $this->loggedEvents()[0] ?? null;
-        $this->assertNotNull($event);
-        $this->assertNotEmpty($event['deterministic_grouping']['skipped_for']['destination_ids']);
-        $this->assertFalse($event['deterministic_grouping']['ran']);
-        $this->assertSame('route_order', $event['deterministic_grouping']['engine']);
-        $this->assertSame('missing_embeddings', $event['deterministic_grouping']['skipped_for']['reason']);
     }
 
     // ---- embedding availability / validity -----------------------------------------------------------------------
@@ -472,7 +387,7 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
             AccreditationRecord::create(['listing_kind' => 'accommodation', 'listing_id' => $stay->id, 'accreditation_number' => 'DOT-T-'.$stay->id,
                 'issue_date' => '2024-01-01', 'expiration_date' => '2028-12-31', 'status' => 'Active']);
         }
-        config(['services.groq.key' => 'test-key', 'ai-skeleton.enabled' => null]);
+        config(['services.groq.key' => 'test-key']);
         $preference = $this->preference();
 
         $first = $this->signature(app(ItineraryGenerationService::class)->generate($preference));
@@ -501,7 +416,6 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
     public function test_regenerate_asks_for_another_variation_and_saving_unchanged_answers_keeps_the_plan_on_screen(): void
     {
         $this->themedCatalogue();
-        config(['ai-skeleton.enabled' => null]);
 
         $this->post('/plan', $this->payload())->assertRedirect(route('plan.itinerary'));
         $this->assertSame(0, $this->variation());
@@ -522,7 +436,6 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
     public function test_changing_an_answer_starts_the_new_plan_from_the_standard_result_not_from_an_old_variation(): void
     {
         $this->themedCatalogue();
-        config(['ai-skeleton.enabled' => null]);
         $changes = [
             'duration' => ['travel_days' => 2],
             'budget' => ['budget' => 'Premium'],
@@ -547,7 +460,6 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
     public function test_an_edit_after_regenerate_matches_what_a_brand_new_visitor_with_the_same_answers_gets(): void
     {
         $this->themedCatalogue();
-        config(['ai-skeleton.enabled' => null]);
         $change = ['budget' => 'Premium', 'travel_type' => 'Couple'];
 
         $this->post('/plan', $this->payload())->assertRedirect(route('plan.itinerary'));

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Apriori;
 
 use App\Models\ExitSurvey;
 use App\Models\ExitSurveyVisit;

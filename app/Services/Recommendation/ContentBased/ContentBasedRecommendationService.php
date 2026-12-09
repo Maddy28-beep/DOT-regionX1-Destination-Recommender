@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\ContentBased;
 
 use App\Models\Destination;
 use App\Models\Region;
@@ -8,6 +8,10 @@ use App\Models\TouristHealthProfile;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\InterestEmbeddingService;
 use Illuminate\Support\Collection;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Travel\TravelTimeEstimator;
+use App\Services\Recommendation\Apriori\AprioriService;
+use App\Services\Recommendation\Travel\TransportMode;
 
 /**
  * Content-Based Recommendation module (manuscript Sec. 2.3.3).

@@ -610,8 +610,6 @@
 }
 
 /* ---- A day's one-line AI summary ---- */
-.itin-day__ai { margin: 4px 0 6px; }
-.itin-day__ai em { color: var(--text-muted, #5f6b66); font-size: .9rem; line-height: 1.45; }
 .pairing-why__sample { margin: 12px 0 0; }
 /* Results share the public pages' mint canvas; all schedule data stays in the existing components. */
 @media screen {

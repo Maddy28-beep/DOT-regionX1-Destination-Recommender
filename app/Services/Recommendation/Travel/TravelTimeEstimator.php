@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Travel;
 
 /**
  * Turns a straight-line distance between two points into the road distance and
