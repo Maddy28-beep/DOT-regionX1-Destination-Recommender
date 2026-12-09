@@ -82,9 +82,11 @@ class EarlyArrivalStaySuggestionsTest extends TestCase
     {
         $this->stay();
         $service = app(EarlyArrivalStaySuggestions::class);
-        foreach (['06:00', '09:00', null, '99:00'] as $time) {
+        foreach (['06:00', '09:00', null] as $time) {
             $this->assertNull($service->forPreference($this->preference(['arrival_time' => $time])));
         }
+        // An unreadable time cannot be saved in a TIME column (PostgreSQL refuses it), so it is given as the scheduled arrival.
+        $this->assertNull($service->forPreference($this->preference(), '99:00'));
         $result = $service->forPreference($this->preference(['origin_lat' => null, 'origin_lng' => null]));
         $this->assertFalse($result['origin_known']);
         $this->assertCount(0, $result['stays']);
