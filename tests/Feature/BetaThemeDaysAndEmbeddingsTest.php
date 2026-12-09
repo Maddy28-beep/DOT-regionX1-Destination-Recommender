@@ -475,7 +475,8 @@ class BetaThemeDaysAndEmbeddingsTest extends TestCase
         config(['services.groq.key' => 'test-key', 'ai-skeleton.enabled' => null]);
         $preference = $this->preference();
 
-        $first = $this->signature(app(ItineraryGenerationService::class)->generate($preference));
+        // Every run starts from the same freshly loaded preference, so the first is not judged against a different object.
+        $first = $this->signature(app(ItineraryGenerationService::class)->generate($preference->fresh()->load('activities', 'amenities')));
         for ($run = 2; $run <= 5; $run++) {
             $this->assertSame($first, $this->signature(app(ItineraryGenerationService::class)->generate($preference->fresh()->load('activities', 'amenities'))), "run {$run}");
         }
