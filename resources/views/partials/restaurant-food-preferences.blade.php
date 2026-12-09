@@ -18,3 +18,27 @@
     @endforeach
     <p class="food-preferences__intro">“Not confirmed” means we do not have sufficient current evidence. It does not mean the restaurant cannot offer it. DOT accreditation is separate from halal certification.</p>
 </section>
+
+{{-- Dietary information in three states with where it comes from. Unknown is the honest default; demonstration data only exists in demonstration mode. --}}
+@php
+    $dietary = \App\Support\DietaryInformation::current($restaurant);
+    $shown = collect($dietary)->filter(fn ($row) => $row['support'] !== 'unknown' && ($row['origin'] !== 'demonstration' || config('food_restrictions.demo_mode')));
+@endphp
+<section class="side-card about-card food-preferences dietary-information" aria-labelledby="dietary-information-title">
+    <h3 id="dietary-information-title">Dietary information</h3>
+    @if ($shown->isEmpty())
+        <p class="food-preferences__intro">Unknown. This restaurant has not told us which dietary needs it can accommodate. Contact it directly to ask.</p>
+    @else
+        @foreach ($shown as $attribute => $row)
+            <div class="food-preferences__row">
+                <div class="food-preferences__heading"><strong>{{ \App\Models\RestaurantFoodPreference::attributes()[$attribute] }}</strong>
+                    <span class="food-preferences__status {{ $row['support'] === 'supported' ? 'is-confirmed' : '' }}">{{ \App\Support\DietaryInformation::label($row['support']) }}</span></div>
+                <p><small>{{ \App\Support\DietaryInformation::originLabel($row['origin']) }}</small></p>
+            </div>
+        @endforeach
+    @endif
+    @if (filled($restaurant->dietary_description))
+        <p>{{ $restaurant->dietary_description }}</p>
+    @endif
+    <p class="food-preferences__intro">Unknown means no information has been given, not that the answer is no. Information declared by a restaurant is not independently verified. We cannot guarantee allergy safety: always tell the restaurant about an allergy before you order.</p>
+</section>

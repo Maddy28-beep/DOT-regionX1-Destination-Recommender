@@ -155,6 +155,10 @@
                     <form method="POST" action="{{ route('plan.update') }}" id="planPreferencesForm">
                         @csrf
 
+                        @if (! empty($foodInterpretation))
+                            @include('partials.plan-food-interpretation')
+                        @endif
+
                         @include('partials.plan-trip-basics')
 
                         @include('partials.plan-stay-budget')

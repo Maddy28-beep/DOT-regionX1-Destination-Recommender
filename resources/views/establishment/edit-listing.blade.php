@@ -92,6 +92,26 @@
             </div>
         @endif
 
+        {{-- Only a place that serves food has dietary information. Everything starts as Unknown; DOT reviews what you declare. --}}
+        @if ($listing instanceof \App\Models\Restaurant)
+            @php $dietary = \App\Support\DietaryInformation::current($listing); $known = collect($dietary)->where('support', '!=', 'unknown'); @endphp
+            <div class="adm-card" id="dietary">
+                <div class="adm-card__head">
+                    <div><h2>Dietary information</h2><p>{{ $known->isEmpty() ? 'Unknown for now. Travellers with food restrictions will not see you as a confirmed match yet.' : $known->count().' answered. Travellers and the trip planner use this.' }}</p></div>
+                    <a href="{{ route('establishment.listing.form', 'dietary') }}" class="btn btn-outline btn-sm" data-modal-form data-title="Dietary information" data-sub="Halal, vegan, vegetarian, allergens and more" data-size="narrow"><x-icon name="pencil" /> Edit</a>
+                </div>
+                <div class="adm-card__body ptr-pad">
+                    @foreach ($dietary as $attribute => $row)
+                        @if ($row['support'] !== 'unknown')
+                            <span class="ptr-chip" style="margin:2px 4px 2px 0; display:inline-block;">{{ \App\Models\RestaurantFoodPreference::attributes()[$attribute] }}: {{ \App\Support\DietaryInformation::label($row['support']) }}
+                                <small>({{ $row['origin'] === 'verified' ? 'verified by DOT' : 'declared' }})</small></span>
+                        @endif
+                    @endforeach
+                    @if ($known->isEmpty())<p class="ptr-callout" style="margin:0;">Add what you can really offer. It is shown as declared by you until DOT verifies it.</p>@endif
+                </div>
+            </div>
+        @endif
+
         <div class="adm-card">
             <div class="adm-card__head">
                 <div><h2>Your QR code</h2><p>Guests scan it to check in</p></div>

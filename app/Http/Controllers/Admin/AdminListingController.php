@@ -156,6 +156,7 @@ class AdminListingController extends Controller
 
         $listing->update($data);
         $this->syncAmenities($request, $type, $listing);
+        $this->syncDietary($request, $type, $listing);
 
         if ($type === 'packages') {
             $this->syncInclusions($listing, $request->input('inclusions', ''));
@@ -166,6 +167,16 @@ class AdminListingController extends Controller
         }
 
         return $this->modalSaved($request, route('admin.listings.index', $type), Toast::success("{$config['singular']} updated", "Your changes to \"{$listing->name}\" have been saved.".$this->hoursNote($type, $listing)));
+    }
+
+    /** Verified dietary information of a restaurant, when the form carried it. Proof is required; the action is audited like every admin action. */
+    private function syncDietary(Request $request, string $type, $listing): void
+    {
+        if ($type !== 'restaurants' || ! $request->boolean('dietary_form')) {
+            return;
+        }
+
+        \App\Support\DietaryInformation::applyVerification($listing, \App\Support\DietaryInformation::validated($request, true, \App\Support\DietaryInformation::current($listing)));
     }
 
     /** The ticked amenities (or, for a package, who it suits and what is on the trip), when the form carried them. */

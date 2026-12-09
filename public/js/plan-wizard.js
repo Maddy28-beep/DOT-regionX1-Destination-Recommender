@@ -101,7 +101,8 @@
         compare.querySelector('.pc-compare__head').after(toggle);
     }
     optionalGroup('Health & access needs · optional', [health, form.querySelector('#accessibility_notes').closest('.field')]);
-    optionalGroup('More preferences · amenities and food · optional', [...interests.querySelectorAll('.pc-amenities, .plan-cuisine')], steps[1]);
+    // Food you would like and Food restrictions stay out of this group: a dietary need must be visible, not folded away.
+    optionalGroup('More preferences · amenities · optional', [...interests.querySelectorAll('.pc-amenities')], steps[1]);
     sections.forEach(section => section.classList.add('plan-section-group'));
     // Move the original elements rather than cloning them: names, values,
     // address-picker listeners and health consent all retain their behavior.
@@ -206,6 +207,8 @@
         if (window.confirmVisitorOrigin && !await window.confirmVisitorOrigin()) { show(0, true); return; }
         if (busy) return;
         if (!validate(pages.map((_, i) => i))) return;
+        // Typed food restrictions are read back and confirmed first (partials/plan-food-restrictions.blade.php).
+        if (window.confirmFoodReading && !await window.confirmFoodReading()) { show(pageOf(document.getElementById('food-restrictions'))); return; }
         busy = true;
         errorBox.hidden = true;
         root.classList.add('is-building');

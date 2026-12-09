@@ -6,6 +6,8 @@ use App\Models\Accommodation;
 use App\Models\Destination;
 use App\Models\Restaurant;
 use App\Support\Features;
+use App\Support\DietaryInformation;
+use App\Support\FoodRestrictions;
 use App\Support\OpeningHours;
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
@@ -233,6 +235,8 @@ class ItineraryScheduleBuilder
         $this->transport = $preference->transport_pref;
         $this->foodCuisine = filled($preference->food_cuisine) ? (string) $preference->food_cuisine : null;
         $this->usedRestaurants = [];
+        $this->foodRestrictions = FoodRestrictions::for($preference);
+        $this->dietaryStates = null;
         $this->remoteTrip = $preference->distance_pref === 'far';
         $this->gentlerPace = null;
         $this->softDriveBudget = $this->driveBudget($preference);
@@ -1151,15 +1155,22 @@ class ItineraryScheduleBuilder
         if ($stop['kind'] === 'onsite') {
             $attributes += ['title' => $meal.' — '.$onSite->name.' Restaurant', 'destination_id' => $onSite->id];
         } elseif ($stop['kind'] === 'restaurant') {
+            $note = trim(implode(' ', array_filter([
+                ($stop['cuisine'] ?? false) ? 'Serves '.$this->foodCuisine.', as you asked.' : null,
+                isset($stop['diet']) ? FoodRestrictions::matchNote($stop['diet'], $stop['listing']->name) : null,
+            ])));
             $attributes += [
                 'title' => $meal.' — '.$stop['listing']->name.($phase === 'road' ? ' (on the way)' : ''),
                 'restaurant_id' => $stop['listing']->id,
             ] + $this->ruleColumns($stop['rule'] ?? null)
-              + (($stop['cuisine'] ?? false) ? ['note' => 'Serves '.$this->foodCuisine.', as you asked.'] : []);
+              + ($note !== '' ? ['note' => $note] : []);
         } else {
             $attributes += [
                 'title' => $meal.' break'.($phase === 'road' ? ' on the way' : '').' (your choice)',
-                'note' => 'No accredited restaurant within '.self::MEAL_SEARCH_KM.' km is open at this time, so eat wherever you like nearby.',
+                'note' => ($stop['dietary'] ?? false)
+                    ? FoodRestrictions::noMatchMessage()
+                    : 'No accredited restaurant within '.self::MEAL_SEARCH_KM.' km is open at this time, so eat wherever you like nearby.',
+                'diet_alternatives' => ($stop['alternatives'] ?? []) ?: null,
             ];
         }
 
@@ -1171,6 +1182,10 @@ class ItineraryScheduleBuilder
     /** @return array{kind: string, listing?: Restaurant, rule?: array|null} */
     private function mealStop(Carbon $start, int $minutes, array $near, ?Destination $onSite, ?Carbon $date): array
     {
+        if (FoodRestrictions::mandatory($this->foodRestrictions) !== []) {
+            return $this->dietaryMealStop($start, $minutes, $near, $onSite, $date);
+        }
+
         if ($onSite && $this->hasOwnRestaurant($onSite)) {
             return ['kind' => 'onsite'];
         }
@@ -1218,6 +1233,119 @@ class ItineraryScheduleBuilder
         }
 
         return ['kind' => 'restaurant', 'listing' => $best, 'rule' => null, 'cuisine' => $cuisineMatch];
+    }
+
+    /**
+     * The meal when the traveller has a mandatory food restriction (Dietary Fit, see FoodRestrictions).
+     *
+     * Hard filter first: a restaurant whose record says "not supported", or whose own cuisine plainly contradicts a restriction nothing
+     * vouches for, is gone for good, even from the alternatives. Only a full match (every mandatory restriction confirmed by a record the
+     * rules accept) is ever assigned. Among full matches the usual order applies, led by Dietary Fit, which counts the cuisine the
+     * traveller would like as a flexible preference: a learned pairing, then not yet used, then the better fit, then the nearest.
+     * With no full match nothing unverified is assigned: the meal is the traveller's own choice, with the message, and the nearest
+     * restaurants that are merely not confirmed are listed beside it under a warning (the place's own restaurant first when it has one).
+     * Budget and distance preferences never come into it: the restaurant search radius is the one every meal has.
+     */
+    private function dietaryMealStop(Carbon $start, int $minutes, array $near, ?Destination $onSite, ?Carbon $date): array
+    {
+        $suggestion = $onSite ? $this->nearbyRestaurant($onSite) : null;
+        $suggestionId = $suggestion && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date) ? $suggestion['listing']->id : null;
+        $candidates = $this->mealRestaurants()->all();
+
+        if ($suggestionId !== null && ! collect($candidates)->contains('id', $suggestionId)) {
+            $candidates[] = $suggestion['listing'];
+        }
+
+        $scored = [];
+
+        foreach ($candidates as $restaurant) {
+            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date)) {
+                continue;
+            }
+
+            $cuisine = $this->foodCuisine !== null ? $this->servesCuisine($restaurant, $this->foodCuisine) : null;
+            $fit = FoodRestrictions::fit($restaurant, $this->foodRestrictions, $this->dietStates()[$restaurant->id] ?? [], $cuisine);
+
+            if (! $fit['conflict']) {
+                $scored[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude), $fit, $cuisine === true];
+            }
+        }
+
+        $pool = array_values(array_filter($scored, fn ($row) => $row[2]['full']));
+
+        if ($pool === []) {
+            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($scored, $onSite)];
+        }
+
+        foreach ($pool as [$restaurant, , $fit]) {
+            if ($restaurant->id === $suggestionId) {
+                return ['kind' => 'restaurant', 'listing' => $restaurant, 'rule' => $suggestion['rule'], 'diet' => $fit];
+            }
+        }
+
+        usort($pool, fn ($a, $b) => $a[1] <=> $b[1]);
+        $reach = $pool[0][1] + self::CUISINE_TIE_KM;
+        $best = null;
+        $bestRank = null;
+
+        foreach ($pool as [$restaurant, $km, $fit, $matches]) {
+            if ($km > $reach) {
+                break;
+            }
+            $rank = [isset($this->usedRestaurants[$restaurant->id]) ? 1 : 0, -$fit['fit'], $km];
+            if ($bestRank === null || $rank < $bestRank) {
+                $best = [$restaurant, $fit, $matches];
+                $bestRank = $rank;
+            }
+        }
+
+        return ['kind' => 'restaurant', 'listing' => $best[0], 'rule' => null, 'cuisine' => $best[2], 'diet' => $best[1]];
+    }
+
+    /**
+     * The restaurants listed beside a meal no restaurant could be confirmed for: nearest first among those with the most confirmed or
+     * declared, never one a record rules out. Each carries what is and is not known, so the page can warn.
+     *
+     * @param  list<array{0: Restaurant, 1: float, 2: array}>  $scored  restaurants in reach that are not ruled out
+     * @return list<array<string, mixed>>
+     */
+    private function unverifiedAlternatives(array $scored, ?Destination $onSite): array
+    {
+        $rank = function (array $row): array {
+            $supported = array_sum(array_map(fn ($i) => $i['state'] === 'supported' ? $i['restriction']['weight'] : 0, $row[2]['items']));
+
+            return [-$row[2]['fit'], -$supported, $row[1]];
+        };
+        usort($scored, fn ($a, $b) => $rank($a) <=> $rank($b));
+        $out = [];
+
+        if ($onSite && $this->hasOwnRestaurant($onSite)) {
+            $out[] = ['id' => null, 'slug' => null, 'name' => $onSite->name.' Restaurant (on site)', 'km' => 0.0, 'items' => array_map(
+                fn ($r) => ['label' => $r['label'], 'state' => 'unknown', 'basis' => null],
+                FoodRestrictions::mandatory($this->foodRestrictions),
+            )];
+        }
+
+        foreach (array_slice($scored, 0, max(0, (int) config('food_restrictions.alternatives_limit', 5) - count($out))) as [$restaurant, $km, $fit]) {
+            $out[] = [
+                'id' => $restaurant->id, 'slug' => $restaurant->slug, 'name' => $restaurant->name, 'km' => round($km, 1),
+                'items' => array_map(fn ($i) => ['label' => $i['restriction']['label'], 'state' => $i['state'], 'basis' => $i['basis']], $fit['items']),
+            ];
+        }
+
+        return $out;
+    }
+
+    /** @return array<int, array<string, array{support: string, origin: string}>> */
+    private function dietStates(): array
+    {
+        // Only the restaurants a meal can be taken from, read once per build (not the whole table, and not once per meal).
+        if ($this->dietaryStates === null) {
+            $ids = $this->mealRestaurants()->pluck('id')->all();
+            $this->dietaryStates = DietaryInformation::statesFor(count($ids) <= 5000 ? $ids : null);
+        }
+
+        return $this->dietaryStates;
     }
 
     /** Within MEAL_SEARCH_KM, in the same region when both are known, and open for the meal. */
@@ -1784,6 +1912,12 @@ class ItineraryScheduleBuilder
 
     /** The cuisine chip the traveller asked for, or null. It only chooses between restaurants that are about as close. */
     private ?string $foodCuisine = null;
+
+    /** @var list<array<string, mixed>> the ticked and typed food restrictions of this trip (see FoodRestrictions) */
+    private array $foodRestrictions = [];
+
+    /** @var array<int, array<string, array{support: string, origin: string}>>|null dietary records by restaurant, loaded once per build */
+    private ?array $dietaryStates = null;
 
     /** @var array<int, true>  restaurants already given a meal in this trip, so a meal does not repeat one while another is about as close */
     private array $usedRestaurants = [];

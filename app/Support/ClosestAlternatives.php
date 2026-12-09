@@ -12,6 +12,9 @@ use Illuminate\Support\Collection;
  * yields anything leaves. There is no score and no cut-off; the order IS the ranking: a result that gave up only the
  * rating or amenity choice is closer than one that also gave up the budget, and so on.
  *
+ * The food filter (halal, vegetarian, vegan) is never dropped: it is a dietary need, not a taste, and a list that quietly stopped
+ * honouring it would show the traveller places that do not meet it. When nothing meets it, the page says so.
+ *
  * Only the visitor's own choices are ever dropped. What makes a place listable at all (accredited, public, not archived,
  * open) lives inside the page's own query and stays: the page rebuilds its query through the same code, so it cannot
  * differ from what the page itself would show.
@@ -20,7 +23,7 @@ final class ClosestAlternatives
 {
     /** Filter groups in the order they are given up, with the words the notice uses for each. */
     private const LADDER = [
-        ['label' => 'rating, opening and amenity choices', 'keys' => ['rating_min', 'open_now', 'amenity', 'food', 'meal', 'date', 'deals', 'stay_class', 'cuisine', 'difficulty', 'spec', 'days', 'stay_mode']],
+        ['label' => 'rating, opening and amenity choices', 'keys' => ['rating_min', 'open_now', 'amenity', 'meal', 'date', 'deals', 'stay_class', 'cuisine', 'difficulty', 'spec', 'days', 'stay_mode']],
         ['label' => 'budget', 'keys' => ['price_min', 'price_max', 'price_tier', 'duration', 'travelers']],
         ['label' => 'distance', 'keys' => ['nearby_origin', 'nearby_km', 'nearby_lat', 'nearby_lng']],
         ['label' => 'category', 'keys' => ['type', 'cuisine_type', 'specialization', 'interest']],

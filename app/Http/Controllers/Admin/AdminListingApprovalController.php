@@ -106,6 +106,21 @@ class AdminListingApprovalController extends Controller
                 case 'amenities':
                     $out[] = ['type' => 'field', 'label' => 'Amenities', 'old' => null, 'new' => count($payload['amenities'] ?? []).' selected: '.implode(', ', $payload['amenities'] ?? [])];
                     break;
+                case 'dietary':
+                    $current = $listing instanceof \App\Models\Restaurant ? \App\Support\DietaryInformation::current($listing) : [];
+                    foreach ($payload['attributes'] ?? [] as $attribute => $row) {
+                        $old = $current[$attribute]['support'] ?? 'unknown';
+                        $was = $current[$attribute]['origin'] ?? null;
+                        $note = $was === 'verified' ? ' (verified by DOT: the owner cannot change this, the change is ignored)' : '';
+                        if ($old !== ($row['support'] ?? 'unknown')) {
+                            $out[] = ['type' => 'field', 'label' => 'Dietary: '.(\App\Models\RestaurantFoodPreference::attributes()[$attribute] ?? $attribute),
+                                'old' => \App\Support\DietaryInformation::label($old), 'new' => \App\Support\DietaryInformation::label($row['support'] ?? 'unknown').' (declared by the establishment, not verified)'.(filled($row['evidence'] ?? null) ? '. They wrote: “'.$row['evidence'].'”' : '').$note];
+                        }
+                    }
+                    if (array_key_exists('description', $payload)) {
+                        $out[] = ['type' => 'field', 'label' => 'Dietary description', 'old' => $listing?->dietary_description, 'new' => $payload['description']];
+                    }
+                    break;
                 case 'photo':
                     if ($photo = ListingPhoto::withoutGlobalScopes()->find($payload['id'] ?? 0)) {
                         $out[] = ['type' => 'photo', 'photo' => $photo];

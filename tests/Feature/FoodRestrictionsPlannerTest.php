@@ -1,0 +1,492 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\TripPlannerController;
+use App\Models\Destination;
+use App\Models\Itinerary;
+use App\Models\Region;
+use App\Models\Restaurant;
+use App\Models\RestaurantFoodPreference;
+use App\Models\TouristPreference;
+use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Support\PlanFitNotices;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Tests\TestCase;
+
+/**
+ * Food restrictions are rules, not tastes: only a restaurant confirmed to meet every one is ever assigned as a meal stop; when none is,
+ * the meal is left to the traveller with a message and a separate, warned list of unconfirmed alternatives; a restaurant a record rules
+ * out is never offered at all; budget, distance and closest-alternative fallbacks never relax them; demonstration data never leaks.
+ */
+class FoodRestrictionsPlannerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const MAA = ['lat' => 7.0489, 'lng' => 125.5736, 'label' => 'Ma-a, Talomo, Davao City'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Carbon::setTestNow('2026-10-20 12:00:00');
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
+    private function restaurant(string $name, string $cuisine, float $lat, float $lng): Restaurant
+    {
+        $region = Region::firstOrCreate(['name' => 'Davao City']);
+
+        return Restaurant::create([
+            'slug' => str($name)->slug()->toString(), 'name' => $name, 'location' => 'Davao City', 'region_id' => $region->id,
+            'cuisine_type' => $cuisine, 'is_accredited' => true, 'rating' => 0, 'review_count' => 0,
+            'latitude' => $lat, 'longitude' => $lng, 'opening_hours' => '6:00 AM–10:00 PM',
+        ]);
+    }
+
+    /**
+     * One dietary record. origin 'verified' passes the strict evidence rules; 'declared' is the establishment's own word;
+     * 'demonstration' is made-up data that only exists in demonstration mode.
+     */
+    private function record(Restaurant $restaurant, string $attribute, string $support = 'supported', string $origin = 'verified'): void
+    {
+        RestaurantFoodPreference::create([
+            'restaurant_id' => $restaurant->id, 'preference' => $attribute, 'support' => $support, 'data_origin' => $origin,
+            'status' => ['verified' => 'confirmed', 'declared' => 'declared', 'demonstration' => 'demonstration'][$origin],
+            'source_url' => 'https://example.test/evidence', 'source_name' => 'Official page', 'evidence' => 'Listed on the menu.',
+            'checked_on' => '2026-10-01',
+            'certifier' => 'Test Certifier', 'certificate_reference' => 'C-1', 'coverage' => 'Whole restaurant',
+            'valid_from' => '2026-01-01', 'expires_on' => '2027-12-31',
+        ]);
+    }
+
+    /** The meal rows of a noon-start, one-day trip planned with the given answers. */
+    private function meals(array $answers, int $days = 1)
+    {
+        $region = Region::firstOrCreate(['name' => 'Davao City']);
+        $places = [];
+        foreach (range(1, $days) as $n) {
+            $places[] = Destination::create([
+                'slug' => 'a-park-'.$n.'-'.uniqid(), 'name' => 'A Park '.$n, 'location' => 'Davao City', 'region_id' => $region->id, 'type' => 'Nature & Adventure',
+                'is_accredited' => true, 'rating' => 4.5, 'review_count' => 10, 'price_tier' => 'Mid-range', 'latitude' => 7.0666 + $n / 1000, 'longitude' => 125.5900,
+            ]);
+        }
+        $preference = TouristPreference::create($answers + [
+            'travel_days' => $days, 'travel_type' => 'Family', 'budget' => 'Mid-range', 'accommodation_pref' => 'Any', 'distance_pref' => 'far',
+            'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor', 'place_of_origin' => 'Davao City',
+            'start_date' => '2026-10-28', 'arrival_time' => '12:00',
+        ]);
+        $itinerary = Itinerary::create(['preference_id' => $preference->id, 'total_days' => $days, 'generated_at' => now()]);
+
+        app(ItineraryScheduleBuilder::class)->build(
+            $itinerary,
+            array_map(fn ($p) => ['row' => ['destination' => $p->load('region', 'tags'), 'drs' => 4.0], 'distance_km' => 1.0], $places),
+            $preference, array_fill_keys(range(1, $days), ['Afternoon']), self::MAA, null,
+        );
+
+        $this->itinerary = $itinerary;
+        $this->preference = $preference;
+
+        return $itinerary->items()->where('kind', 'meal')->orderBy('day_number')->orderBy('sort_order')->get();
+    }
+
+    private ?Itinerary $itinerary = null;
+
+    private ?TouristPreference $preference = null;
+
+    private function lunch(array $answers)
+    {
+        return $this->meals($answers)->first(fn ($row) => str_starts_with((string) $row->title, 'Lunch'));
+    }
+
+    private function lunchRow(array $answers)
+    {
+        return $this->lunch($answers);
+    }
+
+    public function test_without_restrictions_the_itinerary_is_unchanged(): void
+    {
+        $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->restaurant('Far Halal', 'Filipino', 7.0900, 125.5740);
+
+        $without = $this->meals([])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
+        $none = $this->meals(['food_restrictions' => ['none']])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
+
+        $this->assertSame($without, $none);
+        $this->assertNull($this->meals([])->first()->diet_alternatives);
+    }
+
+    public function test_one_restriction_assigns_only_a_verified_match_even_when_it_is_farther(): void
+    {
+        $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
+        $halal = $this->restaurant('Halal Table', 'Filipino', 7.0900, 125.5740);
+        $this->record($halal, 'halal_certified');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertSame($halal->id, $meal->restaurant_id);
+        $this->assertStringContainsString('is listed as meeting halal (confirmed)', (string) $meal->note);
+        $this->assertNull($meal->diet_alternatives);
+    }
+
+    public function test_every_mandatory_restriction_must_be_met_by_the_same_restaurant(): void
+    {
+        $halalOnly = $this->restaurant('Halal Only', 'Filipino', 7.0500, 125.5740);
+        $both = $this->restaurant('Halal Peanut Free', 'Filipino', 7.0560, 125.5740);
+        $this->record($halalOnly, 'halal_certified');
+        $this->record($both, 'halal_certified');
+        $this->record($both, 'allergen_peanut');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal'], 'food_restrictions_note' => 'allergic to peanuts']);
+
+        $this->assertSame($both->id, $meal->restaurant_id);
+    }
+
+    public function test_a_typed_restriction_works_like_a_ticked_one(): void
+    {
+        $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
+        $porkFree = $this->restaurant('Pork Free Kitchen', 'Filipino', 7.0560, 125.5740);
+        $this->record($porkFree, 'pork_free');
+
+        $this->assertSame($porkFree->id, $this->lunch(['food_restrictions_note' => 'No pork'])->restaurant_id);
+    }
+
+    public function test_when_nothing_is_confirmed_nothing_unverified_is_assigned_and_alternatives_are_listed_apart(): void
+    {
+        $near = $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->restaurant('Plain Filipino', 'Filipino', 7.0540, 125.5740);
+
+        $meal = $this->lunch(['food_restrictions' => ['vegan']]);
+
+        $this->assertNull($meal->restaurant_id, 'an unverified restaurant is never auto-assigned as the meal');
+        $this->assertStringContainsString('(your choice)', $meal->title);
+        $this->assertSame(\App\Support\FoodRestrictions::noMatchMessage(), $meal->note);
+        $names = array_column($meal->diet_alternatives, 'name');
+        $this->assertContains('Near Cafe', $names);
+        $this->assertContains('Plain Filipino', $names);
+        foreach ($meal->diet_alternatives[0]['items'] as $item) {
+            $this->assertNotSame('supported', $item['state'], 'an alternative is never presented as supported when it is not confirmed');
+        }
+    }
+
+    public function test_a_restaurant_a_record_rules_out_is_neither_assigned_nor_listed(): void
+    {
+        $meat = $this->restaurant('Meat House', 'Filipino', 7.0500, 125.5740);
+        $this->record($meat, 'vegan', 'not_supported');
+        $this->restaurant('Unknown Cafe', 'Cafe', 7.0560, 125.5740);
+
+        $meal = $this->lunch(['food_restrictions' => ['vegan']]);
+
+        $this->assertNull($meal->restaurant_id);
+        $this->assertNotContains('Meat House', array_column($meal->diet_alternatives, 'name'));
+        $this->assertContains('Unknown Cafe', array_column($meal->diet_alternatives, 'name'));
+    }
+
+    public function test_a_cuisine_that_goes_against_a_restriction_is_ruled_out_even_without_a_record(): void
+    {
+        $this->restaurant('Bay Seafood', 'Seafood', 7.0500, 125.5740);
+
+        $meal = $this->lunch(['food_restrictions_note' => 'Allergic to shrimp']);
+
+        $this->assertNull($meal->restaurant_id);
+        $this->assertSame([], array_column((array) $meal->diet_alternatives, 'name'));
+    }
+
+    public function test_a_restriction_outranks_the_cuisine_the_traveller_would_like(): void
+    {
+        $this->restaurant('Sakura House', 'Japanese', 7.0500, 125.5740);
+        $vegan = $this->restaurant('Green Table', 'Cafe', 7.0560, 125.5740);
+        $this->record($vegan, 'vegan');
+
+        $this->assertSame($vegan->id, $this->lunch(['food_cuisine' => 'Japanese', 'food_restrictions' => ['vegan']])->restaurant_id);
+    }
+
+    public function test_among_full_matches_the_liked_cuisine_decides(): void
+    {
+        $filipino = $this->restaurant('Halal Filipino', 'Filipino', 7.0500, 125.5740);
+        $japanese = $this->restaurant('Halal Japanese', 'Japanese', 7.0520, 125.5740);
+        $this->record($filipino, 'halal_certified');
+        $this->record($japanese, 'halal_certified');
+
+        $this->assertSame($japanese->id, $this->lunch(['food_cuisine' => 'Japanese', 'food_restrictions' => ['halal']])->restaurant_id);
+    }
+
+    public function test_a_declared_record_is_not_a_confirmation_unless_the_panel_trusts_declarations(): void
+    {
+        $declared = $this->restaurant('Declared Halal', 'Filipino', 7.0500, 125.5740);
+        $this->record($declared, 'halal_certified', 'supported', 'declared');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+        $this->assertNull($meal->restaurant_id);
+        $this->assertSame('declared', $meal->diet_alternatives[0]['items'][0]['basis']);
+
+        config(['food_restrictions.trust_declared' => true]);
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+        $this->assertSame($declared->id, $meal->restaurant_id);
+        $this->assertStringContainsString('declared by the establishment', (string) $meal->note);
+    }
+
+    public function test_demonstration_data_never_leaks_into_real_recommendations(): void
+    {
+        $sample = $this->restaurant('Sample Halal', 'Filipino', 7.0500, 125.5740);
+        $this->record($sample, 'halal_certified', 'supported', 'demonstration');
+        $demo = $this->restaurant('Made Up Halal [DEMO]', 'Halal', 7.0510, 125.5740);
+        $demo->forceFill(['is_demonstration' => true])->save();
+        $this->record($demo, 'halal_certified', 'supported', 'demonstration');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertNull($meal->restaurant_id, 'demonstration records and restaurants do not exist outside demonstration mode');
+        foreach ((array) $meal->diet_alternatives as $alternative) {
+            foreach ($alternative['items'] as $item) {
+                $this->assertSame('unknown', $item['state'], 'a demonstration record counts for nothing outside demonstration mode');
+            }
+        }
+        $this->assertNotContains('Made Up Halal [DEMO]', array_column((array) $meal->diet_alternatives, 'name'));
+        $this->assertSame(0, Restaurant::query()->where('name', 'like', '%[DEMO]%')->count());
+    }
+
+    public function test_in_demonstration_mode_demo_data_is_used_and_labelled(): void
+    {
+        config(['food_restrictions.demo_mode' => true]);
+        $demo = $this->restaurant('Made Up Halal [DEMO]', 'Halal', 7.0510, 125.5740);
+        $demo->forceFill(['is_demonstration' => true])->save();
+        $this->record($demo, 'halal_certified', 'supported', 'demonstration');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertSame($demo->id, $meal->restaurant_id);
+        $this->assertStringContainsString('Demonstration data, not verified', (string) $meal->note);
+    }
+
+    public function test_the_distance_and_budget_fallbacks_never_relax_a_dietary_restriction(): void
+    {
+        // The only halal restaurant is beyond the meal search radius: it is not brought in, the restriction is kept.
+        $far = $this->restaurant('Far Halal', 'Filipino', 7.2500, 125.5740);
+        $this->record($far, 'halal_certified');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal'], 'distance_pref' => 'near', 'budget' => 'Budget']);
+
+        $this->assertNull($meal->restaurant_id);
+        $this->assertNotContains('Far Halal', array_column((array) $meal->diet_alternatives, 'name'));
+
+        $ladder = (new \ReflectionClass(\App\Support\ClosestAlternatives::class))->getReflectionConstant('LADDER')->getValue();
+        $this->assertNotContains('food', array_map(fn ($step) => is_array($step) ? ($step['key'] ?? null) : $step, array_keys($ladder) === range(0, count($ladder) - 1) ? $ladder : array_keys($ladder)));
+    }
+
+    public function test_the_plan_page_explains_the_situation_and_lists_alternatives_with_a_warning(): void
+    {
+        $this->restaurant('Plain Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->meals(['food_restrictions' => ['halal'], 'food_restrictions_note' => 'allergic to peanuts, kosher']);
+
+        $page = $this->withSession([
+            TripPlannerController::ITINERARY_KEY => $this->itinerary->id,
+            TripPlannerController::PREFERENCE_KEY => $this->preference->id,
+        ])->get(route('plan.itinerary'));
+
+        $page->assertOk();
+        $page->assertSee('id="food-restrictions-notice"', false);
+        $page->assertSee('Your food restrictions:');
+        $page->assertSee('No restaurants are currently confirmed to accommodate your food restrictions.');
+        $page->assertSee('Nearby restaurants, not confirmed for your restrictions');
+        $page->assertSee('not confirmed matches', false);
+        $page->assertSee('kosher');
+    }
+
+    public function test_the_plan_page_has_no_food_notice_without_restrictions(): void
+    {
+        $this->restaurant('Plain Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->meals([]);
+
+        $this->withSession([
+            TripPlannerController::ITINERARY_KEY => $this->itinerary->id,
+            TripPlannerController::PREFERENCE_KEY => $this->preference->id,
+        ])->get(route('plan.itinerary'))->assertOk()->assertDontSee('food-restrictions-notice', false);
+    }
+
+    private function payload(array $extra = []): array
+    {
+        return $extra + [
+            'travel_days' => 2, 'travel_type' => 'Family', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time visitor',
+            'budget' => 'Mid-range', 'accommodation_pref' => 'Hotel', 'distance_pref' => 'moderate', 'activities' => ['Nature'],
+            'amenities' => ['Parking Area'], 'place_of_origin' => 'Cebu City',
+        ];
+    }
+
+    /** Submits the words, then the confirmation exactly as the page would: its hash, the ticked items, and the confirm button. */
+    private function postConfirmed(array $payload): \Illuminate\Testing\TestResponse
+    {
+        $first = $this->post('/plan', $payload);
+        $reading = session('food_interpretation');
+        $this->assertNotNull($reading, 'typed words are read back before a plan is built');
+
+        return $this->post('/plan', $payload + [
+            'food_interpretation_hash' => $reading['hash'], 'food_interpretation_ok' => 1,
+            'food_confirmed' => array_column(array_filter($reading['items'], fn ($r) => $r['typed']), 'key'),
+        ]);
+    }
+
+    public function test_typed_words_are_shown_back_and_nothing_is_saved_until_they_are_confirmed(): void
+    {
+        $before = TouristPreference::count();
+
+        $response = $this->post('/plan', $this->payload(['food_restrictions_note' => 'Allergic to peanuts, kosher']));
+
+        $response->assertRedirect(route('plan.edit').'#food-interpretation');
+        $this->assertSame($before, TouristPreference::count(), 'no plan is generated before the traveller confirms');
+        $reading = session('food_interpretation');
+        $this->assertSame(['peanuts allergy', 'kosher'], array_column($reading['items'], 'label'));
+        $this->assertSame([], $reading['conflicts']);
+
+        $page = $this->withSession(['food_interpretation' => $reading, '_old_input' => $this->payload(['food_restrictions_note' => 'Allergic to peanuts, kosher'])])->get(route('plan.edit'));
+        $page->assertSee('Please check how we read your food restrictions');
+        $page->assertSee('peanuts allergy');
+        $page->assertSee('kosher');
+        $page->assertSee('That is right');
+    }
+
+    public function test_the_planner_page_reads_words_back_through_the_interpretation_endpoint(): void
+    {
+        $json = $this->postJson(route('plan.food-interpretation'), ['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'I eat pork'])->assertOk()->json();
+        $this->assertTrue($json['needed']);
+        $this->assertTrue($json['blocked'], 'a conflict cannot be confirmed');
+        $this->assertStringContainsString('Please change one of them', $json['html']);
+        $this->assertStringNotContainsString('data-food-confirm', $json['html']);
+
+        $json = $this->postJson(route('plan.food-interpretation'), ['food_restrictions_note' => '<script>x</script> no pork'])->assertOk()->json();
+        $this->assertFalse($json['blocked']);
+        $this->assertStringContainsString('data-food-confirm', $json['html']);
+        $this->assertStringNotContainsString('<script>', $json['html'], 'typed text is escaped');
+
+        $this->assertFalse($this->postJson(route('plan.food-interpretation'), ['food_restrictions' => ['halal']])->json('needed'), 'ticks alone need no reading');
+        $this->postJson(route('plan.food-interpretation'), ['food_restrictions_note' => str_repeat('a', 300)])->assertStatus(422);
+    }
+
+    public function test_the_wizard_submit_is_refused_with_a_message_until_the_reading_is_confirmed(): void
+    {
+        $before = TouristPreference::count();
+
+        $this->postJson('/plan', $this->payload(['food_restrictions_note' => 'no pork']))->assertStatus(422)->assertJsonValidationErrors('food_restrictions_note');
+
+        $this->assertSame($before, TouristPreference::count());
+    }
+
+    public function test_confirming_saves_the_plan_with_what_the_traveller_confirmed(): void
+    {
+        $this->postConfirmed($this->payload(['food_restrictions' => ['halal'], 'food_restrictions_note' => '  Allergic   to <b>peanuts</b> ']))->assertRedirect();
+        $saved = TouristPreference::latest('id')->first();
+
+        $this->assertSame(['halal'], $saved->food_restrictions);
+        $this->assertSame('Allergic to peanuts', $saved->food_restrictions_note);
+        $this->assertSame(['allergy:peanut'], $saved->food_restrictions_confirmed);
+    }
+
+    public function test_an_item_the_traveller_unticks_is_dropped(): void
+    {
+        $payload = $this->payload(['food_restrictions_note' => 'Allergic to peanuts, no pork']);
+        $this->post('/plan', $payload);
+        $reading = session('food_interpretation');
+        $keys = array_column($reading['items'], 'key');
+
+        $this->post('/plan', $payload + ['food_interpretation_hash' => $reading['hash'], 'food_interpretation_ok' => 1, 'food_confirmed' => [$keys[0]]])->assertRedirect();
+
+        $this->assertSame([$keys[0]], TouristPreference::latest('id')->first()->food_restrictions_confirmed);
+    }
+
+    public function test_changing_the_words_after_the_reading_asks_again(): void
+    {
+        $payload = $this->payload(['food_restrictions_note' => 'no pork']);
+        $this->post('/plan', $payload);
+        $reading = session('food_interpretation');
+        $before = TouristPreference::count();
+
+        $this->post('/plan', ['food_restrictions_note' => 'no pork and no peanuts'] + $payload + ['food_interpretation_hash' => $reading['hash'], 'food_interpretation_ok' => 1, 'food_confirmed' => ['avoid:pork']])
+            ->assertRedirect(route('plan.edit').'#food-interpretation');
+        $this->assertSame($before, TouristPreference::count());
+    }
+
+    public function test_a_conflicting_answer_cannot_be_confirmed(): void
+    {
+        $payload = $this->payload(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'I eat pork']);
+        $this->post('/plan', $payload);
+        $reading = session('food_interpretation');
+        $this->assertNotSame([], $reading['conflicts']);
+        $before = TouristPreference::count();
+
+        $this->post('/plan', $payload + ['food_interpretation_hash' => $reading['hash'], 'food_interpretation_ok' => 1, 'food_confirmed' => []])
+            ->assertRedirect(route('plan.edit').'#food-interpretation');
+        $this->assertSame($before, TouristPreference::count());
+    }
+
+    public function test_ticked_options_alone_need_no_interpretation_step(): void
+    {
+        $this->post('/plan', $this->payload(['food_restrictions' => ['halal', 'vegan']]))->assertRedirect();
+
+        $this->assertNull(session('food_interpretation'));
+        $this->assertSame(['halal', 'vegan'], TouristPreference::latest('id')->first()->food_restrictions);
+    }
+
+    public function test_none_cannot_be_combined_and_anything_else_wins_over_it(): void
+    {
+        $this->post('/plan', $this->payload(['food_restrictions' => ['none', 'halal']]))->assertRedirect();
+        $this->assertSame(['halal'], TouristPreference::latest('id')->first()->food_restrictions, 'never lose a restriction to a stray "None"');
+
+        $this->post('/plan', $this->payload(['food_restrictions' => ['none']]))->assertRedirect();
+        $this->assertSame(['none'], TouristPreference::latest('id')->first()->food_restrictions);
+    }
+
+    public function test_an_unanswered_form_clears_an_earlier_answer_and_bad_input_is_refused(): void
+    {
+        $this->postConfirmed($this->payload(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'no pork']))->assertRedirect();
+        $this->post('/plan', $this->payload())->assertRedirect();
+        $saved = TouristPreference::latest('id')->first();
+        $this->assertNull($saved->food_restrictions);
+        $this->assertNull($saved->food_restrictions_note);
+        $this->assertNull($saved->food_restrictions_confirmed);
+
+        $this->post('/plan', $this->payload(['food_restrictions' => ['kosher']]))->assertSessionHasErrors('food_restrictions.0');
+        $this->post('/plan', $this->payload(['food_restrictions_note' => str_repeat('a', 201)]))->assertSessionHasErrors('food_restrictions_note');
+    }
+
+    public function test_both_food_sections_are_visible_by_default_with_the_asked_placeholder(): void
+    {
+        $html = $this->get(route('plan.edit'))->getContent();
+
+        $restrictions = strpos($html, 'id="food-restrictions"');
+        $this->assertNotFalse($restrictions);
+        $this->assertStringContainsString('Please specify any additional food restrictions or allergies.', $html);
+        foreach (['Halal', 'Vegan', 'Vegetarian', 'None'] as $label) {
+            $this->assertStringContainsString('<span>'.$label.'</span>', $html);
+        }
+        $this->assertStringContainsString('name="food_restrictions[]" value="none"', $html);
+
+        $js = (string) file_get_contents(public_path('js/plan-wizard.js'));
+        $this->assertMatchesRegularExpression("/optionalGroup\('More preferences · amenities · optional', \[\.\.\.interests\.querySelectorAll\('\.pc-amenities'\)\]/u", $js, 'only amenities are folded away; both food sections stay visible');
+    }
+
+    public function test_the_saved_answers_come_back_on_the_form(): void
+    {
+        $this->post('/plan', $this->payload(['food_restrictions' => ['vegetarian']]))->assertRedirect();
+        $saved = TouristPreference::latest('id')->first();
+
+        $html = $this->withSession([TripPlannerController::PREFERENCE_KEY => $saved->id])->get(route('plan.edit'))->getContent();
+
+        $this->assertMatchesRegularExpression('/value="vegetarian"\s+checked/', $html);
+    }
+
+    public function test_a_browse_filter_for_a_dietary_need_is_never_given_up_by_the_fallback(): void
+    {
+        $this->restaurant('Plain Cafe', 'Cafe', 7.0500, 125.5740);
+
+        $response = $this->get('/restaurants?food[]=vegan&q=zzzzqqqq');
+
+        $response->assertOk();
+        $response->assertDontSee('id="closest-alternatives"', false);
+        $this->get('/restaurants?q=zzzzqqqq')->assertSee('id="closest-alternatives"', false);
+    }
+}
