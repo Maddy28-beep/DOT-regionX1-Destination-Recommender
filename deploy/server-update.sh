@@ -107,8 +107,9 @@ chmod 644 /etc/cron.d/exploredvo-schedule
 
 echo "[8/8] Checking the site"
 BAD=0
+# -L: the server sends plain http to https://www.exploredavao.com (301); follow it and judge the page itself.
 for p in / /destinations /accommodations /plan/start /advisories /portal/login; do
-  code=$(curl -s -o /dev/null -m 25 -w '%{http_code}' "http://127.0.0.1$p")
+  code=$(curl -s -L -o /dev/null -m 25 -w '%{http_code}' "http://127.0.0.1$p")
   printf '      %-16s %s\n' "$p" "$code"
   [ "$code" = "200" ] || BAD=1
 done
