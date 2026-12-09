@@ -1298,7 +1298,12 @@ class ItineraryGenerationService
             $covered = 0;
             foreach (range(1, $nights) as $night) {
                 $date = $tripStart->copy()->addDays($night - 1);
-                $byNight[$night] = $stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values();
+                // The spending style limits what is offered: the stays that fit it, or only when none does the cheapest ones
+                // (the plan then says so, see stayNotices()).
+                $byNight[$night] = \App\Support\StayBudget::apply(
+                    $stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values(),
+                    $preference->budget,
+                )['stays'];
                 $covered += $byNight[$night]->isNotEmpty() ? 1 : 0;
             }
             if ($covered > $bestCovered) {
@@ -1738,7 +1743,7 @@ class ItineraryGenerationService
                 'distinct_stays' => count(array_unique($final['stays'])),
                 'transfers' => $final['transfers'],
             ],
-            'notices' => $this->stayNotices($final, $planned, $days, $mode, $this->schedule->recordedAttempts($built, $stays, $dayCapacities)),
+            'notices' => $this->stayNotices($final, $planned, $days, $mode, $this->schedule->recordedAttempts($built, $stays, $dayCapacities), $preference),
             'guard' => $guard,
         ];
     }
@@ -1755,7 +1760,7 @@ class ItineraryGenerationService
      * @param  array<int, array<int, array<string, mixed>>>|null  $attempts  the kept build's recorded attempts, by destination id
      * @return array<int, array<string, mixed>>
      */
-    private function stayNotices(array $final, array $planned, int $days, string $mode, ?array $attempts = null): array
+    private function stayNotices(array $final, array $planned, int $days, string $mode, ?array $attempts = null, ?TouristPreference $preference = null): array
     {
         $notices = [];
         foreach (range(1, $days - 1) as $night) {
@@ -1765,6 +1770,22 @@ class ItineraryGenerationService
         }
         if ($mode === 'near' && count(array_unique($final['stays'])) > 1) {
             $notices[] = ['type' => 'no_single_stay_covers_trip'];
+        }
+
+        // A night spent above the traveller's spending style: only possible when no accredited stay of the asked type fitted
+        // it on that night (StayBudget::apply keeps the cheapest then), so the plan says so instead of passing it off as a fit.
+        $ceiling = $preference !== null ? \App\Support\StayBudget::ceiling($preference->budget) : null;
+        if ($ceiling !== null && $final['stays'] !== []) {
+            $chosen = Accommodation::whereIn('id', array_values(array_unique($final['stays'])))->get()->keyBy('id');
+            foreach ($final['stays'] as $night => $stayId) {
+                $stay = $chosen->get($stayId);
+                if ($stay !== null && ! \App\Support\StayBudget::fits($stay, $ceiling)) {
+                    $notices[] = [
+                        'type' => 'stay_over_budget', 'night' => $night, 'name' => $stay->name, 'budget' => $preference->budget,
+                        'limit' => (int) $ceiling, 'nightly_from' => (int) round(\App\Support\StayBudget::lowestNightly($stay)),
+                    ];
+                }
+            }
         }
 
         return array_merge($notices, $this->unplacedNotices($final['placed'], $planned, $attempts));
@@ -1846,6 +1867,7 @@ class ItineraryGenerationService
         $wanted = ($wanted && $wanted !== 'Any') ? $wanted : null;
         $setting = $this->wantedResortSetting($preference);
         $mappedStops = $this->mappedStopCoordinates($dayStops);
+        $ceiling = \App\Support\StayBudget::ceiling($preference->budget);
 
         foreach ($dayStops as $stop) {
             $destination = $stop['row']['destination'];
@@ -1867,6 +1889,8 @@ class ItineraryGenerationService
                 // Past travellers pairing a stay with the FIRST stop says nothing about the other days: a stay more than
                 // this far from any stop of the trip is passed over for one chosen by distance below.
                 ->filter(fn ($rule) => ! $this->tooFarFromTrip($rule['listing'], $mappedStops))
+                // The spending style is a limit too: past travellers pairing a stay with this stop does not make it affordable.
+                ->filter(fn ($rule) => \App\Support\StayBudget::fits($rule['listing'], $ceiling))
                 ->values();
 
             if ($suggestions->isNotEmpty()) {
@@ -1912,6 +1936,9 @@ class ItineraryGenerationService
          * unlocatable stay is still offered rather than none at all.
          */
         $mapped = $mappedStops->isNotEmpty() ? (clone $query)->whereNotNull('latitude')->whereNotNull('longitude')->get() : null;
+        // Only stays that fit the spending style are weighed by distance; when none does, the cheapest ones are.
+        $mapped = $mapped !== null ? \App\Support\StayBudget::apply($mapped, $preference->budget)['stays'] : null;
+        $withinBudget = fn ($q) => \App\Support\StayBudget::apply($q->orderByDesc('rating')->get(), $preference->budget)['stays']->first();
         // The same limit as every other path; if nothing is within it, the closest stay is still offered.
         $withinReach = $mapped?->reject(fn (Accommodation $a) => $this->tooFarFromTrip($a, $mappedStops))->values();
         $listing = $mapped !== null
@@ -1928,16 +1955,14 @@ class ItineraryGenerationService
                     ->first()
                 : null;
 
-        $listing ??= (clone $query)->whereNotNull('latitude')->whereNotNull('longitude')
-                ->orderByDesc('rating')->first()
-            ?? $query->orderByDesc('rating')->first()
+        $listing ??= $withinBudget((clone $query)->whereNotNull('latitude')->whereNotNull('longitude'))
+            ?? $withinBudget($query)
             // No resort of that setting is available: a resort of any setting is still closer to the ask than a hotel.
             ?? ($setting !== null
-                ? \App\Support\OfficialOnlyMode::apply(Accommodation::where('is_accredited', true)->whereNull('archived_at')->availableForTrip())
-                    ->whereIn('type', self::RESORT_TYPES)->orderByDesc('rating')->first()
+                ? $withinBudget(\App\Support\OfficialOnlyMode::apply(Accommodation::where('is_accredited', true)->whereNull('archived_at')->availableForTrip())
+                    ->whereIn('type', self::RESORT_TYPES))
                 : null)
-            ?? \App\Support\OfficialOnlyMode::apply(Accommodation::where('is_accredited', true)->whereNull('archived_at')->availableForTrip())
-                ->orderByDesc('rating')->first();
+            ?? $withinBudget(\App\Support\OfficialOnlyMode::apply(Accommodation::where('is_accredited', true)->whereNull('archived_at')->availableForTrip()));
 
         return $listing ? ['listing' => $listing, 'rule' => null] : null;
     }
