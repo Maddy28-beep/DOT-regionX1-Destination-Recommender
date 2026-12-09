@@ -50,7 +50,7 @@ $stops = $candidates->filter(fn ($d) => $d->latitude !== null && $d->longitude !
 if ($stops->count() !== 4) {
     throw new RuntimeException('Not enough located destinations for theme grouping check.');
 }
-$grouper = app(App\Services\Recommendation\ThemeDayGrouper::class);
+$grouper = app(App\Services\Recommendation\Itinerary\ThemeDayGrouper::class);
 $grouped = $grouper->group(
     $stops->map(fn ($d) => ['row' => ['destination' => $d], 'distance_km' => null])->all(),
     [1 => ['morning', 'afternoon'], 2 => ['morning', 'afternoon']],

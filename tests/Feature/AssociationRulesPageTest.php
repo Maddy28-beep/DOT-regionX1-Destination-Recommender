@@ -109,7 +109,7 @@ class AssociationRulesPageTest extends TestCase
             ExitSurveyVisit::create(['exit_survey_id' => $survey->id, 'listing_kind' => 'destination', 'listing_id' => $b->id]);
         }
 
-        $apriori = app(\App\Services\Recommendation\AprioriService::class);
+        $apriori = app(\App\Services\Recommendation\Apriori\AprioriService::class);
         $rule = $apriori->topRules()->firstWhere('a_id', $a->id);
         $this->assertEquals(1.0, $rule['confidence']);
 

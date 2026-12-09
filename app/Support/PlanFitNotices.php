@@ -5,8 +5,8 @@ namespace App\Support;
 use App\Models\Destination;
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
-use App\Services\Recommendation\InterestCoverage;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
 
 /**
  * What a finished plan does NOT fully match, worked out from the saved trip itself so the page can say so plainly:

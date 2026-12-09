@@ -26,11 +26,11 @@ $check($v::forDisplay('Regular / Local','AR',null)==='Returning Visitor','Legacy
 $check($v::forDisplay('Regular / Local','PH','Davao del Sur')===$v::RESIDENT,'Legacy local trip displays the explicit resident choice');
 $check($v::forDisplay($v::RESIDENT,'PH','Cebu')===null,'Stale resident selection outside Region XI requires a new answer');
 $check($v::options(false)[2]==='Regular / Local','Legacy feature-off choices remain compatible');
-foreach([0,0.35,1] as $share) $check(App\Services\Recommendation\PreferenceFit::visitor($share,$v::RESIDENT)===App\Services\Recommendation\PreferenceFit::visitor($share,$v::LEGACY_LOCAL),'Resident recommendation score preserves the previous local weighting at '.$share);
+foreach([0,0.35,1] as $share) $check(App\Services\Recommendation\ContentBased\PreferenceFit::visitor($share,$v::RESIDENT)===App\Services\Recommendation\ContentBased\PreferenceFit::visitor($share,$v::LEGACY_LOCAL),'Resident recommendation score preserves the previous local weighting at '.$share);
 $check(in_array($v::RESIDENT,App\Http\Controllers\ExitSurveyController::VISITOR_TYPES,true),'Admin survey filters accept the new resident value');
 $context=App\Services\ExitSurveyTripContext::from(new App\Models\TouristPreference(['visitor_type'=>$v::RESIDENT,'visitor_origin_country_code'=>'PH','visitor_origin_province'=>'Davao del Sur','visitor_origin_source'=>'chosen']));
 $check(($context['visitor_type']??null)===$v::RESIDENT && ($context['residency_type']??null)==='Local Resident','Exit surveys reuse the new resident answer');
-$app->instance(App\Services\Recommendation\ItineraryGenerationService::class,new class extends App\Services\Recommendation\ItineraryGenerationService {
+$app->instance(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class,new class extends App\Services\Recommendation\Itinerary\ItineraryGenerationService {
     public function __construct() {}
     public function generate(App\Models\TouristPreference $preference,?float $originLat=null,?float $originLng=null,array $swaps=[]):App\Models\Itinerary
     { return App\Models\Itinerary::create(['preference_id'=>$preference->id,'total_days'=>1,'est_budget_total'=>0]); }

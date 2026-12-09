@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Itinerary;
 
 use App\Models\DestinationEmbedding;
 use App\Services\Embeddings\DestinationEmbeddingService;

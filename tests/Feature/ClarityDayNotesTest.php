@@ -181,7 +181,9 @@ class ClarityDayNotesTest extends TestCase
 
     public function test_the_notes_never_reach_the_recommendation_or_scheduling_code(): void
     {
-        foreach (glob(app_path('Services/Recommendation/*.php')) as $file) {
+        $files = glob(app_path('Services/Recommendation/*/*.php'));
+        $this->assertNotEmpty($files, 'the recommendation code was found');
+        foreach ($files as $file) {
             $source = file_get_contents($file);
             foreach (['itinerary.notes', 'ItineraryDayNotes', 'ItineraryFollowability', 'OmissionReason', 'long_driving_day_minutes'] as $name) {
                 $this->assertStringNotContainsString($name, $source, basename($file).' must not read '.$name.': it is message-only');

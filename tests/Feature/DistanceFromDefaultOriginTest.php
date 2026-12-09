@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Destination;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

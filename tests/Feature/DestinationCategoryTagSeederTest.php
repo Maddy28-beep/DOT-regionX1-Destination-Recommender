@@ -88,7 +88,7 @@ class DestinationCategoryTagSeederTest extends TestCase
         $preference->activities()->create(['activity' => 'Food Tourism']);
         $preference->load('activities', 'amenities');
 
-        $service = new \App\Services\Recommendation\ContentBasedRecommendationService();
+        $service = new \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService();
         $ranked = $service->rank($preference);
         $top = $ranked->first();
 

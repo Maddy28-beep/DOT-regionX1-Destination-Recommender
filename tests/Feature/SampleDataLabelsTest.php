@@ -13,7 +13,7 @@ use App\Models\ItineraryItem;
 use App\Models\Region;
 use App\Models\Restaurant;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\AprioriService;
+use App\Services\Recommendation\Apriori\AprioriService;
 use App\Support\SampleData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;

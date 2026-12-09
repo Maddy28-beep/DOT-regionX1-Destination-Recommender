@@ -71,3 +71,19 @@
         Rates are estimates, so confirm the price with the property. Choosing another type of stay, or a higher spending style, may give more choice.
     </div>
 @endif
+
+@php
+    // A night below the traveller's spending style: no accredited stay of the asked band was available, so one of the next band down is planned.
+    $belowBudget = $hasOvernight ? $stayNotices->where('type', 'stay_below_budget')->values() : collect();
+@endphp
+@if ($belowBudget->isNotEmpty())
+    @php $first = $belowBudget->first(); @endphp
+    <div class="itin-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#eef6ff; border:1px solid #9cc3ee;">
+        <strong>No {{ $first['budget'] }} stay was available for every night.</strong>
+        No DOT-accredited stay of {{ $first['band'] }} a night was available for your dates and stay type, so the closest lower-priced one is planned:
+        @foreach ($belowBudget->groupBy('name') as $name => $nights)
+            {{ $name }} (night {{ $nights->pluck('night')->implode(', ') }}, from about ₱{{ number_format($nights->first()['nightly_from']) }} a night){{ $loop->last ? '.' : ';' }}
+        @endforeach
+        Rates are estimates, so confirm the price with the property. Choosing another type of stay may give more choice.
+    </div>
+@endif

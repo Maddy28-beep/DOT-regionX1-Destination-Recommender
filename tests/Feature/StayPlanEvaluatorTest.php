@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Services\Recommendation\StayPlanEvaluator;
+use App\Services\Recommendation\Itinerary\StayPlanEvaluator;
 use Tests\TestCase;
 
 /**

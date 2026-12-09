@@ -23,7 +23,7 @@ use App\Models\Promotion;
 use App\Models\Region;
 use App\Models\TouristAccount;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\TransportMode;
+use App\Services\Recommendation\Travel\TransportMode;
 use Illuminate\Foundation\Testing\TestCase as FrameworkTestCase;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Routing\Middleware\ThrottleRequests;
@@ -322,7 +322,7 @@ if (section('D1')) {
             App\Models\PreferenceActivity::create(['preference_id' => $pref->id, 'activity' => $a]);
         }
         try {
-            $trip = app(App\Services\Recommendation\ItineraryGenerationService::class)->generate($pref->load('activities', 'amenities'));
+            $trip = app(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class)->generate($pref->load('activities', 'amenities'));
         } catch (Throwable $e) {
             Results::add('D1', "service generate $d", false, get_class($e).': '.$e->getMessage());
 
@@ -475,7 +475,7 @@ if (section('D3')) {
     foreach ($t->payload()['activities'] as $act) {
         App\Models\PreferenceActivity::create(['preference_id' => $pref->id, 'activity' => $act]);
     }
-    $trip = app(App\Services\Recommendation\ItineraryGenerationService::class)->generate($pref->load('activities', 'amenities'));
+    $trip = app(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class)->generate($pref->load('activities', 'amenities'));
     $trip->forceFill(['tourist_account_id' => $tourist->id])->save();
     $res = $t->actingAs($tourist, 'tourist')->followingRedirects()->get('/account/itineraries/'.$trip->id);   // opening a saved trip redirects into the itinerary page
     $ownerSees = $res->getStatusCode() === 200 && str_contains((string) $res->getContent(), 'Day 1');

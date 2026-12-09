@@ -6,14 +6,15 @@ use App\Models\Accommodation;
 use App\Models\Destination;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use App\Support\StayBudget;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * The spending style (Budget-Friendly, Mid-range, Premium) limits where the traveller is put to sleep.
- * Found in a panel trial: a Budget-Friendly plan was given a stay of about 7,000 pesos a night.
+ * The spending style (Budget-Friendly, Mid-range, Premium) is the price band of where the traveller is put to sleep.
+ * Found in a panel trial: a Budget-Friendly plan was given a stay of about 7,000 pesos a night, and a Premium plan was
+ * given the nearest cheap inn.
  */
 class StayBudgetTest extends TestCase
 {
@@ -98,14 +99,46 @@ class StayBudgetTest extends TestCase
         $this->assertTrue($result['over_budget']);
     }
 
-    public function test_premium_keeps_every_stay(): void
+    public function test_each_spending_style_keeps_only_its_own_price_band(): void
     {
         $stays = collect([
-            new Accommodation(['name' => 'A', 'type' => 'Hotel', 'price_per_night' => 900]),
-            new Accommodation(['name' => 'B', 'type' => 'Hotel', 'price_per_night' => 12000]),
+            new Accommodation(['name' => 'Inn', 'type' => 'Hotel', 'price_per_night' => 1800]),
+            new Accommodation(['name' => 'Hotel', 'type' => 'Hotel', 'price_per_night' => 4500]),
+            new Accommodation(['name' => 'Grand', 'type' => 'Hotel', 'price_per_night' => 12000]),
         ]);
 
-        $this->assertCount(2, StayBudget::apply($stays, 'Premium')['stays']);
+        $this->assertSame(['Inn'], StayBudget::apply($stays, 'Budget-Friendly')['stays']->pluck('name')->all());
+        $this->assertSame(['Hotel'], StayBudget::apply($stays, 'Mid-range')['stays']->pluck('name')->all());
+        $this->assertSame(['Grand'], StayBudget::apply($stays, 'Premium')['stays']->pluck('name')->all(), 'Premium is a band, not "anything goes".');
+        $this->assertCount(3, StayBudget::apply($stays, null)['stays'], 'No answer, no band.');
+    }
+
+    public function test_the_band_edges_follow_the_stay_price_labels(): void
+    {
+        $this->assertTrue(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_per_night' => 2500]), 'Mid-range'));
+        $this->assertFalse(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_per_night' => 2499]), 'Mid-range'));
+        $this->assertTrue(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_per_night' => 7000]), 'Premium'));
+        $this->assertFalse(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_per_night' => 7000]), 'Mid-range'));
+        // No rate on file: the recorded tier's estimated range decides, so a Budget-tier stay is not passed off as Mid-range.
+        $this->assertFalse(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_tier' => 'Budget-Friendly']), 'Mid-range'));
+        $this->assertTrue(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_tier' => 'Mid-range']), 'Mid-range'));
+        $this->assertTrue(StayBudget::inBand(new Accommodation(['type' => 'Hotel', 'price_tier' => 'Premium']), 'Premium'));
+    }
+
+    public function test_without_a_stay_of_the_band_the_next_band_down_is_kept_and_flagged_never_a_dearer_one(): void
+    {
+        $inn = new Accommodation(['name' => 'Inn', 'type' => 'Hotel', 'price_per_night' => 1800]);
+        $hotel = new Accommodation(['name' => 'Hotel', 'type' => 'Hotel', 'price_per_night' => 4500]);
+        $grand = new Accommodation(['name' => 'Grand', 'type' => 'Hotel', 'price_per_night' => 12000]);
+
+        $premium = StayBudget::apply(collect([$inn, $hotel]), 'Premium');
+        $this->assertSame(['Hotel'], $premium['stays']->pluck('name')->all(), 'Mid-range before Budget-Friendly');
+        $this->assertTrue($premium['below_band']);
+        $this->assertFalse($premium['over_budget']);
+
+        $mid = StayBudget::apply(collect([$inn, $grand]), 'Mid-range');
+        $this->assertSame(['Inn'], $mid['stays']->pluck('name')->all(), 'cheaper than asked, not dearer');
+        $this->assertTrue($mid['below_band']);
     }
 
     public function test_a_budget_friendly_traveller_is_not_given_the_nearer_expensive_hotel(): void
@@ -115,7 +148,19 @@ class StayBudgetTest extends TestCase
         $far = $this->stay('Farther Budget Inn', 7.12, 125.64, 1900);
 
         $this->assertSame($far->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Budget-Friendly')])['listing']->id);
-        $this->assertSame($near->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Premium')])['listing']->id, 'Premium has no limit, so the nearest still wins.');
+        $this->assertSame($near->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Premium')])['listing']->id, 'the nearest Premium stay wins for Premium');
+    }
+
+    public function test_a_premium_traveller_is_given_a_premium_stay_not_the_nearer_cheap_inn(): void
+    {
+        $stops = [$this->stop('Stop A', 7.07, 125.60), $this->stop('Stop B', 7.08, 125.61)];
+        $inn = $this->stay('Nearer Budget Inn', 7.075, 125.605, 1500);
+        $hotel = $this->stay('Mid Hotel', 7.09, 125.62, 4000);
+        $grand = $this->stay('Farther Grand Hotel', 7.12, 125.64, 9000);
+
+        $this->assertSame($grand->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Premium')])['listing']->id);
+        $this->assertSame($hotel->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Mid-range')])['listing']->id);
+        $this->assertSame($inn->id, $this->invokePrivate('pickAccommodation', [$stops, $this->preference('Budget-Friendly')])['listing']->id);
     }
 
     public function test_when_nothing_fits_the_cheapest_stay_is_offered_instead_of_none(): void
@@ -155,6 +200,25 @@ class StayBudgetTest extends TestCase
         $this->assertSame(2500, $over['limit']);
         $this->assertSame(7000, $over['nightly_from']);
 
-        $this->assertNotContains('stay_over_budget', array_column($this->invokePrivate('stayNotices', [$final, [], 2, 'near', null, $this->preference('Premium')]), 'type'));
+        $premium = $this->invokePrivate('stayNotices', [$final, [], 2, 'near', null, $this->preference('Premium')]);
+        $this->assertNotContains('stay_over_budget', array_column($premium, 'type'));
+        $this->assertNotContains('stay_below_budget', array_column($premium, 'type'), '7,000 a night is Premium');
+    }
+
+    public function test_the_plan_says_so_when_a_night_is_below_the_chosen_band(): void
+    {
+        $mid = $this->stay('Mid Hotel', 7.07, 125.60, 4000);
+        $final = ['stays' => [1 => $mid->id, 2 => $mid->id], 'placed' => []];
+
+        $notices = collect($this->invokePrivate('stayNotices', [$final, [], 3, 'near', null, $this->preference('Premium')]));
+
+        $below = $notices->where('type', 'stay_below_budget')->values();
+        $this->assertCount(2, $below);
+        $this->assertSame('Mid Hotel', $below[0]['name']);
+        $this->assertSame('₱7,000 and up', $below[0]['band']);
+        $this->assertSame(4000, $below[0]['nightly_from']);
+        $this->assertNotContains('stay_over_budget', $notices->pluck('type')->all());
+
+        $this->assertSame([], $this->invokePrivate('stayNotices', [$final, [], 3, 'near', null, $this->preference('Mid-range')]), 'in band: nothing to say');
     }
 }

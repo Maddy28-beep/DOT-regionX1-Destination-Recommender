@@ -19,7 +19,7 @@ use App\Models\SouvenirCenter;
 use App\Models\TourOperator;
 use App\Models\TouristPreference;
 use App\Models\TouristVisit;
-use App\Services\Recommendation\AprioriService;
+use App\Services\Recommendation\Apriori\AprioriService;
 use App\Support\SampleData;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

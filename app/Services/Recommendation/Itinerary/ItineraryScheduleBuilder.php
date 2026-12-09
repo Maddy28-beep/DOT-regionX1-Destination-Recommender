@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Itinerary;
 
 use App\Models\Accommodation;
 use App\Models\Destination;
@@ -10,6 +10,9 @@ use App\Support\OpeningHours;
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
 use Illuminate\Support\Carbon;
+use App\Services\Recommendation\Travel\TravelTimeEstimator;
+use App\Services\Recommendation\Apriori\AprioriService;
+use App\Services\Recommendation\Travel\TransportMode;
 
 /**
  * Turns an ordered list of stops into an hour-by-hour schedule.

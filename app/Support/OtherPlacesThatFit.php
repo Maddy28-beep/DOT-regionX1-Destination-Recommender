@@ -7,7 +7,7 @@ use App\Models\Itinerary;
 use App\Models\ItineraryMatch;
 use App\Models\TouristPreference;
 use App\Services\Embeddings\SimilarDestinationService;
-use App\Services\Recommendation\InterestCoverage;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
 use Illuminate\Support\Collection;
 
 /**

@@ -40,8 +40,8 @@ try {
         $preference->amenities()->create(['amenity' => $amenity]);
     }
     $preference->load('activities', 'amenities');
-    $itinerary = app(App\Services\Recommendation\ItineraryGenerationService::class)->generate($preference);
-    $checks = app(App\Services\Recommendation\ItineraryAudit::class)->audit($itinerary, $preference);
+    $itinerary = app(App\Services\Recommendation\Itinerary\ItineraryGenerationService::class)->generate($preference);
+    $checks = app(App\Services\Recommendation\Itinerary\ItineraryAudit::class)->audit($itinerary, $preference);
     $trip = [
         'visitor_origin' => $preference->place_of_origin,
         'start' => $preference->origin_label,

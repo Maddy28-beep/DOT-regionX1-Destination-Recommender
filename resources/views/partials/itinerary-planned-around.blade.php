@@ -8,7 +8,7 @@
 
     $preference, $operators (TourOperatorSuggester::near(), empty unless the traveller chose a pick-up)
 --}}
-@use('App\Services\Recommendation\TransportMode')
+@use('App\Services\Recommendation\Travel\TransportMode')
 @php
     $stay = $preference?->accommodation_pref;
     $stayLabel = match (true) {
@@ -18,7 +18,7 @@
         default => $stay,
     };
     $distanceNames = ['near' => 'Close Proximity', 'moderate' => 'Commutable', 'far' => 'Remote'];
-    $radius = \App\Services\Recommendation\ContentBasedRecommendationService::radiusKm($preference?->distance_pref, $preference?->transport_pref);
+    $radius = \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::radiusKm($preference?->distance_pref, $preference?->transport_pref);
     $transport = $preference?->transport_pref;
     // The consented health & access needs this plan was ranked and paced for (HealthNeeds), or the access note.
     $healthProfile = $preference?->exists ? $preference->healthProfile()->with('conditions')->first() : null;

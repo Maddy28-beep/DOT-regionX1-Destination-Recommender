@@ -8,7 +8,7 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 use App\Models\PreferenceActivity;
 use App\Models\PreferenceAmenity;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Support\Facades\DB;
 
 $IID = '01a1a5c8-2a21-7061-95d1-768d9e0d44b9';

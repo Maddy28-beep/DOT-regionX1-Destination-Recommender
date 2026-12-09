@@ -4,7 +4,7 @@ namespace App\Support;
 
 use App\Models\Destination;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\InterestCoverage;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
 
 /**
  * The plain reason shown under "Why this pick?" for a sightseeing stop.

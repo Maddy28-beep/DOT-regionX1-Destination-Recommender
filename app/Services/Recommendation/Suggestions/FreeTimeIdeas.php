@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Suggestions;
 
 use App\Models\Accommodation;
 use App\Models\Itinerary;
 use App\Models\ItineraryItem;
 use App\Models\SouvenirCenter;
 use App\Models\TouristPreference;
+use App\Services\Recommendation\Travel\TravelTimeEstimator;
 
 /**
  * Optional ideas for the Day 1 "Free time until dinner" row: up to three souvenir centers near the accommodation.

@@ -62,9 +62,9 @@
     // How they said they would travel, shown on each journey. Nothing is shown when they did not say.
     $transport = $preference?->transport_pref ?? null;
     $transportIcon = match (true) {
-        \App\Services\Recommendation\TransportMode::isTourOperator($transport) => 'van',
-        $transport === \App\Services\Recommendation\TransportMode::JEEP => 'bus',
-        $transport === \App\Services\Recommendation\TransportMode::RENTAL_CAR => 'key',
+        \App\Services\Recommendation\Travel\TransportMode::isTourOperator($transport) => 'van',
+        $transport === \App\Services\Recommendation\Travel\TransportMode::JEEP => 'bus',
+        $transport === \App\Services\Recommendation\Travel\TransportMode::RENTAL_CAR => 'key',
         default => 'car',
     };
 

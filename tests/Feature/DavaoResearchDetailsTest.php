@@ -6,7 +6,7 @@ use App\Console\Commands\ApplyDavaoResearchDetails;
 use App\Console\Commands\ImportDavaoResearchDestinations;
 use App\Models\{AccreditationRecord, Destination, ListingPhoto, Region};
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use App\Support\{ListingPhotoManifest, OpeningHours, SampleData};
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;

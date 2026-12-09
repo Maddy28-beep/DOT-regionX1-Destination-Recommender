@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\ContentBased;
 
 use App\Models\Destination;
 use Illuminate\Support\Collection;

@@ -9,7 +9,7 @@ use App\Models\ItineraryItem;
 use App\Models\PreferenceActivity;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryAudit;
+use App\Services\Recommendation\Itinerary\ItineraryAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

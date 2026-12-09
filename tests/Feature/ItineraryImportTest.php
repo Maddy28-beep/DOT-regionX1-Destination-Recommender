@@ -8,7 +8,7 @@ use App\Models\Destination;
 use App\Models\ExitSurvey;
 use App\Models\Region;
 use App\Models\Restaurant;
-use App\Services\Recommendation\AprioriService;
+use App\Services\Recommendation\Apriori\AprioriService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;

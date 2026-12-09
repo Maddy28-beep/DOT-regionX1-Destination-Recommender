@@ -9,16 +9,13 @@ use App\Models\ItineraryItem;
 use App\Models\PreferenceActivity;
 use App\Models\Region;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\AiSkeletonAdvisor;
 use App\Support\StopReasons;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * "Why this pick?" on every stop, and a day's one-line AI summary.
- *
- * The planner chooses every place and time. An AI service may only write the day's name and summary, so the summary is
- * shown only when it did; a plan without AI text is plain and complete.
+ * "Why this pick?" on every stop. The planner chooses every place and time and writes every reason from its own facts;
+ * no outside AI service writes any text on the page.
  */
 class AiAssistedDetailsTest extends TestCase
 {
@@ -94,22 +91,6 @@ class AiAssistedDetailsTest extends TestCase
         $this->page($trip, $pref)->assertOk()->assertDontSee('itin-day__ai', false);
     }
 
-    public function test_an_ai_named_day_shows_its_summary_line(): void
-    {
-        [$trip, $pref] = $this->plan();
-        $trip->update(['day_themes' => [
-            'days' => [1 => ['label' => 'Wild side', 'similarity' => null, 'stops' => []], 2 => ['label' => 'Town', 'similarity' => null, 'stops' => []]],
-            'summary' => null,
-            'ai_skeleton' => ['applied' => true, 'days' => [1 => 'Wild side', 2 => 'Town'], 'summaries' => [1 => 'Animals and nature close to the city.']],
-        ]]);
-
-        $html = $this->page($trip, $pref)->assertOk()->getContent();
-
-        $this->assertStringContainsString('<em>Animals and nature close to the city.</em>', $html);
-        $this->assertSame(1, substr_count($html, 'class="itin-day__ai"'), 'only the day the AI wrote a summary for');
-        $this->assertStringNotContainsString('data-ai-marker', $html);
-    }
-
     public function test_a_stop_with_no_known_facts_still_gets_an_honest_reason(): void
     {
         $zoo = $this->place('Plain Place', ['rating' => 0, 'review_count' => 0, 'price_tier' => null, 'type' => 'Other']);
@@ -118,30 +99,6 @@ class AiAssistedDetailsTest extends TestCase
 
         $this->assertSame('Chosen as one of the best-scoring places for your answers.', $reason['sentence']);
         $this->assertSame(['One of the best matches for your answers'], $reason['facts']);
-    }
-
-    public function test_the_validator_keeps_a_clean_summary_and_drops_an_unusable_one_without_rejecting_the_plan(): void
-    {
-        $advisor = app(AiSkeletonAdvisor::class);
-        $sizes = [1 => 2, 2 => 1];
-        $day = fn (string $summaryJson) => '{"days":[{"day":1,"theme":"Wild side",'.$summaryJson.'"destination_ids":[3,1]},{"day":2,"theme":"Town","destination_ids":[2]}]}';
-
-        $kept = $advisor->validate($day('"summary":"Animals and green space together.",'), [1, 2, 3], $sizes);
-        $this->assertSame('Animals and green space together.', $kept[1]['summary']);
-        $this->assertArrayNotHasKey('summary', $kept[2]);
-
-        // Digits (a time, a price, a distance) are the planner's to state, so such a summary is dropped, not repaired.
-        $digits = $advisor->validate($day('"summary":"Only 12 km from the city.",'), [1, 2, 3], $sizes);
-        $this->assertNotNull($digits);
-        $this->assertArrayNotHasKey('summary', $digits[1]);
-
-        $long = $advisor->validate($day('"summary":"'.str_repeat('a', AiSkeletonAdvisor::MAX_SUMMARY_LENGTH + 1).'",'), [1, 2, 3], $sizes);
-        $this->assertNotNull($long);
-        $this->assertArrayNotHasKey('summary', $long[1]);
-
-        $notText = $advisor->validate($day('"summary":["x"],'), [1, 2, 3], $sizes);
-        $this->assertNotNull($notText);
-        $this->assertArrayNotHasKey('summary', $notText[1]);
     }
 
     public function test_the_phone_gets_a_44px_why_this_pick_button(): void

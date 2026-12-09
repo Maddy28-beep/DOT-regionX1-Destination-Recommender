@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Itinerary;
 
 use App\Models\Destination;
 use App\Models\Itinerary;
 use App\Models\ItineraryItem;
 use App\Models\TouristPreference;
 use App\Support\OpeningHours;
+use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
+use App\Services\Recommendation\ContentBased\InterestCoverage;
 
 /**
  * Checks a generated itinerary against rules a traveller would call "accurate", using only what the plan and the

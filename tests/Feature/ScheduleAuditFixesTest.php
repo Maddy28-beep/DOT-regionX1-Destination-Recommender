@@ -10,7 +10,7 @@ use App\Models\Region;
 use App\Models\Restaurant;
 use App\Models\SouvenirCenter;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryScheduleBuilder;
+use App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder;
 use App\Support\TravelWindow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;

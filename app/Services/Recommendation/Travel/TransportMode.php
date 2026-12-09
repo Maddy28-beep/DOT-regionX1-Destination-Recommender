@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Recommendation;
+namespace App\Services\Recommendation\Travel;
 
 /**
  * How the traveller intends to get between stops, and what that does to journey times.

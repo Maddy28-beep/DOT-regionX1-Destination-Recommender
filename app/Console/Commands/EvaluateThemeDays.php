@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\PreferenceActivity;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -80,7 +80,7 @@ class EvaluateThemeDays extends Command
         $this->line(sprintf('Independent check (place types per day, lower = more alike, not using the vectors): %.2f -> %.2f', $typesBefore, $typesAfter));
         $this->line(sprintf('Trips where regrouping was undone because it would have placed fewer stops: %d', $guarded));
         $this->line(sprintf('Total travelling across all trips: %.0f km -> %.0f km (%+.1f%%)', $kmBefore, $kmAfter, ($kmAfter / max(1, $kmBefore) - 1) * 100));
-        $this->line(sprintf('Largest single-trip increase in travelling: %+.1f%% (limit +25%% plus %.0f km allowance)', ($worst - 1) * 100, \App\Services\Recommendation\ThemeDayGrouper::DISTANCE_ALLOWANCE_KM));
+        $this->line(sprintf('Largest single-trip increase in travelling: %+.1f%% (limit +25%% plus %.0f km allowance)', ($worst - 1) * 100, \App\Services\Recommendation\Itinerary\ThemeDayGrouper::DISTANCE_ALLOWANCE_KM));
 
         return self::SUCCESS;
     }

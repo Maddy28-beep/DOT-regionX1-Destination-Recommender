@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\PreferenceActivity;
 use App\Models\TouristPreference;
-use App\Services\Recommendation\ItineraryGenerationService;
+use App\Services\Recommendation\Itinerary\ItineraryGenerationService;
 use App\Support\ItineraryFollowability;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
