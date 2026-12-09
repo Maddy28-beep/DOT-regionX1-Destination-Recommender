@@ -66,7 +66,7 @@ class RestaurantFoodPreferencesTest extends TestCase
         $this->assertSame([], $this->names(['food' => ['halal_certified']]));
         $this->assertCount(3, $this->names(['food' => ['invalid', ['vegan']]]));
         $this->assertSame(['Both Choices'], $this->names(['food' => ['vegan'], 'q' => 'Both']));
-        $this->get('/restaurants/'.$unknown->slug)->assertOk()->assertSee('Not confirmed')->assertSee('Food preferences');
+        $this->get('/restaurants/'.$unknown->slug)->assertOk()->assertSee('Not confirmed')->assertSee('Dietary information');
         $this->get('/restaurants/'.$both->slug)->assertOk()->assertSee('Available')->assertSee('Operator menu')->assertSee('Checked');
     }
 

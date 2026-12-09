@@ -237,6 +237,7 @@ class ItineraryScheduleBuilder
         // Every journey estimate this build makes is at the pace of how the traveller said they will get around.
         $this->transport = $preference->transport_pref;
         $this->foodCuisine = filled($preference->food_cuisine) ? (string) $preference->food_cuisine : null;
+        $this->budget = $preference->budget;
         $this->usedRestaurants = [];
         $this->foodRestrictions = FoodRestrictions::for($preference);
         $this->dietaryStates = null;
@@ -1161,11 +1162,13 @@ class ItineraryScheduleBuilder
             $note = trim(implode(' ', array_filter([
                 ($stop['cuisine'] ?? false) ? 'Serves '.$this->foodCuisine.', as you asked.' : null,
                 isset($stop['diet']) ? FoodRestrictions::matchNote($stop['diet'], $stop['listing']->name) : null,
+                ($stop['match']['level'] ?? 0) > 0 ? $this->closestNote($stop['match']) : null,
             ])));
             $attributes += [
                 'title' => $meal.' — '.$stop['listing']->name.($phase === 'road' ? ' (on the way)' : ''),
                 'restaurant_id' => $stop['listing']->id,
             ] + $this->ruleColumns($stop['rule'] ?? null)
+              + (isset($stop['match']) ? ['meal_match' => $stop['match']] : [])
               + ($note !== '' ? ['note' => $note] : []);
         } else {
             $attributes += [
@@ -1180,6 +1183,14 @@ class ItineraryScheduleBuilder
         $this->row($itinerary, $dayNumber, $sortOrder, $attributes);
 
         return $attributes['ends_at']->copy();
+    }
+
+    /** What to tell the traveller when a meal could only be the closest available option rather than a full match of their preferences. */
+    private function closestNote(array $match): string
+    {
+        $gaps = $match['gaps'] ?? [];
+
+        return 'Closest available option, not a full match of your preferences'.($gaps !== [] ? ' ('.implode('; ', $gaps).')' : '').'. It does meet your food restrictions.';
     }
 
     /** @return array{kind: string, listing?: Restaurant, rule?: array|null} */
@@ -1267,7 +1278,7 @@ class ItineraryScheduleBuilder
             }
 
             $cuisine = $this->foodCuisine !== null ? $this->servesCuisine($restaurant, $this->foodCuisine) : null;
-            $fit = FoodRestrictions::fit($restaurant, $this->foodRestrictions, $this->dietStates()[$restaurant->id] ?? [], $cuisine);
+            $fit = FoodRestrictions::fit($restaurant, $this->foodRestrictions, $this->dietStates()[$restaurant->id] ?? []);
 
             if (! $fit['conflict']) {
                 $scored[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude), $fit, $cuisine === true];
@@ -1286,23 +1297,44 @@ class ItineraryScheduleBuilder
             }
         }
 
-        usort($pool, fn ($a, $b) => $a[1] <=> $b[1]);
-        $reach = $pool[0][1] + self::CUISINE_TIE_KM;
+        // Every restaurant left is eligible (confirmed for every mandatory restriction, none ruled out). Score each on the flexible preferences
+        // (RestaurantScore), then take the best of the strictest threshold any of them reaches; when none reaches even the last, the closest
+        // eligible restaurant. The thresholds only ever relax these preferences: a mandatory restriction was settled above and is not in the score.
+        foreach ($pool as $i => [$restaurant, $km, $fit, $matches]) {
+            $pool[$i][4] = RestaurantScore::score(
+                $km, (float) self::MEAL_SEARCH_KM, $this->foodCuisine !== null ? $matches : null,
+                $restaurant->price_tier, $this->budget, $this->foodCuisine,
+            );
+        }
+
+        $level = RestaurantScore::level(max(array_map(fn ($row) => $row[4]['score'], $pool)));
+        $thresholds = RestaurantScore::thresholds();
+        $stage = $level < count($thresholds)
+            ? array_values(array_filter($pool, fn ($row) => $row[4]['score'] + 1e-9 >= $thresholds[$level]))
+            : $pool;
+
+        usort($stage, fn ($a, $b) => $a[1] <=> $b[1]);
+        $reach = $stage[0][1] + self::CUISINE_TIE_KM;
         $best = null;
         $bestRank = null;
 
-        foreach ($pool as [$restaurant, $km, $fit, $matches]) {
+        foreach ($stage as $row) {
+            [$restaurant, $km, , $matches] = $row;
             if ($km > $reach) {
                 break;
             }
-            $rank = [isset($this->usedRestaurants[$restaurant->id]) ? 1 : 0, -$fit['fit'], $km];
+            $rank = [isset($this->usedRestaurants[$restaurant->id]) ? 1 : 0, $matches ? 0 : 1, $km];
             if ($bestRank === null || $rank < $bestRank) {
-                $best = [$restaurant, $fit, $matches];
+                $best = $row;
                 $bestRank = $rank;
             }
         }
 
-        return ['kind' => 'restaurant', 'listing' => $best[0], 'rule' => null, 'cuisine' => $best[2], 'diet' => $best[1]];
+        return [
+            'kind' => 'restaurant', 'listing' => $best[0], 'rule' => null, 'cuisine' => $best[3], 'diet' => $best[2],
+            'match' => ['score' => $best[4]['score'], 'level' => RestaurantScore::level($best[4]['score']), 'threshold' => $level < count($thresholds) ? $thresholds[$level] : null,
+                'stage' => $level, 'gaps' => $best[4]['gaps']],
+        ];
     }
 
     /**
@@ -1315,7 +1347,7 @@ class ItineraryScheduleBuilder
     private function unverifiedAlternatives(array $scored, ?Destination $onSite): array
     {
         $rank = function (array $row): array {
-            $supported = array_sum(array_map(fn ($i) => $i['state'] === 'supported' ? $i['restriction']['weight'] : 0, $row[2]['items']));
+            $supported = array_sum(array_map(fn ($i) => $i['state'] === 'supported' ? 1 : 0, $row[2]['items']));
 
             return [-$row[2]['fit'], -$supported, $row[1]];
         };
@@ -1915,6 +1947,9 @@ class ItineraryScheduleBuilder
 
     /** The cuisine chip the traveller asked for, or null. It only chooses between restaurants that are about as close. */
     private ?string $foodCuisine = null;
+
+    /** The traveller's budget, for the restaurant score. */
+    private ?string $budget = null;
 
     /** @var list<array<string, mixed>> the ticked and typed food restrictions of this trip (see FoodRestrictions) */
     private array $foodRestrictions = [];

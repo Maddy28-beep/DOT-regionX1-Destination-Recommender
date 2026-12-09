@@ -218,24 +218,30 @@
                             <div class="itin-notice itin-notice--fit" id="food-restrictions-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#eef6ee; border:1px solid #9cc79c;">
                                 <strong>Your food restrictions:
                                     {{ collect([...$food['mandatory'], ...$food['other']])->implode(', ') ?: 'none that must be met' }}.</strong>
-                                @if ($food['unmatched_meals'] > 0)
-                                    No restaurant is currently confirmed to accommodate them for {{ $food['unmatched_meals'] === 1 ? 'one meal' : $food['unmatched_meals'].' meals' }},
-                                    so {{ $food['unmatched_meals'] === 1 ? 'it is' : 'they are' }} left for you to choose, with nearby restaurants listed that are <em>not confirmed</em>. Contact the establishment directly before visiting.
-                                @elseif ($food['matched_meals'] > 0)
-                                    Every meal below is at a restaurant listed as meeting them.
-                                @endif
-                                @if ($food['mandatory'] !== [] || $food['other'] !== [])
-                                    A restaurant known to go against a restriction is never chosen or listed. We cannot guarantee allergy safety: always tell the restaurant.
-                                @endif
-                                @if ($food['other'] !== [])
-                                    We kept &ldquo;{{ collect($food['other'])->implode('&rdquo;, &ldquo;') }}&rdquo; as you wrote it, but cannot check it against restaurants.
-                                @endif
-                                @if ($food['flexible'] !== [])
-                                    Noted as a preference, not a rule: {{ collect($food['flexible'])->implode(', ') }}.
-                                @endif
-                                @if ($food['demo'] || config('food_restrictions.demo_mode'))
-                                    <strong>Demonstration mode:</strong> dietary information for some restaurants is made-up sample data, not verified.
-                                @endif
+                                <ul style="margin:8px 0 0; padding-left:20px; line-height:1.55;">
+                                    @if (($food['closest_meals'] ?? 0) > 0)
+                                        <li>We couldn&rsquo;t find restaurants that fully match your preferences. Here are the closest available alternatives that you may consider. They still meet your food restrictions: only your other preferences (distance, cuisine, budget) were relaxed.</li>
+                                    @endif
+                                    @if ($food['unmatched_meals'] > 0)
+                                        <li>No restaurant is currently confirmed to accommodate them for {{ $food['unmatched_meals'] === 1 ? 'one meal' : $food['unmatched_meals'].' meals' }}, so {{ $food['unmatched_meals'] === 1 ? 'it is' : 'they are' }} left for you to choose.</li>
+                                        <li>Nearby restaurants are listed that are <em>not confirmed</em>. Contact the establishment directly before visiting.</li>
+                                    @elseif ($food['matched_meals'] > 0)
+                                        <li>Every meal below is at a restaurant listed as meeting them.</li>
+                                    @endif
+                                    @if ($food['mandatory'] !== [] || $food['other'] !== [])
+                                        <li>A restaurant known to go against a restriction is never chosen or listed.</li>
+                                        <li>We cannot guarantee allergy safety: always tell the restaurant.</li>
+                                    @endif
+                                    @if ($food['other'] !== [])
+                                        <li>We kept &ldquo;{{ collect($food['other'])->implode('&rdquo;, &ldquo;') }}&rdquo; as you wrote it, but cannot check it against restaurants.</li>
+                                    @endif
+                                    @if ($food['flexible'] !== [])
+                                        <li>Noted as a preference, not a rule: {{ collect($food['flexible'])->implode(', ') }}.</li>
+                                    @endif
+                                    @if ($food['demo'] || config('food_restrictions.demo_mode'))
+                                        <li><strong>Demonstration mode:</strong> dietary information for some restaurants is made-up sample data, not verified.</li>
+                                    @endif
+                                </ul>
                             </div>
                         @endif
 

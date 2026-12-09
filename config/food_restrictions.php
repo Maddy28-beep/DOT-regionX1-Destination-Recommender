@@ -1,19 +1,29 @@
 <?php
 
 /*
-| Food restrictions: the proposed design values for the Dietary Fit score (subject to panel confirmation) and the demo switch.
-| Change a number here and every part of the planner follows; nothing else in the code holds these values.
+| Food restrictions. Final design (2026-12): Food Restrictions carry 5 of the 100 Preference Match points, and each selected restriction is a
+| binary match (1 = the restaurant is a confirmed match, 0 = not), all counting the same. The 5 points are fixed in
+| ContentBasedRecommendationService::PM_WEIGHTS so the weights always add up to exactly 100; the rest of this file are switches.
 | Explained, with worked examples, in docs/FOOD_RESTRICTIONS.md.
 */
 return [
-    'weights' => [
-        // An allergy: leaving it unchecked is the worst outcome.
-        'allergy' => (int) env('FOOD_WEIGHT_ALLERGY', 4),
-        // A religious, medical or lifestyle rule: halal, vegan, vegetarian, gluten-free, dairy-free, pork-free, intolerances.
-        'strict' => (int) env('FOOD_WEIGHT_STRICT', 3),
-        // A flexible preference: the cuisine the traveller would like, a dislike, "no spicy food".
-        'flexible' => (int) env('FOOD_WEIGHT_FLEXIBLE', 1),
+    /*
+    | Restaurant recommendation score and adaptive threshold (see Itinerary\RestaurantScore). Only restaurants that meet every mandatory
+    | restriction are scored; the score ranks them on the traveller's flexible preferences. When no restaurant reaches the first threshold the
+    | next, lower one is tried, and when none reaches the last the closest eligible restaurant is used, with a notice. Mandatory restrictions are
+    | never part of this: they are a gate no threshold can open.
+    */
+    'restaurant' => [
+        'weights' => [
+            'proximity' => (int) env('FOOD_RESTAURANT_W_PROXIMITY', 50),
+            'cuisine' => (int) env('FOOD_RESTAURANT_W_CUISINE', 25),
+            'budget' => (int) env('FOOD_RESTAURANT_W_BUDGET', 25),
+        ],
+        'thresholds' => [0.75, 0.60, 0.45],
     ],
+
+    // How far (km) from a destination a restaurant still counts as "a meal near this place" for the Food Restrictions category.
+    'nearby_km' => (float) env('FOOD_NEARBY_KM', 5),
 
     /*
     | Demonstration mode (env FOOD_DEMO_MODE, default off, and it must stay off on the live site).

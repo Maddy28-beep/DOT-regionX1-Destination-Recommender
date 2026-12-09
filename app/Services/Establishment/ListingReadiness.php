@@ -42,6 +42,9 @@ class ListingReadiness
             ['key' => 'position', 'label' => 'Position on the map', 'ok' => $listing->latitude !== null && $listing->longitude !== null, 'section' => 'position', 'action' => 'Pin it'],
             ['key' => 'photos', 'label' => self::MIN_PHOTOS.'+ photos', 'ok' => $photos->count() >= self::MIN_PHOTOS, 'section' => 'photos', 'action' => 'Upload'],
             ['key' => 'credit', 'label' => 'Photos credited', 'ok' => $photos->isNotEmpty() && $photos->every(fn (ListingPhoto $p) => $this->credited($p)), 'section' => 'credit', 'action' => 'Add'],
+            // Optional, and only for restaurants: saying what the kitchen can accommodate (or that it has nothing to declare is not required).
+            // It is a suggestion in the list like the rest, never a condition for anything.
+            ...($kind === 'restaurant' ? [['key' => 'dietary', 'label' => 'Dietary information (optional)', 'ok' => $this->hasDietaryInformation($listing), 'section' => 'dietary', 'action' => 'Add']] : []),
             ['key' => 'website', 'label' => 'Official website', 'ok' => filled($listing->website_url), 'section' => 'details', 'action' => 'Add'],
             ['key' => 'social', 'label' => 'A social page', 'ok' => filled($listing->facebook_url) || filled($listing->instagram_url) || filled($listing->tiktok_url), 'section' => 'details', 'action' => 'Add'],
         ];
@@ -49,6 +52,13 @@ class ListingReadiness
         $done = count(array_filter($checks, fn (array $c) => $c['ok']));
 
         return ['percent' => (int) round($done / count($checks) * 100), 'done' => $done, 'total' => count($checks), 'checks' => $checks];
+    }
+
+    /** Any dietary answer on file (declared or verified, supported or not), or a description of what the kitchen can do. */
+    private function hasDietaryInformation(Model $listing): bool
+    {
+        return filled(trim((string) ($listing->dietary_description ?? '')))
+            || $listing->foodPreferences()->whereIn('data_origin', ['declared', 'verified'])->whereIn('support', ['supported', 'not_supported'])->exists();
     }
 
     /** Photos a traveller sees: not the placeholder drawings. */

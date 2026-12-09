@@ -82,17 +82,23 @@ class ContentBasedRecommendationService
      *     kept small and does not reorder places;
      *   - demographic stays at 0: multi-select demographic groups are not part of the schema.
      * Interest gave up eight points to make room. It still comes first in the ranking, see rank().
+     *   - food restrictions: 5 points (final design). Binary matching of the traveller's selected restrictions against the restaurants
+     *     near the place, see FoodRestrictionMatch. They were found by taking 1 point each from travel purpose, budget and distance and
+     *     2 from interest (the four largest categories, about 7-9% of their weight each), so the order of importance is unchanged and the
+     *     total stays exactly 100. Where the category does not apply (None selected, or nothing is known about food near the place) its
+     *     5 points are left out and the other categories are scaled to fill the 100, so nothing is scored as zero for being unknown.
      */
     private const PM_WEIGHTS = [
-        'travel_purpose' => 15,
+        'travel_purpose' => 14,
         'visitor_type' => 8,
-        'budget' => 15,
+        'budget' => 14,
         'accommodation_type' => 7,
         'duration_of_stay' => 8,
-        'distance' => 15,
+        'distance' => 14,
         'health_accessibility' => 10,
-        'interest' => 22,
+        'interest' => 20,
         'demographic' => 0,
+        'food_restrictions' => 5,
     ];
 
     /** Equation 3 factor weights. */
@@ -118,6 +124,9 @@ class ContentBasedRecommendationService
 
     /** How many survey respondents reported visiting each candidate, as a fraction of the most visited (0 to 1). */
     private array $visitShare = [];
+
+    /** The Food Restrictions category for the plan being ranked (see FoodRestrictionMatch). */
+    private ?FoodRestrictionMatch $foodMatch = null;
 
     /** The same idea on the 0-1 scale the Preference Match categories use. */
     private const NEUTRAL_SIMILARITY = 0.5;
@@ -374,6 +383,7 @@ class ContentBasedRecommendationService
         $semanticFit = app(InterestEmbeddingService::class)->fitFor($selectedActivities, $candidates);
 
         $this->visitShare = $this->visitShares($candidates);
+        $this->foodMatch = new FoodRestrictionMatch(\App\Support\FoodRestrictions::for($preference));
 
         return $candidates
             ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit, $avoidStrenuous) {
@@ -514,14 +524,21 @@ class ContentBasedRecommendationService
             // By meaning when the embedding vectors are available; by the typed keyword lists otherwise.
             'interest' => $semanticInterest ?? $this->interestSimilarity($categoryTags, $selectedActivities, $destination->type),
             'demographic' => 1.0, // multi-select demographic groups are not part of the current schema; neutral
+            // Binary food matching near the place, or null where it does not apply (then left out, see PM_WEIGHTS).
+            'food_restrictions' => $this->foodMatch?->forDestination($destination),
         ];
 
         $weightedSum = 0;
+        $weightTotal = 0;
         foreach (self::PM_WEIGHTS as $category => $weight) {
+            if ($similarities[$category] === null) {
+                continue;
+            }
             $weightedSum += $weight * $similarities[$category];
+            $weightTotal += $weight;
         }
 
-        $pm = $weightedSum / array_sum(self::PM_WEIGHTS);
+        $pm = $weightedSum / $weightTotal;
 
         return $pm * 5; // Equation 2: scale 0-1 to 1-5 range
     }

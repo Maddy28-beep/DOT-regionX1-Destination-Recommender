@@ -94,7 +94,7 @@ final class PlanFitNotices
         }
 
         $mandatory = FoodRestrictions::mandatory($all);
-        $matched = $unmatched = 0;
+        $matched = $unmatched = $closest = 0;
         $demo = false;
         $meals = $itinerary->items()->where('kind', 'meal')->with('restaurant')->get();
         $states = $mandatory === [] ? [] : DietaryInformation::statesFor($meals->pluck('restaurant_id')->filter()->unique()->values()->all());
@@ -104,6 +104,7 @@ final class PlanFitNotices
 
             if ($fit && $fit['full'] && ! $fit['conflict']) {
                 $matched++;
+                $closest += (int) (($meal->meal_match['level'] ?? 0) > 0);
                 $demo = $demo || in_array('demonstration', $fit['basis'], true);
             } else {
                 $unmatched++;
@@ -117,6 +118,8 @@ final class PlanFitNotices
             'meals' => $meals->count(),
             'matched_meals' => $matched,
             'unmatched_meals' => $unmatched,
+            // Meals at a restaurant that meets every restriction but only as the closest available option (below the first threshold).
+            'closest_meals' => $closest,
             'demo' => $demo,
         ];
     }

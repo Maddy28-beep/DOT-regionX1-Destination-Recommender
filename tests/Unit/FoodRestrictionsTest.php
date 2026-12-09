@@ -57,17 +57,14 @@ class FoodRestrictionsTest extends TestCase
         $this->assertSame([], $parsed[0]['groups'], 'nothing can vouch for it');
     }
 
-    public function test_allergies_weigh_most_and_tastes_least_and_a_taste_is_not_mandatory(): void
+    public function test_an_allergy_and_a_rule_are_mandatory_and_a_taste_is_not_and_none_carries_a_weight(): void
     {
         $byLabel = array_column(F::parse('allergic to peanuts, no pork, no spicy food'), null, 'label');
 
-        $this->assertSame(4, $byLabel['peanuts allergy']['weight']);
-        $this->assertSame(3, $byLabel['no pork']['weight']);
-        $this->assertSame(1, $byLabel['no spicy food']['weight']);
         $this->assertTrue($byLabel['peanuts allergy']['mandatory']);
+        $this->assertTrue($byLabel['no pork']['mandatory']);
         $this->assertFalse($byLabel['no spicy food']['mandatory']);
-        $this->assertGreaterThan(F::weight('strict'), F::weight('allergy'));
-        $this->assertGreaterThan(F::weight('flexible'), F::weight('strict'));
+        $this->assertArrayNotHasKey('weight', $byLabel['peanuts allergy'], 'every restriction counts the same: no per-restriction weights');
     }
 
     public function test_none_stands_alone_and_unknown_options_are_dropped(): void
@@ -96,11 +93,12 @@ class FoodRestrictionsTest extends TestCase
         $this->assertSame([], F::combine([], 'none'));
     }
 
-    public function test_the_weights_come_from_config_so_the_panel_can_change_them(): void
+    public function test_the_preference_match_weights_add_up_to_exactly_one_hundred_with_five_for_food_restrictions(): void
     {
-        config(['food_restrictions.weights.allergy' => 6]);
+        $weights = (new \ReflectionClass(\App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::class))->getReflectionConstant('PM_WEIGHTS')->getValue();
 
-        $this->assertSame(6, F::parse('allergic to peanuts')[0]['weight']);
+        $this->assertSame(5, $weights['food_restrictions']);
+        $this->assertSame(100, array_sum($weights));
     }
 
     private function restaurant(string $cuisine): Restaurant
@@ -198,23 +196,38 @@ class FoodRestrictionsTest extends TestCase
         $this->assertEqualsCanonicalizing(['verified', 'declared'], $fit['basis']);
     }
 
-    public function test_dietary_fit_is_the_weighted_share_of_mandatory_restrictions_met(): void
+    public function test_the_food_restriction_match_is_matched_over_selected_with_equal_importance(): void
     {
-        // allergy (4) not met, halal (3) met: 3 / 7.
+        // Two selected (an allergy and halal), one matched: 1 / 2, whichever one it is.
         $fit = F::fit($this->restaurant('Cafe'), F::combine(['halal'], 'allergic to peanuts'), ['halal_certified' => $this->state('supported')]);
 
-        $this->assertSame(round(3 / 7, 4), $fit['fit']);
+        $this->assertSame(0.5, $fit['fit']);
+        $this->assertSame(1, $fit['matched_count']);
+        $this->assertSame(2, $fit['selected_count']);
         $this->assertFalse($fit['full']);
+
+        $fit = F::fit($this->restaurant('Cafe'), F::combine(['halal'], 'allergic to peanuts'), ['allergen_peanut' => $this->state('supported')]);
+        $this->assertSame(0.5, $fit['fit'], 'an allergy matched counts exactly as much as halal matched');
+
+        // Three selected, all matched: 3 / 3.
+        $all = ['halal_certified' => $this->state('supported'), 'allergen_peanut' => $this->state('supported'), 'vegan' => $this->state('supported')];
+        $this->assertSame(1.0, F::fit($this->restaurant('Cafe'), F::combine(['halal', 'vegan'], 'allergic to peanuts'), $all)['fit']);
     }
 
-    public function test_the_cuisine_the_traveller_likes_is_a_flexible_preference_that_only_moves_the_fit(): void
+    public function test_a_restriction_the_traveller_did_not_select_never_lowers_the_match(): void
+    {
+        $fit = F::fit($this->restaurant('Cafe'), F::combine(['halal'], null), ['halal_certified' => $this->state('supported')]);
+
+        $this->assertSame(1.0, $fit['fit'], 'only halal was selected; vegan, allergens and the rest are not counted against it');
+        $this->assertSame(1, $fit['selected_count']);
+    }
+
+    public function test_a_declared_or_unknown_state_is_a_zero_not_a_match(): void
     {
         $halal = F::combine(['halal'], null);
-        $states = ['halal_certified' => $this->state('supported')];
 
-        $this->assertSame(1.0, F::fit($this->restaurant('Cafe'), $halal, $states, true)['fit']);
-        $this->assertSame(0.75, F::fit($this->restaurant('Cafe'), $halal, $states, false)['fit'], '3 / (3 + 1)');
-        $this->assertTrue(F::fit($this->restaurant('Cafe'), $halal, $states, false)['full'], 'a missed taste never stops a full match');
+        $this->assertSame(0.0, F::fit($this->restaurant('Cafe'), $halal, [])['fit']);
+        $this->assertSame(0.0, F::fit($this->restaurant('Cafe'), $halal, ['halal_certified' => $this->state('supported', 'declared')])['fit'], 'declared is not trusted by default');
     }
 
     public function test_a_place_with_no_listing_is_never_a_match_or_a_conflict(): void
