@@ -101,7 +101,7 @@ class SeedDietaryDemo extends Command
                 $extra[] = ['Free-From Stop '.($n + 1), 'Vegetarian', 'free_from', $lat, $lng, -0.004, -0.004, $region];
                 $extra[] = ['Peanut-Free Stop '.($n + 1), 'Cafe', 'peanut_free_bistro', $lat, $lng, 0.002, -0.005, $region];
             }
-            $demo = array_map(fn ($r) => [$r[0], $r[1], $r[2], \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT + $r[3], \App\Services\Recommendation\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG + $r[4], $regionId], self::RESTAURANTS);
+            $demo = array_map(fn ($r) => [$r[0], $r[1], $r[2], \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT + $r[3], \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG + $r[4], $regionId], self::RESTAURANTS);
             foreach ($extra as $r) {
                 $demo[] = [$r[0], $r[1], $r[2], $r[3] + $r[5], $r[4] + $r[6], $r[7] ?? $regionId];
             }
