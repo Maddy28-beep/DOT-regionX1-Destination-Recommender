@@ -1,7 +1,7 @@
 # Food restrictions and dietary-aware restaurant recommendations
 
-Status: implementation for panel review. The numeric weights below are **proposed design values, subject to panel confirmation**; they are
-configuration (`config/food_restrictions.php`), not code.
+Status: live. **Final weighting decision (research team, 2026-12): Food Restrictions carry 5% of the Preference Match, and each selected
+restriction is a binary match (1 or 0) with equal importance.** This replaces the earlier 4-3-1 Dietary Fit weights.
 
 ## What it does
 
@@ -12,6 +12,8 @@ configuration (`config/food_restrictions.php`), not code.
 3. Meals are chosen from restaurants confirmed to meet **every** mandatory restriction. If none is, nothing unverified is assigned. The meal is
    left to the traveller with the approved message and a separate, warned list of nearby unconfirmed restaurants.
 4. Establishments manage their own dietary information; DOT reviews it and may verify it.
+5. On a restaurant's public page there is one **Dietary information** section (the main options with their evidence, then the other attributes), and the
+   owner's checklist suggests adding it (optional, never required).
 
 ## Data model
 
@@ -21,32 +23,140 @@ configuration (`config/food_restrictions.php`), not code.
 * `restaurants.dietary_description` (free text), `restaurants.is_demonstration`.
 * `tourist_preferences.food_restrictions`, `food_restrictions_note`, `food_restrictions_confirmed` (purged with the 30-day anonymous-data purge).
 * `itinerary_items.diet_alternatives` (the warned list shown beside a meal with no confirmed restaurant).
+* `itinerary_items.meal_match` (json: the restaurant score, threshold stage and what is not matched; the only schema change of the 5% revision, additive and nullable).
 
 Origins: **verified** (DOT, with source, evidence and date; halal also needs a valid certificate), **declared** (the establishment's own word,
 reviewed by DOT before it shows), **demonstration** (made-up, exists only in demonstration mode). Declared information is shown, labelled, but only
 confirms a match when `FOOD_TRUST_DECLARED=true` (off by default).
 
-## Weights and Dietary Fit
+## Weighting: 5% of the Preference Match, binary matching
 
-| Kind of restriction | Weight (config) |
-|---|---|
-| Allergy | 4 |
-| Religious / medical / lifestyle (halal, vegan, vegetarian, no pork...) | 3 |
-| Flexible preference (taste, liked cuisine) | 1 |
+### Preference Match weight distribution (sum = 100)
 
-**Hard filter.** A restaurant whose record says *not supported* for a mandatory restriction, or whose own cuisine plainly contradicts one that no
-record vouches for (a seafood kitchen for a shellfish allergy), is excluded and never listed, not even as an alternative.
+| Category | Before | Now |
+|---|---|---|
+| Travel purpose | 15 | 14 |
+| Visitor type | 8 | 8 |
+| Budget | 15 | 14 |
+| Accommodation type | 7 | 7 |
+| Duration of stay | 8 | 8 |
+| Distance | 15 | 14 |
+| Health and accessibility | 10 | 10 |
+| Interest | 22 | 20 |
+| Demographic | 0 | 0 |
+| **Food restrictions** | 0 | **5** |
+| **Total** | 100 | **100** |
 
-**Dietary Fit** `D = Σ(wᵢ·mᵢ) / Σ(wᵢ)` over the mandatory restrictions and, when named, the liked cuisine (weight 1). `mᵢ` is 1 when the restaurant
-is a confirmed match for item i, else 0. A restaurant is a **full match** when every mandatory restriction is matched; only a full match is assigned.
+Rationale: the 5 points were taken from the four largest categories (1 each from travel purpose, budget and distance, 2 from interest), roughly 7-9% of
+each, so the order of importance is unchanged (interest still leads) and the small categories, which already carry little, are not squeezed. The weights
+are a constant in `ContentBasedRecommendationService::PM_WEIGHTS`, checked by a test to add up to exactly 100. The Recommendation Score factor weights
+(PM 0.30, RS 0.20, PS 0.20, DS 0.15, AS 0.15) are unchanged.
 
-Examples:
-* halal (3) met, peanut allergy (4) not met: D = 3 / 7 = 0.43, not a full match, not assigned.
-* halal met, liked cuisine missed: D = 3 / (3 + 1) = 0.75, still a full match (a missed taste never blocks it).
-* halal and peanut both met, liked cuisine met: D = (3 + 4 + 1) / 8 = 1.00.
+### Two different binaries
 
-Among full matches the order is: a learned Apriori pairing, then not yet used, then higher D, then nearer. The destination **Preference Match** (sum 100) and
-**Recommendation Score** weights are unchanged; restaurants are only meal stops.
+* **The tourist's selection** is binary per restriction: selected (1) or not (0). Only selected restrictions are ever counted. A restriction the
+  traveller did not select never lowers a score. Typed words are read into the same list (confirmed by the traveller first).
+* **The restaurant's match** is binary per selected restriction: the restaurant is a *confirmed* match for it (1) or not (0). A selected restriction does
+  not mean a restaurant satisfies it. Supported + verified counts; declared counts only when `FOOD_TRUST_DECLARED`; demonstration data only in
+  demonstration mode; Unknown and Not supported are 0.
+
+All selected restrictions count the same (an allergy is not worth more than halal): they are all rules, and a restaurant either meets a rule or does not.
+
+### Formula
+
+    Food Restriction Match (FRM) = matched restrictions / selected restrictions          0 <= FRM <= 1
+    Weighted contribution        = FRM x 5   (points out of the 100 of the Preference Match)
+
+### Where it applies (destinations are not restaurants)
+
+A destination has no dietary record. What the restrictions mean for it is whether a meal near it can meet them: **FRM of a destination is the best FRM
+among the restaurants within `FOOD_NEARBY_KM` (default 5 km), ignoring restaurants a record rules out.** The category is **not applicable**, and is left
+out rather than scored zero, when:
+
+* the traveller selected **None** or nothing (no restriction to match), or
+* no restaurant near the destination has any dietary information on file (nothing to judge by: not knowing is not a failing).
+
+When it is not applicable, the 5 points are removed and the other categories are scaled to fill 100 (`PM = sum(w.s) / sum(w)` over the applicable
+categories), so no place is penalised for what we cannot say, and none is given a dietary score it did not earn. Destinations that serve no food
+simply have no restaurant with information near them and are unaffected. (Code: `Recommendation\ContentBased\FoodRestrictionMatch`.)
+
+### Sample calculations
+
+Traveller selects halal and vegan (2 restrictions).
+* The best restaurant near a destination is verified halal, nothing about vegan: FRM = 1 / 2 = 0.5, contribution 0.5 x 5 = **2.5** of 100 points.
+* Another destination has a restaurant verified halal and vegan: FRM = 2 / 2 = 1, contribution **5.0**.
+* A third has only restaurants with nothing on file: not applicable. Its Preference Match uses the other 95 points scaled to 100.
+* A restaurant verified halal but a record says *not supported* for vegan: excluded (hard filter), not counted at all.
+
+Traveller selects halal, vegan and a peanut allergy: a restaurant meeting halal only has FRM 1 / 3 = 0.33 (contribution 1.67); meeting all three, FRM 1 (5.0).
+
+### The score never overrides a restriction
+
+* **Hard filter.** A restaurant whose record says *not supported* for a selected restriction, or whose own cuisine plainly contradicts one that no record
+  vouches for (a seafood kitchen for a shellfish allergy), is excluded and never listed, not even as an alternative.
+* **Meal assignment is a yes/no, not a score.** A restaurant is a *full match* only when FRM = 1 (every selected restriction matched). Only a full match is
+  assigned as a meal stop, whatever any destination's or restaurant's score is. With none, nothing unverified is assigned (the approved message and the
+  warned list appear). The 5% therefore only helps rank destinations; it cannot pay for an unmet restriction.
+* Fallbacks (below) cannot relax it either.
+
+## Restaurant recommendation score and adaptive threshold
+
+Restaurants used to be picked by a separate rule (nearest first, with tie-breaks), not by a score, so a threshold had nothing to apply to. A meaningful
+score is therefore defined first (`Itinerary\RestaurantScore`), and the threshold is applied to that.
+
+**Step 1, eligibility (a gate, not a score).** A restaurant is eligible only if no record rules it out and **FRM = 1**: every selected mandatory
+restriction is confirmed for it. Mandatory restrictions are never a weight, so nothing below can buy one back.
+
+**Step 2, score of an eligible restaurant, from the flexible preferences only:**
+
+    R = sum(w_k * s_k) / sum(w_k)      over the components that apply, 0 <= R <= 1
+
+| Component | s | Weight (config) | Applies when |
+|---|---|---|---|
+| Proximity (distance) | 1 - km / 10 (the meal search radius), clamped to 0..1 | 50 | always |
+| Preferred cuisine | 1 if it serves it, else 0 | 25 | the traveller named a cuisine |
+| Budget | 1 same price tier, 0.5 one tier off, 0 two or more | 25 | the restaurant's price tier is recorded |
+
+A component that does not apply is left out and the others scale to fill (so no cuisine named, or no price recorded, is not a penalty).
+
+**Step 3, adaptive threshold (configurable: `food_restrictions.restaurant.thresholds`).**
+
+| Stage | Threshold | Meaning |
+|---|---|---|
+| 0 | R >= 0.75 | full match of the traveller's preferences. No notice. |
+| 1 | R >= 0.60 | first relaxation |
+| 2 | R >= 0.45 | second relaxation |
+| 3 | none reached | closest eligible restaurant (still meets every restriction) |
+
+The best stage any eligible restaurant reaches is used; within that stage the existing order applies (learned pairing, not yet used, liked cuisine, nearer).
+Below stage 0 the traveller is told, on the plan and on the meal: *"We couldn't find restaurants that fully match your preferences. Here are the closest
+available alternatives that you may consider."*, with what is not matched (not among the nearest, not the cuisine asked for, prices off budget).
+
+Rationale for the values: with the 10 km search radius, proximity alone reaches 0.75 within 2.5 km, 0.60 within 4 km and 0.45 within 5.5 km, so the stages
+read as "close", "reasonable" and "far but still the best there is"; the 0.15 steps leave room for cuisine and budget to lift a farther restaurant into a stricter
+stage. They are example-style values chosen from this scoring scale and the dataset (restaurants are within 10 km by construction), and are configuration, not code.
+
+**What is and is not relaxed.** Only distance, preferred cuisine and budget (and other non-mandatory preferences) are relaxed. A mandatory restriction or
+allergy is never relaxed: a restaurant that does not confirm it is not scored, not assigned, and appears at most in the separate, labelled list of
+*unconfirmed* nearby restaurants. When nothing eligible exists even after relaxation the meal stays the traveller's own choice, with the approved message and that list.
+The same threshold logic applies to meals planned for travellers with a mandatory restriction. For travellers who selected None (or nothing) there is no restriction to
+fail, the usual nearest-first choice already always yields a restaurant when one is open in range, and nothing is scored or flagged.
+
+### Sample calculations
+
+Traveller: halal, wants Japanese, budget Mid-range. All restaurants below are verified halal (eligible).
+
+| Restaurant | km | Proximity | Cuisine | Budget | R |
+|---|---|---|---|---|---|
+| A, Cafe, Mid-range | 0.5 | 0.95 | 0 | 1 | (47.5 + 0 + 25) / 100 = 0.725 |
+| B, Japanese, Mid-range | 3.0 | 0.70 | 1 | 1 | (35 + 25 + 25) / 100 = 0.85 |
+
+B reaches stage 0 (0.85 >= 0.75), A only stage 1, so B is chosen although A is nearer, with no notice.
+If only A existed: R = 0.725 is stage 1 (>= 0.60) and the notice appears, A still being a confirmed halal restaurant.
+Only one restaurant at 7.5 km (R = 0.25): stage 3, assigned as the closest eligible, with the notice.
+A restaurant 0.1 km away with nothing on file for halal: not eligible, never assigned, whatever its R would be.
+
+Among eligible restaurants the order within a stage is: a learned Apriori pairing, then not yet used, then the cuisine the traveller likes, then nearer.
 
 ## Fallbacks never relax a restriction
 
@@ -71,4 +181,4 @@ nothing demonstrative can reach a real tourist. On: they take part, and every us
 
 * Allergy safety is never guaranteed; the pages say so wherever a restaurant is named.
 * Rule-based reading covers common words and phrases in English, Tagalog and Bisaya, not every phrasing; what is not understood is kept and shown as written, never ignored.
-* Restaurants are only meal stops; dietary needs do not change which destinations are recommended.
+* Restaurants are meal stops. Dietary needs reach destination ranking only through the 5% Food Restrictions category, which never applies where nothing is known.

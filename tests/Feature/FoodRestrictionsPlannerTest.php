@@ -489,4 +489,151 @@ class FoodRestrictionsPlannerTest extends TestCase
         $response->assertDontSee('id="closest-alternatives"', false);
         $this->get('/restaurants?q=zzzzqqqq')->assertSee('id="closest-alternatives"', false);
     }
+
+    // ---- the restaurant recommendation score and the adaptive threshold --------------------------------------------------------------
+
+    /** A latitude this many km north of where the traveller is (Ma-a). */
+    private function north(float $km): float
+    {
+        return round(self::MAA['lat'] + $km / 111.2, 6);
+    }
+
+    private function verifiedHalal(string $name, float $km, string $cuisine = 'Filipino', ?string $tier = null): Restaurant
+    {
+        $restaurant = $this->restaurant($name, $cuisine, $this->north($km), self::MAA['lng']);
+        $restaurant->update(['price_tier' => $tier]);
+        $this->record($restaurant, 'halal_certified');
+
+        return $restaurant;
+    }
+
+    public function test_a_restaurant_that_meets_the_first_threshold_is_a_full_match_with_no_notice(): void
+    {
+        $near = $this->verifiedHalal('Near Halal', 0.4);
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertSame($near->id, $meal->restaurant_id);
+        $this->assertSame(0, $meal->meal_match['level']);
+        $this->assertSame(0.75, $meal->meal_match['threshold']);
+        $this->assertStringNotContainsString('Closest available option', (string) $meal->note);
+        $this->assertSame(0, PlanFitNotices::foodRestrictions($this->itinerary, $this->preference)['closest_meals']);
+    }
+
+    public function test_when_none_reaches_the_first_threshold_the_next_one_is_tried_and_the_traveller_is_told(): void
+    {
+        $this->verifiedHalal('Fair Halal', 3.0);
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertSame(1, $meal->meal_match['level'], '0.70 meets 0.60 but not 0.75');
+        $this->assertStringContainsString('Closest available option, not a full match of your preferences', (string) $meal->note);
+        $this->assertStringContainsString('It does meet your food restrictions', (string) $meal->note);
+        $this->assertSame(1, PlanFitNotices::foodRestrictions($this->itinerary, $this->preference)['closest_meals']);
+
+    }
+
+    public function test_the_second_relaxation_and_the_closest_eligible_fallback(): void
+    {
+        $this->verifiedHalal('Distant Halal', 5.0);
+        $this->assertSame(2, $this->lunch(['food_restrictions' => ['halal']])->meal_match['level'], '0.50 meets 0.45 only');
+
+        Restaurant::query()->delete();
+        $this->verifiedHalal('Very Distant Halal', 7.5);
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+        $this->assertNotNull($meal->restaurant_id, 'still an eligible restaurant: it is assigned as the closest available');
+        $this->assertSame(3, $meal->meal_match['level']);
+        $this->assertNull($meal->meal_match['threshold']);
+    }
+
+    public function test_a_restriction_is_never_relaxed_to_find_a_closer_restaurant(): void
+    {
+        // The nearest, best-scoring restaurant does not confirm halal; the confirmed one is far down the scale.
+        $this->restaurant('Close Cafe', 'Cafe', $this->north(0.1), self::MAA['lng']);
+        $far = $this->verifiedHalal('Far Halal', 7.5);
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertSame($far->id, $meal->restaurant_id);
+        $this->assertSame(3, $meal->meal_match['level']);
+    }
+
+    public function test_a_record_that_rules_a_close_restaurant_out_keeps_it_out_whatever_its_score(): void
+    {
+        $ruledOut = $this->restaurant('Pork Grill', 'Filipino', $this->north(0.1), self::MAA['lng']);
+        $this->record($ruledOut, 'halal_certified', 'not_supported');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertNull($meal->restaurant_id);
+        $this->assertNull($meal->meal_match);
+        $this->assertStringNotContainsString('Pork Grill', json_encode($meal->diet_alternatives));
+    }
+
+    public function test_unknown_or_unverified_restaurants_stay_in_the_labelled_alternatives_never_a_confirmed_stop(): void
+    {
+        $this->restaurant('Unknown Cafe', 'Cafe', $this->north(0.1), self::MAA['lng']);
+        $declared = $this->restaurant('Declared Cafe', 'Cafe', $this->north(0.2), self::MAA['lng']);
+        $this->record($declared, 'halal_certified', 'supported', 'declared');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal']]);
+
+        $this->assertNull($meal->restaurant_id, 'a perfect score for proximity cannot confirm what no verified record says');
+        $this->assertNull($meal->meal_match);
+        $this->assertSame(\App\Support\FoodRestrictions::noMatchMessage(), $meal->note);
+        $this->assertCount(2, $meal->diet_alternatives);
+    }
+
+    public function test_none_selected_means_no_restaurant_score_and_the_usual_nearest_first_choice(): void
+    {
+        $this->restaurant('Plain Cafe', 'Cafe', $this->north(6.0), self::MAA['lng']);
+
+        $meal = $this->lunch(['food_restrictions' => ['none']]);
+
+        $this->assertNotNull($meal->restaurant_id);
+        $this->assertNull($meal->meal_match, 'nothing to relax, so nothing is scored or flagged');
+        $this->assertStringNotContainsString('Closest available option', (string) $meal->note);
+    }
+
+    public function test_several_restrictions_and_a_typed_allergy_must_all_be_met_before_the_score_matters(): void
+    {
+        $halalOnly = $this->verifiedHalal('Halal Only', 0.2);
+        $all = $this->verifiedHalal('Halal Vegan Peanut-safe', 3.0);
+        $this->record($all, 'vegan');
+        $this->record($all, 'allergen_peanut');
+
+        $meal = $this->lunch(['food_restrictions' => ['halal', 'vegan'], 'food_restrictions_note' => 'allergic to peanuts']);
+
+        $this->assertSame($all->id, $meal->restaurant_id, 'the closer one meets only one of three');
+        $this->assertNotSame($halalOnly->id, $meal->restaurant_id);
+        $this->assertSame(1, $meal->meal_match['level']);
+    }
+
+    public function test_cuisine_and_budget_can_lift_a_farther_restaurant_into_a_stricter_threshold(): void
+    {
+        // Near: 0.9 proximity, wrong cuisine, right budget (0.5 + 0 + 0.25 over 1 = 0.725). Farther: 0.7 proximity, right cuisine and budget (0.85).
+        $near = $this->verifiedHalal('Near Cafe Halal', 0.5, 'Cafe', 'Mid-range');
+        $far = $this->verifiedHalal('Japanese Halal', 3.0, 'Japanese', 'Mid-range');
+
+        $meal = $this->lunch(['food_cuisine' => 'Japanese', 'budget' => 'Mid-range', 'food_restrictions' => ['halal']]);
+
+        $this->assertSame($far->id, $meal->restaurant_id);
+        $this->assertSame(0, $meal->meal_match['level']);
+        $this->assertNotSame($near->id, $meal->restaurant_id);
+    }
+
+    public function test_the_plan_page_shows_the_closest_alternatives_message(): void
+    {
+        $this->verifiedHalal('Fair Halal', 3.0);
+        $this->meals(['food_restrictions' => ['halal']]);
+        $itinerary = $this->itinerary;
+        $this->assertGreaterThan(0, PlanFitNotices::foodRestrictions($itinerary, $this->preference)['closest_meals']);
+
+        $this->withSession([
+            TripPlannerController::ITINERARY_KEY => $itinerary->id,
+            TripPlannerController::PREFERENCE_KEY => $this->preference->id,
+        ])->get(route('plan.itinerary'))->assertOk()
+            ->assertSee('closest available alternatives that you may consider')
+            ->assertSee('Closest available option, not a full match of your preferences');
+    }
 }

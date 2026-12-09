@@ -8,6 +8,7 @@
         'position' => [route('establishment.listing.form', 'position'), 'Pin your place on the map', 'Travellers use this to find you', 'narrow'],
         'photos' => [route('establishment.photos.create'), 'Upload photos', 'JPG, PNG or WebP, up to 2 MB each', 'narrow'],
         'credit' => [route('establishment.photos.credit.bulk.form'), 'Photo credit', 'Travellers see who took each photo', 'narrow'],
+        'dietary' => [route('establishment.listing.form', 'dietary'), 'Dietary information', 'Optional: what your kitchen can accommodate. Unknown until you say', 'narrow'],
     ];
 @endphp
 <div class="adm-card ptr-ready">

@@ -14,12 +14,12 @@ class ItineraryItem extends Model
         'itinerary_id', 'day_number', 'sort_order', 'slot', 'kind', 'title',
         'starts_at', 'ends_at', 'distance_km', 'travel_min_minutes', 'travel_max_minutes',
         'destination_id', 'accommodation_id', 'restaurant_id', 'souvenir_center_id', 'note',
-        'rule_basis', 'rule_support', 'rule_confidence', 'rule_co_count', 'diet_alternatives',
+        'rule_basis', 'rule_support', 'rule_confidence', 'rule_co_count', 'diet_alternatives', 'meal_match',
     ];
 
     protected function casts(): array
     {
-        return ['diet_alternatives' => 'array'];
+        return ['diet_alternatives' => 'array', 'meal_match' => 'array'];
     }
 
     /**

@@ -18,16 +18,18 @@ use App\Models\TouristPreference;
  * Mandatory versus flexible. A restriction is mandatory unless it is plainly a taste: "no spicy food", "I don't like mushrooms". A
  * mandatory restriction is a rule, never traded away for a preference.
  *
- * Restaurants are compared in two steps (the weights are config('food_restrictions.weights'), proposed design values):
+ * Restaurants are compared in two steps (binary matching, see fit()):
  *   1. Hard filter. A restaurant whose record says "not supported" for a mandatory restriction, or whose own cuisine plainly
  *      contradicts one that no record vouches for, is excluded. It is never offered, not even as an alternative.
- *   2. Dietary Fit  D = sum(w_i * m_i) / sum(w_i). Over the mandatory restrictions and, when the traveller named one, the cuisine
- *      they would like (a flexible preference). m_i is 1 when the restaurant is a confirmed match for item i, else 0.
- *      A restaurant is a full match when every mandatory restriction is matched. Only a full match is ever assigned as a meal stop.
+ *   2. Food Restriction Match  FRM = matched / selected. Every selected mandatory restriction counts the same (equal importance) and is
+ *      binary: m_i = 1 when the restaurant is a confirmed match for restriction i, else 0. Restrictions the traveller did not select never
+ *      count. A restaurant is a full match (FRM = 1) when every selected restriction is matched. Only a full match is ever assigned as a
+ *      meal stop: the score ranks, it never overrides a mandatory restriction. In the Preference Match the restrictions carry 5 of the 100
+ *      points, applied to a destination only where it can be judged (see Recommendation\ContentBased\FoodRestrictionMatch).
  * What counts as a match is a basis question: a verified record always counts; a declared one (the establishment's own word) only
  * when config food_restrictions.trust_declared is on; demonstration data only in demonstration mode, always labelled. "Unknown" never matches.
  *
- * The 100-point Preference Match weights and the Recommendation Score factors score destinations and are not touched.
+ * The Recommendation Score factors are not touched; the Preference Match gives food restrictions 5 of its 100 points (see docs/FOOD_RESTRICTIONS.md).
  */
 final class FoodRestrictions
 {
@@ -68,14 +70,6 @@ final class FoodRestrictions
 
     /** Words of a native language that need the English label, not themselves, in the reading shown back. */
     private const NATIVE = ['hipon', 'alimango', 'talaba', 'tahong', 'pusit', 'baboy', 'isda', 'gatas', 'itlog', 'mani', 'karne', 'alak', 'manok', 'linga', 'trigo', 'sisig', 'liempo', 'vetsin'];
-
-    // ---------------------------------------------------------------------------------------------------------------- weights
-
-    /** One of the configured weights: 'allergy', 'strict' or 'flexible'. */
-    public static function weight(string $kind): int
-    {
-        return (int) config('food_restrictions.weights.'.$kind, ['allergy' => 4, 'strict' => 3, 'flexible' => 1][$kind]);
-    }
 
     // ---------------------------------------------------------------------------------------------------------------- input
 
@@ -281,7 +275,7 @@ final class FoodRestrictions
             if ($terms === [] && $typedOptions === []) {
                 $found['text:'.md5($clause)] ??= [
                     'key' => 'text:'.md5($clause), 'label' => mb_substr($clause, 0, 60), 'kind' => 'other', 'mandatory' => true,
-                    'weight' => self::weight($cue === 'allergy' ? 'allergy' : 'strict'), 'groups' => [], 'conflicts' => [], 'typed' => true,
+                    'groups' => [], 'conflicts' => [], 'typed' => true,
                 ];
             }
         }
@@ -365,7 +359,7 @@ final class FoodRestrictions
             // Only "no spicy food" and the like. A bare "spicy" is a taste or a wish, not a restriction.
             return in_array($cue, ['avoid', 'dislike'], true) ? [
                 'key' => 'avoid:spicy', 'label' => 'no spicy food', 'kind' => 'flexible', 'mandatory' => false,
-                'weight' => self::weight('flexible'), 'groups' => [], 'conflicts' => [], 'typed' => true,
+                'groups' => [], 'conflicts' => [], 'typed' => true,
             ] : null;
         }
 
@@ -374,7 +368,7 @@ final class FoodRestrictions
         if ($cue === 'dislike') {
             return [
                 'key' => 'dislike:'.$key, 'label' => 'dislikes '.$name, 'kind' => 'flexible', 'mandatory' => false,
-                'weight' => self::weight('flexible'), 'groups' => [], 'conflicts' => [], 'typed' => true,
+                'groups' => [], 'conflicts' => [], 'typed' => true,
             ];
         }
 
@@ -393,7 +387,6 @@ final class FoodRestrictions
             'label' => $text,
             'kind' => $cue === 'allergy' ? 'allergen' : 'avoid',
             'mandatory' => true,
-            'weight' => self::weight($cue === 'allergy' ? 'allergy' : 'strict'),
             'groups' => $groups,
             'conflicts' => $conflicts,
             'typed' => true,
@@ -402,7 +395,7 @@ final class FoodRestrictions
 
     private static function option(string $key, bool $typed): array
     {
-        $base = ['mandatory' => true, 'weight' => self::weight('strict'), 'typed' => $typed];
+        $base = ['mandatory' => true, 'typed' => $typed];
 
         return match ($key) {
             'halal' => $base + ['key' => 'halal', 'label' => 'halal', 'kind' => 'halal', 'groups' => [['halal_certified']], 'conflicts' => self::TERMS['pork'][2]],
@@ -414,27 +407,31 @@ final class FoodRestrictions
     // ---------------------------------------------------------------------------------------------------------------- restaurants
 
     /**
-     * How a restaurant stands against the restrictions.
+     * How a restaurant stands against the restrictions, by binary matching.
+     *
+     * Each selected mandatory restriction is one yes/no question: is this restaurant a confirmed match for it (1) or not (0)?
+     * "Selected" and "satisfied" are different things: a restriction the traveller chose is always counted, whether or not the
+     * restaurant satisfies it. Only what the traveller selected counts: restrictions they did not select never lower a score.
+     *
+     *     Food Restriction Match = matched restrictions / selected restrictions
      *
      * @param  list<array<string, mixed>>  $restrictions
      * @param  array<string, array{support: string, origin: string}>  $states  the restaurant's records by attribute (DietaryInformation::statesFor)
-     * @param  bool|null  $cuisineMatch  whether it serves the cuisine the traveller would like (a flexible preference); null when none was named
-     * @return array{conflict: bool, items: list<array<string, mixed>>, matched: list<array>, unmatched: list<array>, fit: float, full: bool, basis: list<string>}
+     * @return array{conflict: bool, items: list<array<string, mixed>>, matched: list<array>, unmatched: list<array>, fit: float, full: bool, basis: list<string>, matched_count: int, selected_count: int}
      */
-    public static function fit(?Restaurant $restaurant, array $restrictions, array $states, ?bool $cuisineMatch = null): array
+    public static function fit(?Restaurant $restaurant, array $restrictions, array $states): array
     {
         $cuisine = mb_strtolower((string) $restaurant?->cuisine_type);
         $items = $matched = $unmatched = [];
         $conflict = false;
-        $total = $got = 0;
         $basis = [];
+        $mandatory = self::mandatory($restrictions);
 
-        foreach (self::mandatory($restrictions) as $restriction) {
+        foreach ($mandatory as $restriction) {
             [$state, $origin] = self::stateOf($restriction, $states);
             $isMatch = $state === Record::SUPPORTED && self::counts($origin);
             $item = ['restriction' => $restriction, 'state' => $state, 'basis' => $origin, 'matched' => $isMatch];
             $items[] = $item;
-            $total += $restriction['weight'];
 
             if ($state === Record::NOT_SUPPORTED) {
                 $conflict = true;
@@ -447,7 +444,6 @@ final class FoodRestrictions
             }
 
             if ($isMatch) {
-                $got += $restriction['weight'];
                 $matched[] = $item;
                 $basis[] = $origin;
             } else {
@@ -455,14 +451,12 @@ final class FoodRestrictions
             }
         }
 
-        if ($cuisineMatch !== null) {
-            $total += self::weight('flexible');
-            $got += $cuisineMatch ? self::weight('flexible') : 0;
-        }
+        $selected = count($mandatory);
 
         return [
             'conflict' => $conflict, 'items' => $items, 'matched' => $matched, 'unmatched' => $unmatched,
-            'fit' => $total > 0 ? round($got / $total, 4) : 1.0, 'full' => $unmatched === [], 'basis' => array_values(array_unique($basis)),
+            'matched_count' => count($matched), 'selected_count' => $selected,
+            'fit' => $selected > 0 ? round(count($matched) / $selected, 4) : 1.0, 'full' => $unmatched === [], 'basis' => array_values(array_unique($basis)),
         ];
     }
 

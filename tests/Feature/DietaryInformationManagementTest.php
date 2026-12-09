@@ -251,4 +251,19 @@ class DietaryInformationManagementTest extends TestCase
         $this->assertSame(0, Record::count());
         $this->assertSame(1, Restaurant::count());
     }
+
+    public function test_the_readiness_checklist_suggests_dietary_information_for_restaurants_only_and_never_requires_it(): void
+    {
+        $restaurant = $this->restaurant();
+        $checks = fn ($kind, $listing) => collect(app(\App\Services\Establishment\ListingReadiness::class)->for($kind, $listing->load('photos'))['checks'])->keyBy('key');
+
+        $this->assertFalse($checks('restaurant', $restaurant)['dietary']['ok']);
+        $this->assertSame('Dietary information (optional)', $checks('restaurant', $restaurant)['dietary']['label']);
+
+        Record::create(['restaurant_id' => $restaurant->id, 'preference' => 'vegan', 'support' => 'supported', 'data_origin' => 'declared', 'status' => 'declared']);
+        $this->assertTrue($checks('restaurant', $restaurant->fresh())['dietary']['ok']);
+        $this->assertArrayNotHasKey('dietary', $checks('destination', \App\Models\Destination::create([
+            'slug' => 'a-place', 'name' => 'A Place', 'location' => 'Davao City', 'region_id' => $restaurant->region_id, 'type' => 'Nature & Leisure', 'is_accredited' => true, 'rating' => 0, 'review_count' => 0,
+        ])));
+    }
 }
