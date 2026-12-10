@@ -252,6 +252,8 @@ class ItineraryScheduleBuilder
         $this->foodRestrictions = FoodRestrictions::for($preference);
         $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
         $this->strictMealProofs = [];
+        $this->mealDriveMinutes = [];
+        $this->mealDrivePreview = $this->documentedMealPools = [];
         $this->dietaryStates = null;
         $this->remoteTrip = $preference->distance_pref === 'far';
         $this->gentlerPace = null;
@@ -343,7 +345,9 @@ class ItineraryScheduleBuilder
                     $leg = $this->estimateLeg($here, $there)['max_minutes'];
                     $back = $dayEnd ? $this->estimateLeg($there, $dayEnd)['max_minutes'] : 0;
 
-                    if ($driven + $leg + $back > min(self::MAX_DAILY_DRIVE_MINUTES, $this->driveBudget($preference))) {
+                    $mealDrive = ($this->mealDriveMinutes[$dayNumber] ?? 0)
+                        + $this->previewMealDriving($dayNumber, $visit, $there, $destination, $date, !$isLastDay ? $dayEnd : null);
+                    if ($driven + $mealDrive + $leg + $back > min(self::MAX_DAILY_DRIVE_MINUTES, $this->driveBudget($preference))) {
                         $this->note($destination->id, $dayNumber, 'drive_budget_reached', $driven + $leg + $back, $this->driveBudget($preference));
 
                         continue;
@@ -471,9 +475,9 @@ class ItineraryScheduleBuilder
             }
 
             if ($isLastDay && $this->finalDayDeparture !== null) {
-                $this->closeDepartureDay($itinerary, $dayNumber, $sortOrder, $clock, $here, $lunchTaken, $lastDestination, $date, $scheduled > 0, $driven);
+                $this->closeDepartureDay($itinerary, $dayNumber, $sortOrder, $clock, $here, $lunchTaken, $lastDestination, $date, $scheduled > 0, $driven + ($this->mealDriveMinutes[$dayNumber] ?? 0));
             } elseif ($isLastDay) {
-                $this->closeTripDay($itinerary, $dayNumber, $sortOrder, $clock, $here, $origin, $lunchTaken, $lastDestination, $date, $driven);
+                $this->closeTripDay($itinerary, $dayNumber, $sortOrder, $clock, $here, $origin, $lunchTaken, $lastDestination, $date, $driven + ($this->mealDriveMinutes[$dayNumber] ?? 0));
             } else {
                 $this->closeOvernightDay($itinerary, $dayNumber, $sortOrder, $clock, $here, $accommodation, $stayRule, $lastNight, $date);
                 $here = $accommodation ? $this->place($accommodation) : $here;
@@ -829,7 +833,7 @@ class ItineraryScheduleBuilder
             if (filled($preference->arrival_time)
                 && $ready->greaterThanOrEqualTo(Carbon::parse(self::BREAKFAST))
                 && $ready->lessThanOrEqualTo(Carbon::parse(self::BREAKFAST_LATEST))) {
-                $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, $ready, 'Breakfast', $origin, null, $date, 'start');
+                $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, $ready, 'Breakfast', $origin, null, $date, 'start', $mustLeaveBy);
 
                 return $end->lessThan($earliest) ? $earliest : $end;
             }
@@ -846,7 +850,7 @@ class ItineraryScheduleBuilder
                     'ends_at' => $breakfast,
                     'note' => 'You might rest or eat; nothing is arranged.',
                 ]);
-                $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, $breakfast, 'Breakfast', $origin, null, $date, 'start');
+                $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, $breakfast, 'Breakfast', $origin, null, $date, 'start', $mustLeaveBy);
 
                 return $end->lessThan($earliest) ? $earliest : $end;
             }
@@ -885,14 +889,15 @@ class ItineraryScheduleBuilder
 
         // The journey to the departure point has to start before breakfast could be over: no breakfast is planned,
         // and the transfer row says when to leave.
-        if ($mustLeaveBy !== null && $mustLeaveBy->lessThan(Carbon::parse(self::BREAKFAST)->addMinutes(self::BREAKFAST_MINUTES))) {
+        $breakfastMinutes = $this->hasStrictFoodRequirements() ? self::MEAL_MINUTES : self::BREAKFAST_MINUTES;
+        if ($mustLeaveBy !== null && $mustLeaveBy->lessThan(Carbon::parse(self::BREAKFAST)->addMinutes($breakfastMinutes))) {
             return Carbon::parse(self::EARLIEST_DEPARTURE);
         }
 
-        $this->addMeal($itinerary, $dayNumber, $sortOrder, Carbon::parse(self::BREAKFAST), 'Breakfast',
-            $accommodation ? $this->place($accommodation) : $origin, null, $date, 'start');
+        $end = $this->addMeal($itinerary, $dayNumber, $sortOrder, Carbon::parse(self::BREAKFAST), 'Breakfast',
+            $accommodation ? $this->place($accommodation) : $origin, null, $date, 'start', $mustLeaveBy);
 
-        return Carbon::parse(self::EARLIEST_DEPARTURE);
+        return $end->greaterThan(Carbon::parse(self::EARLIEST_DEPARTURE)) ? $end : Carbon::parse(self::EARLIEST_DEPARTURE);
     }
 
     /** Make a delayed start explicit, preserving lunch before an afternoon outing. */
@@ -1158,7 +1163,7 @@ class ItineraryScheduleBuilder
      * @param  string  $phase  'start' (before setting off), 'road' (on the way), 'arrival' or 'after' (at a place)
      * @return Carbon the clock when the meal is over
      */
-    private function addMeal(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $at, string $meal, array $near, ?Destination $onSite, ?Carbon $date, string $phase): Carbon
+    private function addMeal(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $at, string $meal, array $near, ?Destination $onSite, ?Carbon $date, string $phase, ?Carbon $finishBy = null): Carbon
     {
         $start = $this->toQuarterHour($at);
         // Restricted meals reserve the return detour inside the block. An hour leaves 30 minutes for dining
@@ -1166,6 +1171,21 @@ class ItineraryScheduleBuilder
         $minutes = $meal === 'Breakfast' && !$this->hasStrictFoodRequirements() ? self::BREAKFAST_MINUTES : self::MEAL_MINUTES;
         $this->mealDay = $dayNumber;
         $stop = $this->mealStop($start, $minutes, $near, $onSite, $date);
+        if ($meal === 'Breakfast' && $phase === 'start' && $this->hasStrictFoodRequirements() && $stop['kind'] === 'none') {
+            // Wait for an actual confirmed opening, then advance the real clock. Never delay a fixed departure.
+            for ($wait = 15; $wait <= 60; $wait += 15) {
+                $later = $start->copy()->addMinutes($wait);
+                if ($later->greaterThan(Carbon::parse(self::BREAKFAST_LATEST)) || ($finishBy !== null && $later->copy()->addMinutes($minutes)->greaterThan($finishBy))) {
+                    break;
+                }
+                $candidate = $this->mealStop($later, $minutes, $near, $onSite, $date);
+                if ($candidate['kind'] === 'restaurant') {
+                    $start = $later;
+                    $stop = $candidate;
+                    break;
+                }
+            }
+        }
 
         if ($stop['kind'] === 'restaurant') {
             $id = (int) $stop['listing']->id;
@@ -1200,6 +1220,7 @@ class ItineraryScheduleBuilder
                 $attributes['travel_min_minutes'] = $travel['min_minutes'];
                 $attributes['travel_max_minutes'] = $travel['max_minutes'];
                 $attributes['distance_km'] = $travel['distance_km'];
+                $this->mealDriveMinutes[$dayNumber] = ($this->mealDriveMinutes[$dayNumber] ?? 0) + $travel['max_minutes'];
                 $short = FoodRestrictions::list($this->foodRestrictions);
                 $attributes['note'] = ($short !== '' ? 'Meets '.$short.(($proof['synthetic'] ?? false) ? ' (synthetic data). ' : ' (confirmed). ') : '')
                     .(($proof['synthetic'] ?? false) ? 'Demonstration data only. Simulated meal option for ' : 'Documented meal option for ')
@@ -1359,7 +1380,8 @@ class ItineraryScheduleBuilder
         $scored = [];
 
         foreach ($candidates as $restaurant) {
-            if ($this->usedToday($restaurant) || ! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
+            // Variety is a tie-break, never a reason to discard the only compatible meal on the same day.
+            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
 
@@ -1496,8 +1518,7 @@ class ItineraryScheduleBuilder
     /**
      * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found: those not yet used on the
      * trip within MEAL_SEARCH_KM; else, when the only ones within MEAL_SEARCH_KM were used on an earlier day, those not yet used within
-     * MEAL_WIDE_KM; else those used on an earlier day within MEAL_SEARCH_KM. The wider reach is only ever a way to avoid a repeat: with
-     * no restaurant at all within MEAL_SEARCH_KM the meal stays the traveller's own choice. (Same-day restaurants were already left out.)
+     * MEAL_WIDE_KM; else those already used within MEAL_SEARCH_KM. Repetition never makes a compatible, feasible meal ineligible.
      *
      * @param  list<array{0: Restaurant, 1: float}>  $rows  restaurant and distance in km, plus anything else the caller carries
      * @return list<array{0: Restaurant, 1: float}>
@@ -1523,12 +1544,6 @@ class ItineraryScheduleBuilder
     /** Within MEAL_SEARCH_KM (or the radius given), in the same region when both are known, and open for the meal. */
     private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date, float $radiusKm = self::MEAL_SEARCH_KM): bool
     {
-        if ($this->hasStrictFoodRequirements()) {
-            if ($date === null || !app(\App\Services\Recommendation\RestaurantMealGuard::class)->hoursFit($restaurant, $date, $start, $minutes)
-                || !app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $restaurant, $this->transport, $minutes)['feasible']) {
-                return false;
-            }
-        }
         if ($near['lat'] === null || $near['lng'] === null || $restaurant->latitude === null || $restaurant->longitude === null) {
             return false;
         }
@@ -1541,6 +1556,14 @@ class ItineraryScheduleBuilder
 
         if ($region !== null && $restaurant->region?->name !== null && $restaurant->region->name !== $region) {
             return false;
+        }
+
+        // Cheap geography first; the same strict predicates still apply, without parsing hours for distant regions.
+        if ($this->hasStrictFoodRequirements()) {
+            if ($date === null || !app(\App\Services\Recommendation\RestaurantMealGuard::class)->hoursFit($restaurant, $date, $start, $minutes)
+                || !app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $restaurant, $this->transport, $minutes)['feasible']) {
+                return false;
+            }
         }
 
         $windows = $date ? OpeningHours::windowsOn($restaurant->opening_hours, $date) : OpeningHours::windows($restaurant->opening_hours);
@@ -2099,6 +2122,68 @@ class ItineraryScheduleBuilder
 
     private array $strictFoodContext = [];
 
+    /** Real meal detours must be reserved before another sightseeing leg spends the driving allowance. */
+    private array $mealDriveMinutes = [];
+
+    private array $mealDrivePreview = [];
+
+    private array $documentedMealPools = [];
+
+    private function previewMealDriving(int $day, array $visit, array $there, Destination $destination, ?Carbon $date, ?array $stay): int
+    {
+        if (!$this->hasStrictFoodRequirements()) {
+            return 0;
+        }
+        $previousDay = $this->mealDay;
+        $this->mealDay = $day;
+        try {
+            $sum = 0;
+            $planned = [];
+            foreach ($visit['plan']['steps'] as $step) {
+                if ($step['type'] === 'meal') {
+                    $planned[] = [$step['at'], $step['near'], $step['phase'] === 'arrival' ? $destination : null];
+                }
+            }
+            $after = ($visit['starts_at'] ?? $this->toQuarterHour($visit['plan']['arrival']))->copy()->addMinutes($visit['minutes']);
+            if (!$visit['plan']['lunchTaken'] && $this->lunchIsDue($after)) {
+                $planned[] = [$after, $there, $destination];
+            }
+            if ($stay !== null) {
+                $planned[] = [Carbon::parse(self::DINNER), $stay, null];
+            }
+            foreach ($planned as [$at, $near, $onsite]) {
+                $sum += $this->minimumMealDriving($this->toQuarterHour($at), $near, $date);
+            }
+            return $sum;
+        } finally {
+            $this->mealDay = $previousDay;
+        }
+    }
+
+    private function minimumMealDriving(Carbon $at, array $near, ?Carbon $date): int
+    {
+        if ($date === null) {
+            return 0;
+        }
+        $key = json_encode([$date->toDateString(), $at->format('H:i'), $near]);
+        if (array_key_exists($key, $this->mealDrivePreview)) {
+            return $this->mealDrivePreview[$key];
+        }
+        $day = $date->toDateString();
+        $pool = $this->documentedMealPools[$day] ??= $this->mealRestaurants()->filter(fn ($r) => $this->strictMealProof($r, $date)['eligible']);
+        $least = null;
+        foreach ($pool as $r) {
+            if ($this->mealFits($r, $at, self::MEAL_MINUTES, $near, $date, self::MEAL_WIDE_KM)) {
+                $minutes = app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $r, $this->transport, self::MEAL_MINUTES)['max_minutes'];
+                $least = min($least ?? $minutes, $minutes);
+                if ($least === 0) {
+                    break;
+                }
+            }
+        }
+        return $this->mealDrivePreview[$key] = ($least ?? 0);
+    }
+
     private array $strictMealProofs = [];
 
     private function hasStrictFoodRequirements(): bool
@@ -2129,16 +2214,6 @@ class ItineraryScheduleBuilder
 
     /** @var array<int, true>  restaurants already given a meal in this trip, so a meal does not repeat one while another is about as close */
     private array $usedRestaurants = [];
-
-    /**
-     * Whether the restaurant already serves a meal on the day being planned. A restaurant is never used twice in one day: it may come
-     * back on a later day (after every other nearby choice), but breakfast, lunch and dinner on the same day are three different places.
-     * When no other restaurant fits, the meal is left to the traveller rather than repeated (a learned pairing too: see pairingRepeats).
-     */
-    private function usedToday(\App\Models\Restaurant $restaurant): bool
-    {
-        return isset($this->dayMealUsed[$this->mealDay][$restaurant->id]);
-    }
 
     /** Restaurants within this many km of the nearest one count as equally close when a cuisine is preferred. */
     private const CUISINE_TIE_KM = 1.0;

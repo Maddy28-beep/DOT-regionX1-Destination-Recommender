@@ -163,6 +163,15 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertNull($meal->diet_alternatives);
     }
 
+    public function test_the_only_compatible_restaurant_can_repeat_for_two_meals_on_the_same_day(): void
+    {
+        $r = $this->restaurant('Only Verified Vegan', 'Cafe', self::MAA['lat'], self::MAA['lng']);
+        $this->record($r, 'vegan');
+        $meals = $this->meals(['food_restrictions' => ['vegan']], 2, '07:00', ['Morning', 'Afternoon'])->where('day_number', 1);
+        $this->assertGreaterThanOrEqual(2, $meals->count());
+        $this->assertSame([$r->id], $meals->pluck('restaurant_id')->unique()->all());
+    }
+
     public function test_every_mandatory_restriction_must_be_met_by_the_same_restaurant(): void
     {
         $halalOnly = $this->restaurant('Halal Only', 'Filipino', 7.0500, 125.5740);

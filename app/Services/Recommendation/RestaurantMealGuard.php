@@ -40,9 +40,7 @@ final class RestaurantMealGuard
             return;
         }
         $items = $itinerary->items()->with(['destination.region', 'accommodation.region', 'souvenirCenter.region'])->orderBy('day_number')->orderBy('sort_order')->get();
-        $limit = min(ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES, match ($preference->distance_pref) {
-            'near' => 210, 'moderate' => 300, default => 420
-        });
+        $limit = min(ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES, app(ItineraryScheduleBuilder::class)->driveBudget($preference));
         $drive = [];
         foreach ($items as $item) {
             $drive[$item->day_number] = ($drive[$item->day_number] ?? 0) + (in_array($item->kind, ['travel', 'meal'], true) ? (int) $item->travel_max_minutes : 0);

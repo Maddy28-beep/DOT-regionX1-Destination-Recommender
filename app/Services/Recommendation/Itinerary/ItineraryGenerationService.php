@@ -140,6 +140,8 @@ class ItineraryGenerationService
         TravelWindow::set(...$preference->travelWindow());
         $this->regionNames = null;
         $this->stayMinutesMemo = [];
+        $this->mealCoverage = app(\App\Services\Recommendation\MealCoverage::class);
+        $this->mealCoverage->prepare($preference);
         self::roomForDemonstrationCatalogue();
 
         try {
@@ -209,6 +211,14 @@ class ItineraryGenerationService
          * branch per business name.
          */
         $distinctRanked = $this->distinctByDestinationName($ranked);
+        if ($swaps === [] && $this->mealCoverage->active()) {
+            // A larger sightseeing catalogue must not move a restricted traveller into a neighbourhood with no
+            // documented feasible lunch. Keep scores/Table 8 intact; screen the scheduling pool like other feasibility rules.
+            $mealReady = $distinctRanked->filter(fn ($row) => $this->mealCoverage->lunchNear($row['destination'], $preference->travelWindow()[0]));
+            if ($mealReady->isNotEmpty()) {
+                $distinctRanked = $mealReady->values();
+            }
+        }
 
         // Arrival day may hold fewer stops than a full day, so capacity has to
         // be summed per day rather than assumed uniform.
@@ -431,6 +441,7 @@ class ItineraryGenerationService
                 $itinerary->update(['stay_plan' => $plan]);
             }
 
+            app(\App\Services\Recommendation\FallbackMealPlanner::class)->recover($itinerary, $preference);
             return $itinerary->load(['matches.destination', 'items.destination', 'items.accommodation']);
         });
     }
@@ -1628,6 +1639,13 @@ class ItineraryGenerationService
                     $stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values(),
                     $preference->budget,
                 )['stays'];
+                if ($this->mealCoverage?->active()) {
+                    $mealReady = $byNight[$night]->filter(fn ($s) => ($this->tripStops === null || !$this->tooFarFromTrip($s, $this->tripStops))
+                        && $this->mealCoverage->overnightMealsNear($s, $date));
+                    if ($mealReady->isNotEmpty()) {
+                        $byNight[$night] = $mealReady->values();
+                    }
+                }
                 $covered += $byNight[$night]->isNotEmpty() ? 1 : 0;
             }
             if ($covered > $bestCovered) {
@@ -1646,6 +1664,8 @@ class ItineraryGenerationService
 
     /** The stops (coordinates) of the trip being planned; every stay path is held to the same limit from them. */
     private ?\Illuminate\Support\Collection $tripStops = null;
+
+    private ?\App\Services\Recommendation\MealCoverage $mealCoverage = null;
 
     /**
      * One rule for every path that chooses a stay (the Remote multi-night planner excepted, see eligibleStays()): a stay more than
