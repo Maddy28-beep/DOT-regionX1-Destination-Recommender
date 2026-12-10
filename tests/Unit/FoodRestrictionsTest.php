@@ -356,4 +356,54 @@ class FoodRestrictionsTest extends TestCase
         $this->assertSame('not_supported', F::stateOf($veg[0], ['vegetarian' => ['support' => 'not_supported', 'origin' => 'verified']])[0], 'recorded as not vegetarian: ruled out');
         $this->assertSame('unknown', F::stateOf($veg[0], ['vegan' => ['support' => 'not_supported', 'origin' => 'verified']])[0], 'no vegan options says nothing about vegetarian');
     }
+
+    public static function everydayPhrases(): array
+    {
+        return [
+            'English allergy' => ['Allergic to peanuts', ['allergy:peanut']],
+            'English allergy 2' => ['Peanut allergy', ['allergy:peanut']],
+            'Filipino allergy' => ['Allergy sa mani', ['allergy:peanut']],
+            'Filipino avoid' => ['Bawal ang mani', ['avoid:peanut']],
+            'Bisaya avoid' => ['Dili ko pwede og mani', ['avoid:peanut']],
+            'English milk' => ['No milk', ['avoid:dairy']],
+            'Filipino milk' => ['Bawal ang gatas', ['avoid:dairy']],
+            'Bisaya seafood' => ['Dili ko pwede og seafood', ['avoid:seafood']],
+            'Filipino pork' => ['Bawal ang baboy', ['avoid:pork']],
+            'Filipino beef' => ['Bawal ang baka', ['avoid:beef']],
+            'Bisaya beef' => ['Dili ako mokaon og baka', ['avoid:beef']],
+            'Filipino egg' => ['Bawal ang itlog', ['avoid:egg']],
+            'Bisaya fish' => ['Dili ko mokaon og isda', ['avoid:fish']],
+            'Bisaya shrimp allergy' => ['Allergic sa hipon', ['allergy:shellfish']],
+            'Filipino spelling' => ['May alerhiya ako sa itlog', ['allergy:egg']],
+            'tree nuts' => ['tree nut allergy', ['allergy:nuts']],
+            'wheat' => ['wheat allergy', ['allergy:gluten']],
+            'two at once' => ['peanut allergy, no beef', ['allergy:peanut', 'avoid:beef']],
+        ];
+    }
+
+    #[DataProvider('everydayPhrases')]
+    public function test_everyday_english_filipino_and_bisaya_phrases_map_to_the_right_restriction(string $text, array $keys): void
+    {
+        $this->assertSame($keys, array_column(F::combine([], $text), 'key'));
+    }
+
+    public function test_something_that_cannot_be_read_is_shown_for_confirmation_never_silently_dropped(): void
+    {
+        $all = F::combine([], 'kosher');
+        $this->assertCount(1, $all);
+        $this->assertStringStartsWith('text:', $all[0]['key']);
+        $this->assertSame([], $all[0]['groups'], 'nothing can confirm it, so it can only be listed as not confirmed');
+    }
+
+    public function test_avoiding_beef_is_met_by_beef_free_or_plant_based_food_but_a_steakhouse_cannot_be(): void
+    {
+        $beef = F::combine([], 'no beef');
+
+        $this->assertTrue($this->met($beef, ['beef_free' => 'supported']));
+        $this->assertTrue($this->met($beef, ['vegetarian' => 'supported']));
+        $this->assertTrue($this->met($beef, ['vegan' => 'supported']));
+        $this->assertFalse($this->met($beef, ['pork_free' => 'supported']));
+        $this->assertFalse($this->met($beef, []));
+        $this->assertSame(['vegan'], array_column(F::combine(['vegan'], 'no beef'), 'key'), 'vegan already means no beef');
+    }
 }

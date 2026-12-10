@@ -22,6 +22,14 @@ return [
         'thresholds' => [0.75, 0.60, 0.45],
     ],
 
+    /*
+    | Variety in meals. Among restaurants that already qualify (mandatory restrictions met, open, within the meal radius and, on a dietary trip,
+    | at the threshold reached), the planner prefers one that repeats least: not the previous meal's, not used earlier that day, fewest uses on
+    | the trip. It may look this many km past the nearest qualifying restaurant to find one (env FOOD_VARIETY_KM). 1 km was the old "about as
+    | close" window, which left most days with the same one or two restaurants.
+    */
+    'variety_km' => (float) env('FOOD_VARIETY_KM', 3.0),
+
     // How far (km) from a destination a restaurant still counts as "a meal near this place" for the Food Restrictions category.
     'nearby_km' => (float) env('FOOD_NEARBY_KM', 5),
 

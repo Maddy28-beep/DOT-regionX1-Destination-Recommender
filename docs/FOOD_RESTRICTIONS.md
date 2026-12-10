@@ -187,6 +187,42 @@ Among eligible restaurants the order within a stage is: a learned Apriori pairin
 Budget, distance and the "closest alternatives" ladder do not touch food restrictions: the dietary filter is not a step that can be dropped, and the
 meal search radius is the one every meal has. A restaurant farther than that is never brought in to satisfy a restriction.
 
+## Variety in meals (no restaurant on repeat)
+
+**Why it was needed.** The meal planner chose the best restaurant and looked only 1 km past the nearest one for an unused alternative, and it only
+remembered *whether* a restaurant had been used. On trips with few qualifying restaurants the same one or two came back for breakfast, lunch and dinner
+on every day (before the change, 40 trips: 40% of the restaurant meals were repeats, 38 meals in a row were the same restaurant as the one before).
+
+**What it does now.** Variety only ever *orders* restaurants that already qualify: mandatory restrictions met, open at that time, inside the 10 km meal
+radius and, on a dietary trip, inside the threshold stage reached (75, 60, 45 or closest). The Preference Match formula, the 5% weight and the thresholds
+are untouched. Among the qualifying restaurants within `food_restrictions.variety_km` (3 km, env `FOOD_VARIETY_KM`) of the nearest one, the planner takes
+the one with the lowest rank, compared in this priority order (a priority list, not weights):
+
+1. not the restaurant of the meal just before;
+2. not already used earlier the same day;
+3. used the fewest times on the whole trip;
+4. serves the cuisine the traveller asked for;
+5. nearest.
+
+A learned restaurant pairing is kept unless it would repeat the meal just before or one already eaten that day. Repetition is allowed whenever nothing
+else qualifies, so variety never creates a fallback meal and never brings in a restaurant that does not meet a restriction.
+
+**Why 3 km.** Measured on 26 trips (3, 5 and 7 days, six origins, halal, vegan, halal+vegan): a 1 km window gave 43.6% repeats; 3 km gave 32.6% and
+5 km 32.2%, with the same number of fallback meals. Beyond 3 km the gain is under half a percentage point, while the detour grows, so 3 km is used.
+
+## Allergies, ingredients and everyday words
+
+Allergies and ingredient needs are recognised from English, Filipino and Bisaya wording, for example "Allergic to peanuts", "Allergy sa mani",
+"Bawal ang mani", "Dili ko pwede og mani", "No milk", "Bawal ang gatas", "Dili ko pwede og seafood", "Bawal ang baka", "May alerhiya ako sa itlog".
+"Allergy" wording is read as an allergy (needs the restaurant's allergy accommodation); "no", "bawal" or "dili" wording is read as ingredient avoidance.
+Both are mandatory and are shown for the traveller's confirmation, so an ambiguous phrase is checked rather than guessed. Words that cannot be read
+("kosher", "low sodium") are never dropped: they are listed as "cannot be verified" and no restaurant is ever confirmed for them.
+Beef has its own "Beef-free" record; beef avoidance is also met by vegetarian or vegan food.
+
+The demonstration dataset gives every restaurant, on top of its profile, a few more of: peanut, tree nut, shellfish, fish, milk, egg, soy, sesame allergy
+accommodations, gluten-free, dairy-free and beef-free, each to about 35% of the restaurants by a fixed hash of (restaurant, attribute). It never overrides
+a profile's own answer and leaves the "unknown" and "partial" fixtures and the meat house alone. They exist only inside the demonstration overlay.
+
 ## Demonstration mode and the demonstration dataset
 
 **Why it exists.** On the live site only four restaurants have verified dietary answers (vegetarian and vegan, none halal), so almost every real halal

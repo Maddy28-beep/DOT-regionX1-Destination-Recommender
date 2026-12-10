@@ -65,7 +65,7 @@ final class FoodRestrictions
         'soy' => ['soy', ['soy', 'soya'], [], [['allergen_soy']]],
         'sesame' => ['sesame', ['sesame', 'linga'], [], [['allergen_sesame']]],
         'pork' => ['pork', ['pork', 'baboy', 'lechon', 'liempo', 'bacon', 'ham', 'sisig'], ['lechon', 'pork', 'liempo', 'sisig'], [['pork_free', 'halal_certified']]],
-        'beef' => ['beef', ['beef'], ['steak'], []],
+        'beef' => ['beef', ['beef', 'baka'], ['steak'], [['beef_free']], [['beef_free', 'vegetarian', 'vegan']]],
         'chicken' => ['chicken', ['chicken', 'manok'], [], []],
         'meat' => ['meat', ['meat', 'karne'], self::MEAT_KITCHENS, [['vegetarian', 'vegan']]],
         'alcohol' => ['alcohol', ['alcohol', 'liquor', 'beer', 'wine', 'alak'], [], []],
@@ -340,7 +340,7 @@ final class FoodRestrictions
             return 'not_allergic';
         }
 
-        if (preg_match('/allerg|anaphyla|alerhi|alerji/u', $clause)) {
+        if (preg_match('/allerg|alerg|anaphyla|alerhi|alerji|alerdi|alerdyi/u', $clause)) {
             return 'allergy';
         }
 

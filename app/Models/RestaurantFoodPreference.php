@@ -28,6 +28,7 @@ class RestaurantFoodPreference extends Model
         'gluten_free' => 'Gluten-free',
         'dairy_free' => 'Dairy-free',
         'pork_free' => 'Pork-free',
+        'beef_free' => 'Beef-free',
     ];
 
     /** Allergen information: "supported" means the kitchen can accommodate a guest with that allergy, "not supported" that it cannot. */
