@@ -729,7 +729,7 @@ class FoodRestrictionsPlannerTest extends TestCase
                 }
                 $profile = \App\Support\DemoDietaryDataset::all()[$meal->restaurant_id]['states'];
                 $this->assertSame('supported', $profile[$attribute]['support'] ?? null, "a $choice meal is only ever at a restaurant that supports it");
-                $this->assertStringContainsString('Demonstration data, not verified', (string) $meal->note);
+                $this->assertStringContainsString('(synthetic data)', (string) $meal->note);
             }
         }
     }

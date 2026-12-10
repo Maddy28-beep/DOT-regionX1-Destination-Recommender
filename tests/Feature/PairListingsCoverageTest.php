@@ -364,6 +364,10 @@ class PairListingsCoverageTest extends TestCase
         // Whichever stop comes last needs a shop of its own, and whichever stop lunch follows a cafe: give the second place both.
         $fallsCafe = $this->restaurant('Falls Cafe', 7.1305, 125.6405);
         $fallsShop = $this->shop('Falls Shop', 7.1310, 125.6410);
+        // A breakfast-only cafe where the trip starts: a restaurant never serves two meals on one day, so breakfast must not use up
+        // the cafe lunch is paired with. Closed by lunch, it is never the one the pairing picks.
+        $this->restaurant('Start Cafe', \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT,
+            \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG, ['opening_hours' => '6:00 AM–10:00 AM']);
         $plan = fn () => $this->post('/plan', [
             'travel_days' => 1, 'travel_type' => 'Family', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time visitor',
             'budget' => 'Mid-range', 'accommodation_pref' => 'Hotel', 'distance_pref' => 'moderate', 'activities' => ['Nature', 'Hiking'],
