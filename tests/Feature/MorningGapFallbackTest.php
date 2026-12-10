@@ -122,7 +122,7 @@ class MorningGapFallbackTest extends TestCase
         $this->assertNull($itinerary->items()->where('destination_id', $closed->id)->first());
     }
 
-    public function test_the_itinerary_page_shows_the_banner_and_tags_each_stop_beyond_the_distance(): void
+    public function test_the_itinerary_page_tags_each_stop_beyond_the_distance_without_a_banner(): void
     {
         $this->seedAfternoonOnlyNearbyAndOpenFarther();
         $preference = $this->trip();
@@ -132,8 +132,7 @@ class MorningGapFallbackTest extends TestCase
             ->get(route('plan.itinerary'));
 
         $response->assertOk();
-        $response->assertSee('id="beyond-distance-notice"', false);
-        $response->assertSee('farther than the 5 km you asked for');
+        $response->assertDontSee('id="beyond-distance-notice"', false); // the banner was removed; the per-stop tag stays
         $response->assertSee('Beyond your distance');
     }
 

@@ -256,7 +256,7 @@ class FoodRestrictionsTest extends TestCase
         $note = F::matchNote($fit, 'Bay Grill');
 
         $this->assertStringContainsString('declared by the establishment', $note);
-        $this->assertStringContainsString('not a guarantee of allergy safety', $note);
+        $this->assertStringContainsString('Tell them about your allergy', $note);
     }
 
     public function test_the_interpretation_lists_everything_and_blocks_a_conflict(): void

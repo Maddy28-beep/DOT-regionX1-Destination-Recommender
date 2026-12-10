@@ -589,11 +589,12 @@ final class FoodRestrictions
 
         $restrictions = array_column($fit['matched'], 'restriction');
         $demo = in_array(Record::DEMONSTRATION, $fit['basis'], true);
-        $text = ($demo ? 'Demonstration data, not verified: ' : '').$name.' is listed as meeting '.self::list($restrictions)
-            .($demo ? '.' : (in_array(Record::DECLARED, $fit['basis'], true) ? ' (declared by the establishment).' : ' (confirmed).'));
+        // Short: the restaurant's name is already the meal's title. "Meets vegetarian (synthetic data)."
+        $text = 'Meets '.self::list($restrictions)
+            .($demo ? ' (synthetic data).' : (in_array(Record::DECLARED, $fit['basis'], true) ? ' (declared by the establishment).' : ' (confirmed).'));
 
         if (array_filter($restrictions, fn ($r) => $r['kind'] === 'allergen') !== []) {
-            $text .= ' This is not a guarantee of allergy safety: tell the restaurant about your allergy before you order.';
+            $text .= ' Tell them about your allergy.';
         }
 
         return $text;

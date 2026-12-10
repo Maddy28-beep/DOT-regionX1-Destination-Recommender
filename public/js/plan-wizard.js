@@ -26,7 +26,8 @@
     const loading = document.getElementById('planLoading');
     const back = document.getElementById('planBack');
     const next = document.getElementById('planNext');
-    const submit = form.querySelector('[type="submit"]');
+    // The form's own "Create my itinerary" button: not just the first submit button, which may be the food-reading "That is right".
+    const submit = form.querySelector('.plan-submit') || form.querySelector('[type="submit"]');
     const status = document.getElementById('planStepStatus');
     const headings = ['Tell us about your trip.', 'What would you love to do?', 'Where will you rest, and what’s your budget?', 'How far, and how will you travel?'];
     const descriptions = [

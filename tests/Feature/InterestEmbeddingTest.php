@@ -97,14 +97,15 @@ class InterestEmbeddingTest extends TestCase
         $this->assertSame(0.0, $fit['Spa']);
     }
 
-    public function test_a_place_without_a_vector_gets_the_neutral_score_and_all_equal_places_are_neutral(): void
+    public function test_a_place_without_a_vector_is_left_to_the_keyword_method_and_all_equal_places_are_neutral(): void
     {
         $this->interest('Wildlife', [1, 0, 0]);
         $a = $this->place('Eagle Centre', [1, 0, 0]);
         $b = $this->place('Spa', [0, 1, 0]);
         $unknown = $this->place('New Place', null);
 
-        $this->assertSame(0.5, $this->fit(['Wildlife'], [$a, $b, $unknown])['New Place']);
+        // No neutral 0.5 for a place with no vector: it is left out, so the recommender scores its interest by keyword instead.
+        $this->assertArrayNotHasKey('New Place', $this->fit(['Wildlife'], [$a, $b, $unknown]));
 
         $twin1 = $this->place('Twin One', [0.5, 0.5, 0]);
         $twin2 = $this->place('Twin Two', [0.5, 0.5, 0]);

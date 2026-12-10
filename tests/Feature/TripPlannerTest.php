@@ -698,6 +698,14 @@ class TripPlannerTest extends TestCase
             // Beside the park: an Apriori restaurant is only the meal stop when it is within 10 km of the place.
             'latitude' => 7.0735, 'longitude' => 125.6130,
         ]);
+        // Breakfast where the trip starts: a restaurant never serves two meals on one day, so breakfast must not use up the paired one.
+        \App\Models\Restaurant::create([
+            'slug' => 'start-cafe', 'name' => 'Start Cafe', 'location' => 'Davao City',
+            'region_id' => $region->id, 'type' => 'Cafe', 'is_accredited' => true,
+            'rating' => 4.0, 'review_count' => 2, 'price_tier' => 'Mid-range',
+            'latitude' => \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LAT,
+            'longitude' => \App\Services\Recommendation\ContentBased\ContentBasedRecommendationService::DEFAULT_ORIGIN_LNG,
+        ]);
         $eden = Destination::where('slug', 'peoples-park')->sole();
 
         foreach (range(1, 3) as $i) {

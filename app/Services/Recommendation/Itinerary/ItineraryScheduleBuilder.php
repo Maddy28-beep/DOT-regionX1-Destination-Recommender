@@ -86,6 +86,12 @@ class ItineraryScheduleBuilder
     /** How far from where the traveller is an accredited restaurant may be to be offered as the meal stop. */
     private const MEAL_SEARCH_KM = 10;
 
+    /**
+     * How far a meal may look for a restaurant not yet used on the trip, before one from an earlier day is repeated. Inside
+     * MEAL_SEARCH_KM a new restaurant always wins over a repeat; only when there is none does the search widen to this distance.
+     */
+    private const MEAL_WIDE_KM = 15;
+
     /** Leaving within this long before a window opens, the traveller eats first instead of setting off. */
     private const EAT_FIRST_LEAD_MINUTES = 45;
 
@@ -1201,7 +1207,10 @@ class ItineraryScheduleBuilder
     {
         $gaps = $match['gaps'] ?? [];
 
-        return 'Closest available option, not a full match of your preferences'.($gaps !== [] ? ' ('.implode('; ', $gaps).')' : '').'. It does meet your food restrictions.';
+        // "it does not serve International" -> "does not serve International"
+        $gaps = array_map(fn ($gap) => preg_replace('/^it (is|does|has) /', '$1 ', preg_replace('/^its /', '', $gap)), $gaps);
+
+        return 'Closest option'.($gaps !== [] ? ': '.implode('; ', $gaps) : '').'.';
     }
 
     /**
@@ -1259,12 +1268,14 @@ class ItineraryScheduleBuilder
         $fits = [];
 
         foreach ($this->mealRestaurants() as $restaurant) {
-            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date)) {
+            if ($this->usedToday($restaurant) || ! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
 
             $fits[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
         }
+
+        $fits = $this->freshFirst($fits);
 
         if ($fits === []) {
             return ['kind' => 'none'];
@@ -1273,8 +1284,9 @@ class ItineraryScheduleBuilder
         usort($fits, fn ($a, $b) => $a[1] <=> $b[1]);
         $reach = $fits[0][1] + $this->varietyReachKm();
 
-        // Among the restaurants close to the nearest (within the variety reach), the one that repeats least comes first (see varietyRank),
-        // then the nearer. Nothing is random: the same trip is planned the same way twice. When only one restaurant is in reach, it repeats.
+        // A restaurant not yet used on the trip comes first (see freshFirst). Among the restaurants close to the nearest (within the
+        // variety reach), the one that repeats least comes first (see varietyRank), then the nearer. Nothing is random: the same trip
+        // is planned the same way twice.
         $best = null;
         $bestRank = null;
         $cuisineMatch = false;
@@ -1321,7 +1333,7 @@ class ItineraryScheduleBuilder
         $scored = [];
 
         foreach ($candidates as $restaurant) {
-            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date)) {
+            if ($this->usedToday($restaurant) || ! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
 
@@ -1334,15 +1346,23 @@ class ItineraryScheduleBuilder
         }
 
         $pool = array_values(array_filter($scored, fn ($row) => $row[2]['full']));
+        // The widened search is only for finding a new confirmed restaurant: the unconfirmed alternatives stay within the usual radius.
+        $inReach = array_values(array_filter($scored, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
 
         if ($pool === []) {
-            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($scored, $onSite)];
+            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
         }
 
         foreach ($pool as [$restaurant, , $fit]) {
             if ($restaurant->id === $suggestionId && ! $this->pairingRepeats((int) $restaurant->id)) {
                 return ['kind' => 'restaurant', 'listing' => $restaurant, 'rule' => $suggestion['rule'], 'diet' => $fit];
             }
+        }
+
+        $pool = $this->freshFirst($pool);
+
+        if ($pool === []) {
+            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
         }
 
         // Every restaurant left is eligible (confirmed for every mandatory restriction, none ruled out). Score each on the flexible preferences
@@ -1432,14 +1452,41 @@ class ItineraryScheduleBuilder
         return $this->dietaryStates;
     }
 
-    /** Within MEAL_SEARCH_KM, in the same region when both are known, and open for the meal. */
-    private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date): bool
+    /**
+     * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found: those not yet used on the
+     * trip within MEAL_SEARCH_KM; else, when the only ones within MEAL_SEARCH_KM were used on an earlier day, those not yet used within
+     * MEAL_WIDE_KM; else those used on an earlier day within MEAL_SEARCH_KM. The wider reach is only ever a way to avoid a repeat: with
+     * no restaurant at all within MEAL_SEARCH_KM the meal stays the traveller's own choice. (Same-day restaurants were already left out.)
+     *
+     * @param  list<array{0: Restaurant, 1: float}>  $rows  restaurant and distance in km, plus anything else the caller carries
+     * @return list<array{0: Restaurant, 1: float}>
+     */
+    private function freshFirst(array $rows): array
+    {
+        $fresh = array_values(array_filter($rows, fn ($row) => ! isset($this->usedRestaurants[$row[0]->id])));
+        $near = array_values(array_filter($fresh, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
+
+        if ($near !== []) {
+            return $near;
+        }
+
+        $repeats = array_values(array_filter($rows, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
+
+        if ($repeats === []) {
+            return []; // nothing within the usual radius: no reason to reach farther
+        }
+
+        return $fresh !== [] ? $fresh : $repeats;
+    }
+
+    /** Within MEAL_SEARCH_KM (or the radius given), in the same region when both are known, and open for the meal. */
+    private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date, float $radiusKm = self::MEAL_SEARCH_KM): bool
     {
         if ($near['lat'] === null || $near['lng'] === null || $restaurant->latitude === null || $restaurant->longitude === null) {
             return false;
         }
 
-        if ($this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude) > self::MEAL_SEARCH_KM) {
+        if ($this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude) > $radiusKm) {
             return false;
         }
 
@@ -2019,6 +2066,16 @@ class ItineraryScheduleBuilder
 
     /** @var array<int, true>  restaurants already given a meal in this trip, so a meal does not repeat one while another is about as close */
     private array $usedRestaurants = [];
+
+    /**
+     * Whether the restaurant already serves a meal on the day being planned. A restaurant is never used twice in one day: it may come
+     * back on a later day (after every other nearby choice), but breakfast, lunch and dinner on the same day are three different places.
+     * When no other restaurant fits, the meal is left to the traveller rather than repeated (a learned pairing too: see pairingRepeats).
+     */
+    private function usedToday(\App\Models\Restaurant $restaurant): bool
+    {
+        return isset($this->dayMealUsed[$this->mealDay][$restaurant->id]);
+    }
 
     /** Restaurants within this many km of the nearest one count as equally close when a cuisine is preferred. */
     private const CUISINE_TIE_KM = 1.0;
