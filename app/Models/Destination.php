@@ -19,6 +19,20 @@ class Destination extends Model
     const UPDATED_AT = null;
 
     /**
+     * Demonstration destinations (the Region XI demonstration expansion) exist only in demonstration mode (config
+     * food_restrictions.demo_mode, the same switch demonstration restaurants use). Outside it they are invisible to every query:
+     * an ordinary visitor's planner, pages, search, map and chatbot never reach them.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('demonstration', function (\Illuminate\Database\Eloquent\Builder $query) {
+            if (! config('food_restrictions.demo_mode')) {
+                $query->where($query->getModel()->getTable().'.is_demonstration', false);
+            }
+        });
+    }
+
+    /**
      * How a destination may be used in a generated plan (see the
      * add_itinerary_role migration): role => [label, what it means].
      */
@@ -30,7 +44,7 @@ class Destination extends Model
 
     protected $fillable = [
         'slug', 'name', 'location', 'region_id', 'type', 'itinerary_role', 'description',
-        'image_path', 'is_accredited', 'rating', 'review_count', 'price_tier',
+        'image_path', 'is_accredited', 'is_demonstration', 'rating', 'review_count', 'price_tier',
         'entry_fee_min', 'entry_fee_max', 'distance_km', 'visit_duration',
         'best_time', 'hours', 'latitude', 'longitude', 'featured',
         'website_url', 'facebook_url', 'instagram_url', 'tiktok_url',
@@ -40,6 +54,7 @@ class Destination extends Model
     {
         return [
             'is_accredited' => 'boolean',
+            'is_demonstration' => 'boolean',
             'featured' => 'boolean',
             'rating' => 'decimal:1',
             'entry_fee_min' => 'decimal:2',

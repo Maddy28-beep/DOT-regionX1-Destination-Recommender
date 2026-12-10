@@ -14,6 +14,9 @@ use App\Models\RestaurantFoodPreference as Record;
  *   - every answer is marked origin "demonstration": shown as "Demonstration data, not real", never counted as verified or declared;
  *   - a genuine record (verified, or declared) of the same attribute always wins over the overlay (DietaryInformation::statesFor).
  *
+ * The Region XI demonstration restaurants (is_demonstration, docs/REGION11_DEMO_EXPANSION.md) are dealt profiles the same way, after the
+ * real ones (higher ids), so adding them changed no real restaurant's profile. They only exist in demonstration mode anyway.
+ *
  * Deterministic: the same restaurants always get the same profiles. Restaurants are grouped by region and by whether they are open for
  * breakfast, and each group is dealt the profile sequence in order of id, so every region (and breakfast hour) sees every kind of
  * restaurant as soon as it has enough restaurants, instead of one place holding all the halal ones. A restaurant whose own cuisine says
@@ -103,13 +106,15 @@ final class DemoDietaryDataset
             return self::$cache;
         }
 
-        $restaurants = Restaurant::withoutGlobalScopes()->with('region:id,name')->where('is_demonstration', false)->whereNull('archived_at')
-            ->orderBy('id')->get(['id', 'region_id', 'cuisine_type', 'opening_hours']);
+        $restaurants = Restaurant::withoutGlobalScopes()->with('region:id,name')->whereNull('archived_at')
+            ->orderBy('id')->get(['id', 'region_id', 'cuisine_type', 'opening_hours', 'is_demonstration']);
         $dealt = [];
         $result = [];
 
         foreach ($restaurants as $restaurant) {
-            $profile = self::forcedProfile((string) $restaurant->cuisine_type);
+            $profile = $restaurant->is_demonstration
+                ? self::demonstrationProfile($restaurant, $dealt)
+                : self::forcedProfile((string) $restaurant->cuisine_type);
 
             if ($profile === null) {
                 $group = ($restaurant->region?->name ?? '-').'|'.(self::opensForBreakfast($restaurant->opening_hours) ? 'B' : 'N');
@@ -152,6 +157,48 @@ final class DemoDietaryDataset
             'not_supported' => array_combine($attributes, array_map(fn ($a) => $count($a, Record::NOT_SUPPORTED), $attributes)),
             'unknown_fixtures' => count(array_filter($all, fn ($e) => $e['states'] === [])),
         ];
+    }
+
+    /**
+     * Profiles a demonstration restaurant (the Region XI expansion) can be dealt, by its cuisine: never one its menu
+     * contradicts (no halal or pork-free claim for a lechon house, a Korean grill or a siomai counter), and the diet
+     * combinations a tester asks for (halal and vegan together, vegan with a peanut allergy...) in every area.
+     */
+    private const DEMO_PROFILES = [
+        'halal' => ['halal_vegan_veg', 'halal_veg', 'halal_multi', 'halal_only'],
+        'vegan' => ['vegan', 'halal_vegan_veg'],
+        'vegetarian' => ['vegetarian', 'halal_vegan_veg', 'allergy_friendly'],
+        'seafood' => ['seafood_house'],
+        'pork' => ['meat_house', 'partial_info', 'meat_house', 'unknown'],
+        'mixed' => ['allergy_friendly', 'partial_info', 'meat_house', 'allergy_friendly', 'unknown'],   // vegetarian dishes, but never a pork-free claim
+        'open' => ['halal_vegan_veg', 'vegetarian', 'halal_veg', 'allergy_friendly', 'halal_only', 'vegan', 'no_pork',
+            'halal_multi', 'gluten_dairy_free', 'meat_house', 'partial_info', 'unknown'],
+    ];
+
+    /**
+     * The profile of a demonstration restaurant: dealt in turn, by area and kind of cuisine, from the profiles its
+     * cuisine allows. Real restaurants are dealt before any of them and on their own counters, so adding or removing
+     * demonstration restaurants never changes what a real restaurant shows.
+     *
+     * @param  array<string, int>  $dealt
+     */
+    private static function demonstrationProfile(Restaurant $restaurant, array &$dealt): string
+    {
+        $c = mb_strtolower((string) $restaurant->cuisine_type);
+        $kind = match (true) {
+            str_contains($c, 'halal') => 'halal',
+            str_contains($c, 'vegan') => 'vegan',
+            str_contains($c, 'vegetarian') => 'vegetarian',
+            str_contains($c, 'seafood') => 'seafood',
+            str_contains($c, 'lechon'), str_contains($c, 'roast'), str_contains($c, 'grill'), str_contains($c, 'barbecue') => 'pork',
+            str_contains($c, 'chinese'), str_contains($c, 'japanese'), str_contains($c, 'korean'), str_contains($c, '24-hour'), str_contains($c, 'international') => 'mixed',
+            default => 'open',
+        };
+        $key = 'demo|'.($restaurant->region?->name ?? '-').'|'.$kind;
+        $n = $dealt[$key] ?? 0;
+        $dealt[$key] = $n + 1;
+
+        return self::DEMO_PROFILES[$kind][$n % count(self::DEMO_PROFILES[$kind])];
     }
 
     /** A cuisine that states a diet decides the profile, so the demonstration never contradicts what the restaurant is. */

@@ -102,12 +102,45 @@ class ItineraryGenerationService
      * (the algorithm below writes the full ranking and the day-by-day items,
      * and the view reads them back) and reached through the session.
      */
+    /**
+     * In demonstration mode the catalogue holds thousands of demonstration places (see docs/REGION11_DEMO_EXPANSION.md):
+     * a plan then needs up to about 120 MB and several seconds, more than a small server's defaults (128 MB, 30 s) leave.
+     * Only then, the request may use 256 MB and 90 seconds; ordinary visitors keep the server's own limits.
+     */
+    private static function roomForDemonstrationCatalogue(): void
+    {
+        if (! config('food_restrictions.demo_mode')) {
+            return;
+        }
+        $raise = self::demonstrationMemoryLimit((string) ini_get('memory_limit'));
+        if ($raise !== null) {
+            @ini_set('memory_limit', $raise);
+        }
+        $time = (int) ini_get('max_execution_time');
+        if ($time > 0 && $time < 90) {
+            @set_time_limit(90);
+        }
+    }
+
+    /** The memory limit a demonstration plan should run with, or null to keep $current (unlimited or already 256 MB or more). */
+    public static function demonstrationMemoryLimit(string $current): ?string
+    {
+        $current = trim($current);
+        if ($current === '' || $current === '-1') {
+            return null;
+        }
+        $bytes = (int) $current * match (strtoupper(substr($current, -1))) { 'G' => 1073741824, 'M' => 1048576, 'K' => 1024, default => 1 };
+
+        return $bytes < 256 * 1048576 ? '256M' : null;
+    }
+
     public function generate(TouristPreference $preference, ?float $originLat = null, ?float $originLng = null, array $swaps = []): Itinerary
     {
         // Every place picked below is checked against the traveller's own dates.
         TravelWindow::set(...$preference->travelWindow());
         $this->regionNames = null;
         $this->stayMinutesMemo = [];
+        self::roomForDemonstrationCatalogue();
 
         try {
             return $this->generateWithinWindow($preference, $originLat, $originLng, $swaps);
@@ -274,11 +307,16 @@ class ItineraryGenerationService
             ]);
 
             // Table 8: full computed Destination Recommendation ranking, not just the stops used.
+            // The five factors are kept alongside the combined score: they are already computed, and without them the
+            // itinerary can state a ranking but not show how it was reached. Written in batches (one statement per
+            // 500 rows), not one insert per place: a demonstration catalogue ranks thousands of places.
+            // Each row goes through the model's casts (match_score to two decimals), exactly as create() stored it.
+            $matchRows = [];
+            $match = new \App\Models\ItineraryMatch();
             foreach ($ranked->values() as $index => $row) {
-                // The five factors are kept alongside the combined score:
-                // they are already computed, and without them the itinerary
-                // can state a ranking but not show how it was reached.
-                $itinerary->matches()->create([
+                $match->setRawAttributes([]);
+                $matchRows[] = $match->fill([
+                    'itinerary_id' => $itinerary->id,
                     'destination_id' => $row['destination']->id,
                     'rank' => $index + 1,
                     'match_score' => $row['drs'],
@@ -287,8 +325,12 @@ class ItineraryGenerationService
                     'ps' => $row['ps'],
                     'ds' => $row['ds'],
                     'as' => $row['as'],
-                ]);
+                ])->getAttributes();
             }
+            foreach (array_chunk($matchRows, 500) as $chunk) {
+                \App\Models\ItineraryMatch::insert($chunk);
+            }
+            $itinerary->unsetRelation('matches');
 
             /*
              * The stops and their order are settled above; turning them into a
@@ -452,21 +494,71 @@ class ItineraryGenerationService
         $interests = $preference->activities->pluck('activity')->filter()->unique()->values()->all();
         $covers = [];
 
+        /*
+         * Every place against every other grows with the square of the catalogue (3,000 candidates are 9 million
+         * pairs). A journey estimate only grows with the straight-line distance, so "within the neighbourhood's
+         * minutes" is the same as "within a distance" (one for legs by road, a shorter one for legs with a ferry):
+         * places go into a grid of cells that wide, each is compared with its own and the surrounding cells only, and
+         * a pair is compared by distance against that limit. A pair within a hair of the limit is decided by the
+         * estimate itself, so the neighbourhoods are exactly the ones the full scan found.
+         */
+        $estimator = $this->travelEstimator ??= app(TravelTimeEstimator::class);
+        $mode = $preference->transport_pref;
+        $reach = [false => $estimator->reachKm(self::REMOTE_NEIGHBOURHOOD_MINUTES, false, $mode), true => $estimator->reachKm(self::REMOTE_NEIGHBOURHOOD_MINUTES, true, $mode)];
+        $cellKm = max(1.0, $reach[false] + 1.0);
+        $latCell = $cellKm / 110.0;   // a degree of latitude is at least 110 km, and of longitude here (under 10 degrees north) at least 105 km
+        $lngCell = $cellKm / 105.0;
+        $grid = [];
+        foreach ($rows as $i => $row) {
+            if ($mapped($row)) {
+                $p = $places[$row['destination']->id];
+                $grid[(int) floor($p['lat'] / $latCell)][(int) floor($p['lng'] / $lngCell)][] = $i;
+            }
+        }
+        $near = function (array $a, array $b) use ($estimator, $reach, $mode): bool {
+            $km = $this->haversineKm($a['lat'], $a['lng'], $b['lat'], $b['lng']);
+            $limit = $reach[$estimator->isFerryLeg($a['region'], $b['region'])];
+            if (abs($km - $limit) > 1e-6) {
+                return $km < $limit;
+            }
+
+            return $estimator->estimate($km, $a['region'], $b['region'], $mode)['max_minutes'] <= self::REMOTE_NEIGHBOURHOOD_MINUTES;
+        };
+
+        // A neighbourhood's best places are its members by score, highest first, ties in ranking order: one ordering of
+        // all places serves every neighbourhood, and a neighbourhood stops looking once it has as many as the trip has stops.
+        $byScore = array_keys($rows);
+        usort($byScore, fn (int $x, int $y) => $rows[$y]['drs'] <=> $rows[$x]['drs']);   // stable: ties keep ranking order
+        $position = array_flip($byScore);
+
         $seed = null;
         $bestScore = -INF;
         foreach ($rows as $candidate) {
             if (! $mapped($candidate)) {
                 continue;
             }
-            $members = [];
-            foreach ($rows as $row) {
-                if ($mapped($row) && $minutes($candidate['destination'], $row['destination']) <= self::REMOTE_NEIGHBOURHOOD_MINUTES) {
-                    $members[] = $row;
+            $at = $places[$candidate['destination']->id];
+            $cy = (int) floor($at['lat'] / $latCell);
+            $cx = (int) floor($at['lng'] / $lngCell);
+            $nearby = [];
+            for ($y = $cy - 1; $y <= $cy + 1; $y++) {
+                for ($x = $cx - 1; $x <= $cx + 1; $x++) {
+                    foreach ($grid[$y][$x] ?? [] as $i) {
+                        $nearby[] = $position[$i];
+                    }
                 }
             }
-            // Stable for equal scores, so the ranking's order decides which of them the trip takes.
-            usort($members, fn (array $x, array $y) => $y['drs'] <=> $x['drs']);
-            $best = array_slice($members, 0, $stops);
+            sort($nearby);
+            $best = [];
+            foreach ($nearby as $o) {
+                if (count($best) >= $stops) {
+                    break;
+                }
+                $i = $byScore[$o];
+                if ($near($at, $places[$rows[$i]['destination']->id])) {
+                    $best[] = $rows[$i];
+                }
+            }
             $fit = $this->interestFit($best, $stops, $interests, $covers);
             $hours = $this->stayMinutes($start, $this->placeOf($candidate['destination']), $preference) / 60;
             $score = array_sum(array_column($best, 'drs')) - $this->originPenaltyPerHour($stops, $fit) * $hours;
