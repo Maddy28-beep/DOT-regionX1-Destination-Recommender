@@ -229,6 +229,15 @@
                     @if ($hours && $kind === 'activity')
                         <p class="tl-card__meta"><x-icon name="clock" /> Open {{ $hours }}</p>
                     @endif
+                    @if ($kind === 'activity' && $item->destination_id && isset(($alternatives ?? [])[$item->destination_id]))
+                        @php $alt = $alternatives[$item->destination_id]; $partial = (int) $alt['match_pct'] < 75; @endphp
+                        @if ($partial)
+                            <p class="tl-card__tags"><span class="tl-tag tl-tag--beyond" title="No destination matched your preferences more closely for this time slot"><x-icon name="info" /> Suggested alternative &middot; {{ $alt['match_pct'] }}% preference match (partial)</span></p>
+                            <p class="cell-muted" style="margin:4px 0 0;font-size:.85rem;">No destination fully matches your preferences within this time slot. This nearby place is suggested to make better use of your available travel time. It is open, within reach and fits your schedule, but it is a {{ $alt['match_pct'] }}% match, not a full one.</p>
+                        @else
+                            <p class="tl-card__tags"><span class="tl-tag" title="Added to use free time in your day"><x-icon name="info" /> Added to use your free time &middot; {{ $alt['match_pct'] }}% preference match</span></p>
+                        @endif
+                    @endif
                     @if ($kind === 'activity' && $item->destination_id && isset(($beyondKm ?? [])[$item->destination_id]))
                         <p class="tl-card__tags"><span class="tl-tag tl-tag--beyond" title="Farther than the distance you chose"><x-icon name="info" /> Beyond your distance &middot; about {{ $beyondKm[$item->destination_id] }} km</span></p>
                     @endif
@@ -244,6 +253,10 @@
                         // the interests it matches, its rating, and whether its price level fits the budget.
                         $why = (! $pairing && $kind === 'activity' && $listing instanceof \App\Models\Destination)
                             ? \App\Support\StopReasons::for($listing, $preference) : null;
+                        // A place added to use idle time says so, and its real match, instead of "one of the best-scoring places".
+                        if ($why && isset(($alternatives ?? [])[$item->destination_id])) {
+                            $why['sentence'] = 'Added because there was free time in your day and no better-matching place was open and within reach. Its preference match is '.$alternatives[$item->destination_id]['match_pct'].'%.';
+                        }
                     @endphp
                     @if (! $pairing && $why && $why['facts'] !== [])
                         <div class="tl-card__pairing">

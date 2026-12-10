@@ -193,6 +193,9 @@ class ItineraryGenerationService
         $chosenIds = $topRanked->pluck('destination.id')->all();
         $reserve = $distinctRanked->reject(fn (array $row) => in_array($row['destination']->id, $chosenIds, true))
             ->take(self::RESERVE_STOPS)->values();
+        // A wider list of the next-ranked places, used only to fill a morning or afternoon that would otherwise sit empty (see fillOpenSlots()).
+        $slotPool = $distinctRanked->reject(fn (array $row) => in_array($row['destination']->id, $chosenIds, true))
+            ->take(self::SLOT_POOL)->values();
 
         $sequence = $this->sequenceByNearestNeighbor($topRanked, $originLat, $originLng);
 
@@ -254,7 +257,7 @@ class ItineraryGenerationService
                 : $this->pickAccommodation($routeSequence, $preference))
             : null;
 
-        return DB::transaction(function () use ($routeAccommodationPick, $reserve, $preference, $totalDays, $ranked, $sequence, $dayCapacities, $origin, $rangeTierUsed, $rangeWidened, $rangeCapped, $accommodationPick, $swaps, $themes, $routeSequence, $themedSequence) {
+        return DB::transaction(function () use ($routeAccommodationPick, $slotPool, $reserve, $preference, $totalDays, $ranked, $sequence, $dayCapacities, $origin, $rangeTierUsed, $rangeWidened, $rangeCapped, $accommodationPick, $swaps, $themes, $routeSequence, $themedSequence) {
             // The schedule builder keeps why it turned each place away, per build; start this trip with none.
             $this->schedule->forgetRecordedAttempts();
 
@@ -357,6 +360,10 @@ class ItineraryGenerationService
 
             $built = $this->fillEmptyDays($itinerary, $build, $built, $reserve, $dayCapacities, $origin, $preference, $stays);
 
+            // A day that has room for another stop but sits idle for an hour or more gets the best feasible alternative (staged by match).
+            $slotNotices = [];
+            $built = $this->fillOpenSlots($itinerary, $build, $built, $slotPool, $dayCapacities, $origin, $preference, $stays, $slotNotices);
+
             // From two days up the stay is chosen again for the stops that made it into the days (see settleStays).
             if ($totalDays >= 2) {
                 $itinerary->update(['stay_plan' => $this->settleStays($itinerary, $build, $stays, $built, $sequence, $preference, $dayCapacities, $origin)]);
@@ -373,6 +380,12 @@ class ItineraryGenerationService
                         'guard' => null,
                     ]]);
                 }
+            }
+
+            if ($slotNotices !== []) {
+                $plan = $itinerary->stay_plan ?? ['version' => 1, 'mode' => $this->stayMode($preference), 'continuity' => ['nights' => 0, 'distinct_stays' => 0, 'transfers' => 0], 'notices' => [], 'guard' => null];
+                $plan['notices'] = array_values(array_merge($plan['notices'] ?? [], $slotNotices));
+                $itinerary->update(['stay_plan' => $plan]);
             }
 
             return $itinerary->load(['matches.destination', 'items.destination', 'items.accommodation']);
@@ -523,6 +536,199 @@ class ItineraryGenerationService
     }
 
     /** How many places beyond the trip's own are kept in reserve to fill an empty day. */
+    /** How many next-ranked places are kept for filling idle morning or afternoon time. */
+    private const SLOT_POOL = 24;
+
+    /** Idle time (a "Free time" block) of at least this many minutes on a day with room for another stop counts as an open slot. */
+    private const OPEN_SLOT_MINUTES = 60;
+
+    /** Open days tried, and rebuilds spent in all, so filling can never slow a plan down much. */
+    private const OPEN_DAYS_TRIED = 4;
+
+    private const OPEN_REBUILDS = 14;
+
+    private const OPEN_PER_STAGE = 3;
+
+    /** A candidate more than this many minutes from where the day's other stops are is not tried (it could not be visited and returned from in a day). */
+    private const OPEN_MAX_LEG_MINUTES = 150;
+
+    /**
+     * Preference Match thresholds for alternatives, as a share of the 1 to 5 Preference Match (the same scale the match bar on the plan
+     * page uses): 75%, 60%, 45%, then the best feasible place left. Only the order in which places are tried: no score is changed.
+     */
+    public const ALTERNATIVE_STAGES = [0.75, 0.60, 0.45];
+
+    /**
+     * Fills idle time. A day that holds fewer stops than it has room for, yet has an hour or more of "Free time", is offered the places
+     * that ranked just below the trip's stops, in stages: those at 75% Preference Match or more, then 60%, then 45%, then the best of the rest.
+     * Within a stage the nearest to where the day's other stops are is tried first. A place is kept only if the schedule builder can really
+     * place it (its opening hours, the journey, the visit, the day's driving limit, the meals, the return to the stay and the trip's start and end
+     * all still hold, because the builder enforces them) and the plan then has more stops, none lost, and less idle time. Otherwise the plan
+     * is put back exactly as it was. Places too strenuous for the traveller, above their budget, or without a position are never offered.
+     * Every place added this way is listed as a "suggested alternative" with its match and the stage it came from, and a day that stays idle
+     * says why.
+     *
+     * @param  array<int, array{row: array, distance_km: float|null}>  $built
+     * @param  \Illuminate\Support\Collection<int, array>  $pool
+     * @param  array<int, array<int, string>>  $dayCapacities
+     * @param  array<int, array<string, mixed>>  $notices  filled with the suggested_alternative and open_time notices
+     * @return array<int, array{row: array, distance_km: float|null}>
+     */
+    private function fillOpenSlots(Itinerary $itinerary, callable $build, array $built, \Illuminate\Support\Collection $pool, array $dayCapacities, array $origin, TouristPreference $preference, ?array &$stays, array &$notices): array
+    {
+        $minutes = fn ($a, $b) => ($a && $b) ? max(0, (int) round((strtotime('1970-01-01 '.$b) - strtotime('1970-01-01 '.$a)) / 60)) : 0;
+        $itemsByDay = fn () => $itinerary->items()->orderBy('day_number')->orderBy('sort_order')->get()->groupBy('day_number');
+        $stopsOn = fn ($rows) => $rows->where('kind', 'activity')->whereNotNull('destination_id');
+        $freeOn = fn ($rows) => $rows->where('kind', 'free')->sum(fn ($r) => $minutes($r->starts_at, $r->ends_at));
+        $totals = function () use ($itemsByDay, $stopsOn, $freeOn) {
+            $stops = 0;
+            $free = 0;
+            foreach ($itemsByDay() as $rows) {
+                $stops += $stopsOn($rows)->count();
+                $free += $freeOn($rows);
+            }
+
+            return [$stops, $free];
+        };
+        $openDays = function () use ($itemsByDay, $stopsOn, $freeOn, $dayCapacities) {
+            $open = [];
+            foreach ($itemsByDay() as $day => $rows) {
+                $room = count($dayCapacities[$day] ?? []) - $stopsOn($rows)->count();
+                if ($room > 0 && $freeOn($rows) >= self::OPEN_SLOT_MINUTES) {
+                    $open[$day] = $freeOn($rows);
+                }
+            }
+
+            return $open;
+        };
+
+        $rank = ['Free' => 0, 'Budget-Friendly' => 1, 'Mid-range' => 2, 'Premium' => 3];
+        $allowed = $rank[$preference->budget] ?? 3;
+        $eligible = $pool->filter(fn (array $row) => $row['destination']->latitude !== null && $row['destination']->longitude !== null
+            && ! ($row['strenuous'] ?? false)
+            && (($rank[$row['destination']->price_tier] ?? 0) <= $allowed))->values();
+
+        $spent = 0;
+        $tried = 0;
+        $kept = [];
+        $reason = [];
+
+        // Two passes, so a day with room for two more stops can take a second one.
+        $days = [];
+        foreach ([1, 2] as $pass) {
+            foreach (array_keys($openDays()) as $d) {
+                $days[] = $d;
+            }
+        }
+
+        foreach ($days as $day) {
+            if ($tried >= self::OPEN_DAYS_TRIED * 2 || $spent >= self::OPEN_REBUILDS) {
+                break;
+            }
+            if (! array_key_exists($day, $openDays())) {
+                continue; // nothing (more) to fill on this day
+            }
+            $tried++;
+
+            $byDay = $itemsByDay();
+            $inTrip = array_map(fn (array $e) => $e['row']['destination']->id, $built);
+            $dayStops = $stopsOn($byDay->get($day, collect()));
+            $anchorDest = $dayStops->isNotEmpty() ? Destination::find($dayStops->last()->destination_id) : null;
+            $anchor = $anchorDest && $anchorDest->latitude !== null ? [(float) $anchorDest->latitude, (float) $anchorDest->longitude] : [(float) $origin['lat'], (float) $origin['lng']];
+            $before = $byDay->filter(fn ($rows, $d) => $d < $day)->flatten(1)->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->unique()->count();
+            $position = $before + $dayStops->pluck('destination_id')->unique()->count();
+
+            // Before anything is rebuilt: drop what cannot possibly work that day (shut on that date, or a long way from where the day's stops are).
+            $date = $preference->start_date !== null ? $preference->travelWindow()[0]->copy()->addDays($day - 1) : null;
+            $anchorPlace = $anchorDest && $anchorDest->latitude !== null ? $this->placeOf($anchorDest) : ['lat' => $origin['lat'], 'lng' => $origin['lng'], 'region' => null];
+            $candidates = $eligible->reject(fn (array $row) => in_array($row['destination']->id, $inTrip, true) || in_array($row['destination']->id, array_keys($kept), true))
+                ->filter(fn (array $row) => $date === null || filled($row['destination']->hours) === false || \App\Support\OpeningHours::windowsOn($row['destination']->hours, $date) !== [])
+                ->filter(fn (array $row) => $this->stayMinutes($anchorPlace, $this->placeOf($row['destination']), $preference) <= self::OPEN_MAX_LEG_MINUTES);
+            $stageOf = function (array $row): int {
+                $share = ((float) $row['pm']) / 5;
+                foreach (self::ALTERNATIVE_STAGES as $i => $threshold) {
+                    if ($share >= $threshold) {
+                        return $i;
+                    }
+                }
+
+                return count(self::ALTERNATIVE_STAGES);
+            };
+
+            [$stopsBefore, $freeBefore] = $totals();
+            $savedStays = $stays;
+            $done = false;
+            $testedHere = 0;
+
+            foreach (range(0, count(self::ALTERNATIVE_STAGES)) as $stage) {
+                $inStage = $candidates->filter(fn (array $row) => $stageOf($row) === $stage)
+                    ->sortBy(fn (array $row) => $this->haversineKm($anchor[0], $anchor[1], (float) $row['destination']->latitude, (float) $row['destination']->longitude))
+                    ->take(self::OPEN_PER_STAGE);
+
+                foreach ($inStage as $row) {
+                    if ($spent++ >= self::OPEN_REBUILDS) {
+                        break 2;
+                    }
+
+                    $testedHere++;
+                    $trial = $built;
+                    array_splice($trial, min($position, count($trial)), 0, [['row' => $row, 'distance_km' => null]]);
+                    $stays = $savedStays;
+                    $itinerary->items()->delete();
+                    $itinerary->unsetRelation('items');
+                    $build($trial);
+
+                    [$stopsNow, $freeNow] = $totals();
+                    $placedNew = $itinerary->items()->where('kind', 'activity')->where('destination_id', $row['destination']->id)->exists();
+
+                    if ($placedNew && $stopsNow > $stopsBefore && $freeNow < $freeBefore) {
+                        $built = $trial;
+                        $kept[$row['destination']->id] = [
+                            'type' => 'suggested_alternative',
+                            'destination_id' => $row['destination']->id,
+                            'name' => $row['destination']->name,
+                            'day' => $day,
+                            'stage' => $stage,
+                            'threshold' => $stage < count(self::ALTERNATIVE_STAGES) ? (int) round(self::ALTERNATIVE_STAGES[$stage] * 100) : null,
+                            'match_pct' => (int) round(((float) $row['pm']) / 5 * 100),
+                            'idle_before_minutes' => $freeBefore - $freeNow,
+                        ];
+                        $done = true;
+                        break 2;
+                    }
+                }
+            }
+
+            if (! $done) {
+                if ($testedHere > 0) {
+                    $stays = $savedStays;
+                    $itinerary->items()->delete();
+                    $itinerary->unsetRelation('items');
+                    $build($built); // nothing fitted: the plan is put back exactly as it was
+                }
+                $reason[$day] = ['tried' => $testedHere, 'within_reach' => $candidates->count(), 'stages_searched' => count(self::ALTERNATIVE_STAGES) + 1];
+            }
+        }
+
+        foreach ($kept as $entry) {
+            $notices[] = $entry;
+        }
+
+        // What is still idle, and why, said plainly (rest periods and gaps the schedule cannot use are not defects, but they are explained).
+        foreach ($openDays() as $day => $idle) {
+            $notices[] = [
+                'type' => 'open_time',
+                'day' => $day,
+                'minutes' => $idle,
+                'candidates_considered' => $reason[$day]['within_reach'] ?? $eligible->count(),
+                'candidates_tried' => $reason[$day]['tried'] ?? 0,
+                'reason' => $eligible->isEmpty() ? 'no_other_destination_in_reach' : 'none_fits',
+            ];
+        }
+
+        return $built;
+    }
+
     private const RESERVE_STOPS = 8;
 
     /** How many empty days, and how many reserve places per empty day, are tried. */
