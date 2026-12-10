@@ -435,3 +435,11 @@ still read and confirmed, never silently dropped.
 * Allergy safety is never guaranteed; the pages say so wherever a restaurant is named.
 * Rule-based reading covers common words and phrases in English, Tagalog and Bisaya, not every phrasing; what is not understood is kept and shown as written, never ignored.
 * Restaurants are meal stops. Dietary needs reach destination ranking only through the 5% Food Restrictions category, which never applies where nothing is known.
+
+## Restaurant fallback regression correction (December 2026)
+
+Expanded sightseeing coverage is not proof of nearby meal coverage. For a known mandatory food requirement, the scheduling pool now screens sightseeing neighbourhoods and eligible overnight stays for a documented restaurant that fits the existing meal window and return-travel allowance. This is a feasibility screen; destination ranking, Table 8 scores, PM/DRS weights and the 5% food category are unchanged. If no neighbourhood has evidence, sightseeing remains available with explicit manual meal arrangements.
+
+Restaurant variety is a preference, not a mandatory exclusion: the only compatible restaurant may repeat. Breakfast may wait for opening within its allowed window, with the actual departure clock advanced. Daily driving checks reserve documented meal detours before committing additional sightseeing. A final recovery pass checks remaining meal gaps against the completed route, current global mode, evidence, opening hours, return travel and remaining driving budget. It can use existing breakfast idle time without moving fixed visits or deadlines. All assigned restricted meals pass the existing final guard again.
+
+The global server setting remains authoritative. No synthetic meal evidence is eligible while it is OFF. Unrecognized allergies and missing combined-meal proof remain unresolved/manual; neither separate dietary flags nor an unrelated compatible dish establish compatibility for combined requirements. Remaining fallback records retain per-stage candidate counts and a specific evidence, opening-hours, meal-travel or driving-budget reason.
