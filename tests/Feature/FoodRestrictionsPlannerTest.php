@@ -804,4 +804,27 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertNotEmpty($names);
         $this->assertTrue($names->every(fn ($n) => str_starts_with($n, 'Halal Place')), 'only the halal restaurants, however many plain ones are near');
     }
+
+    public function test_variety_and_thresholds_never_relax_an_allergy(): void
+    {
+        // Only two restaurants confirm a peanut allergy; six more are nearer, open and plainly "better" on every flexible preference.
+        foreach (range(1, 2) as $n) {
+            $r = $this->restaurant('Peanut Safe '.$n, 'Filipino', $this->north(2 + $n / 10), self::MAA['lng']);
+            $this->record($r, 'allergen_peanut');
+        }
+        foreach (range(1, 6) as $n) {
+            $this->restaurant('Nearer Plain '.$n, 'Filipino', $this->north($n / 20), self::MAA['lng']);
+        }
+        $unknown = $this->restaurant('Nearer Unknown', 'Filipino', $this->north(0.05), self::MAA['lng']);
+        // A real "not confirmed" placeholder, as the live data has (a confirmed record with no support value would count as supported).
+        RestaurantFoodPreference::create(['restaurant_id' => $unknown->id, 'preference' => 'allergen_peanut', 'status' => 'not_confirmed', 'support' => 'unknown', 'data_origin' => 'verified', 'checked_on' => '2026-10-01']);
+        $declared = $this->restaurant('Nearer Declared', 'Filipino', $this->north(0.06), self::MAA['lng']);
+        $this->record($declared, 'allergen_peanut', 'supported', 'declared');
+
+        $stops = $this->meals(['food_restrictions_note' => 'peanut allergy'], 3);
+        $names = Restaurant::whereIn('id', $stops->pluck('restaurant_id')->filter())->pluck('name');
+
+        $this->assertNotEmpty($names);
+        $this->assertTrue($names->every(fn ($n) => str_starts_with($n, 'Peanut Safe')), 'only restaurants that confirm the allergy, however many nearer ones do not or only say so themselves');
+    }
 }

@@ -110,7 +110,8 @@ BAD=0
 # The site answers plain HTTP by redirecting to HTTPS (301), so ask over HTTPS with the site's own name (from APP_URL in
 # the app's .env), from this server, certificate check off because we connect by loopback. Falls back to plain HTTP when
 # APP_URL is not a public https address (a fresh server with no domain yet).
-SITE_HOST=$(sed -nE 's#^APP_URL=["'"'"']?https://([^/"'"'"' ]+).*#\1#p' "$APP/.env" | head -1)
+# A missing .env (a fresh server) must not stop the script here: that is the "no domain yet" case the fallback below is for.
+SITE_HOST=$({ sed -nE 's#^APP_URL=["'"'"']?https://([^/"'"'"' ]+).*#\1#p' "$APP/.env" 2>/dev/null || true; } | head -1)
 for p in / /destinations /accommodations /plan/start /advisories /portal/login; do
   if [ -n "$SITE_HOST" ] && [ "$SITE_HOST" != "localhost" ]; then
     code=$(curl -sk -o /dev/null -m 25 -w '%{http_code}' -H "Host: $SITE_HOST" "https://127.0.0.1$p")
