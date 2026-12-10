@@ -132,6 +132,9 @@ Route::get('/tour-operators/{tourOperator:slug}', [TourOperatorController::class
  * committing to either one, rather than assuming the personalized survey.
  * Both destinations below already exist; this adds no new planning logic.
  */
+// Food-restrictions demonstration link: opened by a panel on any device; grants only the demonstration dataset (no account, no admin rights).
+Route::get('/demo/{token}', [\App\Http\Controllers\FoodDemoLinkController::class, 'enter'])->where('token', '[A-Za-z0-9]{32,80}')->middleware('throttle:30,1')->name('food-demo.enter');
+Route::post('/demo-exit', [\App\Http\Controllers\FoodDemoLinkController::class, 'leave'])->name('food-demo.leave');
 Route::get('/plan/start', [TripPlannerController::class, 'choose'])->name('plan.choose');
 
 Route::get('/plan', [TripPlannerController::class, 'edit'])->name('plan.edit');
@@ -230,6 +233,8 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
     Route::get('/audit-log', [\App\Http\Controllers\Admin\AdminAuditLogController::class, 'index'])->name('audit-log');
     Route::get('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'show'])->name('food-demo');
     Route::post('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'toggle'])->name('food-demo.toggle');
+    Route::post('/food-demo/links', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'issueLink'])->middleware('throttle:20,1')->name('food-demo.links.store');
+    Route::post('/food-demo/links/{link}/revoke', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'revokeLink'])->whereNumber('link')->name('food-demo.links.revoke');
     Route::get('/support-requests', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'index'])->name('support-requests');
     Route::post('/support-requests/{supportRequest}/resolve', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'resolve'])->whereNumber('supportRequest')->name('support-requests.resolve');
     Route::get('/search', \App\Http\Controllers\Admin\AdminSearchController::class)->middleware('throttle:90,1')->name('search');
