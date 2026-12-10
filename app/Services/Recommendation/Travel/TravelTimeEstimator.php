@@ -68,6 +68,37 @@ class TravelTimeEstimator
         ];
     }
 
+    /** Whether a leg between two regions crosses to or from the island by ferry (the rule estimate() applies). */
+    public function isFerryLeg(?string $fromRegion, ?string $toRegion): bool
+    {
+        return ($fromRegion === self::FERRY_REGION) !== ($toRegion === self::FERRY_REGION);
+    }
+
+    /**
+     * The longest straight-line distance (km) whose estimate stays within $minutes (its max_minutes), for a leg with
+     * or without a ferry. The estimate only grows with distance, so every distance up to this one is within $minutes
+     * and every distance beyond it is not; found by bisection on estimate() itself, so it follows any change to it.
+     */
+    public function reachKm(int $minutes, bool $ferry, ?string $mode = null): float
+    {
+        $from = $ferry ? self::FERRY_REGION : null;
+        $lo = 0.0;
+        $hi = 2000.0;
+        if ($this->estimate($lo, $from, null, $mode)['max_minutes'] > $minutes) {
+            return -1.0;
+        }
+        for ($i = 0; $i < 80; $i++) {
+            $mid = ($lo + $hi) / 2;
+            if ($this->estimate($mid, $from, null, $mode)['max_minutes'] <= $minutes) {
+                $lo = $mid;
+            } else {
+                $hi = $mid;
+            }
+        }
+
+        return $lo;
+    }
+
     /**
      * Rounds to a quarter hour, minimum 5 minutes.
      *

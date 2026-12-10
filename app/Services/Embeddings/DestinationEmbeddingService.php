@@ -163,7 +163,8 @@ class DestinationEmbeddingService
         }
 
         // Drop vectors of destinations that no longer exist.
-        DestinationEmbedding::whereNotIn('destination_id', $destinations->pluck('id'))->delete();
+        // (demonstration places are hidden outside demonstration mode, but they still exist: their vectors are kept)
+        DestinationEmbedding::whereNotIn('destination_id', Destination::withoutGlobalScope('demonstration')->pluck('id'))->delete();
 
         return [
             'embedded' => count($pending),

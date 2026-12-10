@@ -56,7 +56,7 @@ class SeedDietaryDemo extends Command
         $all = DemoDietaryDataset::all();
         $regions = [];
 
-        foreach (Restaurant::withoutGlobalScopes()->with('region:id,name')->where('is_demonstration', false)->whereNull('archived_at')->orderBy('id')->get() as $r) {
+        foreach (Restaurant::withoutGlobalScopes()->with('region:id,name')->whereNull('archived_at')->orderBy('id')->get() as $r) {
             $name = $r->region?->name ?? '(no region)';
             $states = $all[$r->id]['states'] ?? [];
             $row = $regions[$name] ?? ['region' => $name, 'restaurants' => 0, 'halal' => 0, 'vegan' => 0, 'vegetarian' => 0, 'breakfast' => 0, 'lunch' => 0, 'dinner' => 0];
@@ -90,7 +90,8 @@ class SeedDietaryDemo extends Command
     private function cleanup(): int
     {
         $rows = Record::query()->where('data_origin', Record::DEMONSTRATION)->count();
-        $restaurants = Restaurant::withoutGlobalScopes()->where('is_demonstration', true)->count();
+        // The Region XI demonstration expansion (slug ending -r11demo) has its own rollback (demo:region11-expansion --rollback).
+        $restaurants = Restaurant::withoutGlobalScopes()->where('is_demonstration', true)->where('slug', 'not like', '%-r11demo')->count();
 
         if (! $this->option('apply')) {
             $this->info("Dry run: would delete $restaurants [DEMO] restaurants and $rows stored demonstration rows. Add --apply to do it.");
@@ -106,7 +107,7 @@ class SeedDietaryDemo extends Command
 
         DB::transaction(function () {
             Record::query()->where('data_origin', Record::DEMONSTRATION)->delete();
-            Restaurant::withoutGlobalScopes()->where('is_demonstration', true)->delete();
+            Restaurant::withoutGlobalScopes()->where('is_demonstration', true)->where('slug', 'not like', '%-r11demo')->delete();
         });
         $this->info("Removed $restaurants [DEMO] restaurants and $rows demonstration rows.");
 

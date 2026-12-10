@@ -185,14 +185,21 @@ class InterestEmbeddingService
 
         $wanted = DestinationEmbeddingService::normalise($this->mean($vectors->all()));
 
-        $stored = \App\Models\DestinationEmbedding::whereIn('destination_id', $candidates->pluck('id'))
-            ->get()->pluck('vector', 'destination_id');
+        // Read as plain rows, 500 at a time, keeping only each place's similarity: with thousands of places, a model
+        // per vector and every decoded vector held at once would cost seconds and over 100 MB.
+        $scores = [];
+        foreach (array_chunk($candidates->pluck('id')->unique()->values()->all(), 500) as $ids) {
+            foreach (\Illuminate\Support\Facades\DB::table('destination_embeddings')->whereIn('destination_id', $ids)->get(['destination_id', 'vector']) as $row) {
+                $vector = is_array($row->vector) ? $row->vector : json_decode($row->vector, true);
+                $scores[(int) $row->destination_id] = DestinationEmbeddingService::similarity($wanted, $vector);
+            }
+        }
 
-        if ($stored->isEmpty()) {
+        if ($scores === []) {
             return null;
         }
 
-        $raw = $stored->map(fn (array $vector) => DestinationEmbeddingService::similarity($wanted, $vector));
+        $raw = collect($scores);
         $low = $raw->min();
         $high = $raw->max();
 
