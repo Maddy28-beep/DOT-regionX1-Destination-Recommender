@@ -166,10 +166,14 @@ class HomeController extends Controller
         $sample = app(\App\Support\SampleData::class);
         // Match the catalogues visitors can actually browse; their sample badges remain unchanged.
         $countable = fn ($model) => $model::publiclyVisible()->get(['id', 'name', 'region_id']);
-        $countedDestinations = $countable(Destination::class);
+        // Destinations and restaurants also carry is_demonstration: in demonstration mode the counts include the simulated records
+        // (the global scope lets them through) and the page says how many of them are simulated.
+        $countedDestinations = Destination::publiclyVisible()->get(['id', 'name', 'region_id', 'is_demonstration']);
+        $countedRestaurants = Restaurant::publiclyVisible()->get(['id', 'name', 'region_id', 'is_demonstration']);
         $countedAccommodations = $countable(Accommodation::class);
-        $coveredRegionIds = $countedDestinations->pluck('region_id')->merge($countedAccommodations->pluck('region_id'));
-        foreach ([Restaurant::class, Package::class, SouvenirCenter::class, TourOperator::class] as $model) {
+        $coveredRegionIds = $countedDestinations->pluck('region_id')->merge($countedAccommodations->pluck('region_id'))
+            ->merge($countedRestaurants->pluck('region_id'));
+        foreach ([Package::class, SouvenirCenter::class, TourOperator::class] as $model) {
             $coveredRegionIds = $coveredRegionIds->merge($countable($model)->pluck('region_id'));
         }
 
@@ -182,6 +186,10 @@ class HomeController extends Controller
         $stats = [
             'destinations' => $countedDestinations->count(),
             'destinations_sample' => $countedDestinations->filter($isSample)->count(),
+            'destinations_demo' => $countedDestinations->where('is_demonstration', true)->count(),
+            'restaurants' => $countedRestaurants->count(),
+            'restaurants_demo' => $countedRestaurants->where('is_demonstration', true)->count(),
+            'demo_mode' => (bool) config('food_restrictions.demo_mode'),
             'regions' => $coveredAreas->count(),
             'accommodations' => $countedAccommodations->count(),
             'accommodations_sample' => $countedAccommodations->filter($isSample)->count(),

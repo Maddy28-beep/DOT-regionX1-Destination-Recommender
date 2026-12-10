@@ -5,6 +5,40 @@ restriction is a binary match (1 or 0) with equal importance.** This replaces th
 
 ## What it does
 
+### Combined strict eligibility implementation
+
+The assignment authority is `RestaurantFoodEligibility`, called by the scheduler, listing filters and final
+`RestaurantMealGuard`. The older attribute helpers described below remain useful for displaying records; they
+cannot establish an automatic meal recommendation on their own. A declared or stale claim is unknown for
+assignment even when the legacy `FOOD_TRUST_DECLARED` display option is enabled.
+
+Every allergy and every combination requires one structured, reviewed meal option meeting all requirements
+together. Separate dietary flags cannot be combined into an invented meal. The versioned contract is
+`docs/restaurant-food-evidence.schema.json`. Evidence must be current within 180 days, have a named HTTPS
+source, and include reviewed ingredients and preparation; allergies also require explicit accommodation and
+cross-contact notes. Halal additionally needs a complete certificate valid on the meal date. Missing evidence
+is unknown, while a documented conflict is incompatible; neither may be assigned.
+
+`FoodRestrictionNormalizer` interprets the original text again on each generation or revalidation. It uses local
+English, Filipino and Cebuano aliases, selected spelling corrections and explicit custom ingredient names.
+Unresolved wording requires clarification. Nomic embeddings, cosine similarity and Ollama do not interpret
+allergies. They cannot supply missing food evidence or prove allergy safety.
+
+The administrator's persistent global switch is resolved by `FoodDemoSession`; all food paths read
+`config('food_restrictions.demo_mode')`. Synthetic evidence qualifies only while that mode is on, with visible
+demonstration labels. A final response veto uses `FoodDemoSession::currentlyOn()` when the setting changes
+during generation. Existing saved, shared and calendar paths revalidate against current restrictions and mode.
+Keeping a private plan clears sensitive food answers and requires reconfirmation before automatic meals.
+
+Fallback retains the existing geographic search limits but also checks the current route anchor, slow-end
+return travel time, at least 30 minutes for dining, full opening hours and the daily driving allowance. Nearby
+unconfirmed directory alternatives are labelled as unconfirmed and are never assigned meals. No adequate
+option means a manual meal arrangement. The existing 5% food weight and all recommendation weights remain
+unchanged; a score can never override eligibility.
+
+Synthetic evidence maintenance: `php artisan demo:meal-evidence --apply` refreshes simulated recipes only.
+Review before 180 days elapse; this command must never be used as proof that a real restaurant is compatible.
+
 1. The trip form asks for **Food restrictions** (Halal, Vegan, Vegetarian, None; several allowed, None excludes the others) right after
    **Food you would like**. Both are visible by default. An optional line accepts the traveller's own words (English, Tagalog, Bisaya).
 2. Typed words are read by fixed rules on our own server (no outside AI service: they can describe an allergy or a religion). The reading is

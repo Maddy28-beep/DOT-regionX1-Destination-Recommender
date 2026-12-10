@@ -52,6 +52,7 @@ class ItineraryKeepController extends Controller
     {
         $itinerary = $this->keep->findByEdit($secret);
         abort_if(! $itinerary, 404);
+        app(\App\Services\Recommendation\RestaurantMealGuard::class)->validate($itinerary);
 
         $this->keep->touch($itinerary);
         $request->session()->put(TripPlannerController::PREFERENCE_KEY, $itinerary->preference_id);
@@ -67,6 +68,7 @@ class ItineraryKeepController extends Controller
     {
         $itinerary = $this->keep->findByShare($secret);
         abort_if(! $itinerary, 404);
+        app(\App\Services\Recommendation\RestaurantMealGuard::class)->validate($itinerary);
 
         $itinerary->load('items', 'package');
         $days = $itinerary->items->sortBy(['day_number', 'sort_order'])->groupBy('day_number');

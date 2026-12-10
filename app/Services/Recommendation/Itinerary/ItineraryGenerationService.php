@@ -222,13 +222,14 @@ class ItineraryGenerationService
         // Every morning of the trip gets a place that is open in it, when the ranked pool has one.
         $topRanked = $this->ensureMorningStops($topRanked, $distinctRanked, $preference);
 
-        // The next few places in the ranking: used only to fill a day that would otherwise have no stop at all.
+        // Keep remaining ranked candidates until the actual day's geography is known. Global truncation can
+        // otherwise discard every venue near a later night's hotel before that day is considered.
         $chosenIds = $topRanked->pluck('destination.id')->all();
         $reserve = $distinctRanked->reject(fn (array $row) => in_array($row['destination']->id, $chosenIds, true))
-            ->take(self::RESERVE_STOPS)->values();
+            ->values();
         // A wider list of the next-ranked places, used only to fill a morning or afternoon that would otherwise sit empty (see fillOpenSlots()).
         $slotPool = $distinctRanked->reject(fn (array $row) => in_array($row['destination']->id, $chosenIds, true))
-            ->take(self::SLOT_POOL)->values();
+            ->values();
 
         $sequence = $this->sequenceByNearestNeighbor($topRanked, $originLat, $originLng);
 
@@ -628,9 +629,6 @@ class ItineraryGenerationService
     }
 
     /** How many places beyond the trip's own are kept in reserve to fill an empty day. */
-    /** How many next-ranked places are kept for filling idle morning or afternoon time. */
-    private const SLOT_POOL = 24;
-
     /** Idle time (a "Free time" block) of at least this many minutes on a day with room for another stop counts as an open slot. */
     private const OPEN_SLOT_MINUTES = 60;
 
@@ -639,7 +637,7 @@ class ItineraryGenerationService
 
     private const OPEN_REBUILDS = 14;
 
-    private const OPEN_PER_STAGE = 3;
+    private const OPEN_PER_STAGE = 6;
 
     /** A candidate more than this many minutes from where the day's other stops are is not tried (it could not be visited and returned from in a day). */
     private const OPEN_MAX_LEG_MINUTES = 150;
@@ -649,6 +647,61 @@ class ItineraryGenerationService
      * page uses): 75%, 60%, 45%, then the best feasible place left. Only the order in which places are tried: no score is changed.
      */
     public const ALTERNATIVE_STAGES = [0.75, 0.60, 0.45];
+
+    /** Where this day actually is: its placed stops, its starting stay, then the preceding route, then the origin. */
+    private function fillDayAnchor(Itinerary $itinerary, int $day, array $origin, ?array $stays, bool $atEnd = false): array
+    {
+        $rows = $itinerary->items()->where('day_number', '<=', $day)->with('destination.region', 'accommodation.region')
+            ->orderBy('day_number')->orderBy('sort_order')->get();
+        $today = $rows->where('day_number', $day);
+        if ($atEnd) {
+            $stay = $today->where('kind', 'overnight')->last()?->accommodation ?? ($stays[$day]['listing'] ?? null);
+            if ($stay && $stay->latitude !== null && $stay->longitude !== null) {
+                return $this->placeOf($stay);
+            }
+        } else {
+            $last = $today->where('kind', 'activity')->last()?->destination;
+            if ($last && $last->latitude !== null && $last->longitude !== null) {
+                return $this->placeOf($last);
+            }
+            $stay = $today->where('kind', 'baseline')->last()?->accommodation ?? ($stays[$day - 1]['listing'] ?? null);
+            if ($stay && $stay->latitude !== null && $stay->longitude !== null) {
+                return $this->placeOf($stay);
+            }
+        }
+        foreach ($rows->where('day_number', '<', $day)->reverse() as $item) {
+            $place = $item->accommodation ?? $item->destination;
+            if ($place && $place->latitude !== null && $place->longitude !== null) {
+                return $this->placeOf($place);
+            }
+        }
+
+        return $origin + ['region' => null];
+    }
+
+    /** Cheap rejection BEFORE spending a schedule rebuild; the real builder remains the final feasibility gate. */
+    private function fillCandidateReachable(array $row, array $anchor, array $end, TouristPreference $preference, ?\Illuminate\Support\Carbon $date): bool
+    {
+        $destination = $row['destination'];
+        if ($destination->latitude === null || $destination->longitude === null || ($row['strenuous'] ?? false)
+            || !\App\Support\Geo\RegionXi::contains((float) $destination->latitude, (float) $destination->longitude)) {
+            return false;
+        }
+        $tiers = ['free' => 0, 'budget' => 1, 'budget-friendly' => 1, 'mid-range' => 2, 'premium' => 3];
+        if (($tiers[strtolower((string) $destination->price_tier)] ?? 0) > ($tiers[strtolower((string) $preference->budget)] ?? 3)) {
+            return false;
+        }
+        if ($date !== null && \App\Support\OpeningHours::windowsOn($destination->hours, $date) === []) {
+            return false;
+        }
+        $place = $this->placeOf($destination);
+        $out = $this->stayMinutes($anchor, $place, $preference);
+        $back = $this->stayMinutes($place, $end, $preference);
+        $limit = min(ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES,
+            ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? ItineraryScheduleBuilder::DEFAULT_DRIVE_BUDGET_MINUTES);
+
+        return $out <= self::OPEN_MAX_LEG_MINUTES && $out + $back <= $limit;
+    }
 
     /**
      * Fills idle time. A day that holds fewer stops than it has room for, yet has an hour or more of "Free time", is offered the places
@@ -694,16 +747,17 @@ class ItineraryGenerationService
             return $open;
         };
 
-        $rank = ['Free' => 0, 'Budget-Friendly' => 1, 'Mid-range' => 2, 'Premium' => 3];
-        $allowed = $rank[$preference->budget] ?? 3;
+        $rank = ['free' => 0, 'budget' => 1, 'budget-friendly' => 1, 'mid-range' => 2, 'premium' => 3];
+        $allowed = $rank[strtolower((string) $preference->budget)] ?? 3;
         $eligible = $pool->filter(fn (array $row) => $row['destination']->latitude !== null && $row['destination']->longitude !== null
             && ! ($row['strenuous'] ?? false)
-            && (($rank[$row['destination']->price_tier] ?? 0) <= $allowed))->values();
+            && (($rank[strtolower((string) $row['destination']->price_tier)] ?? 0) <= $allowed))->values();
 
         $spent = 0;
         $tried = 0;
         $kept = [];
         $reason = [];
+        $failed = [];
 
         // Two passes, so a day with room for two more stops can take a second one.
         $days = [];
@@ -725,17 +779,18 @@ class ItineraryGenerationService
             $byDay = $itemsByDay();
             $inTrip = array_map(fn (array $e) => $e['row']['destination']->id, $built);
             $dayStops = $stopsOn($byDay->get($day, collect()));
-            $anchorDest = $dayStops->isNotEmpty() ? Destination::find($dayStops->last()->destination_id) : null;
-            $anchor = $anchorDest && $anchorDest->latitude !== null ? [(float) $anchorDest->latitude, (float) $anchorDest->longitude] : [(float) $origin['lat'], (float) $origin['lng']];
+            $anchorPlace = $this->fillDayAnchor($itinerary, (int) $day, $origin, $stays);
+            $endPlace = $this->fillDayAnchor($itinerary, (int) $day, $origin, $stays, true);
+            $anchor = [$anchorPlace['lat'], $anchorPlace['lng']];
+            $contextKey = implode(',', $inTrip).':'.$anchor[0].':'.$anchor[1];
             $before = $byDay->filter(fn ($rows, $d) => $d < $day)->flatten(1)->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->unique()->count();
             $position = $before + $dayStops->pluck('destination_id')->unique()->count();
 
             // Before anything is rebuilt: drop what cannot possibly work that day (shut on that date, or a long way from where the day's stops are).
             $date = $preference->start_date !== null ? $preference->travelWindow()[0]->copy()->addDays($day - 1) : null;
-            $anchorPlace = $anchorDest && $anchorDest->latitude !== null ? $this->placeOf($anchorDest) : ['lat' => $origin['lat'], 'lng' => $origin['lng'], 'region' => null];
             $candidates = $eligible->reject(fn (array $row) => in_array($row['destination']->id, $inTrip, true) || in_array($row['destination']->id, array_keys($kept), true))
-                ->filter(fn (array $row) => $date === null || filled($row['destination']->hours) === false || \App\Support\OpeningHours::windowsOn($row['destination']->hours, $date) !== [])
-                ->filter(fn (array $row) => $this->stayMinutes($anchorPlace, $this->placeOf($row['destination']), $preference) <= self::OPEN_MAX_LEG_MINUTES);
+                ->reject(fn (array $row) => isset($failed[$day][$contextKey][$row['destination']->id]))
+                ->filter(fn (array $row) => $this->fillCandidateReachable($row, $anchorPlace, $endPlace, $preference, $date));
             $stageOf = function (array $row): int {
                 $share = ((float) $row['pm']) / 5;
                 foreach (self::ALTERNATIVE_STAGES as $i => $threshold) {
@@ -748,6 +803,7 @@ class ItineraryGenerationService
             };
 
             [$stopsBefore, $freeBefore] = $totals();
+            $placedBefore = $itinerary->items()->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->all();
             $savedStays = $stays;
             $done = false;
             $testedHere = 0;
@@ -773,7 +829,8 @@ class ItineraryGenerationService
                     [$stopsNow, $freeNow] = $totals();
                     $placedNew = $itinerary->items()->where('kind', 'activity')->where('destination_id', $row['destination']->id)->exists();
 
-                    if ($placedNew && $stopsNow > $stopsBefore && $freeNow < $freeBefore) {
+                    $placedNow = $itinerary->items()->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->all();
+                    if ($placedNew && $stopsNow > $stopsBefore && $freeNow < $freeBefore && array_diff($placedBefore, $placedNow) === []) {
                         $built = $trial;
                         $kept[$row['destination']->id] = [
                             'type' => 'suggested_alternative',
@@ -788,6 +845,7 @@ class ItineraryGenerationService
                         $done = true;
                         break 2;
                     }
+                    $failed[$day][$contextKey][$row['destination']->id] = true;
                 }
             }
 
@@ -798,7 +856,8 @@ class ItineraryGenerationService
                     $itinerary->unsetRelation('items');
                     $build($built); // nothing fitted: the plan is put back exactly as it was
                 }
-                $reason[$day] = ['tried' => $testedHere, 'within_reach' => $candidates->count(), 'stages_searched' => count(self::ALTERNATIVE_STAGES) + 1];
+                $reason[$day] = ['tried' => ($reason[$day]['tried'] ?? 0) + $testedHere,
+                    'within_reach' => max($reason[$day]['within_reach'] ?? 0, $candidates->count()), 'stages_searched' => count(self::ALTERNATIVE_STAGES) + 1];
             }
         }
 
@@ -821,12 +880,12 @@ class ItineraryGenerationService
         return $built;
     }
 
-    private const RESERVE_STOPS = 8;
-
     /** How many empty days, and how many reserve places per empty day, are tried. */
     private const FILL_DAYS_TRIED = 3;
 
-    private const FILL_PLACES_TRIED = 3;
+    private const FILL_PLACES_TRIED = 6;
+
+    private const FILL_REBUILDS = 12;
 
     /**
      * A day with no sightseeing stop at all is a wasted day: usually the best-ranked places left for it were too far
@@ -850,10 +909,18 @@ class ItineraryGenerationService
         $stopsByDay = fn () => $itinerary->items()->where('kind', 'activity')->whereNotNull('destination_id')->orderBy('day_number')->orderBy('sort_order')->get()->groupBy('day_number');
         $emptyDays = fn () => array_values(array_diff(array_keys($dayCapacities), $stopsByDay()->keys()->all()));
         $placed = fn () => $itinerary->items()->whereNotNull('destination_id')->where('kind', 'activity')->distinct()->count('destination_id');
-        $rebuild = function (array $sequence) use ($itinerary, $build) {
+        $spent = 0;
+        $rebuild = function (array $sequence, bool $trial = true) use ($itinerary, $build, &$spent): bool {
+            if ($trial && $spent >= self::FILL_REBUILDS) {
+                return false;
+            }
+            if ($trial) {
+                $spent++;
+            }
             $itinerary->items()->delete();
             $itinerary->unsetRelation('items');
             $build($sequence);
+            return true;
         };
 
         $tried = 0;
@@ -862,23 +929,22 @@ class ItineraryGenerationService
         $evaluator = app(StayPlanEvaluator::class);
 
         foreach ($emptyDays() as $day) {
-            if ($tried++ >= self::FILL_DAYS_TRIED) {
+            if ($tried++ >= self::FILL_DAYS_TRIED || $spent >= self::FILL_REBUILDS) {
                 break;
             }
 
             $byDay = $stopsByDay();
             $before = $byDay->filter(fn ($rows, $d) => $d < $day)->flatten(1);
-            $lastDest = $before->isNotEmpty() ? Destination::find($before->last()->destination_id) : null;
-            $startsAt = $lastDest !== null && $lastDest->latitude !== null
-                ? [(float) $lastDest->latitude, (float) $lastDest->longitude]
-                : [(float) $origin['lat'], (float) $origin['lng']];
-            $startsAtPlace = $lastDest !== null && $lastDest->latitude !== null
-                ? $this->placeOf($lastDest)
-                : $originPlace;
+            $startsAtPlace = $this->fillDayAnchor($itinerary, (int) $day, $origin, $stays);
+            $endPlace = ($day === $lastDay ? ($preference?->departure()['point'] ?? $originPlace)
+                : $this->fillDayAnchor($itinerary, (int) $day, $origin, $stays, true)) + ['region' => null];
+            $startsAt = [$startsAtPlace['lat'], $startsAtPlace['lng']];
+            $date = $preference?->start_date !== null ? $preference->travelWindow()[0]->copy()->addDays($day - 1) : null;
             $inTrip = array_map(fn (array $e) => $e['row']['destination']->id, $built);
 
             $candidates = $reserve
                 ->reject(fn (array $row) => in_array($row['destination']->id, $inTrip, true) || $row['destination']->latitude === null)
+                ->when($preference !== null, fn ($c) => $c->filter(fn (array $row) => $this->fillCandidateReachable($row, $startsAtPlace, $endPlace, $preference, $date)))
                 ->when($day === $lastDay && $preference !== null && $this->stayMode($preference) === 'far', fn ($c) => $c->filter(
                     fn (array $row) => $this->stayMinutes($this->placeOf($row['destination']), $originPlace, $preference) < ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES
                 ))
@@ -896,6 +962,7 @@ class ItineraryGenerationService
                 ->take(self::FILL_PLACES_TRIED);
 
             $stopsBefore = $placed();
+            $placedBefore = $itinerary->items()->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->all();
             $emptyBefore = count($emptyDays());
             $savedStays = $stays;
             $beforeMetrics = ($day === $lastDay && $preference !== null && $stays !== null)
@@ -907,9 +974,12 @@ class ItineraryGenerationService
                 array_splice($trial, $before->unique('destination_id')->count(), 0, [['row' => $row, 'distance_km' => null]]);
 
                 $stays = $savedStays;
-                $rebuild($trial);
+                if (!$rebuild($trial)) {
+                    break;
+                }
 
-                if ($placed() >= $stopsBefore && count($emptyDays()) < $emptyBefore) {
+                if ($placed() >= $stopsBefore && count($emptyDays()) < $emptyBefore
+                    && array_diff($placedBefore, $itinerary->items()->where('kind', 'activity')->whereNotNull('destination_id')->pluck('destination_id')->all()) === []) {
                     $built = $trial;
 
                     continue 2;
@@ -935,7 +1005,9 @@ class ItineraryGenerationService
                                 continue;
                             }
                             $stays = $candStays;
-                            $rebuild($trial);
+                            if (!$rebuild($trial)) {
+                                break;
+                            }
                             $candMetrics = $evaluator->metrics($itinerary, $preference, $origin);
                             if ($placed() >= $stopsBefore
                                 && count($emptyDays()) < $emptyBefore
@@ -951,7 +1023,7 @@ class ItineraryGenerationService
             }
 
             $stays = $savedStays;
-            $rebuild($built); // nothing helped: put the plan back exactly as it was
+            $rebuild($built, false); // restoring the kept plan is always allowed, even when trial budget is exhausted
         }
 
         return $built;

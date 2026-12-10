@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Combined meal evidence for restaurant_food_preferences.evidence",
+  "description": "A schema for independently reviewed evidence, not seed data. Store this JSON string in the existing evidence column on a confirmed restaurant_food_preferences record (for example preference=combined_meal). Also supply the existing HTTPS source_url, source_name, and checked_on fields. Unknown and not_supported records must not be upgraded without verification. A current complete halal_certified certificate record is additionally required for halal. No migration is needed. Plain reviewed evidence remains supported for an individual vegetarian, vegan or halal requirement. Keep source documentation independently; this structure never guarantees allergy safety.",
+  "type": "object",
+  "required": ["version", "statement", "meal_options"],
+  "properties": {
+    "version": {"const": 1},
+    "statement": {"type": "string", "minLength": 1},
+    "meal_options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "description": "ONE specific option must support every selected requirement together. Separate unrelated options cannot establish a combined match. Review on the meal date, including ingredients and preparation. Canonical ingredient names are used in contains and allergens_accommodated.",
+        "required": ["name", "supports", "contains", "ingredients_reviewed", "preparation_notes"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "supports": {
+            "type": "array", "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^(vegetarian|vegan|halal_certified|gluten_free|(allergy|avoid)_[a-z0-9_]+)$"}
+          },
+          "contains": {"type": "array", "items": {"type": "string"}, "description": "Documented ingredients/allergens. A conflicting ingredient vetoes the option even when supports claims compatibility. An empty list alone proves nothing; ingredient and preparation evidence remain required."},
+          "ingredients_reviewed": {"const": true},
+          "preparation_notes": {"type": "string", "minLength": 1},
+          "allergens_accommodated": {"type": "array", "items": {"type": "string"}, "description": "Required for every selected allergy. Canonical examples: peanut, shrimp, milk, egg, seafood, shellfish, soy, wheat, sesame, mushroom, garlic, coconut; uncommon ingredients use normalized underscore names. Do not infer accommodation from absent ingredients."},
+          "cross_contact_notes": {"type": "string", "minLength": 1, "description": "Required for allergies. Document the venue's preparation and cross-contact accommodation; do not claim a guarantee of allergen safety."},
+          "conflicts": {"type": "array", "items": {"type": "string"}, "description": "Any unresolved conflict rejects this option."}
+        }
+      }
+    }
+  }
+}

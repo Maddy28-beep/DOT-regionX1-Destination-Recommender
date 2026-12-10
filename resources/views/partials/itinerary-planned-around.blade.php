@@ -22,7 +22,7 @@
     $transport = $preference?->transport_pref;
     // The consented health & access needs this plan was ranked and paced for (HealthNeeds), or the access note.
     $healthProfile = $preference?->exists ? $preference->healthProfile()->with('conditions')->first() : null;
-    $healthLine = \App\Support\HealthNeeds::summary($healthProfile) ?? (filled($preference?->accessibility_notes) ? 'your access needs' : null);
+    $healthLine = \App\Support\HealthNeeds::summary($healthProfile) ?? (filled(app(\App\Services\Recommendation\FoodRestrictionContext::class)->accessText($preference?->accessibility_notes)) ? 'your access needs' : null);
 @endphp
 
 @if (($operators ?? collect())->isNotEmpty())

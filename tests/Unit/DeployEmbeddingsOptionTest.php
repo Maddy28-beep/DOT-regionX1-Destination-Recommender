@@ -74,7 +74,21 @@ class DeployEmbeddingsOptionTest extends TestCase
     protected function tearDown(): void
     {
         if (isset($this->sandbox) && is_dir($this->sandbox)) {
-            (new Process(['bash', '-c', 'rm -rf '.escapeshellarg($this->b)]))->run();
+            $root = realpath(sys_get_temp_dir());
+            $target = realpath($this->sandbox);
+            if ($root === false || $target === false || dirname($target) !== $root || !preg_match('/^deploy-sandbox-[a-f0-9]{8}$/', basename($target))) {
+                throw new \RuntimeException('Refusing to clean an unexpected deployment-test directory.');
+            }
+            // Keep cleanup in native PHP, with a checked absolute target; do not pass Windows paths to another shell.
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($target, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+            foreach ($files as $file) {
+                if ($file->isDir() && !$file->isLink()) {
+                    rmdir($file->getPathname());
+                } else {
+                    unlink($file->getPathname());
+                }
+            }
+            rmdir($target);
         }
 
         parent::tearDown();

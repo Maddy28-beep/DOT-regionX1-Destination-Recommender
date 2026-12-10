@@ -383,7 +383,8 @@ class ContentBasedRecommendationService
         $semanticFit = app(InterestEmbeddingService::class)->fitFor($selectedActivities, $candidates);
 
         $this->visitShare = $this->visitShares($candidates);
-        $this->foodMatch = new FoodRestrictionMatch(\App\Support\FoodRestrictions::for($preference));
+        $this->foodMatch = new FoodRestrictionMatch(\App\Support\FoodRestrictions::for($preference),
+            app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference), $preference->travelWindow()[0]);
 
         return $candidates
             ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit, $avoidStrenuous) {

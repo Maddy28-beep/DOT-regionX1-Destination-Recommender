@@ -33,7 +33,7 @@ class LateArrivalPlannerTest extends TestCase
             ->items()->where('day_number', 1)->orderBy('sort_order')->get()->all();
     }
 
-    /** @dataProvider lateArrivals */
+    #[\PHPUnit\Framework\Attributes\DataProvider('lateArrivals')]
     public function test_a_late_arrival_gets_a_check_in_and_no_dinner(string $arrival): void
     {
         $rows = $this->day1($arrival);

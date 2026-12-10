@@ -114,8 +114,11 @@ final class ListingFilters
         $table = $cfg['table'];
 
         if ($kind === 'restaurant') {
-            foreach (self::offered($request, 'food', array_keys(\App\Models\RestaurantFoodPreference::OPTIONS)) as $preference) {
-                $query->whereHas('foodPreferences', fn ($q) => $q->confirmed()->where('preference', $preference));
+            $requirements = self::offered($request, 'food', array_keys(\App\Models\RestaurantFoodPreference::OPTIONS));
+            if ($requirements !== []) {
+                $gate = app(\App\Services\Recommendation\RestaurantFoodEligibility::class);
+                $ids = (clone $query)->with('foodPreferences')->get()->filter(fn ($restaurant) => $gate->assess($restaurant, ['requirements' => $requirements])['eligible'])->modelKeys();
+                $query->whereIn($query->getModel()->getQualifiedKeyName(), $ids);
             }
         }
 

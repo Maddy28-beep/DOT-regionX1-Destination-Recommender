@@ -64,6 +64,12 @@
         <strong class="adm-kpi__val">{{ $stats['checkins_today'] }}</strong>
         <span class="adm-kpi__foot">{{ $diff === 0 ? 'Same as yesterday' : abs($diff).' '.($diff > 0 ? 'more' : 'fewer').' than yesterday' }}</span>
     </a>
+    @php $globalDemo = \App\Support\Features::on(\App\Support\Features::GLOBAL_DEMO_MODE); @endphp
+    <a class="adm-kpi adm-kpi--link" href="{{ route('admin.food-demo') }}" title="Turn global demonstration mode on or off" data-demo-status="{{ $globalDemo ? 'on' : 'off' }}">
+        <span class="adm-kpi__lab">Global demonstration mode</span><x-icon name="chevron-right" class="adm-kpi__go" />
+        <strong class="adm-kpi__val" style="color:{{ $globalDemo ? '#b45309' : 'inherit' }};">{{ $globalDemo ? 'ON' : 'OFF' }}</strong>
+        <span class="adm-kpi__foot">{{ $globalDemo ? 'Every visitor sees the simulated records' : 'Visitors see real records only' }}</span>
+    </a>
     <a class="adm-kpi adm-kpi--link" href="{{ route('admin.listings.index', 'destinations') }}" title="Open the destination directory">
         <span class="adm-kpi__lab">Official destinations</span><x-icon name="chevron-right" class="adm-kpi__go" />
         <strong class="adm-kpi__val">{{ $stats['destinations'] }}</strong><span class="adm-kpi__foot">Accredited official records</span>

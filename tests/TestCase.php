@@ -29,7 +29,15 @@ abstract class TestCase extends BaseTestCase
         @set_time_limit(0);
         self::$previous = static::class.'::'.$this->name();
 
+        // PHPUnit can retain old application objects until a later garbage-collection pass. Close their PostgreSQL
+        // sockets after RefreshDatabase has rolled back, so a full run also fits a small server's connection limit.
+        $connections = $this->app?->bound('db') ? $this->app->make('db')->getConnections() : [];
         parent::tearDown();
+        foreach ($connections as $connection) {
+            if ($connection->getDriverName() === 'pgsql') {
+                $connection->disconnect();
+            }
+        }
     }
 
     /**

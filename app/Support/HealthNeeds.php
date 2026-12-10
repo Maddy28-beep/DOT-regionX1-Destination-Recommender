@@ -73,9 +73,11 @@ final class HealthNeeds
     /** Whether the plan states any need at all: a consented condition or note, or the access note. */
     public static function stated(TouristPreference $preference, ?TouristHealthProfile $profile): bool
     {
-        $consentedText = $profile && $profile->consent && filled($profile->other_text);
+        $consentedText = $profile && $profile->consent && filled($profile->other_text)
+            && !app(\App\Services\Recommendation\FoodRestrictionNormalizer::class)->looksDietary($profile->other_text);
 
-        return self::conditions($profile) !== [] || $consentedText || filled($preference->accessibility_notes);
+        return self::conditions($profile) !== [] || $consentedText
+            || filled(app(\App\Services\Recommendation\FoodRestrictionContext::class)->accessText($preference->accessibility_notes));
     }
 
     public static function avoidsStrenuous(array $conditions, TouristPreference $preference): bool
