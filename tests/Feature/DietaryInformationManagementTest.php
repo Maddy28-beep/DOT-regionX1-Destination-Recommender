@@ -229,27 +229,19 @@ class DietaryInformationManagementTest extends TestCase
         $this->assertTrue($fit['full']);
     }
 
-    public function test_the_demo_command_refuses_production_and_writes_nothing_without_apply(): void
+    public function test_the_demo_command_only_reports_and_never_writes_dietary_data(): void
     {
         $this->restaurant('Plain Sample [SAMPLE]');
 
         $this->artisan('restaurants:dietary-demo')->assertSuccessful();
-        $this->assertSame(0, Record::count());
+        $this->artisan('restaurants:dietary-demo', ['--json' => true])->assertSuccessful();
+        $this->assertSame(0, Record::count(), 'the demonstration answers are computed, never stored');
         $this->assertSame(1, Restaurant::count());
-
-        $this->artisan('restaurants:dietary-demo', ['--apply' => true])->assertSuccessful();
-        $this->assertGreaterThan(0, Record::where('data_origin', 'demonstration')->count());
-        $this->assertSame(0, Record::where('data_origin', '!=', 'demonstration')->count());
-        $this->assertSame(1, Restaurant::count(), 'the [DEMO] restaurants are invisible outside demonstration mode');
-        $this->assertSame([], DietaryInformation::statesFor(), 'demonstration rows are not read outside demonstration mode');
+        $this->assertSame([], DietaryInformation::statesFor(), 'nothing is read outside demonstration mode');
 
         config(['food_restrictions.demo_mode' => true]);
-        $this->assertSame(13, Restaurant::count());
-        $this->assertNotSame([], DietaryInformation::statesFor());
-
-        $this->artisan('restaurants:dietary-demo', ['--remove' => true, '--apply' => true])->assertSuccessful();
+        $this->assertNotSame([], DietaryInformation::statesFor(), 'in demonstration mode every restaurant has demonstration answers');
         $this->assertSame(0, Record::count());
-        $this->assertSame(1, Restaurant::count());
     }
 
     public function test_the_readiness_checklist_suggests_dietary_information_for_restaurants_only_and_never_requires_it(): void

@@ -257,3 +257,28 @@
     .plan-wizard .pc-card--center { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; padding: 14px 8px 12px; min-height: 96px; }
     .plan-wizard .pc-card--row { flex-wrap: nowrap; padding: 8px 12px; min-height: var(--pc-h); }
 }
+
+/* Food step: "Food you would like" (flexible preference) and "Food restrictions" (mandatory), kept visibly apart. */
+.plan-wizard .plan-cuisine { margin-bottom: 0; }
+.plan-wizard .plan-cuisine > legend, .plan-wizard .plan-food-restrictions > legend { margin: 0 0 2px; line-height: 1.35; }
+.plan-wizard .plan-cuisine .pc-help, .plan-wizard .plan-food-restrictions .pc-help { margin: 0 0 12px; max-width: 62ch; }
+.plan-wizard .pc-chips--food { gap: 10px; align-items: stretch; }
+.plan-wizard .pc-chips--food .pc-chip { justify-content: center; min-width: 96px; text-align: center; line-height: 1.2; }
+.plan-wizard .pc-chips--food .pc-chip:has(input:checked) { box-shadow: 0 0 0 3px rgba(45, 106, 79, .16); }
+.plan-wizard .pc-chips--food .pc-chip:has(input:checked) span::before { content: "\2713\00a0"; }
+.plan-wizard .pc-divider { height: 1px; margin: 30px 0 26px; background: var(--border); }
+.plan-wizard .plan-food-restrictions { margin: 0; padding: 0; border: 0; }
+.plan-wizard .pc-optional { font: 500 .82rem 'Poppins', sans-serif; color: var(--muted); }
+.plan-wizard .pc-note-field { margin-top: 18px; }
+.plan-wizard .pc-note-label { display: block; margin: 0 0 6px; font: 600 .88rem 'Poppins', sans-serif; color: var(--primary-dark); }
+.plan-wizard textarea.pc-note { display: block; width: 100%; min-height: 0; height: 3.6rem; padding: 10px 14px; resize: none; line-height: 1.45; font-size: .92rem; }
+.plan-wizard .pc-safety { display: flex; gap: 7px; align-items: flex-start; margin: 8px 0 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.plan-wizard .pc-safety svg { flex: none; margin-top: 2px; opacity: .8; }
+.plan-wizard .pc-safety--warn { color: #7a4a05; }
+.plan-wizard .pc-safety--warn[hidden] { display: none; }
+.plan-wizard .pc-food-reading { margin-top: 14px; }
+@media (max-width: 560px) {
+    .plan-wizard .pc-chips--food .pc-chip { min-width: 0; flex: 1 1 calc(50% - 5px); }
+    .plan-wizard .pc-divider { margin: 22px 0 20px; }
+    .plan-wizard textarea.pc-note { font-size: 16px; }
+}

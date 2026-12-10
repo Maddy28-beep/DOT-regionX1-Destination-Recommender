@@ -228,6 +228,8 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
     Route::get('/exit-surveys/qr.svg', [QrCodeController::class, 'exitSurveyImage'])->name('exit-survey-qr.svg');
     Route::get('/association-rules', [AdminDashboardController::class, 'associationRules'])->name('association-rules');
     Route::get('/audit-log', [\App\Http\Controllers\Admin\AdminAuditLogController::class, 'index'])->name('audit-log');
+    Route::get('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'show'])->name('food-demo');
+    Route::post('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'toggle'])->name('food-demo.toggle');
     Route::get('/support-requests', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'index'])->name('support-requests');
     Route::post('/support-requests/{supportRequest}/resolve', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'resolve'])->whereNumber('supportRequest')->name('support-requests.resolve');
     Route::get('/search', \App\Http\Controllers\Admin\AdminSearchController::class)->middleware('throttle:90,1')->name('search');

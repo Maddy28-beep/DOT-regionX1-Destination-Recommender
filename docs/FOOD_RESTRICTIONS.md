@@ -62,6 +62,30 @@ are a constant in `ContentBasedRecommendationService::PM_WEIGHTS`, checked by a 
 
 All selected restrictions count the same (an allergy is not worth more than halal): they are all rules, and a restaurant either meets a rule or does not.
 
+### How restrictions relate to each other
+
+Restrictions are not independent words. The engine knows what one already means for another, so a traveller is never penalised for saying the same
+thing twice, and an allergy is never mistaken for a preference.
+
+| The traveller chooses | A restaurant meets it when | Not enough |
+| --- | --- | --- |
+| Vegan | it records vegan as supported | vegetarian alone |
+| Vegetarian | it records vegetarian **or vegan** as supported (vegan food is vegetarian) | |
+| Halal | it records halal as supported | pork-free alone: **no pork never means halal** |
+| No pork | pork-free or halal | |
+| No milk, no dairy, lactose intolerance (ingredient **avoidance**) | dairy-free **or vegan** | vegetarian (vegetarian food can contain milk) |
+| No eggs (avoidance) | egg-free accommodation **or vegan** | |
+| Milk allergy, egg allergy, peanut allergy... (an **allergy**) | the restaurant's own allergy accommodation for that allergen | vegan or dairy-free: they say what is in the food, not how the kitchen handles cross-contact |
+
+**Redundant choices are counted once.** Vegan already means no milk, dairy, egg, meat or seafood; vegetarian already means no meat or fish; halal already
+means no pork. If the traveller also types one of those, the reading says it is covered ("No milk is already covered by vegan, so it is not counted
+twice") and it is left out of the list of selected restrictions, so the binary match is not distorted (vegan plus "no milk" is one restriction, not two).
+Allergies are never covered this way: vegan plus a milk allergy is two restrictions, and the second needs a restaurant that confirms milk-allergy care.
+
+**A group is met by any supported alternative.** Where one need can be met by more than one record (vegetarian by vegetarian or vegan), a
+*not supported* answer on one of them does not undo a *supported* answer on the other: a vegan-only restaurant that records no separate vegetarian
+answer is still vegetarian. A restriction is ruled out only when nothing supports it and the broadest record says *not supported*.
+
 ### Formula
 
     Food Restriction Match (FRM) = matched restrictions / selected restrictions          0 <= FRM <= 1
@@ -163,11 +187,70 @@ Among eligible restaurants the order within a stage is: a learned Apriori pairin
 Budget, distance and the "closest alternatives" ladder do not touch food restrictions: the dietary filter is not a step that can be dropped, and the
 meal search radius is the one every meal has. A restaurant farther than that is never brought in to satisfy a restriction.
 
-## Demonstration mode
+## Demonstration mode and the demonstration dataset
 
-`FOOD_DEMO_MODE` (default false). Off: demonstration restaurants are invisible to every query (a global scope) and demonstration records are not read, so
-nothing demonstrative can reach a real tourist. On: they take part, and every use is labelled "Demonstration data, not verified".
-`php artisan restaurants:dietary-demo` shows the plan (dry run), `--apply` writes it (refuses production), `--remove --apply` deletes it.
+**Why it exists.** On the live site only four restaurants have verified dietary answers (vegetarian and vegan, none halal), so almost every real halal
+meal correctly falls back to "no confirmed restaurant". To show the whole feature at the defense, every existing restaurant is given **made-up** dietary
+answers by `App\Support\DemoDietaryDataset`.
+
+**How it is kept safe.**
+
+* It is an overlay computed in memory: nothing is written to the database, no restaurant is added or changed (names, places, cuisines, prices, hours stay), so
+  there is nothing to clean up, nothing to duplicate and nothing that can leak into the live data. (Dietary rows are unique per restaurant and attribute, so
+  storing the overlay would have meant overwriting real "unknown" records.)
+* It exists only while demonstration mode is on for the request. Two things switch it on: the server setting `FOOD_DEMO_MODE` (for a local copy; **off
+  everywhere else**), or **DOT Admin > Food demo mode**, which switches it on for the signed-in administrator's own session only. A tourist, an
+  establishment owner, a crawler or a queued job never has it, whatever they send (the flag lives in the server-side session and is dropped unless an
+  administrator is signed in). Each switch is recorded in the audit log, and signing out ends it.
+* Every answer is origin "demonstration": shown as "Demonstration data, not real", never counted as verified or declared. A genuine record of the same
+  attribute always wins over the overlay.
+* While it is on, every page carries a banner ("Demonstration mode: dietary information is made-up sample data, not real") and every meal that used it says
+  "Demonstration data, not verified".
+* It runs the same recommendation algorithm as production: the overlay only supplies the dietary answers.
+
+**What it holds.** Deterministic: restaurants are grouped by region and by whether they open for breakfast, and each group is dealt the same sequence of
+13 profiles in order of id, so every region sees every kind of restaurant (instead of one place holding all the halal ones) and adding a restaurant never
+changes the others. A restaurant whose own cuisine says so (vegan, plant-based, halal, vegetarian, seafood, steak, bar and grill) gets a matching profile. Profiles:
+halal+vegan+vegetarian, halal+vegetarian, halal only, vegan, vegetarian, allergy-friendly (peanut, tree nut, egg, soy, sesame, shellfish, fish, gluten-free),
+halal with several allergy accommodations, gluten- and dairy-free, no pork only, meat house (supports none of halal, vegan, vegetarian), seafood house
+(cannot accommodate shellfish or fish allergies), partial information, and **unknown** (kept deliberately, so the fallback can always be shown). It is
+internally consistent: vegan implies vegetarian, halal implies pork-free, but no pork alone never implies halal. Allergy answers mean "the kitchen can
+accommodate", for demonstration only, never a safety guarantee.
+
+**Commands and switches.**
+
+```
+php artisan restaurants:dietary-demo            coverage report: restaurants, profiles, support per attribute, per region, meal-period openings (read-only)
+php artisan restaurants:dietary-demo --json     the same as JSON
+php artisan restaurants:dietary-demo --remove [--apply]   clears rows and [DEMO] restaurants an earlier stored version wrote into a local database
+```
+
+**Using it at the defense.** Sign in to the DOT admin console, open **Food demo mode**, press *Turn demonstration mode on*, open the trip planner in the same
+browser and enter the scenarios listed on that page (they are also in `App\Support\FoodDemoScenarios`). Press *Turn off* when done. To prove isolation, open
+the planner in a private window: no banner, and a halal request correctly shows "no confirmed restaurant".
+
+**Scenario inputs.** Every scenario uses: from Ma-a, Talomo, Davao City; 14 Dec 7:30 AM to 16 Dec 6:00 PM; Family; Mid-range; Hotel; Moderate distance;
+interests Food Tourism and Nature & Adventure. Reference results on the December 2026 production restaurant list (the restaurants named can shift if the data
+changes; the kind of outcome is what each scenario is chosen to show):
+
+| Enter | Result |
+|---|---|
+| nothing, or None | all restaurants eligible, no food notice, Food Restrictions not applicable |
+| Halal | day 1 breakfast and dinner at the 75% stage; day 1 lunch at the 60% stage ("closest available option") |
+| Vegan | day 2 lunch at the closest-eligible stage (below 45%) |
+| Halal + Vegetarian / Halal + Vegan | day 1 breakfast at the 45% stage |
+| Vegan + typed "no milk" (confirm) | the reading says no milk is covered by vegan; same plan as Vegan only (one restriction, not two) |
+| typed "no milk" (confirm) | dairy-free or vegan restaurants; vegetarian-only restaurants do not qualify |
+| Vegan + typed "milk allergy" (confirm) | two restrictions; only restaurants that also confirm milk-allergy care; a smaller set, with some 60% and 45% stages |
+| typed "peanut allergy" (confirm) | meals only at peanut-accommodating restaurants |
+| Vegan + typed "peanut allergy" | no restaurant supports both: every meal stays "(your choice)" with the labelled list of unconfirmed restaurants |
+| the same Halal request from Tagum, Mati, Digos or Samal | mostly 60% and 45% stages; a few "(your choice)" meals where nothing is open within 10 km |
+
+**Interface.** The trip form's food step: "Food you would like" (flexible preference, unchanged options) is separated by a rule from "Food restrictions
+(Optional)" (description under the heading), the optional labelled box "Additional food restrictions or allergies (Optional)" with the placeholder
+"e.g., peanut allergy, no pork, lactose intolerance", and the safety line "For your safety, please confirm dietary and allergy information directly with the
+restaurant." Choosing None clears the other three; choosing another clears None; typing a restriction while None is ticked shows a notice and the typed words are
+still read and confirmed, never silently dropped.
 
 ## Establishment and administrator forms
 

@@ -48,6 +48,13 @@ final class DietaryInformation
             }
         };
 
+        // Lowest priority: the demonstration overlay (made-up answers for every restaurant, in memory only, demonstration mode only).
+        if (self::overlayOn()) {
+            foreach (DemoDietaryDataset::statesFor($ids) as $restaurantId => $overlay) {
+                $states[$restaurantId] = $overlay;
+            }
+        }
+
         $read(Record::query()->where('data_origin', Record::DECLARED)->whereIn('support', [Record::SUPPORTED, Record::NOT_SUPPORTED]));
 
         if (config('food_restrictions.demo_mode')) {
@@ -78,7 +85,23 @@ final class DietaryInformation
                 : ['support' => Record::UNKNOWN, 'origin' => null, 'row' => $row];
         }
 
+        // Demonstration mode only: where nothing is recorded, the made-up demonstration answer stands in, labelled as such.
+        if (self::overlayOn()) {
+            $overlay = DemoDietaryDataset::statesFor([(int) $restaurant->id])[(int) $restaurant->id] ?? [];
+            foreach ($overlay as $attribute => $state) {
+                if (isset($out[$attribute]) && $out[$attribute]['support'] === Record::UNKNOWN) {
+                    $out[$attribute] = ['support' => $state['support'], 'origin' => Record::DEMONSTRATION, 'row' => $out[$attribute]['row']];
+                }
+            }
+        }
+
         return $out;
+    }
+
+    /** Whether the demonstration overlay is in play for this request. */
+    public static function overlayOn(): bool
+    {
+        return (bool) config('food_restrictions.demo_mode') && (bool) config('food_restrictions.demo_overlay', true);
     }
 
     /** Validation rules for the dietary part of a form, for an owner or an administrator. */

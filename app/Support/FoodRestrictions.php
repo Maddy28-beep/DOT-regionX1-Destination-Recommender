@@ -44,7 +44,12 @@ final class FoodRestrictions
     private const MEAT_KITCHENS = ['steak', 'lechon', 'bbq', 'barbecue', 'seafood'];
 
     /**
-     * What a typed word means: [label, words that name it, cuisines that plainly contradict it, groups of records that speak to it].
+     * What a typed word means: [label, words that name it, cuisines that plainly contradict it, groups of records that speak to it,
+     * and optionally the groups for plainly AVOIDING it when they differ from the allergy's].
+     *
+     * An allergy needs the kitchen's own allergy accommodation (allergen_*): a vegan or dairy-free dish is not a promise about cross-contact,
+     * so neither implies a milk or egg allergy accommodation. Avoiding milk or egg (no milk, lactose intolerance, no eggs) is met by dairy-free
+     * (or egg-free) food, or by vegan food, which by definition has neither.
      * A restriction is met when every group has a supported record (any one of the alternatives in a group); a "not supported" record
      * in any group rules the restaurant out. No groups: no record can speak to it, so it can never be confirmed.
      */
@@ -54,8 +59,8 @@ final class FoodRestrictions
         'shellfish' => ['shellfish', ['shellfish', 'shrimp', 'shrimps', 'prawn', 'prawns', 'crab', 'crabs', 'lobster', 'oyster', 'oysters', 'clam', 'clams', 'mussel', 'mussels', 'squid', 'hipon', 'alimango', 'talaba', 'tahong', 'pusit'], ['seafood', 'crab', 'shrimp', 'prawn'], [['allergen_shellfish']]],
         'fish' => ['fish', ['fish', 'tuna', 'tilapia', 'bangus', 'isda'], ['seafood', 'fish', 'tuna'], [['allergen_fish']]],
         'seafood' => ['seafood', ['seafood', 'sea food'], ['seafood', 'fish', 'tuna', 'crab', 'shrimp', 'prawn'], [['allergen_fish'], ['allergen_shellfish']]],
-        'egg' => ['eggs', ['egg', 'eggs', 'itlog'], [], [['allergen_egg']]],
-        'dairy' => ['dairy', ['dairy', 'milk', 'lactose', 'cheese', 'gatas'], [], [['dairy_free']]],
+        'egg' => ['eggs', ['egg', 'eggs', 'itlog'], [], [['allergen_egg']], [['allergen_egg', 'vegan']]],
+        'dairy' => ['dairy', ['dairy', 'milk', 'lactose', 'cheese', 'gatas'], [], [['allergen_milk']], [['dairy_free', 'vegan']]],
         'gluten' => ['gluten', ['gluten', 'wheat', 'celiac', 'coeliac', 'trigo'], [], [['gluten_free']]],
         'soy' => ['soy', ['soy', 'soya'], [], [['allergen_soy']]],
         'sesame' => ['sesame', ['sesame', 'linga'], [], [['allergen_sesame']]],
@@ -115,8 +120,24 @@ final class FoodRestrictions
         return $items;
     }
 
-    /** @return list<array<string, mixed>> ticked and typed, each once */
-    public static function combine(array $selected, ?string $note): array
+    /**
+     * What a choice already covers, so that an overlapping one is not asked (and counted) a second time: a vegan restaurant has no meat, fish,
+     * dairy or egg, a vegetarian one none of the meats, a halal one no pork. Only plain avoidance is ever covered: an allergy is never
+     * dropped, because avoiding an ingredient is not the same promise as accommodating an allergy to it.
+     */
+    private const COVERS = [
+        'vegan' => ['vegetarian', 'avoid:meat', 'avoid:pork', 'avoid:beef', 'avoid:chicken', 'avoid:fish', 'avoid:shellfish', 'avoid:seafood', 'avoid:dairy', 'avoid:egg'],
+        'vegetarian' => ['avoid:meat', 'avoid:pork', 'avoid:beef', 'avoid:chicken', 'avoid:fish', 'avoid:shellfish', 'avoid:seafood'],
+        'halal' => ['avoid:pork'],
+    ];
+
+    /**
+     * Ticked and typed, each once, and a choice the traveller made that another already covers is left out (it would count twice in the binary
+     * match). Pass $collapse = false to see everything that was read.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function combine(array $selected, ?string $note, bool $collapse = true): array
     {
         $found = [];
 
@@ -130,7 +151,34 @@ final class FoodRestrictions
             $found[$restriction['key']] ??= $restriction;
         }
 
+        if ($collapse) {
+            foreach (self::COVERS as $by => $covered) {
+                if (isset($found[$by])) {
+                    $found = array_diff_key($found, array_flip($covered));
+                }
+            }
+        }
+
         return array_values($found);
+    }
+
+    /** What was read but is already covered by another choice, as [covered restriction, the choice that covers it]. */
+    public static function coveredBy(array $selected, ?string $note): array
+    {
+        $all = array_column(self::combine($selected, $note, false), null, 'key');
+        $kept = array_column(self::combine($selected, $note), 'key');
+        $out = [];
+
+        foreach (array_diff(array_keys($all), $kept) as $key) {
+            foreach (self::COVERS as $by => $covered) {
+                if (isset($all[$by]) && in_array($key, $covered, true)) {
+                    $out[] = [$all[$key], $all[$by]];
+                    break;
+                }
+            }
+        }
+
+        return $out;
     }
 
     /** @return list<array<string, mixed>> */
@@ -164,8 +212,8 @@ final class FoodRestrictions
         }
 
         $keys = array_column($items, 'key');
-        if (in_array('vegan', $keys, true) && in_array('vegetarian', $keys, true)) {
-            $notes[] = 'Vegan already covers vegetarian, so it is treated as vegan.';
+        foreach (self::coveredBy($selected, $note) as [$covered, $by]) {
+            $notes[] = ucfirst($covered['label']).' is already covered by '.$by['label'].', so it is not counted twice. (Allergies are never covered this way.)';
         }
 
         foreach ($read['permits'] as $term => $words) {
@@ -354,6 +402,8 @@ final class FoodRestrictions
     private static function fromTerm(string $key, string $word, ?string $cue): ?array
     {
         [$label, , $conflicts, $groups] = self::TERMS[$key];
+        // Only an allergy needs the allergy accommodation; plainly avoiding the ingredient has its own, wider groups where there are any.
+        $groups = $cue === 'allergy' ? $groups : (self::TERMS[$key][4] ?? $groups);
 
         if ($key === 'spicy') {
             // Only "no spicy food" and the like. A bare "spicy" is a taste or a wish, not a restriction.
@@ -476,19 +526,25 @@ final class FoodRestrictions
 
         foreach ($restriction['groups'] as $group) {
             $supportedHere = null;
+            $firstRow = null;
 
-            foreach ($group as $attribute) {
+            foreach ($group as $i => $attribute) {
                 $row = $states[$attribute] ?? null;
 
-                if ($row === null || $row['support'] === Record::UNKNOWN) {
+                if ($i === 0) {
+                    $firstRow = $row;
+                }
+                if ($row === null || $row['support'] !== Record::SUPPORTED) {
                     continue;
                 }
 
-                if ($row['support'] === Record::NOT_SUPPORTED) {
-                    return [Record::NOT_SUPPORTED, $row['origin']];
-                }
-
                 $supportedHere = $supportedHere === null || self::BASIS_RANK[$row['origin']] > self::BASIS_RANK[$supportedHere] ? $row['origin'] : $supportedHere;
+            }
+
+            // Any supported alternative meets the group: a vegan restaurant is not ruled out of "vegetarian" because it has no separate
+            // vegetarian answer. It is ruled out only when nothing supports it and its first (broadest) alternative is recorded as not supported.
+            if ($supportedHere === null && $firstRow !== null && $firstRow['support'] === Record::NOT_SUPPORTED) {
+                return [Record::NOT_SUPPORTED, $firstRow['origin']];
             }
 
             if ($supportedHere === null) {
@@ -546,6 +602,6 @@ final class FoodRestrictions
     /** The message when no restaurant is confirmed for the restrictions. */
     public static function noMatchMessage(): string
     {
-        return 'No restaurants are currently confirmed to accommodate your food restrictions. Please contact the establishment directly to verify its dietary options before visiting.';
+        return 'No restaurants are currently confirmed to accommodate your food restrictions, and open within reach of this meal. Please contact the establishment directly to verify its dietary options before visiting.';
     }
 }
