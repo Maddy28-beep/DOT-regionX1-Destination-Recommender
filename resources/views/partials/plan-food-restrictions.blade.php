@@ -36,7 +36,25 @@
     <div data-food-reading aria-live="polite" class="pc-food-reading"></div>
     <input type="hidden" name="food_interpretation_hash" value="" data-food-hash>
     <input type="hidden" name="food_interpretation_ok" value="" data-food-ok>
+    {{-- The reading pops up here when "Create my itinerary" is pressed, so the traveller confirms it without going back to this step.
+         Inside the form on purpose: the boxes they leave ticked are sent with the plan. --}}
+    <dialog class="food-dialog" data-food-dialog aria-labelledby="food-interpretation-title">
+        <div data-food-dialog-body></div>
+        <div class="food-dialog__actions">
+            <button type="button" class="btn food-dialog__edit" data-food-edit>Edit my words</button>
+        </div>
+    </dialog>
 </fieldset>
+<style>
+    .food-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
+    .food-dialog::backdrop { background: rgba(15, 30, 20, .55); }
+    .food-dialog .food-interpretation { margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
+    .food-dialog .fi-actions { display: none; }
+    .food-dialog__actions { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px 18px; background: #f4faf4; border-top: 1px solid #d6e7d8; }
+    .food-dialog__actions .btn { min-height: 44px; padding-inline: 18px; }
+    .food-dialog__edit { background: #fff; border: 1px solid #4c9a57; color: #1f5f2b; }
+    @media (max-width: 480px) { .food-dialog__actions .btn { flex: 1; } }
+</style>
 <script>
     (function () {
         var group = document.querySelector('[data-food-restrictions]');
@@ -70,20 +88,57 @@
             boxes.forEach(function (b) { if (b.checked) { ticked.push(b.value); } });
             return JSON.stringify([ticked, note.value.trim()]);
         };
-        var reset = function () { confirmedKey = null; ok.value = ''; hash.value = ''; slot.innerHTML = ''; };
+        var dialog = group.querySelector('[data-food-dialog]');
+        var dialogBody = group.querySelector('[data-food-dialog-body]');
+        var answer = null; // resolves the open popup: true = confirmed, false = edit
+        var clearDialog = function () {
+            if (!dialog) { return; }
+            dialogBody.innerHTML = '';
+            var moved = dialog.querySelector('.food-dialog__actions [data-food-confirm]');
+            if (moved) { moved.remove(); }
+        };
+        // The step this section is on is hidden by the time "Create my itinerary" is pressed, and a dialog inside a hidden step is not
+        // drawn: keep it a direct child of the form instead (still inside it, so its boxes are sent with the plan).
+        var form = group.closest('form');
+        if (dialog && form) { form.appendChild(dialog); }
+        var reset = function () { confirmedKey = null; ok.value = ''; hash.value = ''; slot.innerHTML = ''; clearDialog(); };
         note.addEventListener('input', function () { reset(); syncHint(); });
         syncHint();
         boxes.forEach(function (b) { b.addEventListener('change', reset); });
-        slot.addEventListener('click', function (event) {
+        // "That is right" may be in the reading shown here, or in the one the server put at the top of the form: either confirms.
+        (group.closest('form') || slot).addEventListener('click', function (event) {
             var button = event.target.closest('[data-food-confirm]');
             if (!button) { return; }
             event.preventDefault();
             event.stopPropagation();
+            if (dialog && dialog.contains(button)) {
+                // Confirmed in the popup: the plan is built straight away (the wizard goes on once this resolves).
+                ok.value = '1';
+                hash.value = dialog.querySelector('input[name="food_interpretation_hash"]').value || hash.value;
+                confirmedKey = key();
+                dialog.close();
+                if (answer) { answer(true); answer = null; }
+                return;
+            }
             ok.value = '1';
+            // The reading's own hash travels in this field (the last one of that name wins on the server).
+            var own = button.closest('[data-food-interpretation]');
+            var ownHash = own && own.querySelector('input[name="food_interpretation_hash"]');
+            if (ownHash && ownHash !== hash && ownHash.value) { hash.value = ownHash.value; }
             confirmedKey = key();
             button.disabled = true;
             button.textContent = 'Confirmed ✓';
         });
+        if (dialog) {
+            var editWords = function () {
+                if (dialog.open) { dialog.close(); }
+                clearDialog();
+                if (answer) { answer(false); answer = null; }
+                setTimeout(function () { note.focus(); }, 0);
+            };
+            dialog.querySelector('[data-food-edit]').addEventListener('click', editWords);
+            dialog.addEventListener('cancel', function (event) { event.preventDefault(); editWords(); }); // Escape
+        }
         window.confirmFoodReading = async function () {
             if (note.value.trim() === '') { reset(); return true; }
             if (confirmedKey === key()) { return true; }
@@ -95,9 +150,23 @@
                 var data = await response.json();
                 if (!response.ok) { return true; } // the server refuses what it cannot read; the submit then shows its message
                 if (!data.needed) { reset(); return true; }
-                slot.innerHTML = data.html;
                 hash.value = data.hash;
                 ok.value = '';
+                if (dialog && typeof dialog.showModal === 'function') {
+                    // A popup over the last step: "That is right" goes on to build the plan, "Edit my words" goes back to the words.
+                    slot.innerHTML = '';
+                    clearDialog();
+                    dialogBody.innerHTML = data.html;
+                    return await new Promise(function (resolve) {
+                        answer = resolve;
+                        dialog.showModal();
+                        var confirm = dialog.querySelector('[data-food-confirm]');
+                        // Both choices side by side at the bottom: "Edit my words" on the left, "That is right" on the right.
+                        if (confirm) { confirm.style.marginTop = '0'; dialog.querySelector('.food-dialog__actions').appendChild(confirm); }
+                        (confirm || dialog.querySelector('[data-food-edit]')).focus();
+                    });
+                }
+                slot.innerHTML = data.html;
                 slot.scrollIntoView({ block: 'center', behavior: 'smooth' });
                 return false;
             } catch (e) {

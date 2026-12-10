@@ -195,15 +195,8 @@
                             $lastDay = $itemsByDay->keys()->max();
                             $freeDays = $itemsByDay->filter(fn ($items, $d) => $d !== 1 && $d !== $lastDay && $items->where('kind', 'activity')->isEmpty())->count();
                         @endphp
-                        @if (! empty($provenance['beyond_distance']))
-                            @php $beyond = $provenance['beyond_distance']; @endphp
-                            <div class="itin-notice itin-notice--fit" id="beyond-distance-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
-                                <strong>Some places are farther than the {{ $beyond['radius_km'] }} km you asked for.</strong>
-                                Not enough open places fit inside {{ $beyond['radius_km'] }} km of where you start, so we added the closest available ones, about
-                                {{ $beyond['nearest_km'] }}{{ $beyond['furthest_km'] !== $beyond['nearest_km'] ? '–'.$beyond['furthest_km'] : '' }} km away:
-                                {{ collect($beyond['stops'])->pluck('name')->implode(', ') }}. They are marked &ldquo;Beyond your distance&rdquo; below.
-                            </div>
-                        @endif
+                        {{-- The "farther than the distance you asked for" banner was removed (10 Dec 2026): each such stop still carries its
+                             own "Beyond your distance" tag in the timeline below. --}}
 
                         @if (! empty($provenance['interest_fit']) && ! $itinerary->package)
                             @php $fit = $provenance['interest_fit']; @endphp
@@ -214,35 +207,68 @@
                         @endif
 
                         @if (! empty($provenance['food_restrictions']) && ! $itinerary->package)
-                            @php $food = $provenance['food_restrictions']; @endphp
-                            <div class="itin-notice itin-notice--fit" id="food-restrictions-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#eef6ee; border:1px solid #9cc79c;">
-                                <strong>Your food restrictions:
-                                    {{ collect([...$food['mandatory'], ...$food['other']])->implode(', ') ?: 'none that must be met' }}.</strong>
-                                <ul style="margin:8px 0 0; padding-left:20px; line-height:1.55;">
-                                    @if (($food['closest_meals'] ?? 0) > 0)
-                                        <li>We couldn&rsquo;t find restaurants that fully match your preferences. Here are the closest available alternatives that you may consider. They still meet your food restrictions: only your other preferences (distance, cuisine, budget) were relaxed.</li>
+                            @php
+                                $food = $provenance['food_restrictions'];
+                                $fullMeals = max(0, $food['matched_meals'] - ($food['closest_meals'] ?? 0));
+                                $closestMeals = $food['closest_meals'] ?? 0;
+                                $openMeals = $food['unmatched_meals'];
+                                $isDemo = $food['demo'] || config('food_restrictions.demo_mode');
+                            @endphp
+                            {{-- Compact: the restrictions, how the meals came out, and whether the dietary data is synthetic. Each meal row
+                                 says the rest (its own match, or "your choice" with alternatives). --}}
+                            <section class="fr-notice" id="food-restrictions-notice" role="note" aria-labelledby="fr-notice-title">
+                                <span class="fr-notice__icon" aria-hidden="true"><x-icon name="utensils" /></span>
+                                <h3 class="fr-notice__title" id="fr-notice-title">Your food restrictions:</h3>
+                                <div class="fr-row">
+                                    @forelse ($food['mandatory'] as $label)
+                                        <span class="fr-chip is-rule"><x-icon name="check" aria-hidden="true" />{{ $label }}</span>
+                                    @empty
+                                        @if ($food['other'] === [] && $food['flexible'] === [])
+                                            <span class="fr-chip is-note">none that must be met</span>
+                                        @endif
+                                    @endforelse
+                                    @foreach ($food['other'] as $label)
+                                        <span class="fr-chip is-note" title="Kept as you wrote it; restaurants cannot be checked for it">{{ $label }} · note</span>
+                                    @endforeach
+                                    @foreach ($food['flexible'] as $label)
+                                        <span class="fr-chip is-pref" title="A preference, not a rule">{{ $label }} · preference</span>
+                                    @endforeach
+                                    @if ($food['meals'] > 0 && $food['mandatory'] !== [])
+                                        @if ($fullMeals > 0)
+                                            <span class="fr-stat is-good" title="Meals at a restaurant that meets your restrictions and preferences"><strong>{{ $fullMeals }}</strong> full match</span>
+                                        @endif
+                                        @if ($closestMeals > 0)
+                                            <span class="fr-stat is-close" title="Meets your restrictions; farther, or a different cuisine or budget than you asked"><strong>{{ $closestMeals }}</strong> closest option</span>
+                                        @endif
+                                        @if ($openMeals > 0)
+                                            <span class="fr-stat is-open" title="No restaurant is confirmed for this meal: nearby, not confirmed ones are listed with it"><strong>{{ $openMeals }}</strong> your choice</span>
+                                        @endif
                                     @endif
-                                    @if ($food['unmatched_meals'] > 0)
-                                        <li>No restaurant is currently confirmed to accommodate them for {{ $food['unmatched_meals'] === 1 ? 'one meal' : $food['unmatched_meals'].' meals' }}, so {{ $food['unmatched_meals'] === 1 ? 'it is' : 'they are' }} left for you to choose.</li>
-                                        <li>Nearby restaurants are listed that are <em>not confirmed</em>. Contact the establishment directly before visiting.</li>
-                                    @elseif ($food['matched_meals'] > 0)
-                                        <li>Every meal below is at a restaurant listed as meeting them.</li>
+                                    @if ($isDemo)
+                                        <span class="fr-demo" title="The dietary information shown is synthetic data">Synthetic data</span>
                                     @endif
-                                    @if ($food['mandatory'] !== [] || $food['other'] !== [])
-                                        <li>A restaurant known to go against a restriction is never chosen or listed.</li>
-                                        <li>We cannot guarantee allergy safety: always tell the restaurant.</li>
-                                    @endif
-                                    @if ($food['other'] !== [])
-                                        <li>We kept &ldquo;{{ collect($food['other'])->implode('&rdquo;, &ldquo;') }}&rdquo; as you wrote it, but cannot check it against restaurants.</li>
-                                    @endif
-                                    @if ($food['flexible'] !== [])
-                                        <li>Noted as a preference, not a rule: {{ collect($food['flexible'])->implode(', ') }}.</li>
-                                    @endif
-                                    @if ($food['demo'] || config('food_restrictions.demo_mode'))
-                                        <li><strong>Demonstration mode:</strong> dietary information for some restaurants is made-up sample data, not verified.</li>
-                                    @endif
-                                </ul>
-                            </div>
+                                </div>
+                            </section>
+                            <style>
+                                .fr-notice { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 6px; align-items: center; margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: #f4faf4; border: 1px solid #b9dbbe; color: #1d2b20; }
+                                .fr-notice__icon { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #0f6b3a; color: #fff; }
+                                .fr-notice__icon svg { width: 19px; height: 19px; }
+                                .fr-notice__title { margin: 0; font-size: .95rem; }
+                                .fr-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+                                .fr-chip, .fr-stat, .fr-demo { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+                                .fr-chip { text-transform: capitalize; }
+                                .fr-chip svg { width: 13px; height: 13px; }
+                                .fr-chip.is-rule { background: #0f6b3a; color: #fff; }
+                                .fr-chip.is-note { background: #ececec; color: #444; }
+                                .fr-chip.is-pref { background: #e6effb; color: #1e4f8f; }
+                                .fr-stat { background: #fff; border: 1px solid #d6e7d8; font-weight: 500; }
+                                .fr-stat strong { font-weight: 700; }
+                                .fr-stat.is-good strong { color: #0f6b3a; }
+                                .fr-stat.is-close strong { color: #1e4f8f; }
+                                .fr-stat.is-open { background: #fffaf0; border-color: #f0c36a; }
+                                .fr-stat.is-open strong { color: #9a6400; }
+                                .fr-demo { background: #fff1d6; border: 1px solid #f0c36a; color: #7a5200; font-weight: 700; }
+                            </style>
                         @endif
 
                         @if (($provenance['range_capped_places'] ?? 0) > 0 && ! $itinerary->package)

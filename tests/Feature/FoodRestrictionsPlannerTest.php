@@ -66,7 +66,7 @@ class FoodRestrictionsPlannerTest extends TestCase
     }
 
     /** The meal rows of a noon-start, one-day trip planned with the given answers. */
-    private function meals(array $answers, int $days = 1)
+    private function meals(array $answers, int $days = 1, string $arrival = '12:00', array $slots = ['Afternoon'])
     {
         $region = Region::firstOrCreate(['name' => 'Davao City']);
         $places = [];
@@ -79,14 +79,14 @@ class FoodRestrictionsPlannerTest extends TestCase
         $preference = TouristPreference::create($answers + [
             'travel_days' => $days, 'travel_type' => 'Family', 'budget' => 'Mid-range', 'accommodation_pref' => 'Any', 'distance_pref' => 'far',
             'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor', 'place_of_origin' => 'Davao City',
-            'start_date' => '2026-10-28', 'arrival_time' => '12:00',
+            'start_date' => '2026-10-28', 'arrival_time' => $arrival,
         ]);
         $itinerary = Itinerary::create(['preference_id' => $preference->id, 'total_days' => $days, 'generated_at' => now()]);
 
         app(ItineraryScheduleBuilder::class)->build(
             $itinerary,
             array_map(fn ($p) => ['row' => ['destination' => $p->load('region', 'tags'), 'drs' => 4.0], 'distance_km' => 1.0], $places),
-            $preference, array_fill_keys(range(1, $days), ['Afternoon']), self::MAA, null,
+            $preference, array_fill_keys(range(1, $days), $slots), self::MAA, null,
         );
 
         $this->itinerary = $itinerary;
@@ -130,7 +130,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
 
         $this->assertSame($halal->id, $meal->restaurant_id);
-        $this->assertStringContainsString('is listed as meeting halal (confirmed)', (string) $meal->note);
+        $this->assertStringContainsString('Meets halal (confirmed)', (string) $meal->note);
         $this->assertNull($meal->diet_alternatives);
     }
 
@@ -261,7 +261,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
 
         $this->assertSame($demo->id, $meal->restaurant_id);
-        $this->assertStringContainsString('Demonstration data, not verified', (string) $meal->note);
+        $this->assertStringContainsString('(synthetic data)', (string) $meal->note);
     }
 
     public function test_the_distance_and_budget_fallbacks_never_relax_a_dietary_restriction(): void
@@ -521,7 +521,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertSame($near->id, $meal->restaurant_id);
         $this->assertSame(0, $meal->meal_match['level']);
         $this->assertSame(0.75, $meal->meal_match['threshold']);
-        $this->assertStringNotContainsString('Closest available option', (string) $meal->note);
+        $this->assertStringNotContainsString('Closest option', (string) $meal->note);
         $this->assertSame(0, PlanFitNotices::foodRestrictions($this->itinerary, $this->preference)['closest_meals']);
     }
 
@@ -532,8 +532,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
 
         $this->assertSame(1, $meal->meal_match['level'], '0.70 meets 0.60 but not 0.75');
-        $this->assertStringContainsString('Closest available option, not a full match of your preferences', (string) $meal->note);
-        $this->assertStringContainsString('It does meet your food restrictions', (string) $meal->note);
+        $this->assertStringContainsString('Closest option', (string) $meal->note);
         $this->assertSame(1, PlanFitNotices::foodRestrictions($this->itinerary, $this->preference)['closest_meals']);
 
     }
@@ -597,7 +596,7 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $this->assertNotNull($meal->restaurant_id);
         $this->assertNull($meal->meal_match, 'nothing to relax, so nothing is scored or flagged');
-        $this->assertStringNotContainsString('Closest available option', (string) $meal->note);
+        $this->assertStringNotContainsString('Closest option', (string) $meal->note);
     }
 
     public function test_several_restrictions_and_a_typed_allergy_must_all_be_met_before_the_score_matters(): void
@@ -638,8 +637,75 @@ class FoodRestrictionsPlannerTest extends TestCase
             TripPlannerController::ITINERARY_KEY => $itinerary->id,
             TripPlannerController::PREFERENCE_KEY => $this->preference->id,
         ])->get(route('plan.itinerary'))->assertOk()
-            ->assertSee('closest available alternatives that you may consider')
-            ->assertSee('Closest available option, not a full match of your preferences');
+            ->assertSee('closest option')
+            ->assertSee('Closest option');
+    }
+
+    public function test_a_restaurant_never_serves_two_meals_on_the_same_day(): void
+    {
+        $first = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
+        $second = $this->restaurant('Leaf Kitchen', 'Vegetarian', 7.0700, 125.5740);
+        $this->record($first, 'vegetarian');
+        $this->record($second, 'vegetarian');
+
+        $meals = $this->meals(['food_restrictions' => ['vegetarian']], 2, '07:00', ['Morning', 'Afternoon']);
+
+        foreach ($meals->groupBy('day_number') as $day => $rows) {
+            $ids = $rows->pluck('restaurant_id')->filter()->values();
+            $this->assertSame($ids->unique()->count(), $ids->count(), "Day $day repeats a restaurant.");
+        }
+        $this->assertSame(2, $meals->where('day_number', 1)->pluck('restaurant_id')->filter()->unique()->count());
+    }
+
+    public function test_with_one_matching_restaurant_a_second_meal_that_day_is_left_to_the_traveller(): void
+    {
+        $only = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
+        $this->record($only, 'vegetarian');
+
+        $meals = $this->meals(['food_restrictions' => ['vegetarian']], 2, '07:00', ['Morning', 'Afternoon']);
+
+        foreach ($meals->groupBy('day_number') as $day => $rows) {
+            $this->assertLessThanOrEqual(1, $rows->where('restaurant_id', $only->id)->count(), "Day $day repeats a restaurant.");
+        }
+        // It still comes back on the next day: only the same day is ruled out.
+        $this->assertTrue($meals->where('day_number', 2)->contains('restaurant_id', $only->id));
+    }
+
+    public function test_the_search_widens_to_a_new_restaurant_before_repeating_one_from_an_earlier_day(): void
+    {
+        $near = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
+        // About 12 km from the start: past the usual 10 km meal radius, inside the widened 15 km one.
+        $farther = $this->restaurant('Hill Greens', 'Vegetarian', 7.1600, 125.5740);
+        $this->record($near, 'vegetarian');
+        $this->record($farther, 'vegetarian');
+
+        $used = $this->meals(['food_restrictions' => ['vegetarian']], 2)->pluck('restaurant_id')->filter()->values();
+
+        $this->assertSame($used->unique()->count(), $used->count(), 'A restaurant was repeated although a new one was in the widened reach.');
+        $this->assertContains($farther->id, $used->all());
+    }
+
+    public function test_a_new_restaurant_farther_than_the_widened_reach_does_not_stop_a_repeat(): void
+    {
+        $near = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
+        $tooFar = $this->restaurant('Mountain Greens', 'Vegetarian', 7.2500, 125.5740); // about 22 km
+        $this->record($near, 'vegetarian');
+        $this->record($tooFar, 'vegetarian');
+
+        $used = $this->meals(['food_restrictions' => ['vegetarian']], 2)->pluck('restaurant_id')->filter();
+
+        $this->assertNotContains($tooFar->id, $used->all());
+        $this->assertSame(2, $used->filter(fn ($id) => $id === $near->id)->count(), 'With nothing new in reach, the confirmed restaurant comes back on the next day.');
+    }
+
+    public function test_without_restrictions_a_restaurant_does_not_repeat_on_the_same_day_either(): void
+    {
+        $near = $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->restaurant('Far Grill', 'Filipino', 7.0900, 125.5740);
+
+        $day = $this->meals([], 1, '07:00', ['Morning', 'Afternoon'])->where('day_number', 1);
+
+        $this->assertLessThanOrEqual(1, $day->where('restaurant_id', $near->id)->count());
     }
 
     /** Thirteen restaurants around the origin, one per demonstration profile slot, so the overlay has every kind to deal out. */

@@ -410,7 +410,7 @@ class ContentBasedRecommendationService
                     ),
                     // Which method produced interest_fit: 'semantic' is relative to the other candidates
                     // (best match 1, worst 0), 'keyword' is the share of picked interests the place covers.
-                    'interest_source' => $semanticFit !== null ? 'semantic' : 'keyword',
+                    'interest_source' => $semanticFit?->has($destination->id) ? 'semantic' : 'keyword',
                     'destination' => $destination,
                     'pm' => round($pm, 2),
                     'rs' => round($rs, 2),

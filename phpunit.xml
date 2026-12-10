@@ -21,6 +21,8 @@
         <env name="APP_ENV" value="testing"/>
         <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" force="true"/>
         <env name="EMBEDDINGS_AUTO" value="false"/>
+        <env name="FOOD_DEMO_MODE" value="false" force="true"/>
+        <env name="FOOD_TRUST_DECLARED" value="false" force="true"/>
         <!-- No test may read the real key from .env (a failing assertion would print it). Tests that need one set config() themselves. -->
         <env name="GROQ_API_KEY" value="" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

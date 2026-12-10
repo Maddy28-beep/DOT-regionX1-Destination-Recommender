@@ -94,10 +94,19 @@ class MealCuisinePreferenceTest extends TestCase
         $this->assertSame($ids->all(), $this->meals(null, 2)->pluck('restaurant_id')->filter()->values()->all(), 'nothing is random');
     }
 
-    public function test_a_lone_nearby_restaurant_is_still_used_again_rather_than_a_far_one(): void
+    public function test_a_new_restaurant_a_little_farther_is_chosen_rather_than_repeating_the_lone_nearby_one(): void
     {
         $a = $this->restaurant('Only Nearby', 'Filipino', 7.0500, 125.5740);
-        $this->restaurant('Far Away Grill', 'Filipino', 7.1500, 125.5740);
+        $b = $this->restaurant('Far Away Grill', 'Filipino', 7.1500, 125.5740); // about 11 km: past 10 km, inside the 15 km widened reach
+
+        // Since 10 Dec 2026 a restaurant is not repeated while a new one is within the widened reach.
+        $this->assertEqualsCanonicalizing([$a->id, $b->id], $this->meals(null, 2)->pluck('restaurant_id')->filter()->unique()->values()->all());
+    }
+
+    public function test_the_lone_nearby_restaurant_is_used_again_when_nothing_new_is_in_the_widened_reach(): void
+    {
+        $a = $this->restaurant('Only Nearby', 'Filipino', 7.0500, 125.5740);
+        $this->restaurant('Very Far Grill', 'Filipino', 7.2500, 125.5740); // about 22 km
 
         $this->assertSame([$a->id], $this->meals(null, 2)->pluck('restaurant_id')->filter()->unique()->values()->all());
     }

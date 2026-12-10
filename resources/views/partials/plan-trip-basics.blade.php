@@ -104,7 +104,23 @@
             <p class="pc-hint">At least {{ $tripMinHours }} hours after the start, and at most {{ $tripMaxDays }} days.</p>
         </div>
         <div class="pc-col-12">
-            <p class="pc-hint pc-trip-duration" data-trip-duration aria-live="polite">Choose a start and an end to see how long your trip is.</p>
+            @php
+                // The same line plan-trip-window.js writes, worked out here too, so the page says it right even before (or without) the script.
+                $durationText = 'Choose a start and an end to see how long your trip is.';
+                try {
+                    $s = $startAtValue ? \Illuminate\Support\Carbon::createFromFormat($inputFormat, $startAtValue) : null;
+                    $e = $endAtValue ? \Illuminate\Support\Carbon::createFromFormat($inputFormat, $endAtValue) : null;
+                } catch (\Throwable) {
+                    $s = $e = null;
+                }
+                if ($s && $e && $e->greaterThan($s)) {
+                    $tripDays = (int) $s->copy()->startOfDay()->diffInDays($e->copy()->startOfDay()) + 1;
+                    $durationText = $tripDays <= 1
+                        ? 'Your trip is a day trip, '.\Illuminate\Support\Carbon::now()->diffForHumans(\Illuminate\Support\Carbon::now()->addMinutes((int) $s->diffInMinutes($e)), ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE, 'parts' => 2, 'join' => ', ']).' long.'
+                        : 'Your trip is '.$tripDays.' '.\Illuminate\Support\Str::plural('day', $tripDays).', '.($tripDays - 1).' '.\Illuminate\Support\Str::plural('night', $tripDays - 1).'.';
+                }
+            @endphp
+            <p class="pc-hint pc-trip-duration" data-trip-duration aria-live="polite">{{ $durationText }}</p>
         </div>
     </div>
 </div>

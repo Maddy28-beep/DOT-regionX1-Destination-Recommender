@@ -30,6 +30,17 @@
 <script>document.documentElement.classList.add('plan-origin-gating');</script>
 @endif
 <div class="plan-shell plan-wizard" id="planWizard" data-draft-owner="{{ auth()->id() ?? 'guest' }}" @if (\App\Support\Features::tripLocation()) data-origin-pending @endif>
+{{-- Until plan-wizard.js has turned the long form into steps (it adds .is-wizard), keep the page hidden, so the plain one-page form
+     (cream panel, "Your travel preferences") does not flash for a moment before the wizard appears. Without the script, or if it
+     does not start within 4 seconds, the plain form is shown as before. --}}
+<style>#planWizard.is-wizard-pending:not(.is-wizard) { visibility: hidden; }</style>
+<script>
+    (function () {
+        var root = document.getElementById('planWizard');
+        root.classList.add('is-wizard-pending');
+        setTimeout(function () { root.classList.remove('is-wizard-pending'); }, 4000);
+    })();
+</script>
 @if (\App\Support\Features::tripLocation())
 <script>
     /* An origin confirmed in the last day is remembered (public/js/plan-origin-capture.js): do not flash the question again. */

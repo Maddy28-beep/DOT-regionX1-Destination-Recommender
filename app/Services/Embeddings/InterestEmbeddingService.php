@@ -196,13 +196,12 @@ class InterestEmbeddingService
         $low = $raw->min();
         $high = $raw->max();
 
-        return $candidates->mapWithKeys(function ($destination) use ($raw, $low, $high) {
+        // A place with no vector yet is left out (not given a neutral 0.5): the recommender then scores its interest the keyword
+        // way, so a beach without a vector still counts as a beach instead of tying with every museum and church.
+        return $candidates->filter(fn ($destination) => $raw->has($destination->id))->mapWithKeys(function ($destination) use ($raw, $low, $high) {
             $cosine = $raw->get($destination->id);
 
-            return [$destination->id => match (true) {
-                $cosine === null, $high - $low < 1e-9 => 0.5,
-                default => round(($cosine - $low) / ($high - $low), 4),
-            }];
+            return [$destination->id => $high - $low < 1e-9 ? 0.5 : round(($cosine - $low) / ($high - $low), 4)];
         });
     }
 

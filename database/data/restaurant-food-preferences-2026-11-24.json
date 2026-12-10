@@ -600,7 +600,7 @@
     "name": "New Davao Famous Restaurant Corp",
     "slug": "new-davao-famous-restaurant-corp",
     "location": "401 Ramon Magsaysay Avenue, Brgy. 29-C, Davao City",
-    "reviewed_on": "2026-11-24",
+    "reviewed_on": "2026-12-10",
     "review_note": "Public-source search completed. Only explicit, venue-matched evidence is used; search snippets, generic dishes, cuisine and DOT accreditation do not establish dietary suitability or halal certification.",
     "preferences": {
       "halal_certified": {
@@ -608,12 +608,18 @@
         "checked_on": "2026-11-24"
       },
       "vegetarian": {
-        "status": "not_confirmed",
-        "checked_on": "2026-11-24"
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.happycow.net/asia/philippines/davao_city/print",
+        "source_name": "HappyCow, Davao City listings (New Davao Famous Restaurant)",
+        "evidence": "HappyCow lists New Davao Famous Restaurant at 401 Ramon Magsaysay Avenue as serving meat with vegan choices. Vegan dishes also meet the vegetarian preference. Ask which dishes, since some may only be made vegan on request."
       },
       "vegan": {
-        "status": "not_confirmed",
-        "checked_on": "2026-11-24"
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.happycow.net/asia/philippines/davao_city/print",
+        "source_name": "HappyCow, Davao City listings (New Davao Famous Restaurant)",
+        "evidence": "HappyCow lists New Davao Famous Restaurant at 401 Ramon Magsaysay Avenue as serving meat with vegan choices. Vegan dishes also meet the vegetarian preference. Ask which dishes, since some may only be made vegan on request."
       }
     },
     "review_query": "\"New Davao Famous\"  Davao City halal vegetarian vegan menu"
@@ -849,7 +855,7 @@
     "name": "Tsuru Incorporated(Camus)",
     "slug": "tsuru-incorporated-camus",
     "location": "J. Camus St., Davao City",
-    "reviewed_on": "2026-11-25",
+    "reviewed_on": "2026-12-10",
     "review_note": "Official site inaccessible; 2016 guide and 2024 diner reports mention vegetarian menu but no current operator menu verified. Branches remain unconfirmed.",
     "preferences": {
       "halal_certified": {
@@ -857,12 +863,18 @@
         "checked_on": "2026-11-24"
       },
       "vegetarian": {
-        "status": "not_confirmed",
-        "checked_on": "2026-11-24"
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.happycow.net/reviews/tsuru-davao-city-62341",
+        "source_name": "HappyCow, Davao City listing for Tsuru (J. Camus St)",
+        "evidence": "HappyCow lists Tsuru on J. Camus St as a Japanese restaurant that also has a vegetarian menu with vegan choices. Meat and seafood are also served."
       },
       "vegan": {
-        "status": "not_confirmed",
-        "checked_on": "2026-11-24"
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.happycow.net/reviews/tsuru-davao-city-62341",
+        "source_name": "HappyCow, Davao City listing for Tsuru (J. Camus St)",
+        "evidence": "HappyCow lists Tsuru on J. Camus St as a Japanese restaurant that also has a vegetarian menu with vegan choices. Meat and seafood are also served."
       }
     },
     "review_query": "\"Tsuru Incorporated(Camus)\"  Davao City halal vegetarian vegan menu",
@@ -1812,5 +1824,61 @@
       }
     },
     "review_query": "\"Omerta Bistro & Lounge\" Davao vegetarian vegan halal menu"
+  },
+  {
+    "name": "Clean Cafe by SOUL Kitchen Co.",
+    "slug": "clean-cafe-by-soul-kitchen-co",
+    "location": "The Compound, Tulip Drive, Davao City",
+    "reviewed_on": "2026-12-10",
+    "review_note": "Official site inaccessible; 2016 guide and 2024 diner reports mention vegetarian menu but no current operator menu verified. Branches remain unconfirmed.",
+    "preferences": {
+      "halal_certified": {
+        "status": "not_confirmed",
+        "checked_on": "2026-12-10"
+      },
+      "vegetarian": {
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.tatlerasia.com/dining/clean-cafe",
+        "source_name": "Tatler Asia, Clean Cafe (Tatler Best 2025), and HappyCow Davao City listings",
+        "evidence": "Tatler lists Clean Cafe under Vegan/Vegetarian with a 100 per cent plant-based menu, and HappyCow lists it as a vegan restaurant. Vegan dishes also meet the vegetarian preference."
+      },
+      "vegan": {
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.tatlerasia.com/dining/clean-cafe",
+        "source_name": "Tatler Asia, Clean Cafe (Tatler Best 2025), and HappyCow Davao City listings",
+        "evidence": "Tatler lists Clean Cafe under Vegan/Vegetarian with a 100 per cent plant-based menu, and HappyCow lists it as a vegan restaurant. Vegan dishes also meet the vegetarian preference."
+      }
+    },
+    "review_query": "\"Clean Cafe\" Davao vegan vegetarian halal menu"
+  },
+  {
+    "name": "Caitlyn's Dumpling Bar",
+    "slug": "caitlyn-s-dumpling-bar",
+    "location": "86 Circumferential Road, Marfori Heights, Davao City",
+    "reviewed_on": "2026-12-10",
+    "review_note": "Public-source search completed. Only explicit, venue-matched evidence is used; search snippets, generic dishes, cuisine and DOT accreditation do not establish dietary suitability or halal certification.",
+    "preferences": {
+      "halal_certified": {
+        "status": "not_confirmed",
+        "checked_on": "2026-12-10"
+      },
+      "vegetarian": {
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.foodpanda.ph/restaurant/r3dw/caitlyns-dumpling-bar-marfori-heights",
+        "source_name": "foodpanda menu, Caitlyn's Dumpling Bar - Marfori Heights (checked 10 December 2026)",
+        "evidence": "The restaurant's foodpanda menu for the Marfori Heights branch lists Vegan's Dumplings, and SunStar Davao reported vegan dumplings with green potato, wheat and spinach wrappers. Vegan dishes also meet the vegetarian preference. Meat and seafood dumplings are also served."
+      },
+      "vegan": {
+        "status": "confirmed",
+        "checked_on": "2026-12-10",
+        "source_url": "https://www.foodpanda.ph/restaurant/r3dw/caitlyns-dumpling-bar-marfori-heights",
+        "source_name": "foodpanda menu, Caitlyn's Dumpling Bar - Marfori Heights (checked 10 December 2026)",
+        "evidence": "The restaurant's foodpanda menu for the Marfori Heights branch lists Vegan's Dumplings, and SunStar Davao reported vegan dumplings with green potato, wheat and spinach wrappers. Vegan dishes also meet the vegetarian preference. Meat and seafood dumplings are also served."
+      }
+    },
+    "review_query": "\"Caitlyn's Dumpling Bar\" Davao vegan vegetarian halal menu"
   }
 ]
