@@ -1,0 +1,39 @@
+{
+  "status": "Preparation in progress; combined benchmark not yet accepted",
+  "accepted_food_commit": "173c83b",
+  "accepted_food_branch": "codex/strict-food-restrictions",
+  "integration_branch": "codex/food-global-integration",
+  "dataset_baseline_commit": "67093f2",
+  "authoritative_request_value": "food_restrictions.demo_mode",
+  "ownership": {
+    "agent_1": "Persistent global setting, administrator control, middleware population, general synthetic catalogue/itinerary visibility and disclosure. Do not alter food eligibility or fabricate real dietary compatibility.",
+    "agent_2": "Food normalization, provenance-aware strict eligibility, final meal revalidation, route feasibility, and combined testing. No independent mode implementation."
+  },
+  "request_for_agent_1_handoff": [
+    "Completed global-mode commit and changed-file list; current mode-refresh API for final response validation if the global flag changes during generation.",
+    "Explicit OFF must exclude synthetic evidence even when an old demo session, link, cached model or server environment setting exists.",
+    "Persistent demonstration itinerary marker and treatment of saved/shared/calendar routes when OFF, including pre-marker itineraries.",
+    "Cache invalidation semantics and error behavior when the authoritative setting cannot be read."
+  ],
+  "dataset_contract_gap": {
+    "observed": "The expansion currently uses DemoDietaryDataset attribute profiles and additive allergy flags. These have no single documented meal option in restaurant_food_preferences.evidence.",
+    "required": "Synthetic scenarios may provide explicitly synthetic recipe, ingredient-review, preparation and cross-contact evidence conforming to restaurant-food-evidence.schema.json. It is test data only, labelled, with data_origin=demonstration. Do not assert a real venue is allergy-safe.",
+    "mandatory": "One meal option must support every applicable restriction together. A broad supported flag or absence of an ingredient mention is insufficient. Unknown stays unknown.",
+    "custom_keys": "Use allergy_<ingredient> and avoid_<ingredient> canonical identifiers, including uncommon ingredients. Existing free text is normalized locally; unknown wording requires clarification."
+  },
+  "preserve": [
+    "Food Restriction Match weight 5/100 in the newer ContentBased pipeline and all other existing weights.",
+    "Accepted strict evidence contract, freshness and certificate checks, cross-contact requirements, minimum dining time and transport-aware detour limits.",
+    "Separate restaurant/evidence provenance counts: real venue with synthetic overlay is a synthetic dietary recommendation."
+  ],
+  "pending_combined_matrix": [
+    "ON and OFF through real global administrator controls, no special tourist link/login.",
+    "Five independent and simultaneous sessions with distinct restrictions and no data crossover.",
+    "All predefined, multilingual, typo, uncommon, multiple and mixed restrictions.",
+    "Real evidence, synthetic evidence, incomplete/conflicting/stale evidence and no undocumented promotion.",
+    "Generation, cached views, regeneration, replacement, saved/shared itineraries and calendar exports.",
+    "Mode switch during generation and after caching; zero synthetic leakage when OFF.",
+    "Geographic coverage, manual/fallback rates, unnecessary travel, itinerary quality, latency, throughput and memory."
+  ],
+  "deployment": "No push, merge, deployment or production mutation authorized. Final combined results must precede user deployment approval."
+}

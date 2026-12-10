@@ -17,8 +17,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\EnsureVisitorToken::class,
             \App\Http\Middleware\FoodDemoSession::class,
+            \App\Http\Middleware\EnsureCurrentFoodDemonstrationMode::class,
             \App\Http\Middleware\SecurityHeaders::class,
         ]);
+
+        // Demonstration mode must be decided before route model binding looks up a {destination} or {restaurant}: otherwise the
+        // lookup runs with the previous value and a demonstration record's page is a 404 on the first request of a process.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: \App\Http\Middleware\FoodDemoSession::class,
+        );
 
         // Global and first, so a request through a public tunnel is turned away before
         // any route middleware (such as the admin login redirect) can answer it.

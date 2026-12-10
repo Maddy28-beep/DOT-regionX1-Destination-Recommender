@@ -57,12 +57,39 @@ class FoodRestrictionsPlannerTest extends TestCase
     {
         RestaurantFoodPreference::create([
             'restaurant_id' => $restaurant->id, 'preference' => $attribute, 'support' => $support, 'data_origin' => $origin,
-            'status' => ['verified' => 'confirmed', 'declared' => 'declared', 'demonstration' => 'demonstration'][$origin],
+            'status' => $origin === 'declared' ? 'declared' : 'confirmed',
             'source_url' => 'https://example.test/evidence', 'source_name' => 'Official page', 'evidence' => 'Listed on the menu.',
             'checked_on' => '2026-10-01',
             'certifier' => 'Test Certifier', 'certificate_reference' => 'C-1', 'coverage' => 'Whole restaurant',
             'valid_from' => '2026-01-01', 'expires_on' => '2027-12-31',
         ]);
+        // Positive controls explicitly author ONE reviewed fixture meal. Separate attribute rows alone do not
+        // establish combined accommodation. This is fictional test evidence, never imported into a real venue.
+        $map = ['halal_certified' => 'halal_certified', 'vegan' => 'vegan', 'vegetarian' => 'vegetarian',
+            'dairy_free' => 'avoid_milk', 'pork_free' => 'avoid_pork', 'beef_free' => 'avoid_beef', 'gluten_free' => 'gluten_free',
+            'allergen_peanut' => 'allergy_peanut', 'allergen_nuts' => 'allergy_tree_nut', 'allergen_shellfish' => 'allergy_shellfish',
+            'allergen_fish' => 'allergy_fish', 'allergen_milk' => 'allergy_milk', 'allergen_egg' => 'allergy_egg',
+            'allergen_soy' => 'allergy_soy', 'allergen_sesame' => 'allergy_sesame'];
+        $supports = $restaurant->foodPreferences()->where('support', 'supported')->where('data_origin', $origin)->pluck('preference')
+            ->map(fn ($key) => $map[$key] ?? null)->filter()->all();
+        if (in_array('vegan', $supports, true)) {
+            $supports = array_merge($supports, ['avoid_milk', 'avoid_egg', 'avoid_pork']);
+        }
+        if (in_array('allergy_shellfish', $supports, true)) {
+            $supports[] = 'allergy_shrimp';
+        }
+        if ($supports !== []) {
+            $supports = array_values(array_unique($supports));
+            $restaurant->foodPreferences()->updateOrCreate(['preference' => 'combined_meal'], [
+                'support' => 'supported', 'status' => $origin === 'declared' ? 'declared' : 'confirmed', 'data_origin' => $origin,
+                'source_url' => 'https://example.test/fixture-recipe', 'source_name' => 'Fictional reviewed test meal', 'checked_on' => '2026-10-01',
+                'evidence' => json_encode(['version' => 1, 'statement' => 'Fictional controlled meal, not real venue information.', 'meal_options' => [[
+                    'name' => 'Reviewed fixture rice meal', 'supports' => $supports, 'contains' => ['rice'], 'ingredients_reviewed' => true,
+                    'preparation_notes' => 'Fictional reviewed preparation.', 'cross_contact_notes' => 'Fictional documented cross-contact handling.',
+                    'allergens_accommodated' => array_values(array_map(fn ($key) => substr($key, 8), array_filter($supports, fn ($key) => str_starts_with($key, 'allergy_')))),
+                ]]]),
+            ]);
+        }
     }
 
     /** The meal rows of a noon-start, one-day trip planned with the given answers. */
@@ -80,6 +107,7 @@ class FoodRestrictionsPlannerTest extends TestCase
             'travel_days' => $days, 'travel_type' => 'Family', 'budget' => 'Mid-range', 'accommodation_pref' => 'Any', 'distance_pref' => 'far',
             'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor', 'place_of_origin' => 'Davao City',
             'start_date' => '2026-10-28', 'arrival_time' => $arrival,
+            'origin_lat' => self::MAA['lat'], 'origin_lng' => self::MAA['lng'],
         ]);
         $itinerary = Itinerary::create(['preference_id' => $preference->id, 'total_days' => $days, 'generated_at' => now()]);
 
@@ -124,7 +152,7 @@ class FoodRestrictionsPlannerTest extends TestCase
     public function test_one_restriction_assigns_only_a_verified_match_even_when_it_is_farther(): void
     {
         $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
-        $halal = $this->restaurant('Halal Table', 'Filipino', 7.0900, 125.5740);
+        $halal = $this->restaurant('Halal Table', 'Filipino', 7.0600, 125.5740);
         $this->record($halal, 'halal_certified');
 
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
@@ -209,26 +237,25 @@ class FoodRestrictionsPlannerTest extends TestCase
     public function test_among_full_matches_the_liked_cuisine_decides(): void
     {
         $filipino = $this->restaurant('Halal Filipino', 'Filipino', 7.0500, 125.5740);
-        $japanese = $this->restaurant('Halal Japanese', 'Japanese', 7.0520, 125.5740);
+        $japanese = $this->restaurant('Halal Japanese', 'Japanese', 7.0501, 125.5740);
         $this->record($filipino, 'halal_certified');
         $this->record($japanese, 'halal_certified');
 
         $this->assertSame($japanese->id, $this->lunch(['food_cuisine' => 'Japanese', 'food_restrictions' => ['halal']])->restaurant_id);
     }
 
-    public function test_a_declared_record_is_not_a_confirmation_unless_the_panel_trusts_declarations(): void
+    public function test_an_unverified_declaration_never_becomes_documented_compatibility_from_a_trust_switch(): void
     {
         $declared = $this->restaurant('Declared Halal', 'Filipino', 7.0500, 125.5740);
         $this->record($declared, 'halal_certified', 'supported', 'declared');
 
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
         $this->assertNull($meal->restaurant_id);
-        $this->assertSame('declared', $meal->diet_alternatives[0]['items'][0]['basis']);
+        $this->assertSame('unknown', $meal->diet_alternatives[0]['items'][0]['state']);
 
         config(['food_restrictions.trust_declared' => true]);
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
-        $this->assertSame($declared->id, $meal->restaurant_id);
-        $this->assertStringContainsString('declared by the establishment', (string) $meal->note);
+        $this->assertNull($meal->restaurant_id, 'Unverified declarations cannot bypass the strict evidence contract.');
     }
 
     public function test_demonstration_data_never_leaks_into_real_recommendations(): void
@@ -539,13 +566,13 @@ class FoodRestrictionsPlannerTest extends TestCase
 
     public function test_the_second_relaxation_and_the_closest_eligible_fallback(): void
     {
-        $this->verifiedHalal('Distant Halal', 5.0);
-        $this->assertSame(2, $this->lunch(['food_restrictions' => ['halal']])->meal_match['level'], '0.50 meets 0.45 only');
+        $this->verifiedHalal('Budget Mismatch Halal', 2.5, 'Filipino', 'Premium');
+        $this->assertSame(2, $this->lunch(['food_restrictions' => ['halal'], 'budget' => 'Budget-friendly'])->meal_match['level'], 'A feasible option can meet 0.45 only because of a budget mismatch.');
 
         Restaurant::query()->delete();
-        $this->verifiedHalal('Very Distant Halal', 7.5);
-        $meal = $this->lunch(['food_restrictions' => ['halal']]);
-        $this->assertNotNull($meal->restaurant_id, 'still an eligible restaurant: it is assigned as the closest available');
+        $this->verifiedHalal('Cuisine And Budget Mismatch Halal', 2.0, 'Filipino', 'Premium');
+        $meal = $this->lunch(['food_restrictions' => ['halal'], 'budget' => 'Budget-friendly', 'food_cuisine' => 'Japanese']);
+        $this->assertNotNull($meal->restaurant_id, 'Feasible and documented; only flexible cuisine and budget are relaxed.');
         $this->assertSame(3, $meal->meal_match['level']);
         $this->assertNull($meal->meal_match['threshold']);
     }
@@ -558,8 +585,8 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $meal = $this->lunch(['food_restrictions' => ['halal']]);
 
-        $this->assertSame($far->id, $meal->restaurant_id);
-        $this->assertSame(3, $meal->meal_match['level']);
+        $this->assertNull($meal->restaurant_id, 'Neither the unverified nearby venue nor an excessive return detour can be assigned.');
+        $this->assertNull($meal->meal_match);
     }
 
     public function test_a_record_that_rules_a_close_restaurant_out_keeps_it_out_whatever_its_score(): void
@@ -657,7 +684,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertSame(2, $meals->where('day_number', 1)->pluck('restaurant_id')->filter()->unique()->count());
     }
 
-    public function test_with_one_matching_restaurant_a_second_meal_that_day_is_left_to_the_traveller(): void
+    public function test_one_matching_restaurant_can_repeat_when_no_other_documented_feasible_choice_exists(): void
     {
         $only = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
         $this->record($only, 'vegetarian');
@@ -665,13 +692,13 @@ class FoodRestrictionsPlannerTest extends TestCase
         $meals = $this->meals(['food_restrictions' => ['vegetarian']], 2, '07:00', ['Morning', 'Afternoon']);
 
         foreach ($meals->groupBy('day_number') as $day => $rows) {
-            $this->assertLessThanOrEqual(1, $rows->where('restaurant_id', $only->id)->count(), "Day $day repeats a restaurant.");
+            $this->assertSame([$only->id], $rows->pluck('restaurant_id')->filter()->unique()->values()->all(), "Day $day never substitutes an unverified venue.");
         }
-        // It still comes back on the next day: only the same day is ruled out.
+        // Variety is flexible: the next day also uses the documented venue when feasible.
         $this->assertTrue($meals->where('day_number', 2)->contains('restaurant_id', $only->id));
     }
 
-    public function test_the_search_widens_to_a_new_restaurant_before_repeating_one_from_an_earlier_day(): void
+    public function test_wider_radius_cannot_override_the_return_travel_allowance(): void
     {
         $near = $this->restaurant('Green Plate', 'Vegetarian', 7.0500, 125.5740);
         // About 12 km from the start: past the usual 10 km meal radius, inside the widened 15 km one.
@@ -681,8 +708,8 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $used = $this->meals(['food_restrictions' => ['vegetarian']], 2)->pluck('restaurant_id')->filter()->values();
 
-        $this->assertSame($used->unique()->count(), $used->count(), 'A restaurant was repeated although a new one was in the widened reach.');
-        $this->assertContains($farther->id, $used->all());
+        $this->assertNotContains($farther->id, $used->all(), 'A 12 km trip is not a feasible meal detour.');
+        $this->assertSame([$near->id], $used->unique()->values()->all());
     }
 
     public function test_a_new_restaurant_farther_than_the_widened_reach_does_not_stop_a_repeat(): void
@@ -709,29 +736,36 @@ class FoodRestrictionsPlannerTest extends TestCase
     }
 
     /** Thirteen restaurants around the origin, one per demonstration profile slot, so the overlay has every kind to deal out. */
-    private function crowd(): void
+    private function crowd(bool $synthetic = false): void
     {
         foreach (range(1, 13) as $n) {
-            $this->restaurant('Crowd Place '.$n, 'Filipino', 7.0489 + $n / 1000, 125.5736 + (($n % 3) - 1) / 1000);
+            $r = $this->restaurant('Crowd Place '.$n, 'Filipino', 7.0489 + $n / 1000, 125.5736 + (($n % 3) - 1) / 1000);
+            if ($synthetic) {
+                $r->forceFill(['is_demonstration' => true])->save();
+            }
         }
     }
 
     public function test_demonstration_overlay_only_assigns_restaurants_that_really_meet_the_restriction(): void
     {
-        $this->crowd();
+        $this->crowd(true);
         config(['food_restrictions.demo_mode' => true]);
         \App\Support\DemoDietaryDataset::flush();
+        $this->artisan('demo:meal-evidence', ['--apply' => true, '--checked-on' => '2026-10-01'])->assertSuccessful();
 
+        $assigned = 0;
         foreach (['halal' => 'halal_certified', 'vegan' => 'vegan', 'vegetarian' => 'vegetarian'] as $choice => $attribute) {
             foreach ($this->meals(['food_restrictions' => [$choice]]) as $meal) {
                 if ($meal->restaurant_id === null) {
                     continue;
                 }
+                $assigned++;
                 $profile = \App\Support\DemoDietaryDataset::all()[$meal->restaurant_id]['states'];
                 $this->assertSame('supported', $profile[$attribute]['support'] ?? null, "a $choice meal is only ever at a restaurant that supports it");
                 $this->assertStringContainsString('(synthetic data)', (string) $meal->note);
             }
         }
+        $this->assertGreaterThan(0, $assigned, 'Structured demonstration controls must actually produce assigned meals.');
     }
 
     public function test_demonstration_overlay_never_changes_a_plan_without_restrictions(): void
@@ -777,10 +811,11 @@ class FoodRestrictionsPlannerTest extends TestCase
     public function test_vegan_with_no_milk_is_planned_exactly_like_vegan_and_vegan_with_a_milk_allergy_needs_the_accommodation(): void
     {
         foreach (range(1, 26) as $n) {
-            $this->restaurant('Milk Test '.$n, 'Filipino', 7.0489 + $n / 2000, 125.5736 + (($n % 5) - 2) / 1000);
+            $this->restaurant('Milk Test '.$n, 'Filipino', 7.0489 + $n / 2000, 125.5736 + (($n % 5) - 2) / 1000)->forceFill(['is_demonstration' => true])->save();
         }
         config(['food_restrictions.demo_mode' => true]);
         \App\Support\DemoDietaryDataset::flush();
+        $this->artisan('demo:meal-evidence', ['--apply' => true, '--checked-on' => '2026-10-01'])->assertSuccessful();
 
         $vegan = $this->milkScenario(['food_restrictions' => ['vegan']]);
         $veganNoMilk = $this->milkScenario(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'no milk']);
@@ -829,7 +864,8 @@ class FoodRestrictionsPlannerTest extends TestCase
     public function test_meals_use_different_qualifying_restaurants_instead_of_the_same_one(): void
     {
         foreach (range(1, 6) as $n) {
-            $this->verifiedHalal('Variety Halal '.$n, $n / 10);
+            // Comparable walking detours: variety may break ties, never add a driving trip just for variety.
+            $this->verifiedHalal('Variety Halal '.$n, 0.04 + $n / 100);
         }
 
         $stops = $this->meals(['food_restrictions' => ['halal']], 3);
@@ -851,7 +887,7 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $stops = $this->meals(['food_restrictions' => ['halal']], 2);
 
-        $this->assertSame(0, $stops->whereNull('restaurant_id')->count(), 'repeating the one eligible restaurant beats a fallback meal');
+        $this->assertSame(0, $stops->whereNull('restaurant_id')->count(), 'repeating the one eligible restaurant beats a fallback meal: '.$stops->toJson());
         $this->assertSame([$only->id], $stops->pluck('restaurant_id')->unique()->values()->all());
     }
 

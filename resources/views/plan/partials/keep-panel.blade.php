@@ -33,7 +33,7 @@
         <button type="button" class="keep-plan__close" data-keep-dismiss aria-label="Close save confirmation" hidden><x-icon name="x" /></button>
         <span class="keep-plan__confirm-icon" aria-hidden="true"><x-icon name="heart" /></span>
         <h2 id="keepTitle">Open this trip again</h2>
-        <p class="keep-plan__lead">Create a private link to continue on any device. No account needed.</p>
+        <p class="keep-plan__lead">Create a private link to continue on any device. No account needed. Your health and food restriction answers are cleared when you keep a plan. Confirm your food restrictions again before receiving automatic meal recommendations.</p>
         <p class="keep-plan__retention">Deleted {{ $days }} days after your last visit. Lost links cannot be recovered.</p>
         <form method="POST" action="{{ route('plan.keep') }}" class="keep-plan__confirm-actions">@csrf<button type="button" class="btn btn-outline" data-keep-dismiss hidden>Not now</button><button type="submit" class="btn btn-primary">Create private link</button></form>
     @endif

@@ -175,23 +175,26 @@ class FoodDemoDatasetTest extends TestCase
         $this->get('/portal/admin/food-demo')->assertRedirect('/portal/login');
         $this->post('/portal/admin/food-demo', ['enable' => 1])->assertRedirect('/portal/login');
 
-        $this->actingAs($this->admin(), 'admin')->get('/portal/admin/food-demo')->assertOk()->assertSee('Demonstration mode is OFF');
+        $this->actingAs($this->admin(), 'admin')->get('/portal/admin/food-demo')->assertOk()->assertSee('Global demonstration mode is')->assertSee('data-demo-status="off"', false);
     }
 
-    public function test_the_switch_applies_to_that_session_only_and_ends_on_sign_out(): void
+    public function test_the_switch_is_global_survives_sign_out_and_turning_it_off_ends_it_for_everyone(): void
     {
         $this->makeRestaurants(4, ['Davao City']);
         $admin = $this->admin();
 
         $this->actingAs($admin, 'admin')->post('/portal/admin/food-demo', ['enable' => 1])->assertRedirect(route('admin.food-demo'));
-        $this->get('/plan')->assertOk()->assertSee('Demonstration mode: dietary information is made-up sample data');
-        $this->assertTrue(config('food_restrictions.demo_mode'));
 
-        // A different browser (an ordinary tourist) is untouched, and the server value is restored on its request.
+        // A different browser (an ordinary tourist, never signed in) gets it too.
         $this->flushSession();
         $this->app['auth']->guard('admin')->logout();
-        $guest = $this->get('/plan');
-        $guest->assertOk()->assertDontSee('made-up sample data');
+        $this->get('/plan')->assertOk()->assertSee('simulated records for academic demonstration');
+        $this->assertTrue(config('food_restrictions.demo_mode'));
+
+        $this->actingAs($admin, 'admin')->post('/portal/admin/food-demo', ['enable' => 0]);
+        $this->flushSession();
+        $this->app['auth']->guard('admin')->logout();
+        $this->get('/plan')->assertOk()->assertDontSee('simulated records for academic demonstration');
         $this->assertFalse(config('food_restrictions.demo_mode'));
         $this->assertSame([], DietaryInformation::statesFor());
     }
@@ -200,7 +203,7 @@ class FoodDemoDatasetTest extends TestCase
     {
         $this->makeRestaurants(4, ['Davao City']);
 
-        $this->withSession([\App\Http\Middleware\FoodDemoSession::KEY => true])->get('/plan')->assertOk()->assertDontSee('made-up sample data');
+        $this->withSession([\App\Http\Middleware\FoodDemoSession::KEY => true])->get('/plan')->assertOk()->assertDontSee('simulated records for academic demonstration');
         $this->assertFalse(config('food_restrictions.demo_mode'));
     }
 
@@ -208,7 +211,7 @@ class FoodDemoDatasetTest extends TestCase
     {
         $this->makeRestaurants(4, ['Davao City']);
 
-        $this->get('/plan?food_demo_mode=1&demo=1')->assertOk()->assertDontSee('made-up sample data');
+        $this->get('/plan?food_demo_mode=1&demo=1')->assertOk()->assertDontSee('simulated records for academic demonstration');
         $this->post('/plan/food-interpretation', ['food_demo_mode' => 1])->assertStatus(200);
         $this->assertFalse(config('food_restrictions.demo_mode'));
     }

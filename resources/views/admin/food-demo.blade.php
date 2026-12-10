@@ -1,87 +1,50 @@
 @extends('layouts.admin')
 
-@section('title', 'Food demonstration mode — DOT Admin')
-@section('page-title', 'Food demonstration mode')
-@section('page-sub', 'Show the food-restrictions feature with made-up dietary data: for your session, or for anyone you give a temporary link')
+@section('title', 'Global demonstration mode — DOT Admin')
+@section('page-title', 'Global demonstration mode')
+@section('page-sub', 'Show the expanded demonstration catalogue and dietary data to every visitor on every device, for the thesis defense')
 
 @section('content')
 <div class="panel">
     <div class="panel-head">
         <div>
-            <h2>Demonstration mode is {{ $on || $serverOn ? 'ON' : 'OFF' }}</h2>
+            <h2>Global demonstration mode is
+                <span class="badge" data-demo-status="{{ $on ? 'on' : 'off' }}" style="padding:2px 10px;border-radius:999px;color:#fff;background:{{ $on ? '#b45309' : '#4b5563' }};">{{ $on ? 'ON' : 'OFF' }}</span>
+            </h2>
             <p>
-                When on, every restaurant is given made-up dietary answers (labelled "Demonstration data, not real") so the trip planner can show halal, vegan and
-                vegetarian meals, allergy notes and the closest-alternative fallback. It is on for <strong>your signed-in session only</strong>: tourists, other
-                administrators and background jobs never see it, and no restaurant record is changed.
+                When <strong>on</strong>, every visitor on every phone, laptop and browser who opens the website sees the expanded catalogue: the real
+                records plus the simulated demonstration destinations and restaurants, and the simulated dietary information, with the
+                demonstration banner on every page. No link, sign-in or account is needed. Search engines still get only the real records.
             </p>
+            <p>
+                When <strong>off</strong>, everyone is back to the real records on their next page. Simulated records and plans made in demonstration
+                mode are hidden, not deleted, and are never counted as real recommendations.
+            </p>
+            @if ($changedAt)<p class="cell-muted">Last changed {{ \Illuminate\Support\Carbon::parse($changedAt)->timezone(config('app.timezone'))->format('M j, Y g:i A') }} (recorded in the audit log).</p>@endif
         </div>
     </div>
 
     @if (session('status'))<div class="alert alert-success" role="status">{{ session('status') }}</div>@endif
-    @if ($serverOn)<div class="alert" role="status">This server is running with FOOD_DEMO_MODE on (a local demonstration copy), so it is on for everyone here.</div>@endif
+    @if ($serverOn)<div class="alert" role="status">This server is running with FOOD_DEMO_MODE on (a local demonstration copy), so it is on for everyone here whatever this switch says.</div>@endif
 
-    <form method="POST" action="{{ route('admin.food-demo.toggle') }}" class="util-row">
+    <div class="table-scroll" style="margin:10px 0;">
+        <table class="data-table">
+            <thead><tr><th>Visible to visitors</th><th>When OFF (real only)</th><th>When ON (real + simulated)</th></tr></thead>
+            <tbody>
+                <tr><td>Destinations</td><td>{{ number_format($counts['destinations']['real']) }}</td><td>{{ number_format($counts['destinations']['real'] + $counts['destinations']['demo']) }}</td></tr>
+                <tr><td>Restaurants</td><td>{{ number_format($counts['restaurants']['real']) }}</td><td>{{ number_format($counts['restaurants']['real'] + $counts['restaurants']['demo']) }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form method="POST" action="{{ route('admin.food-demo.toggle') }}" class="util-row"
+          onsubmit="return confirm('{{ $on ? 'Turn demonstration mode OFF for everyone?' : 'Turn demonstration mode ON for every visitor on every device?' }}');">
         @csrf
         <input type="hidden" name="enable" value="{{ $on ? 0 : 1 }}">
-        <button type="submit" class="btn {{ $on ? 'btn-outline' : 'btn-primary' }}">{{ $on ? 'Turn demonstration mode off' : 'Turn demonstration mode on' }}</button>
-        @if ($on || $serverOn)<a class="btn btn-outline" href="{{ route('plan.edit') }}" target="_blank" rel="noopener">Open the trip planner</a>@endif
+        <button type="submit" class="btn {{ $on ? 'btn-outline' : 'btn-primary' }}">{{ $on ? 'Turn OFF for everyone' : 'Turn ON for everyone' }}</button>
+        @if ($on || $serverOn)<a class="btn btn-outline" href="{{ route('home') }}" target="_blank" rel="noopener">Open the website</a>@endif
     </form>
-    <p class="cell-muted" style="margin-top:10px;">Turn it off when you finish. It also ends when you sign out.</p>
-</div>
-
-<div class="panel">
-    <div class="panel-head"><div><h2>Shareable demonstration link</h2>
-        <p>Give a panel a temporary link. Anyone who opens it, on any phone, laptop or browser, can use the trip planner with the demonstration dietary data, without an account.
-        The link gives <strong>no administrator rights</strong>, never changes a restaurant record, and stops working when it expires or when you revoke it. Ordinary visitors are not affected.</p></div></div>
-
-    <form method="POST" action="{{ route('admin.food-demo.links.store') }}" class="util-row" style="align-items:flex-end;gap:12px;flex-wrap:wrap;">
-        @csrf
-        <label style="display:grid;gap:4px;">Access expiration
-            <select name="minutes" class="form-control">
-                @foreach ($durations as $minutes => $text)<option value="{{ $minutes }}" @selected($minutes === $defaultMinutes)>{{ $text }}</option>@endforeach
-            </select>
-        </label>
-        <label style="display:grid;gap:4px;">Label (optional)
-            <input type="text" name="label" maxlength="80" class="form-control" placeholder="e.g. Capstone panel">
-        </label>
-        <button type="submit" class="btn btn-primary">Generate Demo Link</button>
-    </form>
-    @error('minutes')<div class="alert" role="alert">{{ $message }}</div>@enderror
-
-    @if ($links->isEmpty())
-        <p class="cell-muted" style="margin-top:12px;">No demonstration links yet.</p>
-    @else
-        <div class="table-scroll" style="margin-top:12px;">
-            <table class="data-table">
-                <thead><tr><th>Status</th><th>Link</th><th>Expires</th><th>Used</th><th></th></tr></thead>
-                <tbody>
-                @foreach ($links as $link)
-                    @php($url = $link->isActive() ? $link->url() : null)
-                    <tr @if ($newLinkId === $link->id) style="background:#fff9e5;" @endif>
-                        <td><strong>{{ $link->status() === 'active' ? 'Active' : ($link->status() === 'revoked' ? 'Revoked' : 'Expired') }}</strong>@if ($link->label)<br><span class="cell-muted">{{ $link->label }}</span>@endif</td>
-                        <td style="min-width:260px;">
-                            @if ($url)
-                                <input type="text" readonly value="{{ $url }}" id="demo-link-{{ $link->id }}" class="form-control" style="width:100%;font-size:.8rem;" onfocus="this.select()">
-                                <button type="button" class="btn btn-outline" style="margin-top:6px;" onclick="var i=document.getElementById('demo-link-{{ $link->id }}');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy')});this.textContent='Copied';">Copy Demo Link</button>
-                                @if (! empty($qr[$link->id]))<details style="margin-top:6px;"><summary class="cell-muted">Show QR code</summary><img src="{{ $qr[$link->id] }}" alt="QR code of the demonstration link" width="180" height="180"></details>@endif
-                            @else
-                                <span class="cell-muted">No longer usable</span>
-                            @endif
-                        </td>
-                        <td>{{ $link->expires_at->timezone(config('app.timezone'))->format('M j, Y g:i A') }}</td>
-                        <td>{{ $link->uses }} {{ \Illuminate\Support\Str::plural('visit', $link->uses) }}@if ($link->last_used_at)<br><span class="cell-muted">last {{ $link->last_used_at->diffForHumans() }}</span>@endif</td>
-                        <td>
-                            @if ($link->isActive())
-                                <form method="POST" action="{{ route('admin.food-demo.links.revoke', $link) }}" onsubmit="return confirm('Revoke this link? Everyone using it loses demonstration mode.');">@csrf<button type="submit" class="btn btn-outline">Revoke Demo Access</button></form>
-                            @endif
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
-    @endif
-    <p class="cell-muted" style="margin-top:10px;">Tip: create the link just before the defense, with an expiration that covers it, and revoke it afterwards.</p>
+    <p class="cell-muted" style="margin-top:10px;">Turn it off after the defense. The setting is kept on the server, so it stays as you left it across sign-outs, restarts and deploys.</p>
 </div>
 
 <div class="panel">

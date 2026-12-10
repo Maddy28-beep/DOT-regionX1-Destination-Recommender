@@ -135,7 +135,7 @@
                         make a new link at any time, and the old links then stop working. Pages opened through a
                         link are marked so that search engines do not index them and browsers do not store
                         them, and the link is not passed on to other websites. Health and accessibility answers
-                        are deleted when a plan is kept. Creating a link is optional and never required to plan
+                        and food restriction answers are deleted when a plan is kept. Confirm food restrictions again before receiving automatic meal recommendations. Creating a link is optional and never required to plan
                         or view a trip.</p>
                 </div>
             </div>

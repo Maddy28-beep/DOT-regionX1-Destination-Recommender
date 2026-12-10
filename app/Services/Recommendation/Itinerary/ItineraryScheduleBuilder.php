@@ -250,6 +250,8 @@ class ItineraryScheduleBuilder
         $this->lastMealRestaurant = null;
         $this->mealDay = 0;
         $this->foodRestrictions = FoodRestrictions::for($preference);
+        $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
+        $this->strictMealProofs = [];
         $this->dietaryStates = null;
         $this->remoteTrip = $preference->distance_pref === 'far';
         $this->gentlerPace = null;
@@ -480,6 +482,7 @@ class ItineraryScheduleBuilder
 
         $this->finalDayDeparture = null;
         $this->storeAttempts($sequence, $stayByNight);
+        app(\App\Services\Recommendation\RestaurantMealGuard::class)->validate($itinerary);
     }
 
     /**
@@ -1139,6 +1142,7 @@ class ItineraryScheduleBuilder
             'lng' => $from['lng'] + ($to['lng'] - $from['lng']) * $fraction,
             'label' => 'the road',
             'region' => null,
+            'uncertain_transfer' => (($from['region'] ?? null) === 'Island Garden City of Samal') !== (($to['region'] ?? null) === 'Island Garden City of Samal'),
         ];
     }
 
@@ -1157,7 +1161,9 @@ class ItineraryScheduleBuilder
     private function addMeal(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $at, string $meal, array $near, ?Destination $onSite, ?Carbon $date, string $phase): Carbon
     {
         $start = $this->toQuarterHour($at);
-        $minutes = $meal === 'Breakfast' ? self::BREAKFAST_MINUTES : self::MEAL_MINUTES;
+        // Restricted meals reserve the return detour inside the block. An hour leaves 30 minutes for dining
+        // even with the maximum permitted detour; the extra time advances the real schedule like any meal.
+        $minutes = $meal === 'Breakfast' && !$this->hasStrictFoodRequirements() ? self::BREAKFAST_MINUTES : self::MEAL_MINUTES;
         $this->mealDay = $dayNumber;
         $stop = $this->mealStop($start, $minutes, $near, $onSite, $date);
 
@@ -1187,6 +1193,26 @@ class ItineraryScheduleBuilder
             ] + $this->ruleColumns($stop['rule'] ?? null)
               + (isset($stop['match']) ? ['meal_match' => $stop['match']] : [])
               + ($note !== '' ? ['note' => $note] : []);
+            if ($this->hasStrictFoodRequirements()) {
+                $proof = $this->strictMealProof($stop['listing'], $date);
+                $travel = app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $stop['listing'], $this->transport, $minutes);
+                $labels = array_map([\App\Services\Recommendation\FoodRestrictionNormalizer::class, 'label'], $this->strictFoodContext['requirements']);
+                $attributes['travel_min_minutes'] = $travel['min_minutes'];
+                $attributes['travel_max_minutes'] = $travel['max_minutes'];
+                $attributes['distance_km'] = $travel['distance_km'];
+                $short = FoodRestrictions::list($this->foodRestrictions);
+                $attributes['note'] = ($short !== '' ? 'Meets '.$short.(($proof['synthetic'] ?? false) ? ' (synthetic data). ' : ' (confirmed). ') : '')
+                    .(($proof['synthetic'] ?? false) ? 'Demonstration data only. Simulated meal option for ' : 'Documented meal option for ')
+                    .implode(', ', $labels).'. '.(isset($proof['option_name']) ? 'Ask staff about '.$proof['option_name'].'. ' : '')
+                    .'Allow up to '.$travel['max_minutes'].' minutes for return travel inside this meal break; at least 30 minutes remain for dining. '
+                    .'Confirm ingredients and cross-contact with staff; this is not an allergy-safety guarantee.'
+                    .(($stop['match']['level'] ?? 0) > 0 ? ' '.$this->closestNote($stop['match']) : '');
+                $attributes['meal_match'] = ($attributes['meal_match'] ?? []) + ['food_evidence' => [
+                    'id' => $proof['evidence_id'] ?? null, 'origin' => $proof['evidence_origin'] ?? null,
+                    'synthetic' => $proof['synthetic'] ?? false, 'option_name' => $proof['option_name'] ?? null,
+                    'requirements' => $this->strictFoodContext['requirements'],
+                ]];
+            }
         } else {
             $attributes += [
                 'title' => $meal.' break'.($phase === 'road' ? ' on the way' : '').' (your choice)',
@@ -1248,7 +1274,7 @@ class ItineraryScheduleBuilder
     /** @return array{kind: string, listing?: Restaurant, rule?: array|null} */
     private function mealStop(Carbon $start, int $minutes, array $near, ?Destination $onSite, ?Carbon $date): array
     {
-        if (FoodRestrictions::mandatory($this->foodRestrictions) !== []) {
+        if ($this->hasStrictFoodRequirements()) {
             return $this->dietaryMealStop($start, $minutes, $near, $onSite, $date);
         }
 
@@ -1268,7 +1294,7 @@ class ItineraryScheduleBuilder
         $fits = [];
 
         foreach ($this->mealRestaurants() as $restaurant) {
-            if ($this->usedToday($restaurant) || ! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
+            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
 
@@ -1339,6 +1365,15 @@ class ItineraryScheduleBuilder
 
             $cuisine = $this->foodCuisine !== null ? $this->servesCuisine($restaurant, $this->foodCuisine) : null;
             $fit = FoodRestrictions::fit($restaurant, $this->foodRestrictions, $this->dietStates()[$restaurant->id] ?? []);
+            $proof = $this->strictMealProof($restaurant, $date);
+            $fit['full'] = $proof['eligible'];
+            $fit['strict_proof'] = $proof;
+            if ($proof['status'] === 'not_supported') {
+                $fit['conflict'] = true;
+            }
+            if ($proof['eligible']) {
+                $fit['conflict'] = false;
+            }
 
             if (! $fit['conflict']) {
                 $scored[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude), $fit, $cuisine === true];
@@ -1352,6 +1387,12 @@ class ItineraryScheduleBuilder
         if ($pool === []) {
             return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
         }
+
+        // Keep the existing flexible score and its weights. A longer optional detour may not beat a shorter
+        // feasible one merely because of a learned pairing, cuisine or variety preference.
+        $travel = app(\App\Services\Recommendation\MealTravelFeasibility::class);
+        $leastTravel = min(array_map(fn ($row) => $travel->assess($near, $row[0], $this->transport, $minutes)['max_minutes'], $pool));
+        $pool = array_values(array_filter($pool, fn ($row) => $travel->assess($near, $row[0], $this->transport, $minutes)['max_minutes'] === $leastTravel));
 
         foreach ($pool as [$restaurant, , $fit]) {
             if ($restaurant->id === $suggestionId && ! $this->pairingRepeats((int) $restaurant->id)) {
@@ -1482,6 +1523,12 @@ class ItineraryScheduleBuilder
     /** Within MEAL_SEARCH_KM (or the radius given), in the same region when both are known, and open for the meal. */
     private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date, float $radiusKm = self::MEAL_SEARCH_KM): bool
     {
+        if ($this->hasStrictFoodRequirements()) {
+            if ($date === null || !app(\App\Services\Recommendation\RestaurantMealGuard::class)->hoursFit($restaurant, $date, $start, $minutes)
+                || !app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $restaurant, $this->transport, $minutes)['feasible']) {
+                return false;
+            }
+        }
         if ($near['lat'] === null || $near['lng'] === null || $restaurant->latitude === null || $restaurant->longitude === null) {
             return false;
         }
@@ -1533,7 +1580,7 @@ class ItineraryScheduleBuilder
     private function mealRestaurants()
     {
         // availableForTrip(): a restaurant that is closed on the trip dates (its own status, or a closing advisory) is never offered.
-        return $this->mealRestaurants ??= \App\Support\OfficialOnlyMode::apply(Restaurant::publiclyVisible()->availableForTrip()->with('region'))
+        return $this->mealRestaurants ??= \App\Support\OfficialOnlyMode::apply(Restaurant::publiclyVisible()->availableForTrip()->with('region', 'foodPreferences'))
             ->whereNotNull('latitude')->whereNotNull('longitude')->orderBy('id')->get();
     }
 
@@ -2049,6 +2096,22 @@ class ItineraryScheduleBuilder
 
     /** @var list<array<string, mixed>> the ticked and typed food restrictions of this trip (see FoodRestrictions) */
     private array $foodRestrictions = [];
+
+    private array $strictFoodContext = [];
+
+    private array $strictMealProofs = [];
+
+    private function hasStrictFoodRequirements(): bool
+    {
+        return app(\App\Services\Recommendation\FoodRestrictionContext::class)->active($this->strictFoodContext);
+    }
+
+    private function strictMealProof(Restaurant $restaurant, ?Carbon $date): array
+    {
+        $key = $restaurant->id.':'.($date?->toDateString() ?? '').':'.(int) config('food_restrictions.demo_mode');
+
+        return $this->strictMealProofs[$key] ??= app(\App\Services\Recommendation\RestaurantFoodEligibility::class)->assess($restaurant, $this->strictFoodContext, $date);
+    }
 
     /** @var array<int, array<string, array{support: string, origin: string}>>|null dietary records by restaurant, loaded once per build */
     private ?array $dietaryStates = null;

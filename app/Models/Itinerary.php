@@ -18,8 +18,28 @@ class Itinerary extends Model
         'est_party_size', 'generated_at', 'range_tier_used', 'range_widened', 'range_capped_places',
         'title', 'swaps', 'day_themes', 'stay_plan',
         'ml_skeleton_applied', 'ml_skeleton_seconds',
-        'edit_token_hash', 'share_token_hash', 'kept_at', 'last_opened_at',
+        'edit_token_hash', 'share_token_hash', 'kept_at', 'last_opened_at', 'is_demonstration',
     ];
+
+    /**
+     * A plan made in demonstration mode is marked when it is created and exists only in demonstration mode, like the demonstration
+     * places it may hold: outside it every query (the planner page, a kept or shared link, a swap) finds nothing, so it is never shown
+     * or counted as a real recommendation. Nothing is deleted.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (Itinerary $itinerary) {
+            if (config('food_restrictions.demo_mode')) {
+                $itinerary->is_demonstration = true;
+            }
+        });
+
+        static::addGlobalScope('demonstration', function (\Illuminate\Database\Eloquent\Builder $query) {
+            if (! config('food_restrictions.demo_mode')) {
+                $query->where($query->qualifyColumn('is_demonstration'), false);
+            }
+        });
+    }
 
     protected function casts(): array
     {
@@ -33,6 +53,7 @@ class Itinerary extends Model
             'ml_skeleton_seconds' => 'float',
             'kept_at' => 'datetime',
             'last_opened_at' => 'datetime',
+            'is_demonstration' => 'boolean',
         ];
     }
 

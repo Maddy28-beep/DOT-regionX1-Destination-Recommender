@@ -48,6 +48,10 @@ class ItineraryKeep
             $profile = TouristHealthProfile::where('preference_id', $itinerary->preference_id)->first();
             $profile?->conditions()->delete();
             $profile?->delete();
+            $preference = \App\Models\TouristPreference::find($itinerary->preference_id);
+            if ($preference) {
+                app(\App\Services\Recommendation\FoodRestrictionContext::class)->clearForKeptPlan($preference);
+            }
 
             $itinerary->forceFill([
                 'edit_token_hash' => $this->hash($secret),
@@ -56,6 +60,7 @@ class ItineraryKeep
                 'last_opened_at' => now(),
                 'title' => $itinerary->title ?: ($itinerary->package?->name ?? "{$itinerary->total_days}-Day Davao Region Trip"),
             ])->save();
+            app(\App\Services\Recommendation\RestaurantMealGuard::class)->validate($itinerary);
         });
 
         return $secret;

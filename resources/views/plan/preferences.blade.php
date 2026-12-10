@@ -182,7 +182,7 @@
                             <div class="field pc-other-needs" style="margin-top:18px;">
                                 <label for="accessibility_notes">Anything about access we should know? <span class="field-optional-hint">Optional</span></label>
                                 {{-- Read by the planner as a request for step-free places (HealthNeeds::similarity), so it asks about access. --}}
-                                <textarea id="accessibility_notes" name="accessibility_notes" rows="3" placeholder="e.g. uses a wheelchair, can't climb stairs, needs step-free entrances">{{ old('accessibility_notes', $preference->accessibility_notes) }}</textarea>
+                                <textarea id="accessibility_notes" name="accessibility_notes" rows="3" placeholder="e.g. uses a wheelchair, can't climb stairs, needs step-free entrances">{{ old('accessibility_notes', app(\App\Services\Recommendation\FoodRestrictionContext::class)->accessText($preference->accessibility_notes)) }}</textarea>
                             </div>
                         </div>
 

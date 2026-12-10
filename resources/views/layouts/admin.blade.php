@@ -47,7 +47,7 @@
             <a href="{{ route('admin.data-completeness') }}" class="{{ request()->routeIs('admin.data-completeness*') ? 'active' : '' }}"><x-icon name="database" /><span>Data quality</span></a>
             <a href="{{ route('admin.support-requests') }}" class="{{ request()->routeIs('admin.support-requests*') ? 'active' : '' }}"><x-icon name="chat" /><span>Help requests</span>@php $openHelp = \App\Models\SupportRequest::where('status', 'open')->count(); @endphp @if ($openHelp)<b class="adm-nb">{{ $openHelp }}</b>@endif</a>
             <a href="{{ route('admin.audit-log') }}" class="{{ request()->routeIs('admin.audit-log') ? 'active' : '' }}"><x-icon name="shield-check" /><span>Audit log</span></a>
-            <a href="{{ route('admin.food-demo') }}" class="{{ request()->routeIs('admin.food-demo*') ? 'active' : '' }}"><x-icon name="database" /><span>Food demo mode</span></a>
+            <a href="{{ route('admin.food-demo') }}" class="{{ request()->routeIs('admin.food-demo*') ? 'active' : '' }}"><x-icon name="database" /><span>Demo mode @if (\App\Support\Features::on(\App\Support\Features::GLOBAL_DEMO_MODE))<strong style="color:#f59e0b;">ON</strong>@endif</span></a>
             </nav>
             <a class="admin-sidebar__public" href="{{ url('/') }}" target="_blank" rel="noopener"><x-icon name="external-link" /><span>View public website</span></a>
         </aside>

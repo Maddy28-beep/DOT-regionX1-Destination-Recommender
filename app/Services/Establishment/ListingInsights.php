@@ -98,12 +98,14 @@ class ListingInsights
         [$from, $to] = $this->window($days);
         $count = fn (Carbon $a, Carbon $b) => (int) DB::table('itinerary_items')
             ->join('itineraries', 'itineraries.id', '=', 'itinerary_items.itinerary_id')
+            ->where('itineraries.is_demonstration', false)   // demonstration plans are not real interest
             ->where("itinerary_items.{$column}", $id)
             ->whereBetween('itineraries.generated_at', [$a->copy()->startOfDay(), $b->copy()->endOfDay()])
             ->distinct()->count('itinerary_items.itinerary_id');
 
         $byDay = DB::table('itinerary_items')
             ->join('itineraries', 'itineraries.id', '=', 'itinerary_items.itinerary_id')
+            ->where('itineraries.is_demonstration', false)   // demonstration plans are not real interest
             ->where("itinerary_items.{$column}", $id)
             ->whereBetween('itineraries.generated_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()])
             ->selectRaw('itinerary_items.itinerary_id as trip, min(itinerary_items.day_number) as day')

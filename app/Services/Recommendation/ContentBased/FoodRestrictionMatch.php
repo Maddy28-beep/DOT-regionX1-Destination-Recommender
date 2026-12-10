@@ -42,32 +42,49 @@ final class FoodRestrictionMatch
     /** @var array<int, ?float> */
     private array $cache = [];
 
-    public function __construct(array $restrictions)
+    private ?array $strictContext;
+
+    private array $strictValues = [];
+
+    public function __construct(array $restrictions, ?array $strictContext = null, ?\Illuminate\Support\Carbon $mealDate = null)
     {
+        $this->strictContext = $strictContext;
         $this->restrictions = FoodRestrictions::mandatory($restrictions);
         $this->radiusKm = (float) config('food_restrictions.nearby_km', 5);
 
-        if ($this->restrictions === []) {
+        if (!$this->applies()) {
             return;
         }
 
-        $restaurants = OfficialOnlyMode::apply(Restaurant::publiclyVisible())->whereNotNull('latitude')->whereNotNull('longitude')->orderBy('id')->get();
+        $restaurants = OfficialOnlyMode::apply(Restaurant::publiclyVisible()->with('foodPreferences'))->whereNotNull('latitude')->whereNotNull('longitude')->orderBy('id')->get();
         $states = DietaryInformation::statesFor($restaurants->pluck('id')->all());
 
         foreach ($restaurants as $restaurant) {
             $this->restaurants[] = ['lat' => (float) $restaurant->latitude, 'lng' => (float) $restaurant->longitude, 'restaurant' => $restaurant, 'states' => $states[$restaurant->id] ?? []];
+            if ($strictContext !== null) {
+                $known = false;
+                $matched = 0;
+                $ruledOut = false;
+                foreach ($strictContext['requirements'] ?? [] as $requirement) {
+                    $assessment = app(\App\Services\Recommendation\RestaurantFoodEligibility::class)->assess($restaurant, ['requirements' => [$requirement]], $mealDate);
+                    $known = $known || $assessment['status'] !== 'unknown';
+                    $matched += $assessment['eligible'] ? 1 : 0;
+                    $ruledOut = $ruledOut || $assessment['status'] === 'not_supported';
+                }
+                $this->strictValues[$restaurant->id] = $known && !$ruledOut ? $matched / max(1, count($strictContext['requirements'] ?? [])) : null;
+            }
         }
     }
 
     public function applies(): bool
     {
-        return $this->restrictions !== [];
+        return $this->strictContext !== null ? !empty($this->strictContext['requirements']) && empty($this->strictContext['unresolved']) : $this->restrictions !== [];
     }
 
     /** The Food Restriction Match (0 to 1) near a destination, or null where it does not apply. */
     public function forDestination(Destination $destination): ?float
     {
-        if ($this->restrictions === [] || $destination->latitude === null || $destination->longitude === null) {
+        if (!$this->applies() || $destination->latitude === null || $destination->longitude === null) {
             return null;
         }
 
@@ -81,6 +98,13 @@ final class FoodRestrictionMatch
         $best = null;
 
         foreach ($this->restaurants as $row) {
+            if ($this->strictContext !== null) {
+                $value = $this->strictValues[$row['restaurant']->id] ?? null;
+                if ($value !== null && $this->km($lat, $lng, $row['lat'], $row['lng']) <= $this->radiusKm) {
+                    $best = max($best ?? 0.0, $value);
+                }
+                continue;
+            }
             if ($row['states'] === [] || $this->km($lat, $lng, $row['lat'], $row['lng']) > $this->radiusKm) {
                 continue;
             }

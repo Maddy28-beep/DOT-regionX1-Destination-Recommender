@@ -236,6 +236,26 @@ class TripPlannerController extends Controller
          * changes the hash, which asks again). A conflict ("vegan" and "I eat pork") is never accepted: it has to be fixed first.
          */
         $note = \App\Support\FoodRestrictions::cleanNote($data['food_restrictions_note'] ?? null);
+        $strictSelected = array_values(array_filter(array_map(fn ($key) => $key === 'halal' ? 'halal_certified' : $key,
+            (array) ($data['food_restrictions'] ?? [])), fn ($key) => $key !== 'none'));
+        $strictText = (string) $note;
+        $normalizer = app(\App\Services\Recommendation\FoodRestrictionNormalizer::class);
+        foreach ([$request->boolean('health_consent') ? ($data['health_other'] ?? '') : '', $data['accessibility_notes'] ?? ''] as $legacy) {
+            if ($normalizer->looksDietary($legacy) && !str_contains($strictText, trim($legacy))) {
+                $strictText = trim($strictText.'; '.$legacy, '; ');
+            }
+        }
+        $strictFood = $normalizer->normalize($strictSelected, $strictText);
+        $previousPreference = $this->currentPreference($request);
+        if ($previousPreference && app(\App\Services\Recommendation\FoodRestrictionContext::class)->active(
+            app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($previousPreference))
+            && $strictFood['requirements'] === [] && $strictFood['unresolved'] === []
+            && !in_array('none', (array) ($data['food_restrictions'] ?? []), true)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['food_restrictions' => 'Select None explicitly if you are removing all previous food requirements.']);
+        }
+        if ($strictFood['unresolved'] !== []) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['food_restrictions_note' => 'Please clarify each ingredient you must avoid and whether it is an allergy or dietary restriction.']);
+        }
         $interpretation = \App\Support\FoodRestrictions::interpret((array) ($data['food_restrictions'] ?? []), $note);
         $confirmedFood = null;
 
@@ -959,8 +979,13 @@ class TripPlannerController extends Controller
     {
         $id = $request->session()->get(self::ITINERARY_KEY);
 
-        return $id
+        $itinerary = $id
             ? Itinerary::with(['matches.destination', 'items.destination', 'items.accommodation', 'package'])->find($id)
             : null;
+        if ($itinerary) {
+            app(\App\Services\Recommendation\RestaurantMealGuard::class)->validate($itinerary);
+        }
+
+        return $itinerary;
     }
 }

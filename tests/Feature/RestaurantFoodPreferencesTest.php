@@ -18,9 +18,21 @@ class RestaurantFoodPreferencesTest extends TestCase
 
     private function evidence(Restaurant $restaurant, string $key, array $extra = []): Preference
     {
-        return $restaurant->foodPreferences()->create($extra + ['preference' => $key, 'status' => 'confirmed',
+        $row = $restaurant->foodPreferences()->create($extra + ['preference' => $key, 'status' => 'confirmed',
             'source_url' => 'https://example.com/operator-menu', 'source_name' => 'Operator menu',
             'evidence' => 'The operator explicitly lists these options.', 'checked_on' => today()->toDateString()]);
+        $keys = $restaurant->foodPreferences()->where('status', 'confirmed')->whereIn('preference', ['vegetarian', 'vegan'])->pluck('preference')->all();
+        if (count($keys) > 1) {
+            $restaurant->foodPreferences()->updateOrCreate(['preference' => 'combined_meal'], [
+                'status' => 'confirmed', 'source_url' => 'https://example.com/operator-menu', 'source_name' => 'Operator menu', 'checked_on' => today()->toDateString(),
+                'evidence' => json_encode(['version' => 1, 'statement' => 'Fictional reviewed test recipe.', 'meal_options' => [[
+                    'name' => 'Reviewed fixture meal', 'supports' => $keys, 'contains' => ['rice'], 'ingredients_reviewed' => true,
+                    'preparation_notes' => 'Fictional reviewed preparation.',
+                ]]]),
+            ]);
+        }
+
+        return $row;
     }
 
     private function names(array $filters = []): array
@@ -72,6 +84,8 @@ class RestaurantFoodPreferencesTest extends TestCase
 
     public function test_halal_requires_a_current_complete_certificate_and_menu_evidence_cannot_promote_it(): void
     {
+        // Keep the certificate fixture on one calendar day in both UTC and Manila, including midnight runs.
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 12:00:00', 'Asia/Manila'));
         $current = $this->restaurant('Current Certificate');
         $expired = $this->restaurant('Expired Certificate');
         $claim = $this->restaurant('No Pork Claim');

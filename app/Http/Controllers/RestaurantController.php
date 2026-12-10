@@ -85,18 +85,22 @@ class RestaurantController extends Controller
         return $query;
     }
 
-    public function show(Restaurant $restaurant): View
+    public function show(Request $request, Restaurant $restaurant): View
     {
         abort_if($restaurant->archived_at || ! $restaurant->is_accredited, 404);
 
         $restaurant->load(['region', 'photos', 'foodPreferences', 'reviews' => fn ($q) => $q->latest()->take(10)]);
 
-        $nearby = Restaurant::publiclyVisible()->with('region', 'photos')
+        $nearbyQuery = Restaurant::publiclyVisible()->with('region', 'photos', 'foodPreferences')
             ->where('region_id', $restaurant->region_id)
             ->where('id', '!=', $restaurant->id)
-            ->orderByDesc('rating')
+            ->orderByDesc('rating');
+        $preference = $request->hasSession() ? \App\Models\TouristPreference::find($request->session()->get(TripPlannerController::PREFERENCE_KEY)) : null;
+        $food = $preference ? app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference) : [];
+        $restricted = app(\App\Services\Recommendation\FoodRestrictionContext::class)->active($food);
+        $nearby = ($restricted ? $nearbyQuery->get() : $nearbyQuery->take(12)->get())->filter(fn ($candidate) => !$restricted
+            || app(\App\Services\Recommendation\RestaurantFoodEligibility::class)->assess($candidate, $food)['eligible'])
             ->take(12)
-            ->get()
             ->pipe(fn ($found) => \App\Support\RelatedListings::pick($found));
 
         return view('restaurants.show', compact('restaurant', 'nearby'));
