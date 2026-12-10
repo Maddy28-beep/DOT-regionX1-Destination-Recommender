@@ -24,7 +24,8 @@ class FoodRestrictionsPlannerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const MAA = ['lat' => 7.0489, 'lng' => 125.5736, 'label' => 'Ma-a, Talomo, Davao City'];
+    // Match the planner controller and persisted origin columns, which deliberately retain three decimals.
+    private const MAA = ['lat' => 7.049, 'lng' => 125.574, 'label' => 'Ma-a, Talomo, Davao City'];
 
     protected function setUp(): void
     {

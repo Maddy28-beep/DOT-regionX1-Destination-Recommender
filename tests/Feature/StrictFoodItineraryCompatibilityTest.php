@@ -13,7 +13,7 @@ class StrictFoodItineraryCompatibilityTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const ORIGIN = ['lat' => 7.0736791, 'lng' => 125.6148622, 'label' => 'Local control origin', 'region' => 'Davao City'];
+    private const ORIGIN = ['lat' => 7.074, 'lng' => 125.615, 'label' => 'Local control origin', 'region' => 'Davao City'];
 
     protected function setUp(): void
     {
