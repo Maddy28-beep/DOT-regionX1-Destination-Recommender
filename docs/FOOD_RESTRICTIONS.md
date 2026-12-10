@@ -207,8 +207,14 @@ the one with the lowest rank, compared in this priority order (a priority list, 
 A learned restaurant pairing is kept unless it would repeat the meal just before or one already eaten that day. Repetition is allowed whenever nothing
 else qualifies, so variety never creates a fallback meal and never brings in a restaurant that does not meet a restriction.
 
-**Why 3 km.** Measured on 26 trips (3, 5 and 7 days, six origins, halal, vegan, halal+vegan): a 1 km window gave 43.6% repeats; 3 km gave 32.6% and
-5 km 32.2%, with the same number of fallback meals. Beyond 3 km the gain is under half a percentage point, while the detour grows, so 3 km is used.
+**Why 3 km, and what it does and does not change.** The look-ahead only widens *which already-qualifying restaurants are compared*. It does not touch
+the Preference Match, the 5% weight, the 14/8/14/7/8/14/10/20/0/5 distribution, the restaurant score (proximity 50, cuisine 25, budget 25) or the
+75/60/45/closest thresholds, and it cannot admit a restaurant the gate has refused: the gate (mandatory restrictions, hours, region, 10 km radius) and the
+threshold stage are decided first, and the variety ranking only orders what is left. The old window was 1 km, meant as "about as close" for breaking
+cuisine ties; in a region with a handful of qualifying restaurants spaced a few km apart it left exactly one candidate, so that one was chosen at every
+meal. 3 km is about a 5 to 10 minute drive, small next to the 10 km radius every meal already accepts, so a few more restaurants compete without a long
+detour. Measured on 26 trips (3, 5 and 7 days, six origins): 1 km gave 43.6% repeated restaurant meals, 3 km 32.6% and 5 km 32.2%, with the same number
+of fallback meals. The gain past 3 km is under half a point while the detour keeps growing, so 3 km is used. It is one setting (`FOOD_VARIETY_KM`).
 
 ## Allergies, ingredients and everyday words
 
@@ -222,6 +228,74 @@ Beef has its own "Beef-free" record; beef avoidance is also met by vegetarian or
 The demonstration dataset gives every restaurant, on top of its profile, a few more of: peanut, tree nut, shellfish, fish, milk, egg, soy, sesame allergy
 accommodations, gluten-free, dairy-free and beef-free, each to about 35% of the restaurants by a fixed hash of (restaurant, attribute). It never overrides
 a profile's own answer and leaves the "unknown" and "partial" fixtures and the meat house alone. They exist only inside the demonstration overlay.
+
+### Measured with identical routes (before vs after the variety ranking)
+
+To keep route generation out of the comparison, the same 40 trips (1, 3, 5 and 7 days; none, halal, vegan, vegetarian, halal+vegan, typed allergies; Davao City,
+Marfori, Tagum, Mati, Samal and Digos origins; Dec 14 start, same preferences, same demonstration dataset) were planned twice by the same server, once with
+the previous meal-selection code and once with the new, swapped in between runs. A second run of the new code gave the same route in 40 of 40 trips, and the
+before and after runs gave the same route (same destinations, stays and travel, in the same order) in 40 of 40 trips, so only the restaurant choice differs.
+
+| Over the 40 trips | Before | After |
+| --- | --- | --- |
+| Meals | 496 | 496 |
+| Meals with a restaurant assigned | 381 | 381 |
+| Fallback meals ("(your choice)") | 103 | 103 |
+| Unique restaurants (summed per trip) | 227 | 268 |
+| Repeated restaurant meals | 154 (40.4%) | 113 (29.7%) |
+| Same restaurant at two meals in a row | 38 | 1 |
+| Same restaurant twice on one day | 30 | 0 |
+
+The assigned and fallback counts are identical: variety changes *which* qualifying restaurant is used, never whether one is used. What remains is
+mostly data: Digos, Mati and Tagum have 3 to 6 qualifying restaurants within reach, so a 5-day trip must reuse them.
+
+### Reproducible five-day trips (halal + vegan with typed allergies)
+
+Demonstration mode on (admin session). Common answers: Family, Leisure, first-time visitor, Mid-range, Hotel, Moderate distance, interests Food Tourism and
+Nature & Adventure; start Mon 14 Dec 2026 7:30 AM, end Fri 18 Dec 2026 6:00 PM. Tick Halal and Vegan, type the words below, press Continue and confirm.
+
+| Starting from | Typed | Restaurant meals | Different restaurants | Fallback meals |
+| --- | --- | --- | --- | --- |
+| Ma-a, Talomo, Davao City | `milk allergy` | 12 of 14 | 7 | 2 |
+| Ma-a, Talomo, Davao City | `allergic to peanuts` | 11 of 14 | 4 | 3 |
+| Marfori Heights, Davao City | `Allergy sa mani` (Filipino) | 10 of 14 | 2 | 4 |
+| Marfori Heights, Davao City | `peanut allergy, shellfish allergy` | 5 of 14 | 1 | 9 |
+
+The first row is the best demonstration. The last two show a legitimate limit: only 8 of the 121 demonstration restaurants are halal, vegan and
+peanut-allergy accommodating, and only 2 of them are within reach of Marfori, so the planner repeats them and leaves the rest as "(your choice)" instead of
+bending a mandatory restriction.
+
+### Demonstration dataset distribution (121 restaurants)
+
+| Attribute | Supported | Not supported | Unknown |
+| --- | --- | --- | --- |
+| Halal | 43 (35.5%) | 21 | 57 |
+| Vegan | 27 (22.3%) | 80 | 14 |
+| Vegetarian | 78 (64.5%) | 33 | 10 |
+| Gluten-free | 46 (38.0%) | 0 | 75 |
+| Dairy-free | 65 (53.7%) | 0 | 56 |
+| Pork-free | 97 (80.2%) | 6 | 18 |
+| Beef-free | 44 (36.4%) | 0 | 77 |
+| Peanut allergy | 52 (43.0%) | 0 | 69 |
+| Tree nut allergy | 48 (39.7%) | 0 | 73 |
+| Shellfish allergy | 34 (28.1%) | 19 | 68 |
+| Fish allergy | 36 (29.8%) | 19 | 66 |
+| Milk allergy | 54 (44.6%) | 0 | 67 |
+| Egg allergy | 63 (52.1%) | 0 | 58 |
+| Soy allergy | 50 (41.3%) | 0 | 71 |
+| Sesame allergy | 41 (33.9%) | 0 | 80 |
+
+Profiles: seafood house 19, halal+vegan+vegetarian 18, vegetarian 14, halal+vegetarian 11, allergy-friendly 10, vegan 9, halal only 8, no pork 6, halal with
+allergy accommodations 6, gluten- and dairy-free 6, meat house 6, partial information 4, unknown 4.
+
+Restaurants supporting every one of: halal + vegan 18; halal + vegetarian 35; vegan + dairy-free 27; halal + peanut 21; vegan + peanut 12;
+halal + vegan + peanut 8; halal + shellfish 16; vegetarian + egg 55; vegan + milk 23; gluten-free + dairy-free 24; pork-free + beef-free 43;
+peanut + tree nut 27; peanut + shellfish + milk 20.
+
+By region (restaurants / halal / vegan / vegetarian / peanut / shellfish / milk): Davao City 67/20/12/41/29/20/24; Davao de Oro 20/8/4/14/10/7/10;
+Davao Oriental 13/6/3/9/3/3/8; Davao del Sur 6/3/2/5/3/2/3; Davao del Norte 5/2/2/3/1/0/2; Davao Occidental 5/2/2/3/4/2/4; Samal 5/2/2/3/2/0/3.
+By meal period (open at 7:30 / 12:00 / 18:30): 55 / 119 / 118 restaurants; halal 17 / 43 / 41, vegan 10 / 27 / 27, peanut 22 / 52 / 50.
+Only 55 restaurants open for breakfast, which is why breakfast has the fewest choices.
 
 ## Demonstration mode and the demonstration dataset
 
