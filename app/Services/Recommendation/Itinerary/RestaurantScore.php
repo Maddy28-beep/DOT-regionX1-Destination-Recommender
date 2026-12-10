@@ -56,6 +56,8 @@ final class RestaurantScore
 
         if ($parts['proximity'] < 0.5) {
             $gaps[] = 'it is not among the nearest';
+        } elseif ($parts['proximity'] < 0.75) {
+            $gaps[] = 'it is a little farther away than ideal';
         }
 
         if ($cuisine !== null) {

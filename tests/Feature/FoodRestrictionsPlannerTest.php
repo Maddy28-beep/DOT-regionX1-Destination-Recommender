@@ -292,7 +292,7 @@ class FoodRestrictionsPlannerTest extends TestCase
         $page->assertOk();
         $page->assertSee('id="food-restrictions-notice"', false);
         $page->assertSee('Your food restrictions:');
-        $page->assertSee('No restaurants are currently confirmed to accommodate your food restrictions.');
+        $page->assertSee('No restaurants are currently confirmed to accommodate your food restrictions');
         $page->assertSee('Nearby restaurants, not confirmed for your restrictions');
         $page->assertSee('not confirmed matches', false);
         $page->assertSee('kosher');
@@ -459,7 +459,12 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $restrictions = strpos($html, 'id="food-restrictions"');
         $this->assertNotFalse($restrictions);
-        $this->assertStringContainsString('Please specify any additional food restrictions or allergies.', $html);
+        $this->assertStringContainsString('placeholder="e.g., peanut allergy, no pork, lactose intolerance"', $html);
+        $this->assertStringContainsString('Additional food restrictions or allergies <span class="pc-optional">(Optional)</span>', $html);
+        $this->assertStringContainsString('Select your dietary restrictions. Only restaurants with confirmed support for your selected restrictions will be eligible for automatic meal recommendations.', $html);
+        $this->assertStringContainsString('Food restrictions <span class="pc-optional">(Optional)</span>', $html);
+        $this->assertStringContainsString('For your safety, please confirm dietary and allergy information directly with the restaurant.', $html);
+        $this->assertLessThan(strpos($html, 'Select your dietary restrictions.'), strpos($html, 'Food restrictions <span'), 'the description sits below the heading');
         foreach (['Halal', 'Vegan', 'Vegetarian', 'None'] as $label) {
             $this->assertStringContainsString('<span>'.$label.'</span>', $html);
         }
@@ -635,5 +640,121 @@ class FoodRestrictionsPlannerTest extends TestCase
         ])->get(route('plan.itinerary'))->assertOk()
             ->assertSee('closest available alternatives that you may consider')
             ->assertSee('Closest available option, not a full match of your preferences');
+    }
+
+    /** Thirteen restaurants around the origin, one per demonstration profile slot, so the overlay has every kind to deal out. */
+    private function crowd(): void
+    {
+        foreach (range(1, 13) as $n) {
+            $this->restaurant('Crowd Place '.$n, 'Filipino', 7.0489 + $n / 1000, 125.5736 + (($n % 3) - 1) / 1000);
+        }
+    }
+
+    public function test_demonstration_overlay_only_assigns_restaurants_that_really_meet_the_restriction(): void
+    {
+        $this->crowd();
+        config(['food_restrictions.demo_mode' => true]);
+        \App\Support\DemoDietaryDataset::flush();
+
+        foreach (['halal' => 'halal_certified', 'vegan' => 'vegan', 'vegetarian' => 'vegetarian'] as $choice => $attribute) {
+            foreach ($this->meals(['food_restrictions' => [$choice]]) as $meal) {
+                if ($meal->restaurant_id === null) {
+                    continue;
+                }
+                $profile = \App\Support\DemoDietaryDataset::all()[$meal->restaurant_id]['states'];
+                $this->assertSame('supported', $profile[$attribute]['support'] ?? null, "a $choice meal is only ever at a restaurant that supports it");
+                $this->assertStringContainsString('Demonstration data, not verified', (string) $meal->note);
+            }
+        }
+    }
+
+    public function test_demonstration_overlay_never_changes_a_plan_without_restrictions(): void
+    {
+        $this->crowd();
+        $plain = $this->meals([])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
+
+        config(['food_restrictions.demo_mode' => true]);
+        \App\Support\DemoDietaryDataset::flush();
+        $withOverlay = $this->meals([])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
+        $none = $this->meals(['food_restrictions' => ['none']])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
+
+        $this->assertSame($plain, $withOverlay, 'every restaurant stays eligible whatever its dietary profile, with no restriction chosen');
+        $this->assertSame($plain, $none);
+        $this->assertNull($this->itinerary->items()->where('kind', 'meal')->whereNotNull('meal_match')->first(), 'no restriction, no restaurant score');
+    }
+
+    public function test_demonstration_overlay_leaves_the_food_category_out_of_preference_match_when_nothing_is_selected(): void
+    {
+        $this->crowd();
+        config(['food_restrictions.demo_mode' => true]);
+        \App\Support\DemoDietaryDataset::flush();
+        $destination = Destination::create(['slug' => 'near-park', 'name' => 'Near Park', 'location' => 'Davao City', 'region_id' => Region::firstOrCreate(['name' => 'Davao City'])->id,
+            'type' => 'Nature & Adventure', 'is_accredited' => true, 'rating' => 4, 'review_count' => 1, 'latitude' => 7.05, 'longitude' => 125.575]);
+
+        $none = new \App\Services\Recommendation\ContentBased\FoodRestrictionMatch([]);
+        $halal = new \App\Services\Recommendation\ContentBased\FoodRestrictionMatch(\App\Support\FoodRestrictions::combine(['halal'], null));
+
+        $this->assertNull($none->forDestination($destination), 'nothing selected: not applicable, never zero');
+        $this->assertNotNull($halal->forDestination($destination));
+        $this->assertGreaterThan(0, $halal->forDestination($destination));
+    }
+
+    /** Restaurant ids with their demonstration answers, for the four milk scenarios below. */
+    private function milkScenario(array $answers): array
+    {
+        $profiles = \App\Support\DemoDietaryDataset::all();
+
+        return $this->meals($answers)->filter(fn ($m) => $m->restaurant_id !== null)
+            ->map(fn ($m) => [$m->restaurant_id, $profiles[$m->restaurant_id]['states']])->values()->all();
+    }
+
+    public function test_vegan_with_no_milk_is_planned_exactly_like_vegan_and_vegan_with_a_milk_allergy_needs_the_accommodation(): void
+    {
+        foreach (range(1, 26) as $n) {
+            $this->restaurant('Milk Test '.$n, 'Filipino', 7.0489 + $n / 2000, 125.5736 + (($n % 5) - 2) / 1000);
+        }
+        config(['food_restrictions.demo_mode' => true]);
+        \App\Support\DemoDietaryDataset::flush();
+
+        $vegan = $this->milkScenario(['food_restrictions' => ['vegan']]);
+        $veganNoMilk = $this->milkScenario(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'no milk']);
+        $noMilk = $this->milkScenario(['food_restrictions_note' => 'no milk']);
+        $veganMilkAllergy = $this->milkScenario(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'milk allergy']);
+
+        $this->assertNotSame([], $vegan, 'vegan meals are found');
+        $this->assertNotSame([], $veganMilkAllergy, 'restaurants that explicitly accommodate a milk allergy exist in the demonstration dataset');
+        $this->assertSame($vegan, $veganNoMilk, 'no milk adds nothing to vegan: same restaurants, same plan');
+
+        foreach ($noMilk as [, $states]) {
+            $this->assertTrue(($states['dairy_free']['support'] ?? null) === 'supported' || ($states['vegan']['support'] ?? null) === 'supported', 'no milk is met by dairy-free or vegan food');
+        }
+        foreach ($veganMilkAllergy as [, $states]) {
+            $this->assertSame('supported', $states['vegan']['support'] ?? null);
+            $this->assertSame('supported', $states['allergen_milk']['support'] ?? null, 'a milk allergy needs the allergy accommodation, vegan alone is not enough');
+        }
+    }
+
+    public function test_what_the_restaurant_page_shows_is_what_the_planner_uses_vegan_with_no_milk(): void
+    {
+        // A plant-based restaurant whose page says "Vegan options: Available" and "Vegetarian options: Available" (verified, with a source),
+        // and nothing about dairy. The diagnostic case behind the vegan + "no milk" report, built generically (no name is special-cased).
+        $vegan = $this->restaurant('Plant Kitchen', 'Vegan', 7.0670, 125.5905);
+        $this->record($vegan, 'vegan');
+        $this->record($vegan, 'vegetarian');
+        $this->restaurant('Grill House', 'Filipino', 7.0671, 125.5906);
+
+        $page = $this->get(route('restaurants.show', $vegan))->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/Vegan options.*?Available/s', $page);
+        $this->assertMatchesRegularExpression('/Vegetarian options.*?Available/s', $page);
+
+        foreach ([[['vegan'], null], [['vegan'], 'no milk'], [[], 'no milk'], [['vegetarian'], null]] as [$ticks, $note]) {
+            $stops = $this->meals(['food_restrictions' => $ticks, 'food_restrictions_note' => $note]);
+            $this->assertTrue($stops->contains('restaurant_id', $vegan->id), 'the planner uses what the page shows: '.json_encode([$ticks, $note]));
+            $this->assertSame([$vegan->id], $stops->pluck('restaurant_id')->filter()->unique()->values()->all(), 'and only the restaurant that confirms it');
+        }
+
+        // Avoiding ingredients is met, an allergy is not: nothing on the page promises milk-allergy care.
+        $stops = $this->meals(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'milk allergy']);
+        $this->assertNull($stops->first()->restaurant_id, 'a milk allergy needs the restaurant to say so');
     }
 }

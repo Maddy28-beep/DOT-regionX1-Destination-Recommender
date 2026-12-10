@@ -79,8 +79,9 @@
 @php $cuisineChips = \App\Support\CategoryChips::cuisines(); $chosenCuisine = old('food_cuisine', $preference->food_cuisine); @endphp
 @if ($cuisineChips->isNotEmpty())
 <fieldset class="pc-group plan-cuisine">
-    <legend>Food you would like <span class="field-required-hint">Helps us pick where you eat.</span></legend>
-    <div class="pc-chips">
+    <legend>Food you would like</legend>
+    <p class="pc-help">Helps us pick where you eat. This is a flexible preference, not a requirement.</p>
+    <div class="pc-chips pc-chips--food">
         <label class="pc-chip">
             <input type="radio" name="food_cuisine" value="" @checked(blank($chosenCuisine))>
             <span>No preference</span>

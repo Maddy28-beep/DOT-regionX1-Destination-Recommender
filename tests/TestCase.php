@@ -17,6 +17,7 @@ abstract class TestCase extends BaseTestCase
 
         parent::setUp();
 
+        \App\Support\DemoDietaryDataset::flush();
         $this->assertNothingWasLeftBehind();
         $this->restartPostgresIdCounters();
     }

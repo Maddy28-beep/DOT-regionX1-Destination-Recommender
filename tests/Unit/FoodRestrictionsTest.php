@@ -88,7 +88,9 @@ class FoodRestrictionsTest extends TestCase
     {
         $all = F::combine(['halal', 'vegan'], 'I am vegan, no pork');
 
-        $this->assertSame(['halal', 'vegan', 'no pork'], array_column($all, 'label'));
+        // "no pork" is already covered by halal, so it is not counted a second time (and is shown in the reading as covered).
+        $this->assertSame(['halal', 'vegan'], array_column($all, 'label'));
+        $this->assertSame(['halal', 'vegan', 'no pork'], array_column(F::combine(['halal', 'vegan'], 'I am vegan, no pork', false), 'label'));
         $this->assertSame([], F::combine(['none'], null));
         $this->assertSame([], F::combine([], 'none'));
     }
@@ -276,6 +278,82 @@ class FoodRestrictionsTest extends TestCase
 
     public function test_the_no_match_message_is_the_approved_wording(): void
     {
-        $this->assertSame('No restaurants are currently confirmed to accommodate your food restrictions. Please contact the establishment directly to verify its dietary options before visiting.', F::noMatchMessage());
+        $this->assertSame('No restaurants are currently confirmed to accommodate your food restrictions, and open within reach of this meal. Please contact the establishment directly to verify its dietary options before visiting.', F::noMatchMessage());
+    }
+
+    // ------------------------------------------------------------------------------------------------------ milk: avoiding vs allergy
+
+    private function met(array $restrictions, array $states): bool
+    {
+        $s = [];
+        foreach ($states as $attribute => $support) {
+            $s[$attribute] = ['support' => $support, 'origin' => 'verified'];
+        }
+
+        return F::fit(null, $restrictions, $s)['full'];
+    }
+
+    public function test_no_milk_and_milk_allergy_are_read_differently(): void
+    {
+        $noMilk = F::combine([], 'no milk')[0];
+        $allergy = F::combine([], 'milk allergy')[0];
+
+        $this->assertSame('avoid:dairy', $noMilk['key']);
+        $this->assertSame([['dairy_free', 'vegan']], $noMilk['groups']);
+        $this->assertSame('allergy:dairy', $allergy['key']);
+        $this->assertSame([['allergen_milk']], $allergy['groups']);
+        $this->assertSame('avoid:dairy', F::combine([], 'lactose intolerance')[0]['key'], 'an intolerance is ingredient avoidance, not an allergy accommodation');
+    }
+
+    public function test_vegan_food_meets_avoiding_milk_but_never_a_milk_allergy(): void
+    {
+        $noMilk = F::combine([], 'no milk');
+        $allergy = F::combine([], 'milk allergy');
+
+        $this->assertTrue($this->met($noMilk, ['vegan' => 'supported']), 'vegan food has no milk');
+        $this->assertTrue($this->met($noMilk, ['dairy_free' => 'supported']));
+        $this->assertTrue($this->met($noMilk, ['dairy_free' => 'not_supported', 'vegan' => 'supported']), 'a vegan option is enough when the kitchen is not dairy-free overall');
+        $this->assertFalse($this->met($noMilk, ['vegetarian' => 'supported']), 'vegetarian food can contain milk');
+
+        $this->assertFalse($this->met($allergy, ['vegan' => 'supported']), 'vegan does not promise milk-allergy care or protection from cross-contact');
+        $this->assertFalse($this->met($allergy, ['vegan' => 'supported', 'dairy_free' => 'supported']), 'dairy-free is not an allergy accommodation either');
+        $this->assertTrue($this->met($allergy, ['allergen_milk' => 'supported']));
+        $this->assertSame('not_supported', F::stateOf($allergy[0], ['allergen_milk' => ['support' => 'not_supported', 'origin' => 'verified']])[0]);
+    }
+
+    public function test_a_choice_another_already_covers_is_not_counted_twice(): void
+    {
+        $this->assertSame(['vegan'], array_column(F::combine(['vegan'], 'no milk'), 'key'), 'vegan already means no milk: one restriction, not two');
+        $this->assertSame(['vegan'], array_column(F::combine(['vegan'], 'no milk, no eggs, no meat'), 'key'));
+        $this->assertSame(['vegan', 'allergy:dairy'], array_column(F::combine(['vegan'], 'milk allergy'), 'key'), 'an allergy is never covered, it needs its own accommodation');
+        $this->assertSame(['vegetarian', 'avoid:dairy'], array_column(F::combine(['vegetarian'], 'no milk'), 'key'), 'vegetarian does not cover milk');
+        $this->assertSame(['halal'], array_column(F::combine(['halal'], 'no pork'), 'key'));
+
+        $reading = F::interpret(['vegan'], 'no milk');
+        $this->assertSame(['vegan'], array_column($reading['items'], 'key'));
+        $this->assertStringContainsString('No milk is already covered by vegan', implode(' ', $reading['notes']));
+    }
+
+    public function test_covered_choices_do_not_distort_the_binary_match(): void
+    {
+        $vegan = ['vegan' => ['support' => 'supported', 'origin' => 'verified']];
+        $one = F::fit(null, F::combine(['vegan'], 'no milk'), $vegan);
+        $withAllergy = F::fit(null, F::combine(['vegan'], 'milk allergy'), $vegan);
+
+        $this->assertSame(1, $one['selected_count']);
+        $this->assertSame(1.0, $one['fit']);
+        $this->assertSame(2, $withAllergy['selected_count'], 'vegan + milk allergy is two restrictions');
+        $this->assertSame(0.5, $withAllergy['fit']);
+        $this->assertFalse($withAllergy['full'], 'still not a confirmed match: the milk allergy is unconfirmed');
+    }
+
+    public function test_an_alternative_that_is_supported_is_not_undone_by_one_that_is_not(): void
+    {
+        $veg = F::combine(['vegetarian'], null);
+
+        $this->assertTrue($this->met($veg, ['vegetarian' => 'supported', 'vegan' => 'not_supported']), 'vegetarian dishes without separate vegan ones');
+        $this->assertTrue($this->met($veg, ['vegan' => 'supported']), 'a vegan restaurant is vegetarian');
+        $this->assertSame('not_supported', F::stateOf($veg[0], ['vegetarian' => ['support' => 'not_supported', 'origin' => 'verified']])[0], 'recorded as not vegetarian: ruled out');
+        $this->assertSame('unknown', F::stateOf($veg[0], ['vegan' => ['support' => 'not_supported', 'origin' => 'verified']])[0], 'no vegan options says nothing about vegetarian');
     }
 }

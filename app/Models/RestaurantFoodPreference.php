@@ -36,6 +36,7 @@ class RestaurantFoodPreference extends Model
         'allergen_nuts' => 'Tree nut allergy accommodation',
         'allergen_shellfish' => 'Shellfish allergy accommodation',
         'allergen_fish' => 'Fish allergy accommodation',
+        'allergen_milk' => 'Milk allergy accommodation',
         'allergen_egg' => 'Egg allergy accommodation',
         'allergen_soy' => 'Soy allergy accommodation',
         'allergen_sesame' => 'Sesame allergy accommodation',
