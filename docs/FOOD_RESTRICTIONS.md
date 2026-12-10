@@ -297,6 +297,32 @@ Davao Oriental 13/6/3/9/3/3/8; Davao del Sur 6/3/2/5/3/2/3; Davao del Norte 5/2/
 By meal period (open at 7:30 / 12:00 / 18:30): 55 / 119 / 118 restaurants; halal 17 / 43 / 41, vegan 10 / 27 / 27, peanut 22 / 52 / 50.
 Only 55 restaurants open for breakfast, which is why breakfast has the fewest choices.
 
+## Shareable demonstration link (for a panel, on any device)
+
+A DOT administrator can hand out a temporary link so that anyone, on any phone, laptop or browser, can use the trip planner with the demonstration
+dietary data. No account is needed and the link gives no administrative rights.
+
+**Generate and share it**
+1. Sign in at `/portal/login` as a DOT administrator and open **Food demo mode** in the left menu (`/portal/admin/food-demo`).
+2. Under **Shareable demonstration link** choose **Access expiration** (1 hour, 4 hours, 24 hours, 3 days or 7 days; pick one that covers the defense), optionally
+   add a label such as "Capstone panel", and press **Generate Demo Link**.
+3. The new link appears in the list marked **Active**. Press **Copy Demo Link** and send it (chat, email), or open **Show QR code** and let a phone scan it.
+4. Anyone who opens it lands on the trip planner with a yellow banner at the top: "Demonstration mode: dietary information is made-up sample data, not real
+   (simulated, not verified)." Itinerary meals show "Demonstration data" labels. **Exit demonstration** in the banner ends it for that browser.
+5. When the defense is over press **Revoke Demo Access**. Every device loses demonstration mode on its next page, and the link opens a "no longer valid" page.
+
+**How it works and what it cannot do**
+- Opening the link stores only the link's id in that browser's own server-side session. On every request the server checks that the link is still active, so
+  expiry and revocation take effect at once. The secret is in the address only once (the page redirects away from it), is stored hashed for lookup and
+  encrypted for the administrator's copy button, and a wrong, expired or revoked link all give the same "no longer valid" page.
+- It switches on the same in-memory demonstration dataset and the same recommendation engine as the administrator's own switch: the 5% binary food-restriction
+  weight, the 75/60/45% thresholds then closest eligible, mandatory restrictions never relaxed, variety, typed allergies. Nothing is copied or re-implemented.
+- It carries no sign-in: the visitor is not an administrator, cannot reach any `/portal/admin` page, and cannot create or revoke links. Creating and revoking
+  links are recorded in the audit log.
+- Nothing simulated is written as a restaurant record. Ordinary tourists, other devices without the link, and background jobs are unaffected.
+- Each device has its own session, so any number of devices can use one link at the same time. A session ends when the link expires or is revoked, when the
+  visitor presses **Exit demonstration**, or when the browser's session lapses (2 hours without activity).
+
 ## Demonstration mode and the demonstration dataset
 
 **Why it exists.** On the live site only four restaurants have verified dietary answers (vegetarian and vegan, none halal), so almost every real halal
