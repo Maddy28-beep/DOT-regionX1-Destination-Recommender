@@ -41,6 +41,31 @@
     </details>
 @endif
 
+@php
+    // Time on a day that still has room but could not be used: the schedule found no open, reachable place that fits.
+    $openTime = $stayNotices->where('type', 'open_time')->values();
+@endphp
+@if ($openTime->isNotEmpty())
+    <details class="itin-notice itin-omissions">
+        <summary>
+            <x-icon name="info" />
+            <span><strong>Some free time could not be filled.</strong> We searched every matching level (75%, 60%, 45% and the best remaining place) for an open, reachable destination that fits; none did.</span>
+            <span class="itin-omissions__toggle" aria-hidden="true">View details</span>
+        </summary>
+        <ul>
+            @foreach ($openTime as $gap)
+                <li><strong>Day {{ $gap['day'] }}</strong>: about {{ intdiv((int) $gap['minutes'], 60) > 0 ? intdiv((int) $gap['minutes'], 60).' h ' : '' }}{{ (int) $gap['minutes'] % 60 > 0 ? ((int) $gap['minutes'] % 60).' min' : '' }} of free time.
+                    @if (($gap['reason'] ?? '') === 'no_other_destination_in_reach')
+                        No other accredited destination is within reach of your chosen distance and budget.
+                    @else
+                        Of the {{ $gap['candidates_considered'] }} other {{ \Illuminate\Support\Str::plural('place', (int) $gap['candidates_considered']) }} within reach, we tried the {{ (int) ($gap['candidates_tried'] ?? 0) }} nearest across every matching level; none was open and reachable in time to fit before your next meal or the end of the day.
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    </details>
+@endif
+
 @if ($noSingleStay)
     <div class="itin-notice" role="note" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#fff7e6; border:1px solid #f0c36d;">
         <strong>No single DOT-accredited stay is open for every night of your trip.</strong>

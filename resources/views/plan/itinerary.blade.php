@@ -382,7 +382,7 @@
                                         @if ($byOperator && $item->id === $pickupBeforeId)
                                             @include('partials.itinerary-pickup-row', ['at' => $pickupAt, 'transport' => $transport])
                                         @endif
-                                        @include('partials.itinerary-timeline-row', ['beyondKm' => collect($provenance['beyond_distance']['stops'] ?? [])->pluck('km', 'id')->all(), 'item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
+                                        @include('partials.itinerary-timeline-row', ['alternatives' => collect(data_get($itinerary->stay_plan, 'notices', []))->where('type', 'suggested_alternative')->keyBy('destination_id')->all(), 'beyondKm' => collect($provenance['beyond_distance']['stops'] ?? [])->pluck('km', 'id')->all(), 'item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
                                     @endforeach
                                 </div>
 
