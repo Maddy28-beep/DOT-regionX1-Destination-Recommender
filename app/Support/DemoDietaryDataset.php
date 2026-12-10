@@ -41,6 +41,19 @@ final class DemoDietaryDataset
         'unknown' => [],
     ];
 
+    /**
+     * On top of its profile, each restaurant gets a few more accommodations so the allergies and ingredient needs are spread across many kinds of
+     * restaurant instead of sitting in a handful. Each attribute is given to about ADDON_SHARE percent of the restaurants, chosen by a fixed hash of
+     * (restaurant, attribute), so the result never changes between runs, and never contradicts the profile (a profile's own answer always wins; the
+     * unknown and partial fixtures and the meat house get none, and a meat house is never beef-free).
+     */
+    private const ADDONS = [
+        'allergen_peanut', 'allergen_nuts', 'allergen_shellfish', 'allergen_fish', 'allergen_milk', 'allergen_egg',
+        'allergen_soy', 'allergen_sesame', 'gluten_free', 'dairy_free', 'beef_free',
+    ];
+
+    private const ADDON_SHARE = 35;
+
     /** The order profiles are dealt to the restaurants of a group: every kind of match appears within the first few. */
     private const SEQUENCE = [
         'halal_vegan_veg', 'vegetarian', 'halal_veg', 'allergy_friendly', 'halal_only', 'vegan', 'no_pork',
@@ -108,6 +121,14 @@ final class DemoDietaryDataset
             $states = [];
             foreach (self::PROFILES[$profile] as $attribute => $code) {
                 $states[$attribute] = ['support' => $code === 'S' ? Record::SUPPORTED : Record::NOT_SUPPORTED, 'origin' => Record::DEMONSTRATION];
+            }
+
+            if (! in_array($profile, ['unknown', 'partial_info', 'meat_house'], true)) {
+                foreach (self::ADDONS as $attribute) {
+                    if (! isset($states[$attribute]) && crc32($restaurant->id.'|'.$attribute) % 100 < self::ADDON_SHARE) {
+                        $states[$attribute] = ['support' => Record::SUPPORTED, 'origin' => Record::DEMONSTRATION];
+                    }
+                }
             }
 
             $result[(int) $restaurant->id] = ['profile' => $profile, 'states' => $states];

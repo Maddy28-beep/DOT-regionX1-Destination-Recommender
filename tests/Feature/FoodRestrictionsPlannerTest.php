@@ -757,4 +757,51 @@ class FoodRestrictionsPlannerTest extends TestCase
         $stops = $this->meals(['food_restrictions' => ['vegan'], 'food_restrictions_note' => 'milk allergy']);
         $this->assertNull($stops->first()->restaurant_id, 'a milk allergy needs the restaurant to say so');
     }
+
+    // ------------------------------------------------------------------------------------------------------ variety across the trip
+
+    public function test_meals_use_different_qualifying_restaurants_instead_of_the_same_one(): void
+    {
+        foreach (range(1, 6) as $n) {
+            $this->verifiedHalal('Variety Halal '.$n, $n / 10);
+        }
+
+        $stops = $this->meals(['food_restrictions' => ['halal']], 3);
+        $ids = $stops->pluck('restaurant_id')->all();
+        $assigned = array_values(array_filter($ids));
+
+        $this->assertNotEmpty($assigned);
+        $this->assertSame(0, $stops->whereNull('restaurant_id')->count(), 'variety must not cause fallback meals');
+        foreach (array_slice($ids, 1) as $i => $id) {
+            $this->assertNotSame($ids[$i], $id, 'no meal repeats the one just before it');
+        }
+        $this->assertGreaterThanOrEqual(min(count($assigned), 5), count(array_unique($assigned)), 'six qualify, so at least five different ones are used');
+    }
+
+    public function test_a_single_qualifying_restaurant_is_repeated_rather_than_leaving_meals_without_one(): void
+    {
+        $only = $this->verifiedHalal('The Only Halal', 0.3);
+        $this->restaurant('Not Halal Grill', 'Filipino', $this->north(0.2), self::MAA['lng']);
+
+        $stops = $this->meals(['food_restrictions' => ['halal']], 2);
+
+        $this->assertSame(0, $stops->whereNull('restaurant_id')->count(), 'repeating the one eligible restaurant beats a fallback meal');
+        $this->assertSame([$only->id], $stops->pluck('restaurant_id')->unique()->values()->all());
+    }
+
+    public function test_variety_never_brings_in_a_restaurant_that_does_not_meet_the_restriction(): void
+    {
+        foreach (range(1, 3) as $n) {
+            $this->verifiedHalal('Halal Place '.$n, $n / 10);
+        }
+        foreach (range(1, 6) as $n) {
+            $this->restaurant('Plain Place '.$n, 'Filipino', $this->north($n / 10), self::MAA['lng']);
+        }
+
+        $stops = $this->meals(['food_restrictions' => ['halal']], 3);
+        $names = Restaurant::whereIn('id', $stops->pluck('restaurant_id')->filter())->pluck('name');
+
+        $this->assertNotEmpty($names);
+        $this->assertTrue($names->every(fn ($n) => str_starts_with($n, 'Halal Place')), 'only the halal restaurants, however many plain ones are near');
+    }
 }

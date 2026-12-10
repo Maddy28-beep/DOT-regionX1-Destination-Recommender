@@ -231,4 +231,37 @@ class FoodDemoDatasetTest extends TestCase
         $this->assertNull(Restaurant::withoutGlobalScopes()->find($demo->id));
         $this->assertNotNull(Restaurant::withoutGlobalScopes()->find($real->id));
     }
+
+    public function test_allergies_and_ingredient_needs_are_spread_across_many_restaurants_not_a_handful(): void
+    {
+        $this->makeRestaurants(60);
+        $summary = DemoDietaryDataset::summary();
+        $total = $summary['restaurants'];
+
+        foreach (['allergen_peanut', 'allergen_nuts', 'allergen_shellfish', 'allergen_fish', 'allergen_milk', 'allergen_egg', 'allergen_soy', 'allergen_sesame', 'gluten_free', 'dairy_free', 'beef_free'] as $attribute) {
+            $n = $summary['supported'][$attribute];
+            $this->assertGreaterThanOrEqual((int) floor($total * 0.15), $n, $attribute.' is offered by a fair share of the restaurants');
+            $this->assertLessThan((int) ceil($total * 0.85), $n, $attribute.' is not offered by every restaurant');
+        }
+    }
+
+    public function test_the_extra_accommodations_never_contradict_a_profile_and_skip_the_fixtures(): void
+    {
+        $this->makeRestaurants(60);
+
+        foreach (DemoDietaryDataset::all() as $entry) {
+            $s = $entry['states'];
+            if (in_array($entry['profile'], ['unknown', 'partial_info', 'meat_house'], true)) {
+                $this->assertTrue($entry['profile'] !== 'unknown' || $s === [], 'the unknown fixture stays empty');
+                $this->assertArrayNotHasKey('beef_free', $s, 'a meat house is never beef-free');
+            }
+            if (($s['vegan']['support'] ?? null) === 'supported') {
+                $this->assertNotSame('not_supported', $s['dairy_free']['support'] ?? null);
+            }
+            if (($s['allergen_shellfish']['support'] ?? null) === 'not_supported') {
+                $this->assertNotSame('supported', $s['allergen_shellfish']['support']);
+            }
+        }
+        $this->assertSame(DemoDietaryDataset::all(), (function () { DemoDietaryDataset::flush(); return DemoDietaryDataset::all(); })(), 'deterministic');
+    }
 }
