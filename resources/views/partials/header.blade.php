@@ -11,7 +11,6 @@
 </div>
 <script src="{{ asset('js/navigation-loading.js') }}?v={{ filemtime(public_path('js/navigation-loading.js')) }}" defer></script>
 <div class="site-topbar">
-    @include('partials.food-demo-banner')
     @if (($ribbonAdvisories ?? collect())->isNotEmpty())
         <x-advisory-ribbon :advisories="$ribbonAdvisories" />
     @endif
