@@ -16,6 +16,9 @@ final class Features
 
     public const ASSOCIATION_RULES_TABLE = 'association_rules_table';
 
+    /** Demonstration mode for every visitor (see config/features.php). Read on every web request by FoodDemoSession. */
+    public const GLOBAL_DEMO_MODE = 'global_demo_mode';
+
     public static function on(string $name): bool
     {
         try {
@@ -30,6 +33,38 @@ final class Features
         }
 
         return (bool) config('features.'.$name, false);
+    }
+
+    /** The stored value of a switch, or null when no row exists or it cannot be read. */
+    public static function stored(string $name): ?bool
+    {
+        try {
+            if (Schema::hasTable('feature_flags')) {
+                $value = DB::table('feature_flags')->where('name', $name)->value('enabled');
+
+                return $value === null ? null : (bool) $value;
+            }
+        } catch (Throwable) {
+            // unreadable: the caller falls back to its default
+        }
+
+        return null;
+    }
+
+    /** Writes a switch to the database (it outlives restarts and deploys, and every server process reads it on the next request). */
+    public static function set(string $name, bool $enabled): void
+    {
+        DB::table('feature_flags')->updateOrInsert(['name' => $name], ['enabled' => $enabled, 'updated_at' => now()]);
+    }
+
+    /** When a switch was last written, or null when it still follows its config default. */
+    public static function changedAt(string $name): ?string
+    {
+        try {
+            return DB::table('feature_flags')->where('name', $name)->value('updated_at');
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     public static function tripLocation(): bool

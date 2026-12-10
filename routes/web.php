@@ -233,8 +233,6 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
     Route::get('/audit-log', [\App\Http\Controllers\Admin\AdminAuditLogController::class, 'index'])->name('audit-log');
     Route::get('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'show'])->name('food-demo');
     Route::post('/food-demo', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'toggle'])->name('food-demo.toggle');
-    Route::post('/food-demo/links', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'issueLink'])->middleware('throttle:20,1')->name('food-demo.links.store');
-    Route::post('/food-demo/links/{link}/revoke', [\App\Http\Controllers\Admin\AdminFoodDemoController::class, 'revokeLink'])->whereNumber('link')->name('food-demo.links.revoke');
     Route::get('/support-requests', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'index'])->name('support-requests');
     Route::post('/support-requests/{supportRequest}/resolve', [\App\Http\Controllers\Admin\AdminSupportRequestController::class, 'resolve'])->whereNumber('supportRequest')->name('support-requests.resolve');
     Route::get('/search', \App\Http\Controllers\Admin\AdminSearchController::class)->middleware('throttle:90,1')->name('search');
