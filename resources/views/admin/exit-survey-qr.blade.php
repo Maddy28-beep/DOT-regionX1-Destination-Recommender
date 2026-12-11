@@ -43,9 +43,9 @@
     @endif
 
     <main class="sheet">
-        <div class="kicker">how was your trip?</div>
-        <h1>Tell us about your Davao visit</h1>
-        <p class="lead">Finished your trip? Scan the code and share where you went. It takes about two minutes and helps DOT Region XI improve tourism.</p>
+        <div class="kicker">leaving davao?</div>
+        <h1>Scan before you go</h1>
+        <p class="lead">Tell us where you went. It takes about two minutes and helps DOT Region XI improve tourism.</p>
 
         <img class="qr" src="{{ $qr }}" alt="QR code that opens the visitor exit survey at {{ $url }}">
 
