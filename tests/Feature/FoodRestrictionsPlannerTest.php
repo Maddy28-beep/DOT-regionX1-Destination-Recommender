@@ -460,11 +460,11 @@ class FoodRestrictionsPlannerTest extends TestCase
         $restrictions = strpos($html, 'id="food-restrictions"');
         $this->assertNotFalse($restrictions);
         $this->assertStringContainsString('placeholder="e.g., peanut allergy, no pork, lactose intolerance"', $html);
-        $this->assertStringContainsString('Additional food restrictions or allergies <span class="pc-optional">(Optional)</span>', $html);
-        $this->assertStringContainsString('Select your dietary restrictions. Only restaurants with confirmed support for your selected restrictions will be eligible for automatic meal recommendations.', $html);
-        $this->assertStringContainsString('Food restrictions <span class="pc-optional">(Optional)</span>', $html);
-        $this->assertStringContainsString('For your safety, please confirm dietary and allergy information directly with the restaurant.', $html);
-        $this->assertLessThan(strpos($html, 'Select your dietary restrictions.'), strpos($html, 'Food restrictions <span'), 'the description sits below the heading');
+        $this->assertStringContainsString('Allergies or other food restrictions <span class="pc-optional">Optional</span>', $html);
+        $this->assertStringContainsString('Choose all that apply. We’ll suggest restaurants with confirmed support.', $html);
+        $this->assertStringContainsString('Dietary needs <span class="pc-optional">Optional</span>', $html);
+        $this->assertStringContainsString('Please confirm dietary and allergy details directly with the restaurant.', $html);
+        $this->assertLessThan(strpos($html, 'Choose all that apply.'), strpos($html, 'Dietary needs <span'), 'the description sits below the heading');
         foreach (['Halal', 'Vegan', 'Vegetarian', 'None'] as $label) {
             $this->assertStringContainsString('<span>'.$label.'</span>', $html);
         }

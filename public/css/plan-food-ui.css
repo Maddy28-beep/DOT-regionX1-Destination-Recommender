@@ -1,0 +1,204 @@
+/*
+ * Plan My Trip, "What would you love to do?": the food part (Food you would like, Food restrictions, the allergy note) and the
+ * folded "More preferences". Presentation only: the same inputs, names and scripts; loaded last so it settles the layers above.
+ */
+
+/* Each food question is its own card, set apart from the interest cards above it. */
+.plan-wizard .pc-food-section {
+    margin: 16px 0 0;
+    padding: 14px 16px 16px;
+    border: 1px solid #dfe6df;
+    border-radius: 12px;
+    background: #fff;
+    min-width: 0;
+}
+.plan-wizard .plan-cuisine.pc-food-section { margin-bottom: 0; container-type: inline-size; }
+.plan-wizard .plan-food-restrictions.pc-food-section { margin-top: 12px; padding: 14px 16px 16px; border: 1px solid #dfe6df; }
+/* The cards replace the rule that used to separate the two questions. */
+.plan-wizard .pc-divider:has(+ .pc-food-section) { display: none; }
+
+.plan-wizard .pc-food-section.pc-group > legend:not(.sr-only) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    float: left;
+    width: 100%;
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    line-height: 1.35;
+}
+.plan-wizard .pc-food-section > legend + * { clear: both; }
+.plan-wizard .pc-food-section__icon {
+    display: inline-grid;
+    vertical-align: middle;
+    margin: -3px 0 0;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #e6f2ea;
+    color: var(--primary);
+}
+.plan-wizard .pc-food-section__icon svg { width: 17px; height: 17px; }
+.plan-wizard .pc-food-section .pc-optional { display: inline-block; vertical-align: middle; padding: 1px 7px; border-radius: 6px; background: #e6f0e5; font-weight: 500; color: #375641; font-size: 11px; line-height: 1.4; }
+
+/* The help line runs the full width of the card instead of a narrow column, and sits under the heading's text. */
+.plan-wizard .pc-food-section .pc-help { max-width: none; margin: 0 0 12px 40px; font-size: 13px; line-height: 1.45; font-weight: 400; }
+
+/* Chips in an even grid, so no option is left alone on a second row. */
+.plan-wizard .pc-food-section .pc-chips--food {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+.plan-wizard .pc-food-section .pc-chips--food .pc-chip,
+.plan-wizard #plan-step-1 .pc-food-section .pc-chips--food .pc-chip {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #dfe6df;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    justify-content: flex-start;
+    text-align: left;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.plan-wizard #plan-step-1 .pc-food-section .pc-chip > span { font-size: inherit; }
+.plan-wizard .pc-food-section .pc-chips--food .pc-chip:hover { border-color: var(--primary); }
+.plan-wizard .pc-food-section .pc-chips--food .pc-chip:has(input:checked),
+.plan-wizard #plan-step-1 .pc-food-section .pc-chips--food .pc-chip:has(input:checked) { background: #e9f5ec; border-color: #0b6b4f; color: #084d39; box-shadow: 0 0 0 1px #0b6b4f; }
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip,
+.plan-wizard #plan-step-1 .plan-cuisine.pc-food-section .pc-chip { gap: 7px; }
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip svg { width: 18px; height: 18px; flex: none; color: #0b6b4f; }
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip:has(input:checked) svg,
+.plan-wizard #plan-step-1 .pc-food-section .pc-chip:has(input:checked) > span { color: #084d39; }
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip:has(input:checked) span::before { content: none; }
+.plan-wizard .pc-food-section .pc-chips--food .pc-chip:has(input:focus-visible) { outline: 3px solid #b77519; outline-offset: 3px; }
+
+/* Restrictions: four equal chips with an icon each; the filled chip already says it is chosen, so no extra tick. */
+.plan-wizard .pc-food-section .pc-chips--restrictions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plan-wizard .pc-food-section .pc-chips--restrictions .pc-chip { gap: 8px; }
+.plan-wizard .pc-food-section .pc-chips--restrictions .pc-chip svg { flex: none; width: 17px; height: 17px; color: var(--primary); }
+.plan-wizard .pc-food-section .pc-chips--restrictions .pc-chip:has(input:checked) svg { color: #0b6b4f; }
+.plan-wizard .pc-food-section .pc-chips--restrictions .pc-chip:has(input:checked) span::before { content: none; }
+
+/* The allergy note: a calm field under its own small heading. */
+.plan-wizard .pc-food-section .pc-note-field { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.plan-wizard .pc-food-section .pc-note-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+.plan-wizard .pc-food-section textarea.pc-note {
+    width: 100%;
+    min-height: 54px;
+    height: 54px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+.plan-wizard .pc-food-section .pc-note:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 106, 79, .16); }
+.plan-wizard .pc-food-section .pc-safety {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff4da;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.plan-wizard .pc-food-section .pc-safety svg { flex: none; margin-top: 2px; color: var(--primary); }
+.plan-wizard .pc-food-section .pc-safety--warn { background: #fff7e6; }
+.plan-wizard .pc-food-section .pc-food-reading:empty { display: none; }
+.plan-wizard .pc-food-section .pc-note-help { margin: 4px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+/* Real controls keep the single cuisine choice and dietary checkboxes accessible. */
+.plan-wizard .pc-food-section .pc-chips--food .pc-chip input,
+.plan-wizard #plan-step-1 .pc-food-section .pc-chips--food .pc-chip input {
+    position: static; opacity: 1; pointer-events: auto; flex: none; order: 3;
+    width: 14px; height: 14px; min-height: 0; margin: 0 0 0 auto;
+    accent-color: #0b6b4f;
+}
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip--any { grid-column: 1 / -1; justify-self: start; min-width: 132px; }
+.plan-wizard .plan-cuisine.pc-food-section .pc-chip--any input,
+.plan-wizard #plan-step-1 .plan-cuisine.pc-food-section .pc-chip--any input { order: 0; margin: 0; }
+
+/* "More preferences · amenities · optional": a card row that reads as something to open, not a stray line of text. */
+.plan-wizard #plan-step-1 .plan-optional,
+.plan-wizard #plan-step-2 .plan-optional { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.plan-wizard #plan-step-1 .plan-optional > summary,
+.plan-wizard #plan-step-2 .plan-optional > summary { padding: 14px 18px; font-size: .9rem; font-weight: 700; color: var(--primary-dark); cursor: pointer; }
+.plan-wizard #plan-step-1 .plan-optional > summary:hover,
+.plan-wizard #plan-step-2 .plan-optional > summary:hover { background: #f6faf7; border-radius: 14px; }
+
+/* Amenities need room for longer names, especially alongside the planner sidebar. */
+.plan-wizard #plan-step-1 .plan-optional:has(.pc-amenities) > summary {
+    padding: 18px 22px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.plan-wizard #plan-step-1 .plan-optional .pc-amenities {
+    padding: 22px;
+    margin: 0;
+    border-top: 1px solid var(--border);
+}
+.plan-wizard #plan-step-1 .pc-amenities .pc-interest-heading {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.plan-wizard #plan-step-1 .pc-amenities .pc-legend { margin: 0; font-size: 16px; line-height: 1.4; }
+.plan-wizard #plan-step-1 .pc-amenities .field-required-hint {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    font-style: normal;
+}
+.plan-wizard #plan-step-1 .pc-amenities .pc-checks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.plan-wizard #plan-step-1 .pc-amenities .pc-check { min-width: 0; min-height: 72px; padding: 14px; gap: 12px; border-radius: 12px; }
+.plan-wizard #plan-step-1 .pc-amenities .pc-check__text { font-size: 14px; line-height: 1.5; overflow-wrap: normal; }
+.plan-wizard #plan-step-1 .pc-amenities .pc-check__icon { width: 24px; height: 24px; }
+.plan-wizard #plan-step-1 .pc-amenities .pc-selection-count { flex: none; margin-top: 2px; }
+@media (min-width: 641px) and (max-width: 1000px) {
+    .plan-wizard #plan-step-1 .pc-amenities .pc-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .plan-wizard #plan-step-1 .plan-optional:has(.pc-amenities) > summary { padding: 18px 16px; }
+    .plan-wizard #plan-step-1 .plan-optional .pc-amenities { padding: 20px 16px; }
+    .plan-wizard #plan-step-1 .pc-amenities .pc-checks { grid-template-columns: 1fr; gap: 12px; }
+    .plan-wizard #plan-step-1 .pc-amenities .pc-check { min-height: 64px; padding: 14px 16px; }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+    .plan-wizard .pc-food-section .pc-chips--food { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .plan-wizard .pc-food-section .pc-chips--restrictions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* The planner has a sidebar: fit the choices to the card, rather than the viewport. */
+@container (min-width: 480px) and (max-width: 780px) {
+    .plan-wizard .plan-cuisine.pc-food-section .pc-chips--food { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plan-wizard .pc-food-section .pc-chips--food .pc-chip { transition: none; }
+}
+@media (max-width: 640px) {
+    .plan-wizard .pc-food-section { padding: 14px 14px 16px; }
+    .plan-wizard .plan-food-restrictions.pc-food-section { padding: 14px 14px 16px; }
+    .plan-wizard .pc-food-section .pc-help { margin-left: 0; }
+    .plan-wizard .pc-food-section .pc-chips--food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-wizard .pc-food-section .pc-chips--restrictions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-wizard .pc-food-section textarea.pc-note { font-size: 16px; }
+}
+/* iPhone width: two chips a row leaves about 150px each; tighten them so "International" and its radio still fit. */
+@media (max-width: 420px) {
+    .plan-wizard .plan-cuisine.pc-food-section .pc-chip,
+    .plan-wizard #plan-step-1 .plan-cuisine.pc-food-section .pc-chip { padding: 8px; gap: 6px; font-size: 12.5px; }
+    .plan-wizard .plan-cuisine.pc-food-section .pc-chip svg { width: 16px; height: 16px; }
+    .plan-wizard .pc-food-section .pc-chips--food { gap: 6px; }
+}

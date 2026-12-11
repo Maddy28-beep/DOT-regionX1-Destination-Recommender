@@ -8,27 +8,30 @@
     $restrictionNote = old('food_restrictions_note', $preference->food_restrictions_note);
 @endphp
 <div class="pc-divider" aria-hidden="true"></div>
-<fieldset class="pc-group plan-food-restrictions" id="food-restrictions" data-food-restrictions aria-describedby="food-restrictions-help">
-    <legend>Food restrictions <span class="pc-optional">(Optional)</span></legend>
-    <p class="pc-help" id="food-restrictions-help">Select your dietary restrictions. Only restaurants with confirmed support for your selected restrictions will be eligible for automatic meal recommendations.</p>
-    <div class="pc-chips pc-chips--food">
+<fieldset class="pc-group plan-food-restrictions pc-food-section" id="food-restrictions" data-food-restrictions aria-describedby="food-restrictions-help">
+    <legend><span class="pc-food-section__icon" aria-hidden="true"><x-icon name="shield-check" /></span><span>Dietary needs <span class="pc-optional">Optional</span></span></legend>
+    <p class="pc-help" id="food-restrictions-help">Choose all that apply. We’ll suggest restaurants with confirmed support.</p>
+    @php $restrictionIcons = ['halal' => 'moon', 'vegan' => 'leaf', 'vegetarian' => 'bowl', 'none' => 'x-circle']; @endphp
+    <div class="pc-chips pc-chips--food pc-chips--restrictions">
         @foreach (\App\Support\FoodRestrictions::OPTIONS as $key => $label)
-            <label class="pc-chip">
+            <label class="pc-chip pc-chip--icon">
                 <input type="checkbox" name="food_restrictions[]" value="{{ $key }}" @checked(in_array($key, $chosenRestrictions, true))>
+                <x-icon :name="$restrictionIcons[$key] ?? 'utensils'" />
                 <span>{{ $label }}</span>
             </label>
         @endforeach
     </div>
     <div class="pc-note-field">
-        <label for="food_restrictions_note" class="pc-note-label">Additional food restrictions or allergies <span class="pc-optional">(Optional)</span></label>
+        <label for="food_restrictions_note" class="pc-note-label">Allergies or other food restrictions <span class="pc-optional">Optional</span></label>
         {{-- One logical line (Enter does nothing, the server folds whitespace); two visible lines so several items fit on a phone. --}}
         <textarea id="food_restrictions_note" name="food_restrictions_note" rows="2" maxlength="{{ \App\Support\FoodRestrictions::NOTE_MAX }}"
-                  autocomplete="off" enterkeyhint="done" class="pc-note" aria-describedby="food-restrictions-safety food-restrictions-conflict"
+                  autocomplete="off" enterkeyhint="done" class="pc-note" aria-describedby="food-note-help food-restrictions-safety food-restrictions-conflict"
                   placeholder="e.g., peanut allergy, no pork, lactose intolerance">{{ $restrictionNote }}</textarea>
         @error('food_restrictions_note')<p class="field-error">{{ $message }}</p>@enderror
+        <p class="pc-note-help" id="food-note-help">These notes do not guarantee a restaurant can accommodate your needs.</p>
         <p class="pc-safety" id="food-restrictions-safety">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg>
-            <span>For your safety, please confirm dietary and allergy information directly with the restaurant.</span>
+            <span>Please confirm dietary and allergy details directly with the restaurant.</span>
         </p>
         <p class="pc-safety pc-safety--warn" id="food-restrictions-conflict" data-food-conflict hidden role="status">You ticked None but also typed a restriction. We will still read what you typed and ask you to confirm it.</p>
     </div>

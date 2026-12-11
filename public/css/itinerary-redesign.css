@@ -811,3 +811,20 @@
   div.other-place__swap { flex-basis: auto; padding-left: 0; }
   div.other-place__swap .other-place__btn { width: auto; padding: 6px 12px; }
 }
+
+/* ---- too few places of the traveller's interests within their distance (App\Support\InterestShortfall) ---- */
+.itin-shortfall { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #b9d3ef; border-radius: 14px; background: #f1f7fe; }
+.itin-shortfall__icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: #dcebfb; color: #1f5d99; }
+.itin-shortfall__icon svg { width: 20px; height: 20px; }
+.itin-shortfall__text { display: grid; gap: 2px; min-width: 0; font-size: .9rem; line-height: 1.45; }
+.itin-shortfall__text strong { color: #173f66; }
+.itin-shortfall__text span { color: #3b5670; font-size: .85rem; }
+.itin-shortfall__action { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-inline-start: auto; padding: 8px 14px; border: 1px solid #1f5d99; border-radius: 999px; background: #fff; color: #1f5d99; font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.itin-shortfall__action:hover { background: #1f5d99; color: #fff; }
+.itin-shortfall__action:focus-visible { outline: 3px solid #e98543; outline-offset: 2px; }
+@media (max-width: 640px) {
+    .itin-shortfall { flex-wrap: wrap; align-items: flex-start; }
+    .itin-shortfall__text { flex: 1 1 200px; }
+    .itin-shortfall__action { width: 100%; justify-content: center; white-space: normal; margin-inline-start: 0; min-height: 44px; }
+}
+@media print { .itin-shortfall__action { display: none; } }

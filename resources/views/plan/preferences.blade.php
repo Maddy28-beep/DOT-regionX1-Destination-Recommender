@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="{{ asset('css/plan-origin-screen.css') }}?v={{ filemtime(public_path('css/plan-origin-screen.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/plan-trip-screen.css') }}?v={{ filemtime(public_path('css/plan-trip-screen.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/plan-datetime-picker.css') }}?v={{ filemtime(public_path('css/plan-datetime-picker.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/plan-food-ui.css') }}?v={{ filemtime(public_path('css/plan-food-ui.css')) }}">
 @if (\App\Support\Features::tripLocation())
 <script>document.documentElement.classList.add('plan-origin-gating');</script>
 @endif

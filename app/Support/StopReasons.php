@@ -51,12 +51,17 @@ final class StopReasons
                 .$destination->review_count.' '.($destination->review_count === 1 ? 'review' : 'reviews');
         }
 
+        // A stop that fits none of the ticked interests was taken to fill the days (the range held too few that do); say so
+        // plainly rather than call it one of the best matches.
+        $unmatched = $interests !== [] && $matched === [];
+
         if ($facts === []) {
-            $facts[] = 'One of the best matches for your answers';
+            $facts[] = $unmatched ? 'One of the best-scoring places nearby' : 'One of the best matches for your answers';
         }
 
         $sentence = match (true) {
             $matched !== [] => 'Chosen because it matches your interest in '.self::list(array_slice($matched, 0, 2)).'.',
+            $unmatched => 'Added to fill your days; it does not match '.InterestShortfall::list($interests, 'or').'.',
             default => 'Chosen as one of the best-scoring places for your answers.',
         };
 
