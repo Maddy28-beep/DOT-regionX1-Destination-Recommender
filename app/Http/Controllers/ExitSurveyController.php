@@ -96,6 +96,12 @@ class ExitSurveyController extends Controller
 
     public function create(): View
     {
+        // A trip planned in this browser that has not reached its last day: the survey waits for it (ExitSurveyWindow).
+        $plan = \App\Support\ExitSurveyWindow::sessionPreference(request());
+        if (! request()->boolean('test') && ! \App\Support\ExitSurveyWindow::isOpen($plan)) {
+            return view('exit-survey.not-yet', ['opensOn' => \App\Support\ExitSurveyWindow::opensOn($plan)]);
+        }
+
         $placeModels = [
             'destination' => Destination::class,
             'accommodation' => Accommodation::class,
@@ -181,6 +187,13 @@ class ExitSurveyController extends Controller
             \Illuminate\Support\Facades\Log::info('Exit survey ignored: honeypot field filled', ['ip' => $request->ip()]);
 
             return redirect()->route('exit-survey.create')->with(Toast::success('Thanks for your feedback', 'Your response helps DOT Region XI improve tourism services.'));
+        }
+
+        // Not before the trip it reports on: a plan in this session whose last day has not come yet is refused, so visits
+        // that never happened do not reach DOT's statistics or the association rules. Trial-mode surveys are not counted.
+        $plan = \App\Support\ExitSurveyWindow::sessionPreference($request);
+        if (! $request->boolean('test') && ! \App\Support\ExitSurveyWindow::isOpen($plan)) {
+            return redirect()->route('exit-survey.create');
         }
 
         $visitableKinds = implode('|', self::VISITABLE_KINDS);

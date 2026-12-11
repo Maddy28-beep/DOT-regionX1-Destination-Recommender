@@ -76,19 +76,24 @@
     </div>
 </div>
 </div>
-@php $cuisineChips = \App\Support\CategoryChips::cuisines(); $chosenCuisine = old('food_cuisine', $preference->food_cuisine); @endphp
+@php
+    $cuisineChips = \App\Support\CategoryChips::cuisines();
+    $chosenCuisine = old('food_cuisine', $preference->food_cuisine);
+    $cuisineIcons = ['Asian' => 'bowl', 'Bar & Grill' => 'flame', 'Cafe' => 'coffee', 'Filipino' => 'utensils', 'International' => 'globe', 'Italian & pizza' => 'pizza', 'Japanese' => 'bowl', 'Seafood' => 'fish'];
+@endphp
 @if ($cuisineChips->isNotEmpty())
-<fieldset class="pc-group plan-cuisine">
-    <legend>Food you would like</legend>
-    <p class="pc-help">Helps us pick where you eat. This is a flexible preference, not a requirement.</p>
+<fieldset class="pc-group plan-cuisine pc-food-section">
+    <legend><span class="pc-food-section__icon" aria-hidden="true"><x-icon name="utensils" /></span><span>What would you like to eat? <span class="pc-optional">Optional</span></span></legend>
+    <p class="pc-help">Choose your favorites, or stay open to anything.</p>
     <div class="pc-chips pc-chips--food">
-        <label class="pc-chip">
+        <label class="pc-chip pc-chip--any">
             <input type="radio" name="food_cuisine" value="" @checked(blank($chosenCuisine))>
             <span>No preference</span>
         </label>
         @foreach ($cuisineChips as $cuisine)
             <label class="pc-chip">
                 <input type="radio" name="food_cuisine" value="{{ $cuisine }}" @checked($chosenCuisine === $cuisine)>
+                <x-icon :name="$cuisineIcons[$cuisine] ?? 'utensils'" aria-hidden="true" />
                 <span>{{ $cuisine }}</span>
             </label>
         @endforeach

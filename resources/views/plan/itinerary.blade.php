@@ -176,6 +176,22 @@
                     'itinerary' => $itinerary,
                     'hasOvernight' => $itemsByDay->contains(fn ($rows) => $rows->contains('kind', 'overnight')),
                 ])
+                @php
+                    // Too few places of the traveller's interests within the distance they chose: say why other places fill the days.
+                    $shortfall = \App\Support\InterestShortfall::for($itinerary, $preference, $itinerary->items->where('kind', 'activity')->whereNotNull('destination_id'));
+                @endphp
+                @if ($shortfall)
+                    <div class="itin-shortfall" role="note" data-interest-shortfall>
+                        <span class="itin-shortfall__icon" aria-hidden="true"><x-icon name="compass" /></span>
+                        <div class="itin-shortfall__text">
+                            <strong>{{ \App\Support\InterestShortfall::headline($shortfall) }}</strong>
+                            <span>{{ \App\Support\InterestShortfall::detail($shortfall) }}</span>
+                        </div>
+                        @if ($action = \App\Support\InterestShortfall::action($shortfall))
+                            <a href="{{ route('plan.edit') }}" class="itin-shortfall__action">{{ $action }} <span aria-hidden="true">&rarr;</span></a>
+                        @endif
+                    </div>
+                @endif
             @endif
 
             <div class="itin-layout">
@@ -617,8 +633,14 @@
                 <img src="{{ asset('images/davo-survey-v2.webp') }}" alt="" width="128" height="154" loading="lazy">
                 <div>
                     <h2 id="itinerary-feedback-title">How was your Davao adventure?</h2>
-                    <p>After your trip, share your experience to help improve future recommendations.</p>
-                    <a href="{{ route('exit-survey.create') }}" class="btn btn-primary">Share feedback</a>
+                    @php $surveyOpens = \App\Support\ExitSurveyWindow::opensOn($preference); @endphp
+                    @if (\App\Support\ExitSurveyWindow::isOpen($preference))
+                        <p>After your trip, share your experience to help improve future recommendations.</p>
+                        <a href="{{ route('exit-survey.create') }}" class="btn btn-primary">Share feedback</a>
+                    @else
+                        {{-- The survey records real visits, so it opens on the last day of the trip (ExitSurveyWindow). --}}
+                        <p data-survey-opens>Come back on the last day of your trip, <strong>{{ \App\Support\ExitSurveyWindow::label($surveyOpens) }}</strong>, to share your experience and help improve future recommendations.</p>
+                    @endif
                     <p class="itinerary-feedback-note">Optional &middot; About 2 minutes</p>
                 </div>
             </section>
