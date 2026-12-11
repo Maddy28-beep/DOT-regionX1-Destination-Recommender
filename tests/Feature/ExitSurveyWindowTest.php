@@ -93,6 +93,31 @@ class ExitSurveyWindowTest extends TestCase
         $this->assertSame(1, ExitSurvey::withoutGlobalScopes()->count());
     }
 
+    public function test_the_survey_pop_up_waits_for_the_last_day_of_the_trip(): void
+    {
+        $plan = $this->plan();
+
+        $this->withSession([TripPlannerController::PREFERENCE_KEY => $plan->id])
+            ->get(route('home'))->assertOk()
+            ->assertSee('Enjoy your trip!')
+            ->assertSee('data-early="2027-01-17"', false)
+            ->assertSee('Your feedback survey opens on <strong>Sunday, 17 January 2027</strong>, the last day of your trip.', false)
+            ->assertSee('View my itinerary')
+            ->assertDontSee('How was your Davao trip?');
+
+        Carbon::setTestNow(Carbon::create(2027, 1, 17, 8, 0, 0, 'Asia/Manila'));
+        $this->withSession([TripPlannerController::PREFERENCE_KEY => $plan->id])
+            ->get(route('home'))->assertOk()
+            ->assertSee('How was your Davao trip?')
+            ->assertDontSee('Enjoy your trip!')
+            ->assertDontSee('data-early=', false);
+    }
+
+    public function test_the_survey_pop_up_is_available_to_a_visitor_with_no_plan(): void
+    {
+        $this->get(route('home'))->assertOk()->assertSee('How was your Davao trip?')->assertDontSee('Enjoy your trip!');
+    }
+
     public function test_the_itinerary_tells_the_traveller_when_the_survey_opens(): void
     {
         $plan = $this->plan();

@@ -8,6 +8,11 @@
     try { local = window.localStorage; session = window.sessionStorage; } catch (_) {}
     if (state && state.dataset.completed === 'true') write(local, 'dvo-survey-completed', 'true');
     if (!panel) return;
+    // "Enjoy your trip!": the survey is not open yet. Shown once per trip; its own key, so the real invitation on the
+    // last day is not held back by a snooze or a "shown" flag set here.
+    var early = panel.dataset.early;
+    var earlyKey = 'dvo-survey-early-' + early;
+    if (early && read(local, earlyKey) === 'true') return;
     var preview = panel.dataset.preview === 'true';
     if (!preview && (state.dataset.completed === 'true' || read(local, 'dvo-survey-completed') === 'true')) return;
     if (!preview && Number(read(local, 'dvo-survey-snooze')) > Date.now()) return;
@@ -23,12 +28,14 @@
     function dismiss() {
         var hadFocus = panel.contains(document.activeElement);
         panel.hidden = true;
-        if (!preview) write(local, 'dvo-survey-snooze', String(Date.now() + 7 * 86400000));
+        if (early) write(local, earlyKey, 'true');
+        else if (!preview) write(local, 'dvo-survey-snooze', String(Date.now() + 7 * 86400000));
         if (hadFocus && previousFocus && previousFocus.isConnected) previousFocus.focus();
     }
     panel.querySelectorAll('[data-survey-dismiss]').forEach(function (button) { button.addEventListener('click', dismiss); });
     panel.querySelector('[data-survey-answer]').addEventListener('click', function () {
-        if (!preview) write(local, 'dvo-survey-snooze', String(Date.now() + 7 * 86400000));
+        if (early) write(local, earlyKey, 'true');
+        else if (!preview) write(local, 'dvo-survey-snooze', String(Date.now() + 7 * 86400000));
     });
     panel.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') { event.preventDefault(); dismiss(); }
@@ -40,8 +47,11 @@
         }
         previousFocus = document.activeElement;
         panel.hidden = false;
-        if (!preview) write(session, 'dvo-survey-shown', 'true');
-        document.getElementById('surveyInviteAnnouncement').textContent = 'Finished exploring Davao? An optional exit survey invitation is available.';
+        if (early) write(local, earlyKey, 'true');
+        else if (!preview) write(session, 'dvo-survey-shown', 'true');
+        document.getElementById('surveyInviteAnnouncement').textContent = early
+            ? 'Enjoy your trip. The feedback survey opens on the last day of your trip.'
+            : 'Finished exploring Davao? An optional exit survey invitation is available.';
     }
     if (preview) show();
     else if (views >= 3 || panel.dataset.checkIn === 'true') setTimeout(show, 30000);
