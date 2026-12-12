@@ -120,12 +120,12 @@ final class FallbackMealPlanner
                     'threshold' => $found['threshold'], 'gaps' => $found['score']['gaps'], 'fallback_recovered' => true,
                     'food_evidence' => ['id' => $proof['evidence_id'] ?? null, 'origin' => $proof['evidence_origin'] ?? null,
                         'synthetic' => $proof['synthetic'] ?? false, 'option_name' => $proof['option_name'] ?? null, 'requirements' => $context['requirements']]],
-                'note' => (($proof['synthetic'] ?? false) ? 'Demonstration data only. Simulated meal option. '
-                    : ($context['requirements'] !== [] ? 'Documented meal option. ' : 'Nearby restaurant; no food restrictions selected. '))
-                    .(isset($proof['option_name']) ? 'Ask staff about '.$proof['option_name'].'. ' : '')
-                    .'Allow up to '.$travel['max_minutes'].' minutes for return travel inside this meal break; at least 30 minutes remain for dining. '
-                    .($shift !== 0 ? 'The meal uses existing free time so sightseeing and arrival times are unchanged. ' : '')
-                    .'Confirm ingredients and cross-contact with staff; this is not an allergy-safety guarantee.']);
+                'note' => (($proof['synthetic'] ?? false) ? 'Demonstration data only. '
+                    : ($context['requirements'] !== [] ? 'Documented meal option. ' : 'Nearby restaurant. '))
+                    .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
+                    .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
+                    .($shift !== 0 ? 'Uses free time; other stops unchanged. ' : '')
+                    .'Check ingredients and cross-contact with staff; not an allergy guarantee.']);
         }
         $trip->unsetRelation('items');
         $this->guard->validate($trip);

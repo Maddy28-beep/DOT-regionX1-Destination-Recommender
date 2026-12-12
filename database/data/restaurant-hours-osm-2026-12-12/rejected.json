@@ -1,0 +1,58 @@
+[
+ {
+  "restaurant_id": 1,
+  "name": "Marina Tuna Restaurant",
+  "osm_name": "Martina Tuna Grill & Restaurant",
+  "osm_opening_hours": "10:00-22:00",
+  "reason": "OSM name is \"Martina Tuna\", not the same name; no map pin to compare"
+ },
+ {
+  "restaurant_id": 27,
+  "name": "Marinatuna",
+  "osm_name": "Martina Tuna Grill & Restaurant",
+  "osm_opening_hours": "10:00-22:00",
+  "reason": "same as above"
+ },
+ {
+  "restaurant_id": 39,
+  "name": "Tsuru Incorporated(Camus)",
+  "osm_name": "Tsuru",
+  "osm_opening_hours": "Mo-Su 11:00-20:00",
+  "reason": "Camus branch has no map pin; the OSM Tsuru is another branch"
+ },
+ {
+  "restaurant_id": 251,
+  "name": "Jollibee - Sandawa",
+  "osm_name": "Jollibee",
+  "osm_opening_hours": "24/7",
+  "reason": "chain branch 0.78 km away: may be another branch"
+ },
+ {
+  "restaurant_id": 254,
+  "name": "Mang Inasal - Ilustre",
+  "osm_name": "Mang Inasal",
+  "osm_opening_hours": "Mo-Su 10:00-20:00",
+  "reason": "chain branch 0.56 km away"
+ },
+ {
+  "restaurant_id": 256,
+  "name": "Chowking - DMC, Bajada",
+  "osm_name": "Chowking",
+  "osm_opening_hours": "24/7",
+  "reason": "chain branch 0.44 km away"
+ },
+ {
+  "restaurant_id": 263,
+  "name": "Jollibee - Times Square",
+  "osm_name": "Jollibee",
+  "osm_opening_hours": "24/7",
+  "reason": "chain branch 0.52 km away"
+ },
+ {
+  "restaurant_id": 275,
+  "name": "Jollibee - Ponte Verde, Airport Road",
+  "osm_name": "Jollibee",
+  "osm_opening_hours": "24/7",
+  "reason": "chain branch 0.51 km away"
+ }
+]

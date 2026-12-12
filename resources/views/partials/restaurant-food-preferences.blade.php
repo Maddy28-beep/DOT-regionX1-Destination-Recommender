@@ -18,7 +18,7 @@
             $stated = ! $isConfirmed && $row['support'] !== 'unknown' && ($row['origin'] !== 'demonstration' || config('food_restrictions.demo_mode'));
         @endphp
         <div class="food-preferences__row">
-            <div class="food-preferences__heading"><strong>{{ $label }}</strong><span class="food-preferences__status {{ ($isConfirmed || ($stated && $row['support'] === 'supported')) ? 'is-confirmed' : '' }}">{{ $isConfirmed ? ($key === 'halal_certified' ? 'Confirmed' : 'Available') : ($stated ? \App\Support\DietaryInformation::label($row['support']) : 'Not confirmed') }}</span></div>
+            <div class="food-preferences__heading"><strong>{{ $label }}</strong><span class="food-preferences__status {{ ($isConfirmed || ($stated && $row['support'] === 'supported')) ? 'is-confirmed' : '' }}">{{ ($row['origin'] ?? null) === 'synthetic' ? 'Synthetic data' : ($isConfirmed ? ($key === 'halal_certified' ? 'Confirmed' : 'Available') : ($stated ? \App\Support\DietaryInformation::label($row['support']) : 'Not confirmed')) }}</span></div>
             @if ($isConfirmed)
                 <p>{{ $record->evidence }}</p>
                 @if ($key === 'halal_certified')<p>{{ $record->certifier }} · {{ $record->certificate_reference }}<br>{{ $record->coverage }}<br>Valid until {{ $record->expires_on->format('j M Y') }}</p>@endif
@@ -31,7 +31,7 @@
     @foreach ($others as $attribute => $row)
         <div class="food-preferences__row">
             <div class="food-preferences__heading"><strong>{{ \App\Models\RestaurantFoodPreference::attributes()[$attribute] }}</strong>
-                <span class="food-preferences__status {{ $row['support'] === 'supported' ? 'is-confirmed' : '' }}">{{ \App\Support\DietaryInformation::label($row['support']) }}</span></div>
+                <span class="food-preferences__status {{ $row['support'] === 'supported' ? 'is-confirmed' : '' }}">{{ $row['origin'] === 'synthetic' ? 'Synthetic data' : \App\Support\DietaryInformation::label($row['support']) }}</span></div>
             <p><small>{{ \App\Support\DietaryInformation::originLabel($row['origin']) }}</small></p>
         </div>
     @endforeach

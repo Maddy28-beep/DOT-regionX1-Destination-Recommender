@@ -61,6 +61,10 @@ final class DietaryInformation
             $read(Record::query()->where('data_origin', Record::DEMONSTRATION)->whereIn('support', [Record::SUPPORTED, Record::NOT_SUPPORTED]));
         }
 
+        if (config('food_restrictions.synthetic_dietary')) {
+            $read(Record::query()->where('data_origin', Record::SYNTHETIC)->whereIn('support', [Record::SUPPORTED, Record::NOT_SUPPORTED]));
+        }
+
         // Last, so a verified record wins over any other of the same attribute.
         $read(Record::query()->verifiedRecords());
 
@@ -80,7 +84,7 @@ final class DietaryInformation
         foreach (Record::attributes() as $attribute => $label) {
             $row = $rows->get($attribute);
             $verified = $row && $row->data_origin === Record::VERIFIED && $row->status === 'confirmed' && in_array($row->support, [Record::SUPPORTED, Record::NOT_SUPPORTED], true);
-            $out[$attribute] = $row && $row->support !== Record::UNKNOWN && ($verified || $row->data_origin !== Record::VERIFIED)
+            $out[$attribute] = $row && $row->support !== Record::UNKNOWN && ($verified || ($row->data_origin !== Record::VERIFIED && ($row->data_origin !== Record::SYNTHETIC || config('food_restrictions.synthetic_dietary'))))
                 ? ['support' => $row->support, 'origin' => $row->data_origin, 'row' => $row]
                 : ['support' => Record::UNKNOWN, 'origin' => null, 'row' => $row];
         }
@@ -290,6 +294,7 @@ final class DietaryInformation
             Record::VERIFIED => 'Verified by DOT',
             Record::DECLARED => 'Declared by the establishment, not independently verified',
             Record::DEMONSTRATION => 'Demonstration data, not real',
+            Record::SYNTHETIC => 'Synthetic dietary data - not verified',
             default => 'No information yet',
         };
     }
