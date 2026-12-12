@@ -1,0 +1,93 @@
+{
+    "Vales Beach Resort Complex & Hotel": [],
+    "Kalayaan Beach Resort": [],
+    "Toril Kubo Beach": [],
+    "Shimric Beachfarm Resort": [],
+    "Seagull White Sand Beach & Spa": [],
+    "Ocean View Beach Resort and Swimming Pool": [],
+    "Jones Beach Resort": [],
+    "Noriega Beach Resort": [],
+    "Redondo Beach Resort": [],
+    "Cloud Eagle Beach Resort": [],
+    "Mervillas Beach Resort": [],
+    "Sisoy Beach": [],
+    "Lanang Aplaya Resort": [],
+    "Davao Beach Club": [],
+    "Eden By The Sea": [],
+    "Samantha Beach Resort": [],
+    "Bonguyan Beach Resort": [],
+    "Felis Resort Complex": [],
+    "Mergrande Ocean Resort": [
+        {
+            "id": 154,
+            "name": "Mergrande Beach Resort",
+            "slug": "mergrande-beach-resort",
+            "location": "Purok 17 Bliss, Brgy. Aplaya, Davao City",
+            "latitude": 7.032152,
+            "longitude": 125.529048,
+            "is_accredited": 1,
+            "kind": "Accommodation",
+            "photos": []
+        }
+    ],
+    "Dumoy Garden Resort": [],
+    "Agawon Beach": [],
+    "Basiawan Beach": [],
+    "Blue Beach Inn & Resort": [],
+    "Cebulan Beach": [],
+    "Cogon Long Beach": [],
+    "Costafba Beach": [],
+    "Cream Sand Long Beach": [],
+    "Cruz Beach": [],
+    "Fernandez Beach Resort": [],
+    "Kisulad Beach": [],
+    "Linosutan Beach": [],
+    "Mangga Beach": [],
+    "Mayo Bay Park": [],
+    "NCCC Beach": [],
+    "Oboza Beach": [],
+    "San Antonio Beach": [],
+    "San Remigio Beach": [],
+    "South Malipano Beach": [],
+    "Tambo Beach": [],
+    "Tarragona Public Beach": [],
+    "Hof Gorei Beach Resort": [
+        {
+            "id": 52,
+            "name": "Hof Gorei Beach Resort",
+            "slug": "hof-gorei-beach-resort",
+            "location": "Purok 7, Brgy. Adecor, Island Garden City of Samal, Davao del Norte",
+            "latitude": 6.99392,
+            "longitude": 125.72789,
+            "is_accredited": 1,
+            "kind": "Accommodation",
+            "photos": []
+        }
+    ],
+    "Club Samal Resort": [
+        {
+            "id": 41,
+            "name": "Club Samal Resorts Development Inc.",
+            "slug": "club-samal-resorts-development-inc",
+            "location": "Brgy. Caliclic, Babak District, Island Garden City of Samal, Davao del Norte",
+            "latitude": 7.11004,
+            "longitude": 125.671809,
+            "is_accredited": 1,
+            "kind": "Accommodation",
+            "photos": []
+        }
+    ],
+    "Langoyon Beach Resort": [
+        {
+            "id": 145,
+            "name": "Langoyon Beach Resort",
+            "slug": "langoyon-beach-resort",
+            "location": "Purok Molave, Brgy. Baculin, Baganga, Davao Oriental",
+            "latitude": 7.4779697,
+            "longitude": 126.5950007,
+            "is_accredited": 1,
+            "kind": "Accommodation",
+            "photos": []
+        }
+    ]
+}

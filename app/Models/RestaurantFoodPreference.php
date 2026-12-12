@@ -57,6 +57,8 @@ class RestaurantFoodPreference extends Model
 
     public const DEMONSTRATION = 'demonstration';
 
+    public const SYNTHETIC = 'synthetic';
+
     protected $fillable = ['restaurant_id', 'preference', 'status', 'support', 'data_origin', 'source_url', 'source_name', 'evidence', 'checked_on',
         'certifier', 'certificate_reference', 'coverage', 'valid_from', 'expires_on'];
 

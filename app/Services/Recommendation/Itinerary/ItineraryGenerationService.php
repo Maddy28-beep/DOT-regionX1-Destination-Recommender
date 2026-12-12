@@ -140,6 +140,7 @@ class ItineraryGenerationService
         TravelWindow::set(...$preference->travelWindow());
         $this->regionNames = null;
         $this->stayMinutesMemo = [];
+        $this->schedule->forgetMealProofs();
         $this->mealCoverage = app(\App\Services\Recommendation\MealCoverage::class);
         $this->mealCoverage->prepare($preference);
         self::roomForDemonstrationCatalogue();
@@ -214,9 +215,20 @@ class ItineraryGenerationService
         if ($swaps === [] && $this->mealCoverage->active()) {
             // A larger sightseeing catalogue must not move a restricted traveller into a neighbourhood with no
             // documented feasible lunch. Keep scores/Table 8 intact; screen the scheduling pool like other feasibility rules.
-            $mealReady = $distinctRanked->filter(fn ($row) => $this->mealCoverage->lunchNear($row['destination'], $preference->travelWindow()[0]));
+            $lunchDay = $preference->travelWindow()[0];
+            $mealReady = $distinctRanked->filter(fn ($row) => $this->mealCoverage->lunchNear($row['destination'], $lunchDay));
             if ($mealReady->isNotEmpty()) {
-                $distinctRanked = $mealReady->values();
+                // The interests the traveller chose come before where the restaurants happen to be: when the places with a documented
+                // lunch nearby cannot fill the trip with the chosen interests (vegan restaurants are mostly in the city, the beaches are
+                // not), the other places of those interests stay in the pool, in rank order. Their meals then show the honest "no confirmed
+                // restaurant near here" note and the nearest alternatives. Places outside the chosen interests still need the lunch.
+                $interests = array_values(array_filter($preference->activities->pluck('activity')->all()));
+                $wanted = fn (array $row) => collect($interests)->contains(fn ($interest) => \App\Services\Recommendation\ContentBased\InterestCoverage::covers($row['destination'], (string) $interest));
+                $readyIds = array_flip($mealReady->pluck('destination.id')->all());
+                $capacity = array_sum(array_map('count', $this->dayCapacities($preference, $totalDays)));
+                $distinctRanked = ($interests !== [] && $mealReady->filter($wanted)->count() < $capacity)
+                    ? $distinctRanked->filter(fn ($row) => $wanted($row) || isset($readyIds[$row['destination']->id]))->values()
+                    : $mealReady->values();
             }
         }
 

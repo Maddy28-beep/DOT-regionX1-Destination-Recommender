@@ -12,11 +12,6 @@
                 <div class="stat-label" title="Davao City and five provinces; Samal is grouped with Davao del Norte.">Areas covered</div>
             </div>
             <div class="stat-item">
-                <span class="stat-icon"><x-icon name="utensils" /></span>
-                <div class="stat-num" data-count-up>{{ $stats['restaurants'] }}</div>
-                <div class="stat-label">Restaurants</div>
-            </div>
-            <div class="stat-item">
                 <span class="stat-icon"><x-icon name="building" /></span>
                 <div class="stat-num" data-count-up>{{ $stats['accommodations'] }}</div>
                 <div class="stat-label">Accommodations</div>

@@ -27,12 +27,16 @@ final class RestaurantFoodEligibility
                 'reason_code' => 'demonstration_disabled', 'supports' => [], 'synthetic' => true];
         }
         // Re-filter even an already-loaded relation: switching mode must invalidate old in-memory evidence.
-        $rows = $restaurant->foodPreferences->filter(function ($row) use ($demonstration) {
+        $syntheticFields = (bool) config('food_restrictions.synthetic_dietary', false);
+        $rows = $restaurant->foodPreferences->filter(function ($row) use ($demonstration, $syntheticFields) {
             $origin = $row->getAttribute('data_origin');
             if ($origin === 'demonstration') {
                 return $demonstration;
             }
 
+            if ($origin === 'synthetic') {
+                return $syntheticFields;
+            }
             return $origin === null || $origin === 'verified';
         })->map(function ($row) {
             $copy = clone $row;
@@ -48,16 +52,16 @@ final class RestaurantFoodEligibility
         $copy->setRelation('foodPreferences', $rows);
         $result = $this->assessEvidence($copy, $context, $date);
         $used = $rows->firstWhere('id', $result['evidence_id'] ?? null);
-        $synthetic = (bool) $restaurant->getAttribute('is_demonstration') || $used?->getAttribute('data_origin') === 'demonstration';
+        $synthetic = (bool) $restaurant->getAttribute('is_demonstration') || in_array($used?->getAttribute('data_origin'), ['demonstration', 'synthetic'], true);
         if ($result['eligible'] && in_array('halal_certified', $context['requirements'] ?? [], true)) {
             // A simulated certificate also makes an otherwise real meal claim a simulation.
             $certificate = $rows->first(fn ($row) => $row->preference === 'halal_certified'
                 && $this->documented($row, $date ?? today('Asia/Manila')) && $this->certificate($row, $date ?? today('Asia/Manila')));
-            $synthetic = $synthetic || $certificate?->getAttribute('data_origin') === 'demonstration';
+            $synthetic = $synthetic || in_array($certificate?->getAttribute('data_origin'), ['demonstration', 'synthetic'], true);
         }
 
         return $result + ['synthetic' => $synthetic, 'evidence_origin' => $synthetic ? 'demonstration' : ($used?->getAttribute('data_origin') ?? 'verified'),
-            'demonstration_notice' => $synthetic ? 'Demonstration data only; this is a simulated dietary accommodation.' : null];
+            'demonstration_notice' => $synthetic ? 'Synthetic dietary data for an academic prototype; not verified restaurant accommodation.' : null];
     }
 
     private function assessEvidence(Restaurant $restaurant, array $context, ?Carbon $date = null): array

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 4,
+    "name": "Arvie's Cafe",
+    "slug": "arvies-cafe",
+    "location": "Purok 4, Echavez St., Brgy. Pob., Nabunturan, Davao de Oro"
+  },
+  {
+    "id": 9,
+    "name": "Chow2 Restaurant & Catering Services",
+    "slug": "chow2-restaurant-catering-services",
+    "location": "Purok Lauaan B. Malnegro St. Poblacion Maragusan, Davao de Oro"
+  },
+  {
+    "id": 10,
+    "name": "ClareBites Cafe",
+    "slug": "clarebites-cafe",
+    "location": "Tinimbo, Brgy. Poblacion, Cateel, Davao Oriental"
+  },
+  {
+    "id": 11,
+    "name": "Delmor's Grill House",
+    "slug": "delmor-s-grill-house",
+    "location": "Blk 9 mabua, Brgy. Lambajon, Baganga, Davao Oriental"
+  },
+  {
+    "id": 12,
+    "name": "Diskanso Cafe",
+    "slug": "diskanso-cafe",
+    "location": "Mendoza Highway, Brgy. Kingking (Pob.), Pantukan, Davao de Oro"
+  },
+  {
+    "id": 13,
+    "name": "Dongturks Catering Services",
+    "slug": "dongturks-catering-services",
+    "location": "Purok 1, Cabinuangan, New Bataan, Davao De Oro"
+  },
+  {
+    "id": 16,
+    "name": "George BBQ",
+    "slug": "george-bbq",
+    "location": "Purok 1, Brgy. Poblacion, Compostela, Davao De Oro"
+  },
+  {
+    "id": 17,
+    "name": "Hillside 88 Bar and Restaurant",
+    "slug": "hillside-88-bar-and-restaurant",
+    "location": "Panaghiusa-2, Capitol Hill Brgy. Central, City of Mati, Davao Oriental"
+  },
+  {
+    "id": 18,
+    "name": "Hugo - Montevista Branch",
+    "slug": "hugo-montevista-branch",
+    "location": "P-2 Poblacion, Brgy. San Jose, Montevista, Davao de Oro"
+  },
+  {
+    "id": 19,
+    "name": "Hugo's Pizza",
+    "slug": "hugo-s-pizza",
+    "location": "Purok 13 Layug St., Brgy. Poblacion, Nabunturan, Davao de Oro"
+  },
+  {
+    "id": 20,
+    "name": "Ibing's Cafe",
+    "slug": "ibing-s-cafe",
+    "location": "Centro, Brgy. Sangay, Malita, Davao Occidental"
+  },
+  {
+    "id": 22,
+    "name": "Jenniel's Caf",
+    "slug": "jenniel-s-caf",
+    "location": "Purok Bulahan, Rizal St., Poblacion, Maragusan, Davao de Oro"
+  },
+  {
+    "id": 24,
+    "name": "Kusina Kabacan",
+    "slug": "kusina-kabacan",
+    "location": "Brgy Sinawilan, Digos City, Davao del Sur"
+  },
+  {
+    "id": 25,
+    "name": "Kusina Kabacan",
+    "slug": "kusina-kabacan-2",
+    "location": "Patulangon Zone 1, Santa Cruz, Davao Del Sur"
+  },
+  {
+    "id": 31,
+    "name": "Pizzakaya - Maco",
+    "slug": "pizzakaya-maco",
+    "location": "Purok Basak, Brgy. Binuangan, Maco, Davao de Oro"
+  },
+  {
+    "id": 32,
+    "name": "PortSide Grill House Food Corporation",
+    "slug": "portside-grill-house-food-corporation",
+    "location": "Baybay Pangasinan, Brgy. Kingking (Pob.), Pantukan, Davao de Oro"
+  },
+  {
+    "id": 33,
+    "name": "Qan's Bibingka and Eatery",
+    "slug": "qan-s-bibingka-and-eatery",
+    "location": "Purok 7 Brgy. New Sibonga, Nabunturan, Davao de Oro"
+  },
+  {
+    "id": 36,
+    "name": "Skyway21 Nature Park",
+    "slug": "skyway21-nature-park",
+    "location": "Purok Rambutan, New Bataan-Maragusan Highway, Brgy. Tupaz, Maragusan, Davao de Oro"
+  },
+  {
+    "id": 41,
+    "name": "Tsuru Japanese Restaurant & Sushi Bar",
+    "slug": "tsuru-japanese-restaurant-sushi-bar-2",
+    "location": "Unit 201 2nd Level SM Lanang, JP Laurel Ave., Brgy San Antonio, Agdao District, Davao City"
+  },
+  {
+    "id": 42,
+    "name": "Tsuru Japanese Restaurant & Sushi Bar",
+    "slug": "tsuru-japanese-restaurant-sushi-bar-3",
+    "location": "EA 160 SM City Davao, Quimpo Boulevard, Barangay Bucana, Davao City"
+  }
+]

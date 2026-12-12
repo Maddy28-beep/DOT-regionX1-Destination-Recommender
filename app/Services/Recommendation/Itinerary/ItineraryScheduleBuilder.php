@@ -248,10 +248,17 @@ class ItineraryScheduleBuilder
         $this->mealUses = [];
         $this->dayMealUsed = [];
         $this->lastMealRestaurant = null;
+        $this->alternativesShown = [];
         $this->mealDay = 0;
         $this->foodRestrictions = FoodRestrictions::for($preference);
         $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
-        $this->strictMealProofs = [];
+        // One generation builds the trip several times with the same traveller; the food proofs (restaurant x date) are the same each
+        // time, so they are kept while the requirements are unchanged. forgetMealProofs() clears them at the start of every generation.
+        $proofSignature = md5(json_encode($this->strictFoodContext).':'.(int) config('food_restrictions.demo_mode').':'.(int) config('food_restrictions.synthetic_dietary'));
+        if ($proofSignature !== $this->strictMealProofSignature) {
+            $this->strictMealProofs = [];
+            $this->strictMealProofSignature = $proofSignature;
+        }
         $this->mealDriveMinutes = [];
         $this->mealDrivePreview = $this->documentedMealPools = [];
         $this->dietaryStates = null;
@@ -1222,11 +1229,14 @@ class ItineraryScheduleBuilder
                 $attributes['distance_km'] = $travel['distance_km'];
                 $this->mealDriveMinutes[$dayNumber] = ($this->mealDriveMinutes[$dayNumber] ?? 0) + $travel['max_minutes'];
                 $short = FoodRestrictions::list($this->foodRestrictions);
-                $attributes['note'] = ($short !== '' ? 'Meets '.$short.(($proof['synthetic'] ?? false) ? ' (synthetic data). ' : ' (confirmed). ') : '')
-                    .(($proof['synthetic'] ?? false) ? 'Demonstration data only. Simulated meal option for ' : 'Documented meal option for ')
-                    .implode(', ', $labels).'. '.(isset($proof['option_name']) ? 'Ask staff about '.$proof['option_name'].'. ' : '')
-                    .'Allow up to '.$travel['max_minutes'].' minutes for return travel inside this meal break; at least 30 minutes remain for dining. '
-                    .'Confirm ingredients and cross-contact with staff; this is not an allergy-safety guarantee.'
+                // Short on purpose: travellers read this under every meal. The parts the tests and the provenance migration look for
+                // ("Meets ... (confirmed)", "(synthetic data)", "Demonstration data only", "Closest option") are kept word for word.
+                $synthetic = (bool) ($proof['synthetic'] ?? false);
+                $attributes['note'] = ($short !== '' ? 'Meets '.$short.($synthetic ? ' (synthetic data). ' : ' (confirmed). ') : '')
+                    .($synthetic ? 'Demonstration data only. ' : '')
+                    .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
+                    .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
+                    .'Check ingredients and cross-contact with staff; not an allergy guarantee.'
                     .(($stop['match']['level'] ?? 0) > 0 ? ' '.$this->closestNote($stop['match']) : '');
                 $attributes['meal_match'] = ($attributes['meal_match'] ?? []) + ['food_evidence' => [
                     'id' => $proof['evidence_id'] ?? null, 'origin' => $proof['evidence_origin'] ?? null,
@@ -1254,7 +1264,12 @@ class ItineraryScheduleBuilder
     {
         $gaps = $match['gaps'] ?? [];
 
-        // "it does not serve International" -> "does not serve International"
+        // Short forms of RestaurantScore's reasons, e.g. "it does not serve Filipino" -> "no Filipino".
+        $gaps = array_map(fn ($gap) => preg_replace(
+            ['/^it is not among the nearest$/', '/^it is a little farther away than ideal$/', '/^it does not serve (.+)$/', '/^its prices are (above|below) the budget you chose$/'],
+            ['not the nearest', 'a bit far', 'no $1', '$1 your budget'],
+            $gap,
+        ), $gaps);
         $gaps = array_map(fn ($gap) => preg_replace('/^it (is|does|has) /', '$1 ', preg_replace('/^its /', '', $gap)), $gaps);
 
         return 'Closest option'.($gaps !== [] ? ': '.implode('; ', $gaps) : '').'.';
@@ -1410,7 +1425,16 @@ class ItineraryScheduleBuilder
             return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
         }
 
-        // Keep the existing flexible score and its weights. A longer optional detour may not beat a shorter
+        // A restaurant not yet eaten at on this trip comes first (see freshFirst), before the travel comparison below: otherwise the one
+        // quickest restaurant from the hotel would be the only candidate left and would be given every meal. A repeat stays possible
+        // only when no new restaurant fits this meal.
+        $pool = $this->freshFirst($pool);
+
+        if ($pool === []) {
+            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
+        }
+
+        // Keep the existing flexible score and its weights. Among the restaurants left, a longer optional detour may not beat a shorter
         // feasible one merely because of a learned pairing, cuisine or variety preference.
         $travel = app(\App\Services\Recommendation\MealTravelFeasibility::class);
         $leastTravel = min(array_map(fn ($row) => $travel->assess($near, $row[0], $this->transport, $minutes)['max_minutes'], $pool));
@@ -1420,12 +1444,6 @@ class ItineraryScheduleBuilder
             if ($restaurant->id === $suggestionId && ! $this->pairingRepeats((int) $restaurant->id)) {
                 return ['kind' => 'restaurant', 'listing' => $restaurant, 'rule' => $suggestion['rule'], 'diet' => $fit];
             }
-        }
-
-        $pool = $this->freshFirst($pool);
-
-        if ($pool === []) {
-            return ['kind' => 'none', 'dietary' => true, 'alternatives' => $this->unverifiedAlternatives($inReach, $onSite)];
         }
 
         // Every restaurant left is eligible (confirmed for every mandatory restriction, none ruled out). Score each on the flexible preferences
@@ -1484,6 +1502,12 @@ class ItineraryScheduleBuilder
             return [-$row[2]['fit'], -$supported, $row[1]];
         };
         usort($scored, fn ($a, $b) => $rank($a) <=> $rank($b));
+
+        // A restaurant already given a meal, or already listed beside an earlier meal, is never listed again: staying at one hotel
+        // would otherwise put the same nearest restaurant under every meal. When every restaurant in reach was already shown, the list
+        // is empty and the meal keeps only its "eat where you like" note (the earlier meals still name those restaurants).
+        $scored = array_values(array_filter($scored, fn ($row) => ! isset($this->mealUses[(int) $row[0]->id])
+            && ! isset($this->alternativesShown[(int) $row[0]->id])));
         $out = [];
 
         if ($onSite && $this->hasOwnRestaurant($onSite)) {
@@ -1498,6 +1522,7 @@ class ItineraryScheduleBuilder
                 'id' => $restaurant->id, 'slug' => $restaurant->slug, 'name' => $restaurant->name, 'km' => round($km, 1),
                 'items' => array_map(fn ($i) => ['label' => $i['restriction']['label'], 'state' => $i['state'], 'basis' => $i['basis']], $fit['items']),
             ];
+            $this->alternativesShown[(int) $restaurant->id] = true;
         }
 
         return $out;
@@ -2186,6 +2211,15 @@ class ItineraryScheduleBuilder
 
     private array $strictMealProofs = [];
 
+    private ?string $strictMealProofSignature = null;
+
+    /** Drops the food proofs kept between the builds of one generation, so a new generation reads the restaurants afresh. */
+    public function forgetMealProofs(): void
+    {
+        $this->strictMealProofs = [];
+        $this->strictMealProofSignature = null;
+    }
+
     private function hasStrictFoodRequirements(): bool
     {
         return app(\App\Services\Recommendation\FoodRestrictionContext::class)->active($this->strictFoodContext);
@@ -2206,6 +2240,9 @@ class ItineraryScheduleBuilder
 
     /** @var array<int, array<int, true>>  restaurants already given a meal on each day */
     private array $dayMealUsed = [];
+
+    /** @var array<int, true>  restaurants already listed as "you could try" beside an earlier meal of this trip */
+    private array $alternativesShown = [];
 
     /** @var int|null  the restaurant of the meal just before this one, null when that meal had none (a break, or a place's own restaurant) */
     private ?int $lastMealRestaurant = null;

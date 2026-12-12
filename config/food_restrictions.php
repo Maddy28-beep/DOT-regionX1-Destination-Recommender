@@ -43,6 +43,9 @@ return [
     */
     'demo_mode' => (bool) env('FOOD_DEMO_MODE', false),
 
+    // Defense prototype: real places, explicitly synthetic dietary fields. Never verification.
+    'synthetic_dietary' => (bool) env('FOOD_SYNTHETIC_DIETARY', false),
+
     // Whether information an establishment declared about itself, not independently verified, may make a restaurant a confirmed match.
     // Off by default: a declaration is shown, but only verified records confirm a match. The panel may change this.
     'trust_declared' => (bool) env('FOOD_TRUST_DECLARED', false),

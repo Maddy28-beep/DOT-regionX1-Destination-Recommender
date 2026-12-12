@@ -228,7 +228,7 @@
                                 $fullMeals = max(0, $food['matched_meals'] - ($food['closest_meals'] ?? 0));
                                 $closestMeals = $food['closest_meals'] ?? 0;
                                 $openMeals = $food['unmatched_meals'];
-                                $isDemo = $food['demo'] || config('food_restrictions.demo_mode');
+                                $isDemo = $food['demo'] || config('food_restrictions.demo_mode') || config('food_restrictions.synthetic_dietary');
                             @endphp
                             {{-- Compact: the restrictions, how the meals came out, and whether the dietary data is synthetic. Each meal row
                                  says the rest (its own match, or "your choice" with alternatives). --}}
