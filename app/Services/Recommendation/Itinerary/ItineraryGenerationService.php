@@ -2185,7 +2185,7 @@ class ItineraryGenerationService
     /** The most telling of the recorded causes: a place that is shut says more than a day that was full. */
     private function mainCause(array $attempts): string
     {
-        $order = ['closed_that_day', 'outside_opening_hours', 'would_end_after_cutoff', 'would_return_after_2000', 'would_reach_stay_after_2000', 'drive_budget_reached', 'day_full', 'no_sightseeing_time_that_day'];
+        $order = ['closed_that_day', 'outside_opening_hours', 'would_end_after_cutoff', 'would_return_after_2000', 'would_reach_stay_after_2000', 'drive_budget_reached', 'drive_too_long_for_health', 'day_full', 'no_sightseeing_time_that_day'];
         $causes = array_column($attempts, 'cause');
 
         foreach ($order as $cause) {

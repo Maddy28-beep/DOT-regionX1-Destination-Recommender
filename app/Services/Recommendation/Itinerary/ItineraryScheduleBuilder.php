@@ -251,6 +251,7 @@ class ItineraryScheduleBuilder
         $this->alternativesShown = [];
         $this->mealDay = 0;
         $this->foodRestrictions = FoodRestrictions::for($preference);
+        $this->healthConditions = \App\Support\HealthNeeds::conditions($preference->healthProfile()->with('conditions')->first());
         $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
         // One generation builds the trip several times with the same traveller; the food proofs (restaurant x date) are the same each
         // time, so they are kept while the requirements are unchanged. forgetMealProofs() clears them at the start of every generation.
@@ -356,6 +357,13 @@ class ItineraryScheduleBuilder
                         + $this->previewMealDriving($dayNumber, $visit, $there, $destination, $date, !$isLastDay ? $dayEnd : null);
                     if ($driven + $mealDrive + $leg + $back > min(self::MAX_DAILY_DRIVE_MINUTES, $this->driveBudget($preference))) {
                         $this->note($destination->id, $dayNumber, 'drive_budget_reached', $driven + $leg + $back, $this->driveBudget($preference));
+
+                        continue;
+                    }
+
+                    // A gentler pace (limited mobility, a senior, a heart or respiratory condition, pregnancy) also keeps each drive short.
+                    if ($this->gentlerPace && max($leg, $back) > \App\Support\HealthNeeds::GENTLER_MAX_LEG_MINUTES) {
+                        $this->note($destination->id, $dayNumber, 'drive_too_long_for_health', max($leg, $back), \App\Support\HealthNeeds::GENTLER_MAX_LEG_MINUTES);
 
                         continue;
                     }
@@ -952,6 +960,36 @@ class ItineraryScheduleBuilder
         return $clock->copy()->addMinutes($estimate['max_minutes']);
     }
 
+    /**
+     * What a traveller who stated health or access needs should know about a stop: a small-boat trip for limited mobility or a
+     * senior, or that nothing helpful for their needs is on record. Null when no need was stated or the record covers it.
+     */
+    private function accessNote($destination): ?string
+    {
+        $conditions = $this->healthConditions;
+        if ($conditions === [] || ! $destination instanceof Destination) {
+            return null;
+        }
+        if (array_intersect($conditions, \App\Support\HealthNeeds::AVOID_BOAT) !== [] && \App\Support\HealthNeeds::needsSmallBoat($destination)) {
+            return 'Reached or enjoyed by small boat, which can be hard with a wheelchair, walker or limited mobility. Ask the operator about boarding help before you go.';
+        }
+        $amenities = $destination->tags->where('kind', 'amenity')->pluck('value')->all();
+        $missing = array_values(array_filter($conditions, fn ($c) => array_intersect($amenities, \App\Support\HealthNeeds::HELPFUL_AMENITIES[$c]) === []));
+
+        return $missing === [] ? null
+            : 'No facilities on record here for '.self::joinWords(array_map(fn ($c) => \App\Support\HealthNeeds::SHORT_NAMES[$c], $missing)).'. Call ahead.';
+    }
+
+    private static function joinWords(array $words): string
+    {
+        $last = array_pop($words);
+
+        return $words === [] ? (string) $last : implode(', ', $words).' and '.$last;
+    }
+
+    /** @var list<string> consented health conditions of the plan being built */
+    private array $healthConditions = [];
+
     /** The on-site row, returning the clock once the visit is done. */
     private function addActivity(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $clock, $destination, int $minutes): Carbon
     {
@@ -964,7 +1002,7 @@ class ItineraryScheduleBuilder
             'starts_at' => $start,
             'ends_at' => $end,
             'destination_id' => $destination->id,
-        ]);
+        ] + (($note = $this->accessNote($destination)) !== null ? ['note' => $note] : []));
 
         return $end;
     }

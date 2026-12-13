@@ -377,6 +377,7 @@ class ContentBasedRecommendationService
         // A traveller with a condition where exertion is a risk (and who did not pick Hiking & Trekking) gets strenuous
         // places last: still there if nothing else is in range, but never ahead of a gentler one. Outside the DRS.
         $avoidStrenuous = \App\Support\HealthNeeds::avoidsStrenuous(\App\Support\HealthNeeds::conditions($healthProfile), $preference);
+        $healthConditions = \App\Support\HealthNeeds::conditions($healthProfile);
 
         // How well each place matches the picked interests by meaning (the embedding model), or null when
         // the vectors are not there, in which case the keyword method below is used for everything.
@@ -387,7 +388,7 @@ class ContentBasedRecommendationService
             app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference), $preference->travelWindow()[0]);
 
         return $candidates
-            ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit, $avoidStrenuous) {
+            ->map(function (Destination $destination) use ($preference, $maxReviewCount, $catalogueMean, $selectedActivities, $selectedAmenities, $healthProfile, $semanticFit, $avoidStrenuous, $healthConditions) {
                 $pm = $this->preferenceMatch($destination, $preference, $selectedActivities, $healthProfile, $semanticFit?->get($destination->id));
                 $rs = $this->ratingsScore($destination, $catalogueMean);
                 $ps = $this->popularityScore($destination, $maxReviewCount);
@@ -401,7 +402,7 @@ class ContentBasedRecommendationService
                     + ($as * self::DRS_WEIGHTS['as']);
 
                 return [
-                    'strenuous' => $avoidStrenuous && \App\Support\HealthNeeds::isStrenuous($destination),
+                    'strenuous' => $healthConditions !== [] && \App\Support\HealthNeeds::isHardFor($destination, $healthConditions, $preference),
                     // How well this place fits the interests the traveller picked (1 when none were
                     // picked). Not part of the DRS; it orders the ranking, see the sort below.
                     'interest_fit' => $semanticFit?->get($destination->id) ?? $this->interestSimilarity(
