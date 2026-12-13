@@ -420,8 +420,8 @@ class TripLocationV2Test extends TestCase
     public function test_a_typed_city_is_plain_text_and_limited(): void
     {
         $this->post(route('plan.update'), $this->form([
-            'visitor_type' => 'Regular / Domestic', 'visitor_origin_country' => 'PH', 'visitor_origin_province' => 'Iloilo',
-            'visitor_origin_city' => '<b>Iloilo</b>'.str_repeat('x', 80),
+            'visitor_type' => 'Regular / Foreign', 'visitor_origin_country' => 'KR',   // a Philippine place comes from a list, see PhCitiesTest
+            'visitor_origin_city' => '<b>Seoul</b>'.str_repeat('x', 80),
         ]))->assertSessionHasNoErrors();
 
         $city = TouristPreference::first()->visitor_origin_city;
