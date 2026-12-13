@@ -1283,18 +1283,32 @@ class ItineraryScheduleBuilder
      * variation and distance. It only ever orders restaurants that already passed every mandatory restriction, the opening hours, the distance and, on a
      * dietary trip, the adaptive threshold, so variety can never bring in an unsuitable restaurant.
      *
-     * @return array{0: int, 1: int, 2: int, 3: int, 4: int, 5: float}
+     * @return array{0: int, 1: int, 2: int, 3: int, 4: int, 5: int, 6: float}
      */
-    private function varietyRank(int $restaurantId, bool $servesCuisine, float $km): array
+    private function varietyRank(int $restaurantId, bool $servesCuisine, float $km, bool $breakfastOnly = false): array
     {
         return [
             $restaurantId === $this->lastMealRestaurant ? 1 : 0,
             isset($this->dayMealUsed[$this->mealDay][$restaurantId]) ? 1 : 0,
             $this->mealUses[$restaurantId] ?? 0,
             $servesCuisine ? 0 : 1,
+            $breakfastOnly ? 0 : 1,
             \App\Services\Recommendation\MealVariety::tieBreak($restaurantId, $this->mealVarietySeed, $this->mealDay),
             $km,
         ];
+    }
+
+    /** Use a comparable breakfast-only venue while it is open, leaving all-day options available for later meals. */
+    private function breakfastOnly(Restaurant $restaurant, Carbon $start, ?Carbon $date): bool
+    {
+        if ($start->hour >= 11) {
+            return false;
+        }
+        $windows = $date !== null
+            ? app(\App\Services\Recommendation\MealOpeningHours::class)->windows($restaurant->opening_hours, $date)
+            : OpeningHours::windows($restaurant->opening_hours);
+
+        return $windows !== null && $windows !== [] && max(array_column($windows, 1)) <= 11 * 60;
     }
 
     /** How far past the nearest suitable restaurant the variety ranking may look (km): config food_restrictions.variety_km. */
@@ -1322,7 +1336,7 @@ class ItineraryScheduleBuilder
 
         // A restaurant Apriori ties to the place, when it also passes the same distance, region and hours checks. A learned
         // pairing is kept even if the restaurant was used earlier in the trip: the rule is the evidence, variety is only a tie-break.
-        $suggestion = $onSite ? $this->nearbyRestaurant($onSite) : null;
+        $suggestion = $onSite ? $this->nearbyRestaurant($onSite, $start, $minutes, $near, $date) : null;
         $suggestionFits = $suggestion !== null && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date);
 
         if ($suggestionFits && ! $this->pairingRepeats((int) $suggestion['listing']->id)) {
@@ -1359,7 +1373,7 @@ class ItineraryScheduleBuilder
                 break;
             }
             $matches = $this->foodCuisine !== null && $this->servesCuisine($restaurant, $this->foodCuisine);
-            $rank = $this->varietyRank((int) $restaurant->id, $matches, $km);
+            $rank = $this->varietyRank((int) $restaurant->id, $matches, $km, $this->breakfastOnly($restaurant, $start, $date));
             if ($bestRank === null || $rank < $bestRank) {
                 $best = $restaurant;
                 $bestRank = $rank;
@@ -1386,7 +1400,7 @@ class ItineraryScheduleBuilder
      */
     private function dietaryMealStop(Carbon $start, int $minutes, array $near, ?Destination $onSite, ?Carbon $date): array
     {
-        $suggestion = $onSite ? $this->nearbyRestaurant($onSite) : null;
+        $suggestion = $onSite ? $this->nearbyRestaurant($onSite, $start, $minutes, $near, $date) : null;
         $suggestionId = $suggestion && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date) ? $suggestion['listing']->id : null;
         $candidates = $this->mealRestaurants()->all();
 
@@ -1487,7 +1501,7 @@ class ItineraryScheduleBuilder
             if ($km > $reach) {
                 break;
             }
-            $rank = $this->varietyRank((int) $restaurant->id, $matches, $km);
+            $rank = $this->varietyRank((int) $restaurant->id, $matches, $km, $this->breakfastOnly($restaurant, $start, $date));
             if ($bestRank === null || $rank < $bestRank) {
                 $best = $row;
                 $bestRank = $rank;
@@ -2389,23 +2403,30 @@ class ItineraryScheduleBuilder
     /**
      * @return array{listing: mixed, rule: array}|null
      */
-    private function nearbyRestaurant($destination): ?array
+    private function nearbyRestaurant($destination, Carbon $start, int $minutes, array $near, ?Carbon $date): ?array
     {
-        $rule = $this->apriori->suggestionsFor('destination', $destination->id, 5, 'restaurant')->first();
+        // The strongest rule may be closed, incompatible or already used. Check the other resolved rules
+        // before abandoning Apriori; no rule can override the meal's mandatory feasibility predicates.
+        foreach ($this->apriori->suggestionsFor('destination', $destination->id, 5, 'restaurant') as $rule) {
+            $restaurant = $rule['listing'];
+            if ($this->pairingRepeats((int) $restaurant->id)
+                || ! $this->mealFits($restaurant, $start, $minutes, $near, $date)
+                || ($this->hasStrictFoodRequirements() && ! $this->strictMealProof($restaurant, $date)['eligible'])) {
+                continue;
+            }
 
-        if (! $rule || ! $rule['listing']) {
-            return null;
+            return [
+                'listing' => $restaurant,
+                'rule' => [
+                    'basis' => $destination->name,
+                    'support' => $rule['support'],
+                    'confidence' => $rule['confidence'],
+                    'co_count' => $rule['co_count'],
+                ],
+            ];
         }
 
-        return [
-            'listing' => $rule['listing'],
-            'rule' => [
-                'basis' => $destination->name,
-                'support' => $rule['support'],
-                'confidence' => $rule['confidence'],
-                'co_count' => $rule['co_count'],
-            ],
-        ];
+        return null;
     }
 
     /**

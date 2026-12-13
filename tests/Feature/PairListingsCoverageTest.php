@@ -386,4 +386,27 @@ class PairListingsCoverageTest extends TestCase
         $this->assertTrue($after->contains(fn ($i) => in_array($i->souvenir_center_id, [$c['near_shop']->id, $fallsShop->id], true)), 'the souvenir stop is credited to a paired shop');
         $this->assertStringContainsString('simulated', (string) $after->first()->ruleExplanation(simulatedTransactions: 3, totalTransactions: 3));
     }
+    public function test_a_closed_strongest_restaurant_rule_does_not_hide_the_next_open_rule(): void
+    {
+        $park = $this->destination('Rule test park', 7.0731, 125.6128);
+        $closed = $this->restaurant('Breakfast-only strongest rule', 7.0735, 125.6130, ['opening_hours' => '6:00 AM-10:00 AM']);
+        $open = $this->restaurant('Open second rule', 7.0735, 125.6130, ['opening_hours' => '11:00 AM-10:00 PM']);
+        foreach (range(1, 4) as $n) {
+            $survey = ExitSurvey::create(['submitted_at' => now(), 'data_source' => 'demo', 'batch' => 'rule-eligibility-control']);
+            $survey->visits()->create(['listing_kind' => 'destination', 'listing_id' => $park->id]);
+            $survey->visits()->create(['listing_kind' => 'restaurant', 'listing_id' => $closed->id]);
+            if ($n <= 2) {
+                $survey->visits()->create(['listing_kind' => 'restaurant', 'listing_id' => $open->id]);
+            }
+        }
+        $this->assertSame($closed->id, app(AprioriService::class)->suggestionsFor('destination', $park->id, 5, 'restaurant')->first()['listing_id']);
+        $builder = app(ItineraryScheduleBuilder::class);
+        $method = (new ReflectionClass($builder))->getMethod('nearbyRestaurant');
+        $at = \Illuminate\Support\Carbon::parse('2026-12-15 12:00');
+        $found = $method->invoke($builder, $park, $at, 60, ['lat' => 7.0731, 'lng' => 125.6128, 'region' => 'Davao City'], $at);
+        $this->assertSame($open->id, $found['listing']->id);
+        $this->assertSame(0.5, $found['rule']['confidence']);
+        $open->update(['opening_hours' => '6:00 AM-10:00 AM']);
+        $this->assertNull($method->invoke($builder, $park, $at, 60, ['lat' => 7.0731, 'lng' => 125.6128, 'region' => 'Davao City'], $at));
+    }
 }
