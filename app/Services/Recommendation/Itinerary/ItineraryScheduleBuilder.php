@@ -250,6 +250,7 @@ class ItineraryScheduleBuilder
         $this->lastMealRestaurant = null;
         $this->alternativesShown = [];
         $this->mealDay = 0;
+        $this->mealVarietySeed = \App\Services\Recommendation\MealVariety::seed($preference);
         $this->foodRestrictions = FoodRestrictions::for($preference);
         $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
         // One generation builds the trip several times with the same traveller; the food proofs (restaurant x date) are the same each
@@ -1278,11 +1279,11 @@ class ItineraryScheduleBuilder
     /**
      * How much a restaurant would repeat what the traveller has already been given, for choosing among restaurants that all qualify.
      * Lower is better and the parts are compared in this order (a priority list, so no weights to tune): not the restaurant of the meal
-     * just before; not already used earlier the same day; used the fewest times on the whole trip; then the cuisine asked for; then the
-     * nearest. It only ever orders restaurants that already passed every mandatory restriction, the opening hours, the distance and, on a
+     * just before; not already used earlier the same day; used the fewest times on the whole trip; then the cuisine asked for; then the plan's stable
+     * variation and distance. It only ever orders restaurants that already passed every mandatory restriction, the opening hours, the distance and, on a
      * dietary trip, the adaptive threshold, so variety can never bring in an unsuitable restaurant.
      *
-     * @return array{0: int, 1: int, 2: int, 3: int, 4: float}
+     * @return array{0: int, 1: int, 2: int, 3: int, 4: int, 5: float}
      */
     private function varietyRank(int $restaurantId, bool $servesCuisine, float $km): array
     {
@@ -1291,6 +1292,7 @@ class ItineraryScheduleBuilder
             isset($this->dayMealUsed[$this->mealDay][$restaurantId]) ? 1 : 0,
             $this->mealUses[$restaurantId] ?? 0,
             $servesCuisine ? 0 : 1,
+            \App\Services\Recommendation\MealVariety::tieBreak($restaurantId, $this->mealVarietySeed, $this->mealDay),
             $km,
         ];
     }
@@ -1347,8 +1349,8 @@ class ItineraryScheduleBuilder
         $reach = $fits[0][1] + $this->varietyReachKm();
 
         // A restaurant not yet used on the trip comes first (see freshFirst). Among the restaurants close to the nearest (within the
-        // variety reach), the one that repeats least comes first (see varietyRank), then the nearer. Nothing is random: the same trip
-        // is planned the same way twice.
+        // variety reach), prefer less repetition and the chosen cuisine, then the plan's stable variation.
+        // The same preference and variation rebuild identically; a new trip need not always start with the nearest id.
         $best = null;
         $bestRank = null;
         $cuisineMatch = false;
@@ -1445,6 +1447,19 @@ class ItineraryScheduleBuilder
                 return ['kind' => 'restaurant', 'listing' => $restaurant, 'rule' => $suggestion['rule'], 'diet' => $fit];
             }
         }
+
+        // Once every nearby venue has been used, avoid letting a flexible budget/cuisine threshold
+        // repeatedly select one venue. Compare repetition only inside the existing nearby window;
+        // the mandatory, opening-hour and minimum-travel gates above are unchanged.
+        $nearest = min(array_column($pool, 1));
+        $nearby = array_values(array_filter($pool, fn ($row) => $row[1] <= $nearest + $this->varietyReachKm()));
+        $repeatRank = fn ($row) => [
+            $row[0]->id === $this->lastMealRestaurant ? 1 : 0,
+            isset($this->dayMealUsed[$this->mealDay][$row[0]->id]) ? 1 : 0,
+            $this->mealUses[$row[0]->id] ?? 0,
+        ];
+        $leastRepeat = min(array_map($repeatRank, $nearby));
+        $pool = array_values(array_filter($nearby, fn ($row) => $repeatRank($row) === $leastRepeat));
 
         // Every restaurant left is eligible (confirmed for every mandatory restriction, none ruled out). Score each on the flexible preferences
         // (RestaurantScore), then take the best of the strictest threshold any of them reaches; when none reaches even the last, the closest
@@ -2248,6 +2263,8 @@ class ItineraryScheduleBuilder
     private ?int $lastMealRestaurant = null;
 
     private int $mealDay = 0;
+
+    private string $mealVarietySeed = '0:0';
 
     /** @var array<int, true>  restaurants already given a meal in this trip, so a meal does not repeat one while another is about as close */
     private array $usedRestaurants = [];

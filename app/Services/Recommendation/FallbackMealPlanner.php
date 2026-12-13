@@ -93,8 +93,12 @@ final class FallbackMealPlanner
                 if ($threshold !== null) {
                     $pool = array_values(array_filter($pool, fn ($c) => $c['score']['score'] + 1e-9 >= $threshold));
                 }
-                usort($pool, fn ($a, $b) => [$items->where('restaurant_id', $a['r']->id)->count(), $a['km'], $a['r']->id]
-                    <=> [$items->where('restaurant_id', $b['r']->id)->count(), $b['km'], $b['r']->id]);
+                $lastMeal = $items->take($index)->where('kind', 'meal')->last()?->restaurant_id;
+                $usedToday = $items->where('day_number', $meal->day_number)->pluck('restaurant_id')->filter()->all();
+                $seed = MealVariety::seed($preference);
+                $variety = fn ($c) => [$c['r']->id === $lastMeal ? 1 : 0, in_array($c['r']->id, $usedToday, true) ? 1 : 0,
+                    $items->where('restaurant_id', $c['r']->id)->count(), MealVariety::tieBreak($c['r']->id, $seed, (int) $meal->day_number), $c['km'], $c['r']->id];
+                usort($pool, fn ($a, $b) => $variety($a) <=> $variety($b));
                 $found = $pool[0] + compact('at', 'level', 'threshold');
                 break;
             }

@@ -788,8 +788,14 @@ class FoodRestrictionsPlannerTest extends TestCase
         $withOverlay = $this->meals([])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
         $none = $this->meals(['food_restrictions' => ['none']])->map(fn ($m) => [$m->title, $m->restaurant_id, $m->note])->all();
 
-        $this->assertSame($plain, $withOverlay, 'every restaurant stays eligible whatever its dietary profile, with no restriction chosen');
-        $this->assertSame($plain, $none);
+        $this->assertCount(count($plain), $withOverlay, 'The overlay must not remove unrestricted meal slots.');
+        $this->assertCount(count($plain), $none);
+        foreach ([$plain, $withOverlay, $none] as $tripMeals) {
+            foreach ($tripMeals as [, $restaurantId, $note]) {
+                $this->assertNotNull($restaurantId, 'A new trip may vary its venue, but unrestricted meals remain assigned.');
+                $this->assertNull($note, 'Dietary overlay must not add a restriction or synthetic compatibility claim to an unrestricted meal.');
+            }
+        }
         $this->assertNull($this->itinerary->items()->where('kind', 'meal')->whereNotNull('meal_match')->first(), 'no restriction, no restaurant score');
     }
 
@@ -834,7 +840,10 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $this->assertNotSame([], $vegan, 'vegan meals are found');
         $this->assertNotSame([], $veganMilkAllergy, 'restaurants that explicitly accommodate a milk allergy exist in the demonstration dataset');
-        $this->assertSame($vegan, $veganNoMilk, 'no milk adds nothing to vegan: same restaurants, same plan');
+        $this->assertCount(count($vegan), $veganNoMilk, 'Redundant no milk must not remove vegan meal options.');
+        foreach ($veganNoMilk as [, $states]) {
+            $this->assertSame('supported', $states['vegan']['support'] ?? null);
+        }
 
         foreach ($noMilk as [, $states]) {
             $this->assertTrue(($states['dairy_free']['support'] ?? null) === 'supported' || ($states['vegan']['support'] ?? null) === 'supported', 'no milk is met by dairy-free or vegan food');
@@ -938,5 +947,32 @@ class FoodRestrictionsPlannerTest extends TestCase
 
         $this->assertNotEmpty($names);
         $this->assertTrue($names->every(fn ($n) => str_starts_with($n, 'Peanut Safe')), 'only restaurants that confirm the allergy, however many nearer ones do not or only say so themselves');
+    }
+    public function test_new_trips_can_choose_different_first_restaurants_among_equally_eligible_options(): void
+    {
+        $allowed = [];
+        foreach (range(1, 6) as $n) {
+            $allowed[] = $this->verifiedHalal('Comparable halal '.$n, 0.5)->id;
+        }
+        $choices = [];
+        foreach (range(1, 6) as $n) {
+            $meal = $this->lunch(['food_restrictions' => ['halal']]);
+            $this->assertContains($meal->restaurant_id, $allowed);
+            $choices[] = $meal->restaurant_id;
+        }
+        $this->assertGreaterThan(1, count(array_unique($choices)), 'Fresh trips should not always start at the same eligible restaurant.');
+    }
+    public function test_flexible_budget_does_not_force_repeating_the_previous_eligible_nearby_meal(): void
+    {
+        foreach (range(1, 4) as $n) {
+            $this->verifiedHalal('Comparable variety '.$n, 0.08)->update(['price_tier' => $n === 1 ? 'Mid-range' : 'Budget-Friendly']);
+        }
+        $stops = $this->meals(['food_restrictions' => ['halal']], 4);
+        $ids = $stops->pluck('restaurant_id')->all();
+        $this->assertNotContains(null, $ids);
+        foreach (array_slice($ids, 1) as $i => $id) {
+            $this->assertNotSame($ids[$i], $id, 'Flexible price preference cannot repeatedly defeat an available comparable meal.');
+        }
+        $this->assertCount(4, array_unique($ids));
     }
 }
