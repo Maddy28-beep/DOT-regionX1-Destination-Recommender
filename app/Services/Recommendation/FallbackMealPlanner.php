@@ -173,7 +173,7 @@ final class FallbackMealPlanner
                         'synthetic' => $proof['synthetic'] ?? false, 'option_name' => $proof['option_name'] ?? null, 'requirements' => $context['requirements']]],
                 'note' => (($proof['synthetic'] ?? false) ? 'Demonstration data only. '
                     : ($context['requirements'] !== [] ? 'Documented meal option. ' : 'Nearby restaurant. '))
-                    .(RestaurantMealGuard::hoursUnknown($found['r']) ? RestaurantMealGuard::HOURS_UNKNOWN : '')
+                    .RestaurantMealGuard::hoursNote($found['r'])
                     .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
                     .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
                     .($shift !== 0 ? 'Uses free time; other stops unchanged. ' : '')

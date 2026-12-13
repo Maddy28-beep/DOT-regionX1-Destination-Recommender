@@ -99,9 +99,16 @@ final class RestaurantMealGuard
     /** Said under a meal whose restaurant has no opening hours on record. */
     public const HOURS_UNKNOWN = 'Opening hours are not on record, so call before you go. ';
 
+    /** What a meal must say about its restaurant's hours: nothing when they are on record. */
+    public static function hoursNote(Restaurant $restaurant): string
+    {
+        return $restaurant->hasSimulatedHours() ? 'Simulated opening hours, for demonstration only. '
+            : (self::hoursUnknown($restaurant) ? self::HOURS_UNKNOWN : '');
+    }
+
     public static function hoursUnknown(Restaurant $restaurant): bool
     {
-        return blank($restaurant->opening_hours);
+        return blank($restaurant->effectiveHours());
     }
 
     /**
@@ -121,7 +128,7 @@ final class RestaurantMealGuard
 
     public function hoursFit(Restaurant $restaurant, Carbon $date, Carbon $start, int $minutes): bool
     {
-        $windows = app(MealOpeningHours::class)->windows($restaurant->opening_hours, $date);
+        $windows = app(MealOpeningHours::class)->windows($restaurant->effectiveHours(), $date);
         if ($windows === null || $minutes <= 0) {
             return false;
         }
