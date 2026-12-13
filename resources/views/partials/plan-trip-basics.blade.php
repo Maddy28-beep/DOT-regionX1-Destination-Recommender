@@ -253,9 +253,9 @@
                 <button type="button" role="radio" aria-checked="false" data-origin-pick="OTHER"><x-icon name="plane" aria-hidden="true" /><span><strong>Another country</strong><small class="pc-origin-choice__caption">Choose your country</small></span></button>
             </div>
             <label class="pc-origin-control-label pc-origin-country-label" for="visitor_origin_country">Country</label>
-            <select id="visitor_origin_country" name="visitor_origin_country" data-origin-required required>
+            <select id="visitor_origin_country" name="visitor_origin_country" data-origin-required data-enhanced="typeahead" required>
                 <option value="">Choose a country</option>
-                <option value="PH" @selected($countryChosen === 'PH')>Philippines</option>
+                <option value="PH" data-not-offered @selected($countryChosen === 'PH')>Philippines</option>
                 <optgroup label="Other countries">
                     @foreach (\App\Support\Geo\Countries::ALL as $code => $countryName)
                         @continue($code === 'PH')
@@ -266,13 +266,14 @@
             @error('visitor_origin_country')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
 
             <label class="pc-origin-control-label pc-origin-province-label" for="visitor_origin_province">Province</label>
-            <select id="visitor_origin_province" name="visitor_origin_province" aria-label="Province" data-origin-province @if ($countryChosen === 'PH') required @endif @if ($countryChosen !== 'PH') hidden @endif>
+            <select id="visitor_origin_province" name="visitor_origin_province" aria-label="Province" data-origin-province data-enhanced="typeahead" @if ($countryChosen === 'PH') required @endif @if ($countryChosen !== 'PH') hidden @endif>
                 <option value="">Choose your province</option>
-                {{-- Davao Region first: most visitors from the Philippines are travelling from or near it. --}}
+                {{-- Davao Region first: most visitors from the Philippines are travelling from or near it. The rest go from A to Z, so a province is easy to find. --}}
                 @php
-                    $phRegions = \App\Support\Geo\PhProvinces::BY_REGION;
-                    $phHome = 'Region XI (Davao Region)';
-                    if (isset($phRegions[$phHome])) { $phRegions = [$phHome => $phRegions[$phHome]] + $phRegions; }
+                    $phHome = \App\Support\Geo\PhProvinces::BY_REGION['Region XI (Davao Region)'];
+                    $phOthers = array_values(array_diff(array_keys(\App\Support\Geo\PhProvinces::all()), $phHome));
+                    sort($phOthers, SORT_STRING | SORT_FLAG_CASE);
+                    $phRegions = ['Davao Region' => $phHome, 'Other provinces (A to Z)' => $phOthers];
                 @endphp
                 @foreach ($phRegions as $regionName => $provinceList)
                     <optgroup label="{{ $regionName }}">
@@ -301,10 +302,12 @@
                 .pc-city-list[hidden] { display: none; }
                 .pc-city-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; line-height: 1.3; }
                 .pc-city-list li:hover, .pc-city-list li[aria-selected="true"] { background: #eaf5ee; color: #0b4f38; font-weight: 600; }
+                .pc-type-select > input { width: 100%; margin: 0 !important; }
+                .pc-type-select > .pc-city-note { margin: 8px 0 0; }
                 .pc-city-note { color: #8a4b00; }
                 .pc-city-note button { padding: 6px 4px; border: 0; background: none; color: #0b6b49; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
             </style>
-            <script src="{{ asset('js/plan-origin-city.js') }}?v={{ filemtime(public_path('js/plan-origin-city.js')) }}" defer></script>
+            <script src="{{ asset('js/plan-origin-typeahead.js') }}?v={{ filemtime(public_path('js/plan-origin-typeahead.js')) }}" defer></script>
             <script src="{{ asset('js/plan-origin-capture.js') }}?v={{ filemtime(public_path('js/plan-origin-capture.js')) }}" defer></script>
         </div>
         @endif
