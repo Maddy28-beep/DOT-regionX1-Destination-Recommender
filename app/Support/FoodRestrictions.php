@@ -38,7 +38,7 @@ final class FoodRestrictions
     public const NOTE_MAX = 200;
 
     /** Trust order of where a restaurant's information comes from; a match is only as good as its weakest source. */
-    private const BASIS_RANK = [Record::VERIFIED => 3, Record::DECLARED => 2, Record::DEMONSTRATION => 1];
+    private const BASIS_RANK = [Record::VERIFIED => 3, Record::DECLARED => 2, Record::DEMONSTRATION => 1, Record::SYNTHETIC => 1];
 
     /** A vegan or vegetarian traveller is not served by these kinds of kitchen, unless a record says otherwise. */
     private const MEAT_KITCHENS = ['steak', 'lechon', 'bbq', 'barbecue', 'seafood'];

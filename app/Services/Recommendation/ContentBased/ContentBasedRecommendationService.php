@@ -333,6 +333,8 @@ class ContentBasedRecommendationService
     {
         // Places closed on the traveller's dates (their own status, or a danger
         // advisory) are not candidates at all: a closed place must not be recommended.
+        // The whole catalogue is being ranked to plan a trip (not a given list of places to score).
+        $planning = $candidates === null;
         $candidates ??= \App\Support\OfficialOnlyMode::apply(Destination::query()
             ->where('is_accredited', true)
             ->whereNull('archived_at')
@@ -347,6 +349,12 @@ class ContentBasedRecommendationService
         // Before anything is scored: drop what is not somewhere to sightsee.
         $candidates = $this->sightseeingCandidates($candidates, $preference);
 
+        // Then what the traveller did not ask for. Before the range below, so that a range with too few beaches widens
+        // to reach more beaches instead of filling the trip with whatever else is near.
+        if ($planning) {
+            $candidates = $this->candidatesOfInterest($candidates, $preference);
+        }
+
         if ($candidates->isEmpty()) {
             return collect();
         }
@@ -354,6 +362,9 @@ class ContentBasedRecommendationService
         // STAGE 1: where can this trip go, before asking what it should
         // contain. See candidatesWithinRange().
         $candidates = $this->candidatesWithinRange($candidates, $preference);
+        if ($planning && $this->lastRangeWidened) {
+            $candidates = $this->nearestOfInterest($candidates, $preference);
+        }
 
         if ($candidates->isEmpty()) {
             return collect();
@@ -476,6 +487,62 @@ class ContentBasedRecommendationService
             'optional' => in_array(self::TYPE_TO_INTEREST[$d->type] ?? null, $selected, true),
             default => true,
         })->values();
+    }
+
+    /**
+     * Keeps only the places that cover at least one interest the traveller picked, so a trip for the beach never holds a
+     * nature park. Being only near in meaning (the embedding fit, which is relative to the other candidates) is not
+     * enough: it orders the places that match, it does not let others in. With no interest picked everything stays, and
+     * when the catalogue has no place at all for the picks the pool is left as it was: the itinerary page then says so.
+     */
+    private function candidatesOfInterest(Collection $candidates, TouristPreference $preference): Collection
+    {
+        $interests = $preference->activities->pluck('activity')->filter()->unique()->values();
+
+        if ($interests->isEmpty()) {
+            return $candidates;
+        }
+
+        $matching = $candidates->filter(
+            fn (Destination $d) => $interests->contains(fn ($interest) => InterestCoverage::covers($d, (string) $interest))
+        )->values();
+
+        return $matching->isEmpty() ? $candidates : $matching;
+    }
+
+    /** How many places of each interest a widened range keeps, as a multiple of the stops the trip needs. */
+    private const WIDENED_POOL_FACTOR = 3;
+
+    /**
+     * A range that had to widen reaches only as far as it needs to: the nearest places of each interest, a few times as
+     * many as the trip has stops. The next range is ten times wider, and taking all of it scatters a short trip over
+     * towns that no single place to stay is near. A place whose distance is unknown is kept, as everywhere else.
+     */
+    private function nearestOfInterest(Collection $candidates, TouristPreference $preference): Collection
+    {
+        $interests = $preference->activities->pluck('activity')->filter()->unique()->values();
+
+        if ($interests->isEmpty()) {
+            return $candidates;
+        }
+
+        $keep = self::WIDENED_POOL_FACTOR * max(self::TARGET_STOPS_PER_DAY, (int) $preference->travel_days * self::TARGET_STOPS_PER_DAY);
+        $distances = $candidates->mapWithKeys(fn (Destination $d) => [$d->id => $this->distanceKmFor($d, $preference)['km'] ?? null]);
+        $known = $candidates->filter(fn (Destination $d) => $distances[$d->id] !== null)->sortBy(fn (Destination $d) => [$distances[$d->id], $d->id]);
+
+        $nearest = [];
+        foreach ($interests as $interest) {
+            foreach ($known->filter(fn (Destination $d) => InterestCoverage::covers($d, (string) $interest))->take($keep) as $d) {
+                $nearest[$d->id] = true;
+            }
+        }
+
+        // Nothing in the catalogue covers the picks (see candidatesOfInterest()): the pool is not theirs to narrow.
+        if ($nearest === []) {
+            return $candidates;
+        }
+
+        return $candidates->filter(fn (Destination $d) => $distances[$d->id] === null || isset($nearest[$d->id]))->values();
     }
 
     /** fits well (the upper half of the fit), fits somewhat (any fit at all), or does not fit. */

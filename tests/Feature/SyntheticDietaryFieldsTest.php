@@ -24,6 +24,13 @@ class SyntheticDietaryFieldsTest extends TestCase
   $sample=$r->replicate();$sample->slug='fictional-sample';$sample->is_demonstration=true;$sample->save();$this->assertNull(Restaurant::find($sample->id));
   $this->assertSame('synthetic',DietaryInformation::current($r)['halal_certified']['origin']);
  }
+ public function test_two_synthetic_answers_to_one_restriction_are_compared_without_an_error():void {
+  // "No milk" is met by dairy-free or vegan food; "vegetarian" by vegetarian or vegan. With both recorded, the better source is picked.
+  $synthetic=['support'=>'supported','origin'=>'synthetic'];
+  $states=['dairy_free'=>$synthetic,'vegan'=>$synthetic,'vegetarian'=>$synthetic,'pork_free'=>$synthetic,'halal_certified'=>['support'=>'supported','origin'=>'verified']];
+  foreach(\App\Support\FoodRestrictions::combine(['vegetarian'],'no milk') as $restriction) $this->assertSame(['supported','synthetic'],\App\Support\FoodRestrictions::stateOf($restriction,$states));
+  foreach(\App\Support\FoodRestrictions::combine([],'no pork') as $restriction) $this->assertSame(['supported','verified'],\App\Support\FoodRestrictions::stateOf($restriction,$states));
+ }
  public function test_disabling_synthetic_fields_rechecks_already_loaded_evidence():void {
   $r=$this->fixture();$r->load('foodPreferences');config(['food_restrictions.synthetic_dietary'=>false]);
   $this->assertFalse(app(RestaurantFoodEligibility::class)->assess($r,['requirements'=>['vegan','halal_certified','allergy_peanut']])['eligible']);

@@ -107,16 +107,16 @@ class GlobalDemoModeTest extends TestCase
 
     public function test_homepage_counts_follow_the_mode_and_are_counted_not_typed(): void
     {
-        // Order on the page: destinations, areas covered, restaurants, accommodations.
+        // Order on the page: destinations, areas covered, accommodations (the restaurants counter was removed on 13 December).
         $count = function (): array {
             preg_match_all('/class="stat-num"[^>]*>\s*([0-9]+)\s*</', $this->get('/')->getContent(), $m);
 
-            return array_slice(array_map('intval', $m[1]), 0, 3);
+            return array_slice(array_map('intval', $m[1]), 0, 2);
         };
 
-        $this->assertSame([1, 1, 1], $count(), 'off: real records only');
+        $this->assertSame([1, 1], $count(), 'off: real records only');
         $this->switchTo(true);
-        $this->assertSame([2, 1, 2], $count(), 'on: real and simulated');
+        $this->assertSame([2, 1], $count(), 'on: real and simulated');
     }
 
     public function test_an_old_session_flag_or_demonstration_link_can_neither_turn_it_on_nor_keep_it_on(): void

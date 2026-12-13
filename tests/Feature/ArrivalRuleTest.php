@@ -106,7 +106,10 @@ class ArrivalRuleTest extends TestCase
             'distance_pref' => 'moderate', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor',
             'place_of_origin' => 'Cebu City', 'start_date' => '2026-10-28', 'arrival_time' => $arrival,
         ]);
-        PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => 'Wildlife']);
+        // One interest for each kind of place in this catalogue: a trip holds only places of the interests picked.
+        foreach (['Wildlife', 'Cultural Heritage', 'Beach & Island', 'Nature & Adventure', 'Hiking & Trekking'] as $interest) {
+            PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => $interest]);
+        }
 
         return $preference;
     }
@@ -498,7 +501,6 @@ class ArrivalRuleTest extends TestCase
         $stopsFor = function (string $arrival): array {
             $preference = $this->preference($arrival);
             $preference->update(['distance_pref' => 'far']);
-            PreferenceActivity::where('preference_id', $preference->id)->update(['activity' => 'Beach & Island']);
 
             $itinerary = $this->generate($preference->refresh());
 
