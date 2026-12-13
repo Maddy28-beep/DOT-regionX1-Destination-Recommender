@@ -13,6 +13,8 @@ final class MealCoverage
     private array $context = [];
     private $restaurants;
     private array $documented = [];
+    /** @var list<array{0: float, 1: float, 2: Restaurant}>|null plain positions, read once: this is asked for every place and stay */
+    private ?array $positions = null;
     private array $locations = [];
     private array $regions = [];
 
@@ -23,7 +25,7 @@ final class MealCoverage
     {
         $this->preference = $p;
         $this->context = $this->contexts->forPreference($p);
-        $this->restaurants = null;
+        $this->restaurants = $this->positions = null;
         $this->documented = $this->locations = [];
         $this->regions = $this->active() ? Region::pluck('name', 'id')->all() : [];
     }
@@ -63,11 +65,12 @@ final class MealCoverage
                 ->whereNotNull('latitude')->whereNotNull('longitude')->with('region', 'foodPreferences')->get();
         }
         $day = $date->toDateString();
-        $pool = $this->documented[$day] ??= $this->restaurants->filter(fn ($r) => $this->eligibility->assess($r, $this->context, $date)['eligible']);
+        $this->positions ??= $this->restaurants->map(fn ($r) => [(float) $r->latitude, (float) $r->longitude, $r])->all();
         $at = $date->copy()->setTimeFromTimeString($time);
-        foreach ($pool as $r) {
-            // A generous bounding box only avoids expensive work; the unchanged travel and hours checks decide.
-            if (abs($point['lat'] - (float) $r->latitude) > 0.1 || abs($point['lng'] - (float) $r->longitude) > 0.1) {
+        foreach ($this->positions as [$lat, $lng, $r]) {
+            // A generous bounding box only avoids expensive work; the unchanged food, travel and hours checks decide.
+            if (abs($point['lat'] - $lat) > 0.1 || abs($point['lng'] - $lng) > 0.1
+                || !($this->documented[$day][$r->id] ??= $this->eligibility->assess($r, $this->context, $date)['eligible'])) {
                 continue;
             }
             if ($this->guard->hoursFit($r, $date, $at, 60)

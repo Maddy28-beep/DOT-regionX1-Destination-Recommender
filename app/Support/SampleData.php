@@ -201,10 +201,15 @@ class SampleData
             ->get()
             ->filter(fn ($r) => (int) $r->placeholders > 0 && (int) $r->placeholders === (int) $r->total);
 
-        foreach ($rows as $row) {
-            $model = \Illuminate\Database\Eloquent\Relations\Relation::getMorphedModel($row->listing_kind);
-            $name = $model ? $model::query()->whereKey($row->listing_id)->value('name') : null;
-            $this->sample[$row->listing_kind.':'.$row->listing_id] = mb_strtolower((string) $name);
+        // Names are read in groups, never one query per listing: the demonstration catalogue has thousands of them.
+        foreach ($rows->groupBy('listing_kind') as $kind => $group) {
+            $model = \Illuminate\Database\Eloquent\Relations\Relation::getMorphedModel($kind);
+            foreach ($group->pluck('listing_id')->chunk(1000) as $ids) {
+                $names = $model ? $model::query()->whereKey($ids->values()->all())->pluck('name', (new $model)->getKeyName()) : collect();
+                foreach ($ids as $id) {
+                    $this->sample[$kind.':'.$id] = mb_strtolower((string) ($names[$id] ?? ''));
+                }
+            }
         }
 
         return $this->sample;

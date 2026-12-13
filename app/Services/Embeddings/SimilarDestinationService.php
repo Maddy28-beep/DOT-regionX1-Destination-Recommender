@@ -109,6 +109,12 @@ class SimilarDestinationService
         $inTrip = $itinerary->items()->whereNotNull('destination_id')->pluck('destination_id')
             ->map(fn ($id) => (int) $id)->all();
 
+        // Without the interest label nothing but position, hours and vector decides, so the full records of thousands of
+        // places are not needed: the itinerary page asks this once for every stop.
+        if (! $labelInterests) {
+            return $this->nearestInMeaning($original, $originalVector, $itinerary, $inTrip, $limit);
+        }
+
         $candidates = \App\Support\OfficialOnlyMode::apply(Destination::publiclyVisible()
             ->availableDuring(...$this->windowFor($itinerary)))
             ->where(fn ($q) => $q->whereNull('itinerary_role')->orWhere('itinerary_role', 'sightseeing'))
@@ -160,6 +166,60 @@ class SimilarDestinationService
             ->take($limit)
             ->values();
     }
+
+    /** @var array<string, Collection> the catalogue as [id, position, hours, vector], by traveller dates, kept for this object's life */
+    private array $catalogue = [];
+
+    /**
+     * The same list as alternatives() without the interest label, from a light copy of the catalogue read once for all the stops of a page.
+     *
+     * @param  array<int, float>  $originalVector
+     * @param  array<int, int>  $inTrip
+     */
+    private function nearestInMeaning(Destination $original, array $originalVector, Itinerary $itinerary, array $inTrip, int $limit): Collection
+    {
+        $window = $this->windowFor($itinerary);
+        $catalogue = $this->catalogue[$window[0]->toDateString().'|'.$window[1]->toDateString().'|'.(int) config('food_restrictions.demo_mode')] ??= (function () use ($window) {
+            $places = \App\Support\OfficialOnlyMode::apply(Destination::publiclyVisible()->availableDuring(...$window))
+                ->where(fn ($q) => $q->whereNull('itinerary_role')->orWhere('itinerary_role', 'sightseeing'))
+                ->get(['id', 'latitude', 'longitude', 'hours']);
+            $vectors = DestinationEmbedding::whereIn('destination_id', $places->pluck('id'))->toBase()->pluck('vector', 'destination_id');
+
+            return $places->map(fn (Destination $d) => ['place' => $d, 'vector' => $vectors[$d->id] ?? null])->filter(fn ($row) => $row['vector'] !== null)->values();
+        })();
+
+        $excluded = array_flip(array_merge($inTrip, [(int) $original->id]));
+        $day = $itinerary->items()->where('destination_id', $original->id)->value('day_number');
+        $date = $day !== null ? $window[0]->copy()->addDays((int) $day - 1) : null;
+
+        $best = $catalogue->map(function (array $row) use ($original, $originalVector, $excluded, $date) {
+            $place = $row['place'];
+            if (isset($excluded[(int) $place->id])) {
+                return null;
+            }
+            $distance = $this->distanceKm($original, $place);
+            if (($distance !== null && $distance > self::MAX_DISTANCE_KM)
+                || ($date !== null && \App\Support\OpeningHours::windowsOn($place->hours, $date) === [])) {
+                return null;
+            }
+            $vector = $this->vectors[(int) $place->id] ??= is_string($row['vector']) ? json_decode($row['vector'], true) : $row['vector'];
+
+            return [
+                'id' => (int) $place->id,
+                'similarity' => round(DestinationEmbeddingService::similarity($originalVector, $vector), 4),
+                'distance_km' => $distance !== null ? round($distance, 1) : null,
+            ];
+        })->filter()->sortByDesc('similarity')->take($limit)->values();
+
+        $full = Destination::with('tags')->findMany($best->pluck('id'))->keyBy('id');
+
+        return $best->filter(fn (array $row) => $full->has($row['id']))->map(fn (array $row) => [
+            'destination' => $full[$row['id']], 'similarity' => $row['similarity'], 'distance_km' => $row['distance_km'], 'interest_fit' => null,
+        ])->values();
+    }
+
+    /** @var array<int, array<int, float>> decoded vectors of the light catalogue */
+    private array $vectors = [];
 
     /**
      * Whether each candidate fits at least one of the interests the traveller picked: 1.0 if it does, 0.0 if

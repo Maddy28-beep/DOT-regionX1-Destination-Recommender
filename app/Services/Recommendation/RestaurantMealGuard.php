@@ -80,7 +80,7 @@ final class RestaurantMealGuard
                 && (int) $item->travel_max_minutes === $journey['max_minutes']
                 && round((float) $item->distance_km, 1) === round($journey['distance_km'], 1)
                 && (!isset($proof['option_name']) || str_contains((string) $item->note, $proof['option_name']))
-                && $this->hoursFit($restaurant, $date, Carbon::parse($item->starts_at), $minutes)
+                && $this->hoursAllow($restaurant, $date, Carbon::parse($item->starts_at), $minutes)
                 && $drive[$item->day_number] <= $limit;
             if (! $valid) {
                 $drive[$item->day_number] -= (int) $item->travel_max_minutes;
@@ -94,6 +94,29 @@ final class RestaurantMealGuard
             }
         }
         $itinerary->unsetRelation('items');
+    }
+
+    /** Said under a meal whose restaurant has no opening hours on record. */
+    public const HOURS_UNKNOWN = 'Opening hours are not on record, so call before you go. ';
+
+    public static function hoursUnknown(Restaurant $restaurant): bool
+    {
+        return blank($restaurant->opening_hours);
+    }
+
+    /**
+     * Open for the whole meal, or with no hours on record at all (the meal then says to call first). Unknown hours are not proof of being
+     * closed, and leaving those restaurants out gave one 24-hour branch every breakfast. Before 10 AM only a place that plausibly
+     * serves breakfast passes without hours. A dietary requirement is never judged here.
+     */
+    public function hoursAllow(Restaurant $restaurant, Carbon $date, Carbon $start, int $minutes): bool
+    {
+        if (! self::hoursUnknown($restaurant)) {
+            return $this->hoursFit($restaurant, $date, $start, $minutes);
+        }
+
+        return $minutes > 0 && ($start->hour >= 10
+            || preg_match('/caf[eé]|coffee|caffein|bake|panader|brunch|breakfast|jollibee|mcdonald/iu', $restaurant->name.' '.$restaurant->cuisine_type) === 1);
     }
 
     public function hoursFit(Restaurant $restaurant, Carbon $date, Carbon $start, int $minutes): bool

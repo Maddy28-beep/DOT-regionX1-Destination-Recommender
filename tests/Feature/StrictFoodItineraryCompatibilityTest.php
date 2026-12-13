@@ -129,10 +129,23 @@ class StrictFoodItineraryCompatibilityTest extends TestCase
         $this->assertNull($this->lunch($trip)->restaurant_id);
     }
 
-    public function test_far_away_or_unknown_hours_cannot_force_a_meal_assignment(): void
+    public function test_a_far_away_venue_cannot_force_a_meal_assignment(): void
     {
         $this->venue('verified', ['latitude' => self::ORIGIN['lat'] + 0.12]);
-        $this->venue('verified', ['opening_hours' => null]);
+        $this->assertNull($this->lunch($this->plan())->restaurant_id);
+    }
+
+    public function test_a_confirmed_venue_without_hours_on_record_is_used_and_says_to_call_first(): void
+    {
+        $venue = $this->venue('verified', ['opening_hours' => null]);
+        $lunch = $this->lunch($this->plan());
+        $this->assertSame($venue->id, $lunch->restaurant_id);
+        $this->assertStringContainsString('Opening hours are not on record, so call before you go.', (string) $lunch->note);
+    }
+
+    public function test_a_venue_known_to_be_closed_is_still_never_used(): void
+    {
+        $this->venue('verified', ['opening_hours' => '5:00 PM-10:00 PM']);
         $this->assertNull($this->lunch($this->plan())->restaurant_id);
     }
 }
