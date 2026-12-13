@@ -40,7 +40,9 @@ class FoodDemoSession
             $request->attributes->set('food_demo_global', true);
         }
 
-        config(['food_restrictions.demo_mode' => $on]);
+        // Both historical simulation origins use the same authoritative web switch.
+        // A cached legacy flag must neither hide seeded fixtures while ON nor leak them while OFF/crawling.
+        config(['food_restrictions.demo_mode' => $on, 'food_restrictions.synthetic_dietary' => $on]);
         \App\Support\DemoDietaryDataset::flush();
 
         $response = $next($request);
