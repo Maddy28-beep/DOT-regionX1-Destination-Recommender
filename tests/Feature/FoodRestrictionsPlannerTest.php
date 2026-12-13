@@ -163,13 +163,26 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertNull($meal->diet_alternatives);
     }
 
-    public function test_the_only_compatible_restaurant_can_repeat_for_two_meals_on_the_same_day(): void
+    public function test_the_only_compatible_restaurant_is_given_one_meal_a_day_never_two(): void
     {
         $r = $this->restaurant('Only Verified Vegan', 'Cafe', self::MAA['lat'], self::MAA['lng']);
         $this->record($r, 'vegan');
         $meals = $this->meals(['food_restrictions' => ['vegan']], 2, '07:00', ['Morning', 'Afternoon'])->where('day_number', 1);
+
         $this->assertGreaterThanOrEqual(2, $meals->count());
-        $this->assertSame([$r->id], $meals->pluck('restaurant_id')->unique()->all());
+        $this->assertSame(1, $meals->where('restaurant_id', $r->id)->count());
+        $this->assertSame([$r->id], $meals->pluck('restaurant_id')->filter()->unique()->values()->all(), 'never an unconfirmed substitute');
+    }
+
+    public function test_two_branches_of_one_restaurant_are_not_both_given_meals_on_one_day(): void
+    {
+        foreach (['Green Chain - Bolton' => 7.0490, 'Green Chain - Bankerohan' => 7.0500] as $name => $lat) {
+            $this->record($this->restaurant($name, 'Cafe', $lat, self::MAA['lng']), 'vegan');
+        }
+        $meals = $this->meals(['food_restrictions' => ['vegan']], 2, '07:00', ['Morning', 'Afternoon'])->where('day_number', 1);
+
+        $this->assertGreaterThanOrEqual(2, $meals->count());
+        $this->assertSame(1, $meals->whereNotNull('restaurant_id')->count());
     }
 
     public function test_every_mandatory_restriction_must_be_met_by_the_same_restaurant(): void

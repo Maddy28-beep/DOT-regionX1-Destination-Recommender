@@ -30,7 +30,9 @@ final class MealTravelFeasibility
             $leg = ['distance_km' => round($distance, 2), 'min_minutes' => $distance < 0.001 ? 0 : 2.5, 'max_minutes' => $distance < 0.001 ? 0 : 5];
         }
         $roundTrip = ['min_minutes' => (int) ceil($leg['min_minutes'] * 2), 'max_minutes' => (int) ceil($leg['max_minutes'] * 2), 'distance_km' => round($leg['distance_km'] * 2, 2)];
-        $allowance = min((int) config('food_restrictions.maximum_round_trip_minutes', 30), $blockMinutes - (int) config('food_restrictions.minimum_dining_minutes', 30));
+        // A usual meal allows a short detour. The long dinner (FallbackMealPlanner) is the only block of 90 minutes or more: up to an hour there and back.
+        $longest = max((int) config('food_restrictions.maximum_round_trip_minutes', 30), $blockMinutes >= 90 ? 60 : 0);
+        $allowance = min($longest, $blockMinutes - (int) config('food_restrictions.minimum_dining_minutes', 30));
 
         return ['feasible' => $roundTrip['max_minutes'] <= $allowance,
             'reason' => $roundTrip['max_minutes'] <= $allowance ? 'Estimated return detour fits within the meal block.' : 'Additional travel would leave insufficient dining time.'] + $roundTrip;

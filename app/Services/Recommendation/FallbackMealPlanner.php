@@ -10,6 +10,9 @@ use Illuminate\Support\Carbon;
 /** Resolve unassigned meals against the final route, without moving sightseeing, stays or deadlines. */
 final class FallbackMealPlanner
 {
+    /** Dinner closes the day, so it may take this long when no other restaurant is near: it allows a round trip of up to an hour. */
+    private const LONG_DINNER_MINUTES = 90;
+
     public function __construct(private FoodRestrictionContext $contexts, private RestaurantFoodEligibility $eligibility,
         private MealTravelFeasibility $travel, private RestaurantMealGuard $guard) {}
 
@@ -19,7 +22,7 @@ final class FallbackMealPlanner
         if (!empty($context['unresolved'])) {
             return;
         }
-        $items = $trip->items()->with('destination.region', 'accommodation.region', 'souvenirCenter.region')
+        $items = $trip->items()->with('restaurant', 'destination.region', 'accommodation.region', 'souvenirCenter.region')
             ->orderBy('day_number')->orderBy('sort_order')->get();
         $missing = $items->filter(fn ($i) => $i->kind === 'meal' && !$i->restaurant_id && !$i->destination_id && !$i->accommodation_id);
         if ($missing->isEmpty()) {
@@ -46,7 +49,15 @@ final class FallbackMealPlanner
             $counts = ['catalogue' => $restaurants->count(), 'evidence' => 0, 'hours' => 0, 'travel' => 0, 'daily_budget' => 0];
             $found = null;
             $attempts = [];
-            foreach ($this->startsWithinExistingSlack($items, $index, $start, $minutes) as $at) {
+            // The same restaurant, or another branch of it, is never given two meals on one day.
+            $usedToday = $items->where('kind', 'meal')->where('day_number', $meal->day_number)->whereNotNull('restaurant_id')
+                ->map(fn ($i) => MealVariety::brand((string) $i->restaurant?->name))->all();
+            $alreadyToday = [];
+            $tries = array_map(fn ($at) => [$at, $minutes], $this->startsWithinExistingSlack($items, $index, $start, $minutes));
+            if ($minutes < self::LONG_DINNER_MINUTES && $this->closesTheDay($items, $index)) {
+                $tries[] = [$start, self::LONG_DINNER_MINUTES];
+            }
+            foreach ($tries as [$at, $block]) {
                 $before = $counts;
                 $pool = [];
                 foreach ($restaurants as $r) {
@@ -56,11 +67,11 @@ final class FallbackMealPlanner
                         continue;
                     }
                     $counts['evidence']++;
-                    if (!$this->guard->hoursFit($r, $date, $at, $minutes)) {
+                    if (!$this->guard->hoursFit($r, $date, $at, $block)) {
                         continue;
                     }
                     $counts['hours']++;
-                    $travel = $this->travel->assess($anchor, $r, $preference->transport_pref, $minutes);
+                    $travel = $this->travel->assess($anchor, $r, $preference->transport_pref, $block);
                     if (!$travel['feasible']) {
                         continue;
                     }
@@ -71,6 +82,10 @@ final class FallbackMealPlanner
                     $counts['daily_budget']++;
                     $km = $this->km($anchor, $r);
                     if ($km > 15) {
+                        continue;
+                    }
+                    if (in_array(MealVariety::brand((string) $r->name), $usedToday, true)) {
+                        $alreadyToday[$r->id] = $r->name;
                         continue;
                     }
                     $cuisine = filled($preference->food_cuisine) ? in_array($preference->food_cuisine,
@@ -94,19 +109,19 @@ final class FallbackMealPlanner
                     $pool = array_values(array_filter($pool, fn ($c) => $c['score']['score'] + 1e-9 >= $threshold));
                 }
                 $lastMeal = $items->take($index)->where('kind', 'meal')->last()?->restaurant_id;
-                $usedToday = $items->where('day_number', $meal->day_number)->pluck('restaurant_id')->filter()->all();
                 $seed = MealVariety::seed($preference);
-                $variety = fn ($c) => [$c['r']->id === $lastMeal ? 1 : 0, in_array($c['r']->id, $usedToday, true) ? 1 : 0,
+                $variety = fn ($c) => [$c['r']->id === $lastMeal ? 1 : 0,
                     $items->where('restaurant_id', $c['r']->id)->count(), MealVariety::tieBreak($c['r']->id, $seed, (int) $meal->day_number), $c['km'], $c['r']->id];
                 usort($pool, fn ($a, $b) => $variety($a) <=> $variety($b));
-                $found = $pool[0] + compact('at', 'level', 'threshold');
+                $found = $pool[0] + compact('at', 'block', 'level', 'threshold');
                 break;
             }
             if ($found === null) {
                 $reason = $counts['evidence'] === 0 ? 'No current meal evidence supports every selected restriction together.'
                     : ($counts['hours'] === 0 ? 'Compatible restaurants exist, but their opening hours do not fit the available meal window.'
                     : ($counts['travel'] === 0 ? 'Compatible restaurants exist, but none fits the existing meal travel and dining allowance.'
-                    : 'Compatible restaurants exist, but adding the journey would exceed the daily driving allowance.'));
+                    : ($alreadyToday !== [] ? 'You already eat at '.reset($alreadyToday).' this day, and no other suitable restaurant is close enough.'
+                    : 'Compatible restaurants exist, but adding the journey would exceed the daily driving allowance.')));
                 $meal->update(['meal_match' => ['fallback_trace' => $attempts, 'fallback_reason' => $reason],
                     'note' => str_contains((string) $meal->note, $reason) ? $meal->note : trim((string) $meal->note).' '.$reason]);
                 continue;
@@ -118,7 +133,7 @@ final class FallbackMealPlanner
             $name = str_starts_with($meal->title, 'Breakfast') ? 'Breakfast' : (str_starts_with($meal->title, 'Dinner') ? 'Dinner' : 'Lunch');
             $proof = $found['proof'];$travel = $found['travel'];
             $meal->update(['title' => $name.' — '.$found['r']->name, 'restaurant_id' => $found['r']->id,
-                'starts_at' => $found['at']->format('H:i:s'), 'ends_at' => $found['at']->copy()->addMinutes($minutes)->format('H:i:s'),
+                'starts_at' => $found['at']->format('H:i:s'), 'ends_at' => $found['at']->copy()->addMinutes($found['block'])->format('H:i:s'),
                 'travel_min_minutes' => $travel['min_minutes'], 'travel_max_minutes' => $travel['max_minutes'], 'distance_km' => $travel['distance_km'],
                 'diet_alternatives' => null, 'meal_match' => ['score' => $found['score']['score'], 'level' => $found['level'], 'stage' => $found['level'],
                     'threshold' => $found['threshold'], 'gaps' => $found['score']['gaps'], 'fallback_recovered' => true,
@@ -130,9 +145,18 @@ final class FallbackMealPlanner
                     .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
                     .($shift !== 0 ? 'Uses free time; other stops unchanged. ' : '')
                     .'Check ingredients and cross-contact with staff; not an allergy guarantee.']);
+            $meal->setRelation('restaurant', $found['r']); // the day's later meals must see this one
         }
         $trip->unsetRelation('items');
         $this->guard->validate($trip);
+    }
+
+    /** A dinner with nothing but the night's stay after it: making it longer moves no other appointment. */
+    private function closesTheDay($items, int $index): bool
+    {
+        $meal = $items[$index];
+        return str_starts_with((string) $meal->title, 'Dinner') && $items->slice($index + 1)
+            ->every(fn ($row) => $row->day_number !== $meal->day_number || $row->kind === 'overnight');
     }
 
     /** Only breakfast may start later, and only by using genuine idle time before the next fixed appointment. */
