@@ -12,6 +12,7 @@ use App\Support\OpeningHours;
 use App\Models\Itinerary;
 use App\Models\TouristPreference;
 use Illuminate\Support\Carbon;
+use App\Services\Recommendation\MealVariety;
 use App\Services\Recommendation\Travel\TravelTimeEstimator;
 use App\Services\Recommendation\Apriori\AprioriService;
 use App\Services\Recommendation\Travel\TransportMode;
@@ -247,6 +248,7 @@ class ItineraryScheduleBuilder
         $this->usedRestaurants = [];
         $this->mealUses = [];
         $this->dayMealUsed = [];
+        $this->dayBrandUsed = [];
         $this->lastMealRestaurant = null;
         $this->alternativesShown = [];
         $this->mealDay = 0;
@@ -1200,6 +1202,7 @@ class ItineraryScheduleBuilder
             $this->usedRestaurants[$id] = true;
             $this->mealUses[$id] = ($this->mealUses[$id] ?? 0) + 1;
             $this->dayMealUsed[$dayNumber][$id] = true;
+            $this->dayBrandUsed[$dayNumber][MealVariety::brand($stop['listing']->name)] = true;
             $this->lastMealRestaurant = $id;
         } else {
             $this->lastMealRestaurant = null;
@@ -1318,9 +1321,16 @@ class ItineraryScheduleBuilder
     }
 
     /** A learned pairing is kept unless it would repeat the meal just before or one already eaten today. */
-    private function pairingRepeats(int $restaurantId): bool
+    private function pairingRepeats(Restaurant $restaurant): bool
     {
-        return $restaurantId === $this->lastMealRestaurant || isset($this->dayMealUsed[$this->mealDay][$restaurantId]);
+        return (int) $restaurant->id === $this->lastMealRestaurant || $this->eatenToday($restaurant);
+    }
+
+    /** The same restaurant, or another branch of the same name, already has a meal this day. */
+    private function eatenToday(Restaurant $restaurant): bool
+    {
+        return isset($this->dayMealUsed[$this->mealDay][(int) $restaurant->id])
+            || isset($this->dayBrandUsed[$this->mealDay][MealVariety::brand((string) $restaurant->name)]);
     }
 
     /** @return array{kind: string, listing?: Restaurant, rule?: array|null} */
@@ -1339,7 +1349,7 @@ class ItineraryScheduleBuilder
         $suggestion = $onSite ? $this->nearbyRestaurant($onSite, $start, $minutes, $near, $date) : null;
         $suggestionFits = $suggestion !== null && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date);
 
-        if ($suggestionFits && ! $this->pairingRepeats((int) $suggestion['listing']->id)) {
+        if ($suggestionFits && ! $this->pairingRepeats($suggestion['listing'])) {
             return ['kind' => 'restaurant', 'listing' => $suggestion['listing'], 'rule' => $suggestion['rule']];
         }
 
@@ -1411,7 +1421,6 @@ class ItineraryScheduleBuilder
         $scored = [];
 
         foreach ($candidates as $restaurant) {
-            // Variety is a tie-break, never a reason to discard the only compatible meal on the same day.
             if (! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
@@ -1457,7 +1466,7 @@ class ItineraryScheduleBuilder
         $pool = array_values(array_filter($pool, fn ($row) => $travel->assess($near, $row[0], $this->transport, $minutes)['max_minutes'] === $leastTravel));
 
         foreach ($pool as [$restaurant, , $fit]) {
-            if ($restaurant->id === $suggestionId && ! $this->pairingRepeats((int) $restaurant->id)) {
+            if ($restaurant->id === $suggestionId && ! $this->pairingRepeats($restaurant)) {
                 return ['kind' => 'restaurant', 'listing' => $restaurant, 'rule' => $suggestion['rule'], 'diet' => $fit];
             }
         }
@@ -1572,13 +1581,15 @@ class ItineraryScheduleBuilder
     /**
      * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found: those not yet used on the
      * trip within MEAL_SEARCH_KM; else, when the only ones within MEAL_SEARCH_KM were used on an earlier day, those not yet used within
-     * MEAL_WIDE_KM; else those already used within MEAL_SEARCH_KM. Repetition never makes a compatible, feasible meal ineligible.
+     * MEAL_WIDE_KM; else those used on an earlier day within MEAL_SEARCH_KM. A restaurant already given a meal today is never a candidate:
+     * breakfast and dinner at the same place is worse than a meal left to the traveller (FallbackMealPlanner may still reach farther for dinner).
      *
      * @param  list<array{0: Restaurant, 1: float}>  $rows  restaurant and distance in km, plus anything else the caller carries
      * @return list<array{0: Restaurant, 1: float}>
      */
     private function freshFirst(array $rows): array
     {
+        $rows = array_values(array_filter($rows, fn ($row) => ! $this->eatenToday($row[0])));
         $fresh = array_values(array_filter($rows, fn ($row) => ! isset($this->usedRestaurants[$row[0]->id])));
         $near = array_values(array_filter($fresh, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
 
@@ -2270,6 +2281,9 @@ class ItineraryScheduleBuilder
     /** @var array<int, array<int, true>>  restaurants already given a meal on each day */
     private array $dayMealUsed = [];
 
+    /** @var array<int, array<string, bool>> day => names already eaten at, branches counted together */
+    private array $dayBrandUsed = [];
+
     /** @var array<int, true>  restaurants already listed as "you could try" beside an earlier meal of this trip */
     private array $alternativesShown = [];
 
@@ -2409,7 +2423,7 @@ class ItineraryScheduleBuilder
         // before abandoning Apriori; no rule can override the meal's mandatory feasibility predicates.
         foreach ($this->apriori->suggestionsFor('destination', $destination->id, 5, 'restaurant') as $rule) {
             $restaurant = $rule['listing'];
-            if ($this->pairingRepeats((int) $restaurant->id)
+            if ($this->pairingRepeats($restaurant)
                 || ! $this->mealFits($restaurant, $start, $minutes, $near, $date)
                 || ($this->hasStrictFoodRequirements() && ! $this->strictMealProof($restaurant, $date)['eligible'])) {
                 continue;

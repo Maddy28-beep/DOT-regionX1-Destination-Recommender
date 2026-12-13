@@ -61,6 +61,41 @@ class FallbackMealPlannerTest extends TestCase
         $this->assertSame('08:30:00', $travel->fresh()->starts_at, 'Recovery is idempotent.');
     }
 
+    /** The scenario's day with breakfast already at the only restaurant near, then dinner and the night at the same place. */
+    private function dayWithDinner(): array
+    {
+        $day = $this->scenario();
+        app(FallbackMealPlanner::class)->recover($day['trip'], $day['p']);
+        $day['dinner'] = $day['trip']->items()->create(['day_number' => 1, 'slot' => 'Evening', 'sort_order' => 4, 'kind' => 'meal',
+            'title' => 'Dinner break (your choice)', 'starts_at' => '18:30', 'ends_at' => '19:30']);
+        $day['trip']->items()->create(['day_number' => 1, 'slot' => 'Evening', 'sort_order' => 5, 'kind' => 'overnight', 'title' => 'Overnight stay', 'starts_at' => '20:00']);
+
+        return $day;
+    }
+
+    public function test_dinner_is_left_open_with_the_reason_rather_than_repeating_breakfast(): void
+    {
+        extract($this->dayWithDinner());
+        app(FallbackMealPlanner::class)->recover($trip, $p);
+        $this->assertSame($r->id, $breakfast->fresh()->restaurant_id);
+        $this->assertNull($dinner->fresh()->restaurant_id);
+        $this->assertStringContainsString('You already eat at CONTROL ONLY breakfast this day', $dinner->fresh()->note);
+    }
+
+    public function test_dinner_takes_longer_to_reach_another_restaurant_rather_than_repeating_breakfast(): void
+    {
+        extract($this->dayWithDinner());
+        $farther = $r->replicate()->fill(['name' => 'CONTROL ONLY dinner', 'slug' => 'control-dinner', 'latitude' => 7.129]); // about 6 km
+        $farther->save();
+        $farther->foodPreferences()->save($r->foodPreferences()->first()->replicate());
+        app(FallbackMealPlanner::class)->recover($trip, $p);
+        $meal = $dinner->fresh();
+        $this->assertSame($farther->id, $meal->restaurant_id);
+        $this->assertGreaterThan(30, $meal->travel_max_minutes);
+        $this->assertLessThanOrEqual(60, $meal->travel_max_minutes);
+        $this->assertSame('20:00:00', Carbon::parse($meal->ends_at)->format('H:i:s'), '90 minutes, so there is still time to eat');
+    }
+
     public function test_opening_hours_are_not_relaxed_when_the_fixed_visit_leaves_no_slack(): void
     {
         extract($this->scenario(false));
