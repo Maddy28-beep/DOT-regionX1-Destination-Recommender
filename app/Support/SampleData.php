@@ -79,6 +79,10 @@ class SampleData
      */
     public static function suffix(string $status): string
     {
+        if (DemoPresentation::hidesLabels()) {
+            return '';
+        }
+
         return match ($status) {
             self::SAMPLE => ' [SAMPLE]',
             self::UNVERIFIED => ' [NOT YET VERIFIED]',
@@ -113,6 +117,10 @@ class SampleData
     /** The sentence behind a badge (its tooltip). */
     public static function title(string $status): string
     {
+        if (DemoPresentation::hidesLabels() && $status !== self::OFFICIAL) {
+            return $status === self::SAMPLE ? 'a seeded record.' : 'no DOT record on file.';
+        }
+
         return match ($status) {
             self::OFFICIAL => 'Supported by an official DOT accreditation record.',
             self::SAMPLE => 'Sample data, not DOT-verified: a temporary demonstration record whose accreditation number is a placeholder, not an official DOT number.',

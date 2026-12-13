@@ -1,0 +1,3168 @@
+{
+ "note": "Stand-in details for the thesis demonstration, only where a listing had none. Opening hours, visit lengths and best times are typical values for the kind of place, NOT facts from the establishment. Positions come from OpenStreetMap, or the named barangay when the spot itself is not mapped. Removed with: php artisan listings:fill-demo-gaps --undo --apply",
+ "attribution": "Map positions (c) OpenStreetMap contributors (ODbL).",
+ "updates": [
+  {
+   "kind": "destination",
+   "slug": "santa-maria-viewdeck-sample",
+   "name": "Santa Maria Viewdeck [SAMPLE]",
+   "fill": {
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malita-dives-marine-sanctuary-sample",
+   "name": "Malita Dives & Marine Sanctuary [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "marangig-falls-sample",
+   "name": "Marangig Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malanog-lanog-cave-sample",
+   "name": "Malanog-lanog Cave [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tibolo-cultural-village-sample",
+   "name": "Tibolo Cultural Village [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-bamboo-sanctuary-and-ecological-park",
+   "name": "Davao Bamboo Sanctuary and Ecological Park",
+   "fill": {
+    "latitude": 7.1898416,
+    "longitude": 125.4324328,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Malagos (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "san-salvador-del-mundo-church-caraga-church-sample",
+   "name": "San Salvador del Mundo Church (Caraga Church) [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tagum-city-night-market-rotary-park-sample",
+   "name": "Tagum City Night Market & Rotary Park [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "christ-the-king-cathedral-giant-rosary-sample",
+   "name": "Christ the King Cathedral & Giant Rosary [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "coral-garden-marine-sanctuary-sample",
+   "name": "Coral Garden Marine Sanctuary [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kapalong-cave-system-okbot-sua-caves-sample",
+   "name": "Kapalong Cave System (Okbot & Sua Caves) [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "carmen-mangrove-sanctuary-boardwalk-sample",
+   "name": "Carmen Mangrove Sanctuary & Boardwalk [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "d-bone-collector-museum-sample",
+   "name": "D' Bone Collector Museum [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "museo-dabawenyo-sample",
+   "name": "Museo Dabawenyo [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "jacks-ridge-resort-and-shrine-sample",
+   "name": "Jack's Ridge Resort and Shrine [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "subangan-museum-sample",
+   "name": "Subangan Museum [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "campawan-curtain-falls-sample",
+   "name": "Campawan Curtain Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "shrine-of-the-holy-infant-jesus-of-prague-sample",
+   "name": "Shrine of the Holy Infant Jesus of Prague [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mayor-francisco-g-rabat-park-and-baywalk",
+   "name": "Mayor Francisco G. Rabat Park and Baywalk",
+   "fill": {
+    "latitude": 6.9500185,
+    "longitude": 126.2167806,
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   },
+   "position_basis": "Mati Baywalk"
+  },
+  {
+   "kind": "destination",
+   "slug": "san-pedro-cathedral-sample",
+   "name": "San Pedro Cathedral [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "roxas-avenue-night-market-sample",
+   "name": "Roxas Avenue Night Market [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gap-farming-resort-sample",
+   "name": "GAP Farming Resort [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-museum-of-history-and-ethnography",
+   "name": "Davao Museum of History and Ethnography",
+   "fill": {
+    "latitude": 7.0722,
+    "longitude": 125.6131,
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "Ateneo de Davao University, Jacinto campus (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "energy-park",
+   "name": "Energy Park",
+   "fill": {
+    "latitude": 7.4157264,
+    "longitude": 125.8263378,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/175255963"
+  },
+  {
+   "kind": "destination",
+   "slug": "panabo-mangrove-park",
+   "name": "Panabo Mangrove Park",
+   "fill": {
+    "latitude": 7.2844754,
+    "longitude": 125.687668,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "camp-damada",
+   "name": "Camp Damada",
+   "fill": {
+    "latitude": 7.6208715,
+    "longitude": 125.9541081,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/10785734405"
+  },
+  {
+   "kind": "destination",
+   "slug": "the-grape-valley",
+   "name": "The Grape Valley",
+   "fill": {
+    "latitude": 7.5891406,
+    "longitude": 125.9816461,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Santa Maria (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-candalaga-rafflesia-viewing-area",
+   "name": "Mount Candalaga Rafflesia viewing area",
+   "fill": {
+    "latitude": 7.3176458,
+    "longitude": 126.1226535,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "digos-city-ecopark-and-arboretum",
+   "name": "Digos City Ecopark and Arboretum",
+   "fill": {
+    "latitude": 6.7440957,
+    "longitude": 125.3555319,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-lamabal",
+   "name": "Mount Lamabal",
+   "fill": {
+    "latitude": 6.709707,
+    "longitude": 125.2170514,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "salinta-monon-weaving-center",
+   "name": "Salinta Monon Weaving Center",
+   "fill": {
+    "latitude": 6.8470486,
+    "longitude": 125.2190479,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Bitaug (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "baganga-sunrise-boulevard",
+   "name": "Baganga Sunrise Boulevard",
+   "fill": {
+    "latitude": 7.5745348,
+    "longitude": 126.56176,
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "poo-sandbar",
+   "name": "Poo Sandbar",
+   "fill": {
+    "latitude": 7.6910911,
+    "longitude": 126.5515164,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-hamiguitan-range-wildlife-sanctuary-sample",
+   "name": "Mount Hamiguitan Range Wildlife Sanctuary [SAMPLE]",
+   "fill": {
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "aliwagwag-falls-sample",
+   "name": "Aliwagwag Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pujada-bay-and-pujada-island-sample",
+   "name": "Pujada Bay and Pujada Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "christ-the-redeemer",
+   "name": "Christ the Redeemer",
+   "fill": {
+    "latitude": 5.9124655,
+    "longitude": 125.6445932,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "oak-island-sample",
+   "name": "Oak Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "divine-mercy-shrine",
+   "name": "Divine Mercy Shrine",
+   "fill": {
+    "latitude": 6.4143745,
+    "longitude": 125.6109051,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "sanctuario-de-santo-rosario",
+   "name": "Sanctuario de Santo Rosario",
+   "fill": {
+    "latitude": 6.4156745,
+    "longitude": 125.6109051,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "guang-guang-mangrove-forest-sample",
+   "name": "Guang-guang Mangrove Forest [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "bilawa-mainit-hot-waterfall",
+   "name": "Bilawa Mainit Hot Waterfall",
+   "fill": {
+    "latitude": 7.3954349,
+    "longitude": 126.0294539,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Mainit (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "sleeping-dinosaur-sample",
+   "name": "Sleeping Dinosaur [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lon-wa-buddhist-temple-sample",
+   "name": "Lon Wa Buddhist Temple [SAMPLE]",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-chinatown-sample",
+   "name": "Davao Chinatown [SAMPLE]",
+   "fill": {
+    "hours": "6:00 AM-9:00 PM",
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pyalitan-falls",
+   "name": "Pyalitan Falls",
+   "fill": {
+    "latitude": 7.2991848,
+    "longitude": 126.1706967,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/7345718185"
+  },
+  {
+   "kind": "destination",
+   "slug": "national-museum-of-the-philippines-davao-sample",
+   "name": "National Museum of the Philippines Davao [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "monfort-bat-cave-sample",
+   "name": "Monfort Bat Cave [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mipangi-hilltop",
+   "name": "Mipangi Hilltop",
+   "fill": {
+    "latitude": 7.5380446,
+    "longitude": 125.9181623,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Mipangi (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "hagimit-falls-sample",
+   "name": "Hagimit Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malumagpak-falls",
+   "name": "Malumagpak Falls",
+   "fill": {
+    "latitude": 7.5480137,
+    "longitude": 126.1371638,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-pandadagsaan",
+   "name": "Mount Pandadagsaan",
+   "fill": {
+    "latitude": 7.4424702,
+    "longitude": 126.223843,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/332019913"
+  },
+  {
+   "kind": "destination",
+   "slug": "aguacan-cold-spring",
+   "name": "Aguacan Cold Spring",
+   "fill": {
+    "latitude": 7.3189458,
+    "longitude": 126.1226535,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "city-of-tagum-cultural-center",
+   "name": "City of Tagum Cultural Center",
+   "fill": {
+    "latitude": 7.4493389,
+    "longitude": 125.8044498,
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/1272918830"
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-del-norte-sports-and-tourism-complex",
+   "name": "Davao del Norte Sports and Tourism Complex",
+   "fill": {
+    "latitude": 7.4607703,
+    "longitude": 125.7848619,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Mankilam (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "new-city-hall-of-tagum",
+   "name": "New City Hall of Tagum",
+   "fill": {
+    "latitude": 7.4407905,
+    "longitude": 125.8264715,
+    "hours": "8:00 AM-5:00 PM; Closed Sundays",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/753444490"
+  },
+  {
+   "kind": "destination",
+   "slug": "island-buenavista",
+   "name": "Island Buenavista",
+   "fill": {
+    "latitude": 7.1916967,
+    "longitude": 125.773347,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/31754051"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-puting-bato",
+   "name": "Mount Puting Bato",
+   "fill": {
+    "latitude": 7.0641222,
+    "longitude": 125.7351654,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "centre of Guilon (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "mabunao-eco-park",
+   "name": "Mabunao Eco-Park",
+   "fill": {
+    "latitude": 7.256507,
+    "longitude": 125.5761047,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/13155150684"
+  },
+  {
+   "kind": "destination",
+   "slug": "general-moncado-white-house",
+   "name": "General Moncado White House",
+   "fill": {
+    "latitude": 7.0879099,
+    "longitude": 125.6783511,
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/689668989"
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-city-coastal-road-public-parks",
+   "name": "Davao City Coastal Road Public Parks",
+   "fill": {
+    "latitude": 7.0611714,
+    "longitude": 125.6127941,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-city-library-and-information-center",
+   "name": "Davao City Library and Information Center",
+   "fill": {
+    "latitude": 7.0727507,
+    "longitude": 125.6109478,
+    "hours": "8:00 AM-5:00 PM; Closed Sundays",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/31756392"
+  },
+  {
+   "kind": "destination",
+   "slug": "tagbibinta-falls-sample",
+   "name": "Tagbibinta Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sicao-falls",
+   "name": "Sicao Falls",
+   "fill": {
+    "latitude": 7.058363,
+    "longitude": 125.3135964,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/5007783700"
+  },
+  {
+   "kind": "destination",
+   "slug": "panas-eco-cultural-park-sample",
+   "name": "Panas Eco-cultural Park [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "urayas-peak-sample",
+   "name": "Uraya's Peak [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-loay",
+   "name": "Mount Loay",
+   "fill": {
+    "latitude": 6.884175,
+    "longitude": 125.4080839,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/5459336564"
+  },
+  {
+   "kind": "destination",
+   "slug": "tudaya-falls-sample",
+   "name": "Tudaya Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "bankerohan-public-market",
+   "name": "Bankerohan Public Market",
+   "fill": {
+    "hours": "5:00 AM-8:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balite-hot-spring",
+   "name": "Balite Hot Spring",
+   "fill": {
+    "latitude": 7.6825329,
+    "longitude": 126.5472823,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/208192451"
+  },
+  {
+   "kind": "destination",
+   "slug": "langan-falls",
+   "name": "Langan Falls",
+   "fill": {
+    "latitude": 6.8965872,
+    "longitude": 125.419816,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/5166405752"
+  },
+  {
+   "kind": "destination",
+   "slug": "cacao-culture-poblacion",
+   "name": "Cacao Culture Chocolate Shop - Poblacion Market Central",
+   "fill": {
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "national-museum-davao",
+   "name": "National Museum of the Philippines - Davao",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "san-pedro-cathedral",
+   "name": "San Pedro Cathedral",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "osmena-park",
+   "name": "Osmeña Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kaputian-beach",
+   "name": "Kaputian Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "paradise-island-park-beach-resort",
+   "name": "Paradise Island Park & Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-karilongan",
+   "name": "Mount Karilongan",
+   "fill": {
+    "latitude": 7.1146616,
+    "longitude": 125.3460153,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "centre of Carmen (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "bluebird-view-deck",
+   "name": "Bluebird View Deck",
+   "fill": {
+    "latitude": 7.1351763,
+    "longitude": 125.6910073,
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "matol-falls",
+   "name": "Matol Falls",
+   "fill": {
+    "latitude": 7.7727686,
+    "longitude": 125.6321984,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/1778736643"
+  },
+  {
+   "kind": "destination",
+   "slug": "alina-cave",
+   "name": "Alina Cave",
+   "fill": {
+    "latitude": 7.5855037,
+    "longitude": 125.7076466,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "fabian-s-peak",
+   "name": "Fabian's Peak",
+   "fill": {
+    "latitude": 7.2490207,
+    "longitude": 126.1579156,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "centre of Araibo (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "d-fortees-nature-park-and-inland-resort",
+   "name": "D'Fortees Nature Park and Inland Resort",
+   "fill": {
+    "latitude": 7.709964,
+    "longitude": 125.9885707,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/13302680666"
+  },
+  {
+   "kind": "destination",
+   "slug": "jorge-town",
+   "name": "Jorge Town",
+   "fill": {
+    "latitude": 7.7132162,
+    "longitude": 125.9903398,
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/9377737317"
+  },
+  {
+   "kind": "destination",
+   "slug": "new-barili-heights-and-sights",
+   "name": "New Barili Heights and Sights",
+   "fill": {
+    "latitude": 7.3584661,
+    "longitude": 126.0122502,
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   },
+   "position_basis": "centre of New Barili (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "fyingi-sol-cave",
+   "name": "Fyingi Sol Cave",
+   "fill": {
+    "latitude": 6.711007,
+    "longitude": 125.2170514,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "crocodile-hill",
+   "name": "Crocodile Hill",
+   "fill": {
+    "latitude": 6.6434893,
+    "longitude": 125.3806182,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/332021070"
+  },
+  {
+   "kind": "destination",
+   "slug": "daya-farm-adventure",
+   "name": "Daya Farm & Adventure",
+   "fill": {
+    "latitude": 7.0164379,
+    "longitude": 125.9906742,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Maputi (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "kagan-dinagsaan-peak",
+   "name": "Kagan Dinagsaan Peak",
+   "fill": {
+    "latitude": 6.9668999,
+    "longitude": 126.0107563,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "sigaboy-island",
+   "name": "Sigaboy Island",
+   "fill": {
+    "latitude": 6.6281576,
+    "longitude": 126.0669986,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/relation/12905658"
+  },
+  {
+   "kind": "destination",
+   "slug": "burias-islet",
+   "name": "Burias Islet",
+   "fill": {
+    "latitude": 6.9812791,
+    "longitude": 125.9845766,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "kepiya-falls",
+   "name": "Kepiya Falls",
+   "fill": {
+    "latitude": 6.1891047,
+    "longitude": 125.7028252,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Lawa (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "dona-vicenta-park",
+   "name": "Doña Vicenta Park",
+   "fill": {
+    "latitude": 7.0805647,
+    "longitude": 125.6056722,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/1044596988"
+  },
+  {
+   "kind": "destination",
+   "slug": "los-amigos-park",
+   "name": "Los Amigos Park",
+   "fill": {
+    "latitude": 7.1410591,
+    "longitude": 125.4801943,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/1060515995"
+  },
+  {
+   "kind": "destination",
+   "slug": "deca-wakeboard-park-davao",
+   "name": "DECA Wakeboard Park Davao",
+   "fill": {
+    "latitude": 7.1136448,
+    "longitude": 125.5169409,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Tacunan (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "toril-public-park",
+   "name": "Toril Public Park",
+   "fill": {
+    "latitude": 7.0187546,
+    "longitude": 125.4974411,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Toril (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "candelaria-park",
+   "name": "Candelaria Park",
+   "fill": {
+    "latitude": 7.0568412,
+    "longitude": 125.6016196,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/783620055"
+  },
+  {
+   "kind": "destination",
+   "slug": "tagtugonan-falls",
+   "name": "Tagtugonan Falls",
+   "fill": {
+    "latitude": 7.5868037,
+    "longitude": 125.7076466,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "big-ligid-island",
+   "name": "Big Ligid Island",
+   "fill": {
+    "latitude": 7.1362148,
+    "longitude": 125.6888009,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "bamboo-peak",
+   "name": "Bamboo Peak",
+   "fill": {
+    "latitude": 6.9216607,
+    "longitude": 125.4067281,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/9673368628"
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-fortune-view",
+   "name": "Mount Fortune View",
+   "fill": {
+    "latitude": 6.8511429,
+    "longitude": 125.4211745,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "centre of Zone I (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "tomari-falls",
+   "name": "Tomari Falls",
+   "fill": {
+    "latitude": 6.9680952,
+    "longitude": 125.3741205,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/5093108556"
+  },
+  {
+   "kind": "destination",
+   "slug": "sinoron-ecotourism-park",
+   "name": "Sinoron Ecotourism Park",
+   "fill": {
+    "latitude": 6.8458167,
+    "longitude": 125.3838515,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Sinoron (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "tagabuli-sea-rock-garden",
+   "name": "Tagabuli Sea Rock Garden",
+   "fill": {
+    "latitude": 6.8051457,
+    "longitude": 125.377197,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "nearest shore road (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "sandunganan-peak",
+   "name": "Sandunganan Peak",
+   "fill": {
+    "latitude": 7.0444452,
+    "longitude": 125.9952919,
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/14421650661"
+  },
+  {
+   "kind": "destination",
+   "slug": "epol-falls",
+   "name": "Epol Falls",
+   "fill": {
+    "latitude": 7.4575595,
+    "longitude": 125.2365898,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/1240670407"
+  },
+  {
+   "kind": "destination",
+   "slug": "roxas-greenway-park",
+   "name": "Roxas Greenway Park",
+   "fill": {
+    "latitude": 7.0708,
+    "longitude": 125.6117,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "Roxas Avenue (approximate)"
+  },
+  {
+   "kind": "destination",
+   "slug": "marawer-hot-spring",
+   "name": "Marawer Hot Spring",
+   "fill": {
+    "latitude": 6.9377264,
+    "longitude": 125.3083713,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/4864295921"
+  },
+  {
+   "kind": "destination",
+   "slug": "sibulan-river-tubing",
+   "name": "Sibulan River Tubing",
+   "fill": {
+    "latitude": 6.9635392,
+    "longitude": 125.4137957,
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Sibulan (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "battle-of-ising-memorial",
+   "name": "Battle of Ising Memorial",
+   "fill": {
+    "latitude": 7.3615897,
+    "longitude": 125.706313,
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/8653966797"
+  },
+  {
+   "kind": "destination",
+   "slug": "freedom-park-tagum",
+   "name": "Freedom Park, Tagum",
+   "fill": {
+    "latitude": 7.4470682,
+    "longitude": 125.8040805,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/289142619"
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-city-hall",
+   "name": "Davao City Hall",
+   "fill": {
+    "latitude": 7.0644542,
+    "longitude": 125.6077152,
+    "hours": "8:00 AM-5:00 PM; Closed Sundays",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/relation/3581578"
+  },
+  {
+   "kind": "destination",
+   "slug": "almendras-falls",
+   "name": "Almendras Falls",
+   "fill": {
+    "latitude": 7.1045792,
+    "longitude": 125.4133241,
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "centre of Manuel Guianga (the exact spot is not mapped)"
+  },
+  {
+   "kind": "destination",
+   "slug": "magsaysay-park",
+   "name": "Magsaysay Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "wishing-island",
+   "name": "Wishing Island",
+   "fill": {
+    "latitude": 7.0101938,
+    "longitude": 125.7150048,
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/23965523"
+  },
+  {
+   "kind": "destination",
+   "slug": "rizal-park-davao-city",
+   "name": "Rizal Park Davao City",
+   "fill": {
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "solaz-massage-spa-ecoland",
+   "name": "Solaz Massage & Spa Ecoland",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "boulder24",
+   "name": "Boulder24",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "hills-view-mountain-villa",
+   "name": "Hills View Mountain Villa",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "miso-thai-massage-spa",
+   "name": "Miso Thai Massage Spa",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "macatabo-farm",
+   "name": "Macatabo Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "magayon-integrated-farm",
+   "name": "Magayon Integrated Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "huni-farm",
+   "name": "Huni Farm",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gran-verde-family-farm",
+   "name": "Gran Verde Family Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-butterfly-house",
+   "name": "Davao Butterfly House",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sonnen-berg-mountain-view",
+   "name": "Sonnen Berg Mountain View",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mindanao-taoist-temple",
+   "name": "Mindanao Taoist Temple",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "altitude-indoor-trampoline-park",
+   "name": "Altitude Indoor Trampoline Park",
+   "fill": {
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "secdea-beach-resort",
+   "name": "Secdea Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sea-eagle-beach-resort",
+   "name": "Sea Eagle Beach Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "the-berries-farm-cabin-restaurant",
+   "name": "The Berries Farm Cabin & Restaurant",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "erry-cactus-farm",
+   "name": "Erry Cactus Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kanlawig-hot-spring-resort",
+   "name": "Kanlawig Hot Spring Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "garden-of-gethsemane-mountain-resort",
+   "name": "Garden of Gethsemane Mountain Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "polian-temple",
+   "name": "Polian Temple",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-malambo",
+   "name": "Mount Malambo",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "la-herencia-art-resource-center",
+   "name": "La Herencia Art Resource Center",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "ponce-suites-gallery-hotel",
+   "name": "Ponce Suites Gallery Hotel",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "forest-hill-resort",
+   "name": "Forest Hill Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lunod-island-mangrove-forest-sample",
+   "name": "Lunod Island Mangrove Forest [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "calamba-farm-sea-of-clouds-sample",
+   "name": "Calamba Farm Sea of Clouds [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "azuela-cove",
+   "name": "Azuela Cove",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "waterworld-beach-resort-davao",
+   "name": "Waterworld Beach Resort Davao",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mintal-japanese-cemetery",
+   "name": "Mintal Japanese Cemetery",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "partoza-durian-farms",
+   "name": "Partoza Durian Farms",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-city-botanical-garden",
+   "name": "Davao City Botanical Garden",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "cinematheque-centre-davao",
+   "name": "Cinematheque Centre Davao",
+   "fill": {
+    "hours": "10:00 AM-8:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "monument-of-eternal-peace",
+   "name": "Monument of Eternal Peace",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "honea-bee-farm",
+   "name": "HoNea Bee Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kabilin-mindanao-folk-arts-museum-studies-center",
+   "name": "Kabilin Mindanao Folk Arts Museum & Studies Center",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gumamela-caverock-farm-resort",
+   "name": "Gumamela Caverock Farm Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lantaw-bukid-farm-resort",
+   "name": "Lantaw Bukid Farm Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sunridge-farm-resort",
+   "name": "Sunridge Farm Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-eagle-ridge-resort",
+   "name": "Davao Eagle Ridge Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sta-ana-shrine-parish",
+   "name": "Sta. Ana Shrine Parish",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "aboitiz-cleanergy-park",
+   "name": "Aboitiz Cleanergy Park",
+   "fill": {
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "ali-davao-carbon-forest",
+   "name": "ALI Davao Carbon Forest",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "wood-and-coffee-gil-bumanlag-gallery",
+   "name": "Wood and Coffee / Gil Bumanlag Gallery",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "talicud-island",
+   "name": "Talicud Island",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "welborn-s-beach",
+   "name": "Welborn's Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "galerie-raphael-davao",
+   "name": "Galerie Raphael Davao",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gov-corazon-malanyaon-welcome-park",
+   "name": "Gov. Corazon Malanyaon Welcome Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "japanese-cave-house",
+   "name": "Japanese Cave House",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lon-wa-longhua-buddhist-temple",
+   "name": "Lon Wa (Longhua) Buddhist Temple",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "45 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "museo-panabo",
+   "name": "Museo Panabo",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "padada-japanese-cave",
+   "name": "Padada Japanese Cave",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sta-ana-wharf",
+   "name": "Sta. Ana Wharf",
+   "fill": {
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tagum-city-historical-and-cultural-center-kagikan-museum",
+   "name": "Tagum City Historical and Cultural Center (Kagikan Museum)",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tologan-japanese-tunnel",
+   "name": "Tologan Japanese Tunnel",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-apo-kapatagan-trail",
+   "name": "Mt. Apo Kapatagan Trail",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-apo-sibulan-trail",
+   "name": "Mt. Apo Sibulan Trail",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-patong-sea-of-clouds",
+   "name": "Mt. Patong Sea of Clouds",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "white-peak",
+   "name": "White Peak",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "angel-farm-and-flower-garden",
+   "name": "Angel Farm and Flower Garden",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "ayuste-nature-park",
+   "name": "Ayuste Nature Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balnunto-falls",
+   "name": "Balnunto Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "basarte-mangrove-park",
+   "name": "Basarte Mangrove Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "catigan-mountain-resort",
+   "name": "Catigan Mountain Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "d-leonor-inland-resort-adventure-park",
+   "name": "D'Leonor Inland Resort & Adventure Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "fardeco-agricultural-cooperative",
+   "name": "FARDECO Agricultural Cooperative",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kapuka-falls",
+   "name": "Kapuka Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "manurigao-falls",
+   "name": "Manurigao Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-apo-agri-eco-tourism-park",
+   "name": "Mt. Apo Agri-Eco Tourism Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "outland-adventure",
+   "name": "Outland Adventure",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pangyan-falls",
+   "name": "Pangyan Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "prinsesa-falls",
+   "name": "Prinsesa Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "magnaga-waters-beach-resort-sample",
+   "name": "Magnaga Waters Beach Resort [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sungkuan-falls",
+   "name": "Sungkuan Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tagdalid-falls",
+   "name": "Tagdalid Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "ugwad-falls",
+   "name": "Ugwad Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "bluejaz-resort-waterpark",
+   "name": "BlueJaz Resort & Waterpark",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "garden-by-the-bay-resort",
+   "name": "Garden by the Bay Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "heaven-s-grace-pool-resort",
+   "name": "Heaven's Grace Pool Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "la-santander-inland-resort",
+   "name": "La Santander Inland Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "loleng-s-mountain-resort",
+   "name": "Loleng's Mountain Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malita-baywalk",
+   "name": "Malita Baywalk",
+   "fill": {
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mati-baywalk",
+   "name": "Mati Baywalk",
+   "fill": {
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tambo-viewdeck-cafe",
+   "name": "Tambo Viewdeck + Cafe",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "villa-carmelita-inland-resort",
+   "name": "Villa Carmelita Inland Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "wine-woods-apo",
+   "name": "Wine Woods Apo",
+   "fill": {
+    "hours": "8:00 AM-6:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "bagobo-textile-center-bansalan",
+   "name": "Bagobo Textile Center (Bansalan)",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "passig-islet-aqua-eco-park-sample",
+   "name": "Passig Islet Aqua Eco Park [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "camp-sabros-sample",
+   "name": "Camp Sabros [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "virgin-falls-sample",
+   "name": "Virgin Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kublai-art-garden-agong-house-sample",
+   "name": "Kublai Art Garden (Agong House) [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "subon-cave-underground-stream-sample",
+   "name": "Sub'on Cave & Underground Stream [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "jardin-de-senorita-mountain-resort-sample",
+   "name": "Jardin de Señorita Mountain Resort [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "montefrio-garden-resort-sample",
+   "name": "Montefrio Garden Resort [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-dinor-peak-sample",
+   "name": "Mount Dinor Peak [SAMPLE]",
+   "fill": {
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "cape-san-agustin-historic-lighthouses-sample",
+   "name": "Cape San Agustin & Historic Lighthouses [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "san-victor-island-sample",
+   "name": "San Victor Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "carolina-lake-sample",
+   "name": "Carolina Lake [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "centennial-balite-tree-500-year-old-balite-sample",
+   "name": "Centennial Balite Tree (500-Year-Old Balite) [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-pasalubong-center",
+   "name": "Davao Pasalubong Center",
+   "fill": {
+    "hours": "9:00 AM-7:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "otop-hub-tagum",
+   "name": "OTOP Hub Tagum",
+   "fill": {
+    "hours": "9:00 AM-7:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "poblacion-market-central",
+   "name": "Poblacion Market Central",
+   "fill": {
+    "hours": "5:00 AM-8:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "aundanao-fish-sanctuary",
+   "name": "Aundanao Fish Sanctuary",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balut-island-sabang-hot-spring",
+   "name": "Balut Island & Sabang Hot Spring",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "canibad-cove",
+   "name": "Canibad Cove",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kopiat-island",
+   "name": "Kopiat Island",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "magnaga-waters",
+   "name": "Magnaga Waters",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "olanivan-island",
+   "name": "Olanivan Island",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "passig-islet",
+   "name": "Passig Islet",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pearl-farm-beach-resort",
+   "name": "Pearl Farm Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-hamiguitan-natural-science-museum-sample",
+   "name": "Mount Hamiguitan Natural Science Museum [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "cape-san-agustin-lighthouse",
+   "name": "Cape San Agustin & lighthouse",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-chinatown",
+   "name": "Davao Chinatown",
+   "fill": {
+    "hours": "6:00 AM-9:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Late afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "jack-s-ridge-resort-and-restaurant",
+   "name": "Jack's Ridge Resort and Restaurant",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tibolo-cultural-village",
+   "name": "Tibolo Cultural Village",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "awao-falls",
+   "name": "Awao Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "camp-sabros",
+   "name": "Camp Sabros",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "curtain-falls-campawan",
+   "name": "Curtain Falls (Campawan)",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malita-dives-marine-sanctuary-alcantara",
+   "name": "Malita Dives & Marine Sanctuary (Alcantara)",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-hamiguitan-natural-science-museum",
+   "name": "Mount Hamiguitan Natural Science Museum",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-hamiguitan-range-wildlife-sanctuary-unesco",
+   "name": "Mount Hamiguitan Range Wildlife Sanctuary (UNESCO)",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tiki-tagu",
+   "name": "Tiki Tagu",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "camp-with-me",
+   "name": "Camp With Me",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "agdao-public-market",
+   "name": "Agdao Public Market",
+   "fill": {
+    "hours": "5:00 AM-8:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "manta-mountain-resort",
+   "name": "Manta Mountain Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "vales-beach-resort-complex-hotel",
+   "name": "Vales Beach Resort Complex & Hotel",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kalayaan-beach-resort",
+   "name": "Kalayaan Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "toril-kubo-beach",
+   "name": "Toril Kubo Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "seagull-white-sand-beach-spa",
+   "name": "Seagull White Sand Beach & Spa",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "felis-resort-complex",
+   "name": "Felis Resort Complex",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "cogon-long-beach",
+   "name": "Cogon Long Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "costafba-beach",
+   "name": "Costafba Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "fernandez-beach-resort",
+   "name": "Fernandez Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "agawon-beach",
+   "name": "Agawon Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "banana-beach-hijo-resorts-davao",
+   "name": "Banana Beach (Hijo Resorts Davao)",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "dagat-fiesta-resort",
+   "name": "Dagat Fiesta Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "dusit-thani-lubi-plantation-resort",
+   "name": "Dusit Thani Lubi Plantation Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "manaklay-beach-park-and-resort",
+   "name": "Manaklay Beach Park and Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "marex-villarica-beach-resort",
+   "name": "Marex (Villarica) Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "maxima-aqua-fun",
+   "name": "Maxima Aqua Fun",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tribu-k-mindanawan-cultural-village",
+   "name": "Tribu K'Mindanawan Cultural Village",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kape-sa-boss",
+   "name": "Kape sa Boss",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "magsaysay-park-fruit-stalls",
+   "name": "Magsaysay Park fruit stalls",
+   "fill": {
+    "hours": "5:00 AM-8:00 PM",
+    "visit_duration": "1 hour",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malagos-chocolate-museum",
+   "name": "Malagos Chocolate Museum",
+   "fill": {
+    "hours": "9:00 AM-5:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malagos-farmhouse",
+   "name": "Malagos Farmhouse",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-apo-civet-coffee",
+   "name": "Mt. Apo Civet Coffee",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "panabo-mariculture-park",
+   "name": "Panabo Mariculture Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balimba-hills",
+   "name": "Balimba Hills",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lantaw-davao",
+   "name": "Lantaw Davao",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lantawan-ni-bakoko",
+   "name": "Lantawan ni Bakoko",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-mayo",
+   "name": "Mount Mayo",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-talomo",
+   "name": "Mount Talomo",
+   "fill": {
+    "hours": "5:00 AM-4:00 PM",
+    "visit_duration": "4 hours",
+    "best_time": "Early morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gap-farm-gap-farming-orchard-resort",
+   "name": "GAP Farm (GAP Farming Orchard Resort)",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lake-leonard-eco-tourism-park",
+   "name": "Lake Leonard Eco-Tourism Park",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "90 minutes",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "okbot-cave",
+   "name": "Okbot Cave",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sleeping-dinosaur-island-viewpoint",
+   "name": "Sleeping Dinosaur Island viewpoint",
+   "fill": {
+    "hours": "8:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sub-on-cave",
+   "name": "Sub'on Cave",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tagbibinta-falls",
+   "name": "Tagbibinta Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tudaya-falls",
+   "name": "Tudaya Falls",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "jardin-de-senorita",
+   "name": "Jardin de Señorita",
+   "fill": {
+    "hours": "8:00 AM-6:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mainit-sulfuric-hot-spring",
+   "name": "Mainit Sulfuric Hot Spring",
+   "fill": {
+    "hours": "7:00 AM-5:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sm-city-davao",
+   "name": "SM City Davao",
+   "fill": {
+    "hours": "10:00 AM-9:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sm-lanang",
+   "name": "SM Lanang",
+   "fill": {
+    "hours": "10:00 AM-9:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "abreeza-ayala-mall",
+   "name": "Abreeza Ayala Mall",
+   "fill": {
+    "hours": "10:00 AM-9:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gmall-of-davao",
+   "name": "GMall of Davao",
+   "fill": {
+    "hours": "10:00 AM-9:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Afternoon"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "flow-forest-farm",
+   "name": "Flow Forest Farm",
+   "fill": {
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "new-years-peak-mountain-resort",
+   "name": "New Year's Peak Mountain Resort",
+   "fill": {
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "leling-beach-resort",
+   "name": "Leling Beach Resort",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "waniban-island-sample",
+   "name": "Waniban Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pintatagan-coastal-overlook-sample",
+   "name": "Pintatagan Coastal Overlook [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "san-agustin-botanical-park-sample",
+   "name": "San Agustin Botanical Park [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "vanishing-island-arboles-island-sample",
+   "name": "Vanishing Island (Arboles Island) [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "canibad-secret-paradise-beach-sample",
+   "name": "Canibad Secret Paradise Beach [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balut-island-sabang-hot-spring-sample",
+   "name": "Balut Island & Sabang Hot Spring [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "olanivan-island-sample",
+   "name": "Olanivan Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tuka-beach-little-boracay-of-santa-maria-sample",
+   "name": "Tuka Beach (\"Little Boracay of Santa Maria\") [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-occidental-provincial-capitol-complex-sample",
+   "name": "Davao Occidental Provincial Capitol Complex [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tuke-makil-tuke-nunsol-marine-cove-sample",
+   "name": "Tuke Makil / Tuke Nunsol Marine Cove [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mainit-hot-springs-protected-landscape-toyozu-mountain-resort-sample",
+   "name": "Mainit Hot Springs Protected Landscape & Toyozu Mountain Resort [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lake-leonard-sample",
+   "name": "Lake Leonard [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "awao-falls-sample",
+   "name": "Awao Falls [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kopiat-island-sample",
+   "name": "Kopiat Island [SAMPLE]",
+   "fill": {
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "waniban-island",
+   "name": "Waniban Island",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "pujada-bay-protected-landscape-and-seascape",
+   "name": "Pujada Bay Protected Landscape and Seascape",
+   "fill": {
+    "hours": "8:00 AM-4:00 PM",
+    "visit_duration": "2 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "babu-santa-beach",
+   "name": "Babu Santa Beach",
+   "fill": {
+    "hours": "6:00 AM-6:00 PM",
+    "visit_duration": "3 hours",
+    "best_time": "Morning"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "luz-kinilaw-place",
+   "name": "Luz Kinilaw Place",
+   "fill": {
+    "latitude": 7.0672,
+    "longitude": 125.6172
+   },
+   "position_basis": "Quezon Boulevard, Barangay 23-C (approximate)"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "cafe-tavera",
+   "name": "Café Tavera",
+   "fill": {
+    "latitude": 7.0763742,
+    "longitude": 125.6047738
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/258739036"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "skyview-restaurant-blue-lotus-hotel",
+   "name": "SkyView Restaurant — Blue Lotus Hotel",
+   "fill": {
+    "latitude": 7.0568881,
+    "longitude": 125.6002313
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/13347263112"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "marugame-udon-sm-lanang-premier",
+   "name": "Marugame Udon — SM Lanang Premier",
+   "fill": {
+    "latitude": 7.0982058,
+    "longitude": 125.6311165
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/14214301770"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "bawud-dahican",
+   "name": "Bawud — Dahican",
+   "fill": {
+    "latitude": 6.9234268,
+    "longitude": 126.280444
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/way/1328704407"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "mandarin-tea-garden-mati",
+   "name": "Mandarin Tea Garden — Mati",
+   "fill": {
+    "latitude": 6.9521657,
+    "longitude": 126.2166758
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sala-bistro-mati",
+   "name": "Sala Bistro — Mati",
+   "fill": {
+    "latitude": 6.9534657,
+    "longitude": 126.2166758
+   },
+   "position_basis": "town centre (the exact spot is not mapped)"
+  },
+  {
+   "kind": "restaurant",
+   "slug": "bondi-bourke-davao",
+   "name": "Bondi & Bourke — Davao",
+   "fill": {
+    "latitude": 7.0680208,
+    "longitude": 125.6061535
+   },
+   "position_basis": "mapped feature",
+   "source": "https://www.openstreetmap.org/node/6551939385"
+  }
+ ]
+}

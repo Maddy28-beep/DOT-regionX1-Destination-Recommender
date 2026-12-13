@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\EnsureVisitorToken::class,
             \App\Http\Middleware\FoodDemoSession::class,
             \App\Http\Middleware\EnsureCurrentFoodDemonstrationMode::class,
+            \App\Http\Middleware\HideSampleWording::class,
             \App\Http\Middleware\SecurityHeaders::class,
         ]);
 

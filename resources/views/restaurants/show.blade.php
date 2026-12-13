@@ -28,7 +28,7 @@
 
     $hoursText = $restaurant->effectiveHours() ?: null;
     // Made-up demonstration hours are labelled, and never say whether the place is open right now.
-    $simulatedHours = $restaurant->hasSimulatedHours();
+    $simulatedHours = $restaurant->hasSimulatedHours() && ! \App\Support\DemoPresentation::hidesLabels();
     $openNow = $simulatedHours ? null : \App\Support\OpeningHours::isOpenNow($hoursText);
     $pill = $restaurant->isClosedByStatus(now()) ? 'closed' : ($openNow === true ? 'open' : ($openNow === false ? 'closed' : null));
 

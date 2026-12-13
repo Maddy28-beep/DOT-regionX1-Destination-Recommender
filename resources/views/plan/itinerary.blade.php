@@ -261,7 +261,7 @@
                                         @endif
                                     @endif
                                     @if ($isDemo)
-                                        <span class="fr-demo" title="The dietary information shown is synthetic data">Synthetic data</span>
+                                        @unless (\App\Support\DemoPresentation::hidesLabels())<span class="fr-demo" title="The dietary information shown is synthetic data">Synthetic data</span>@endunless
                                     @endif
                                 </div>
                             </section>

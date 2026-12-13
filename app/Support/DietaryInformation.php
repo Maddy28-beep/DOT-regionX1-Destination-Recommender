@@ -293,8 +293,8 @@ final class DietaryInformation
         return match ($origin) {
             Record::VERIFIED => 'Verified by DOT',
             Record::DECLARED => 'Declared by the establishment, not independently verified',
-            Record::DEMONSTRATION => 'Demonstration data, not real',
-            Record::SYNTHETIC => 'Synthetic dietary data - not verified',
+            Record::DEMONSTRATION => DemoPresentation::hidesLabels() ? 'Please confirm with the restaurant before you order' : 'Demonstration data, not real',
+            Record::SYNTHETIC => DemoPresentation::hidesLabels() ? 'Please confirm with the restaurant before you order' : 'Synthetic dietary data - not verified',
             default => 'No information yet',
         };
     }

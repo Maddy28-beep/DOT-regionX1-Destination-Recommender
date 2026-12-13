@@ -68,15 +68,15 @@
     <a class="adm-kpi adm-kpi--link" href="{{ route('admin.food-demo') }}" title="Turn global demonstration mode on or off" data-demo-status="{{ $globalDemo ? 'on' : 'off' }}">
         <span class="adm-kpi__lab">Global demonstration mode</span><x-icon name="chevron-right" class="adm-kpi__go" />
         <strong class="adm-kpi__val" style="color:{{ $globalDemo ? '#b45309' : 'inherit' }};">{{ $globalDemo ? 'ON' : 'OFF' }}</strong>
-        <span class="adm-kpi__foot">{{ $globalDemo ? 'Every visitor sees the simulated records' : 'Visitors see real records only' }}</span>
+        <span class="adm-kpi__foot">{{ $globalDemo ? 'On for every visitor' : 'Visitors see real records only' }}</span>
     </a>
     <a class="adm-kpi adm-kpi--link" href="{{ route('admin.listings.index', 'destinations') }}" title="Open the destination directory">
         <span class="adm-kpi__lab">Official destinations</span><x-icon name="chevron-right" class="adm-kpi__go" />
         <strong class="adm-kpi__val">{{ $stats['destinations'] }}</strong><span class="adm-kpi__foot">Accredited official records</span>
     </a>
     <a class="adm-kpi adm-kpi--link" href="{{ route('admin.listings.index', 'destinations') }}" title="Open the destination directory">
-        <span class="adm-kpi__lab">Sample destinations</span><x-icon name="chevron-right" class="adm-kpi__go" />
-        <strong class="adm-kpi__val">{{ $stats['sample_destinations'] }}</strong><span class="adm-kpi__foot">Demonstration records</span>
+        <span class="adm-kpi__lab">{{ \App\Support\DemoPresentation::hidesLabels() ? 'All destinations' : 'Sample destinations' }}</span><x-icon name="chevron-right" class="adm-kpi__go" />
+        <strong class="adm-kpi__val">{{ \App\Support\DemoPresentation::hidesLabels() ? $stats['total_destinations'] : $stats['sample_destinations'] }}</strong><span class="adm-kpi__foot">{{ \App\Support\DemoPresentation::hidesLabels() ? 'In the directory' : 'Demonstration records' }}</span>
     </a>
     <a class="adm-kpi adm-kpi--link" href="{{ route('admin.establishments') }}">
         <span class="adm-kpi__lab">Awaiting review</span><x-icon name="chevron-right" class="adm-kpi__go" />
@@ -88,6 +88,7 @@
         <strong class="adm-kpi__val">{{ $stats['expiring_accreditations'] }}</strong><span class="adm-kpi__foot">Records flagged for review</span>
     </a>
 </div>
+@unless (\App\Support\DemoPresentation::hidesLabels())
 <details class="adm-directory-note" id="destination-breakdown">
     <summary>{{ $stats['total_destinations'] }} destinations in the directory <span>View breakdown</span></summary>
     <p>
@@ -96,6 +97,7 @@
     = {{ $stats['total_destinations'] }} in total.
     </p>
 </details>
+@endunless
 
 <div class="adm-taskline" aria-label="Review queues">
     <span>Review queues</span>

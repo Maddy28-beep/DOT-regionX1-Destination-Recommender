@@ -62,7 +62,7 @@ class ItineraryCalendar
 
             // Plain text cannot carry a badge: a sample or unverified place is marked in the event title itself.
             $sampleData = app(\App\Support\SampleData::class);
-            $marked = $listing instanceof \Illuminate\Database\Eloquent\Model && $sampleData->status($listing) !== \App\Support\SampleData::OFFICIAL;
+            $marked = ! DemoPresentation::hidesLabels() && $listing instanceof \Illuminate\Database\Eloquent\Model && $sampleData->status($listing) !== \App\Support\SampleData::OFFICIAL;
             $description = trim($item->title !== $summary ? $item->title : '');
             if ($marked) {
                 $summary = \App\Support\SampleData::labelName($summary, $sampleData->status($listing));

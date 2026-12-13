@@ -22,7 +22,7 @@
         <div class="recap-place__body">
             <h3>{{ $listing->displayName() }}</h3>
             @if ($listing->posterMeta())<p><x-icon name="map-pin" />{{ $listing->posterMeta() }}</p>@endif
-            <small class="recap-place__status">{{ \App\Support\SampleData::label($status) }}</small>
+            @if ($status === \App\Support\SampleData::OFFICIAL || ! \App\Support\DemoPresentation::hidesLabels())<small class="recap-place__status">{{ \App\Support\SampleData::label($status) }}</small>@endif
             <span class="recap-place__cta">View {{ $listing instanceof \App\Models\Destination ? 'destination' : 'details' }} <x-icon name="arrow-right" /></span>
         </div>
     </a>
