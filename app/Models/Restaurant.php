@@ -46,6 +46,19 @@ class Restaurant extends Model
         ];
     }
 
+    /** The hours on record or, only while demonstration mode is on and none are, the made-up ones of config/simulated_restaurant_hours.php. */
+    public function effectiveHours(): ?string
+    {
+        return $this->hasSimulatedHours() ? (string) config('simulated_restaurant_hours')[$this->slug] : $this->opening_hours;
+    }
+
+    /** Whether effectiveHours() is made up. Whoever shows or uses those hours must say so. */
+    public function hasSimulatedHours(): bool
+    {
+        return blank($this->opening_hours) && (bool) config('food_restrictions.demo_mode')
+            && isset(config('simulated_restaurant_hours', [])[(string) $this->slug]);
+    }
+
     public function posterUrl(): string
     {
         return route('restaurants.show', $this);

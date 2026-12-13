@@ -26,8 +26,10 @@
         default => $restaurant->price_tier,
     };
 
-    $hoursText = $restaurant->opening_hours ?: null;
-    $openNow = \App\Support\OpeningHours::isOpenNow($hoursText);
+    $hoursText = $restaurant->effectiveHours() ?: null;
+    // Made-up demonstration hours are labelled, and never say whether the place is open right now.
+    $simulatedHours = $restaurant->hasSimulatedHours();
+    $openNow = $simulatedHours ? null : \App\Support\OpeningHours::isOpenNow($hoursText);
     $pill = $restaurant->isClosedByStatus(now()) ? 'closed' : ($openNow === true ? 'open' : ($openNow === false ? 'closed' : null));
 
     $strip = [
@@ -86,7 +88,7 @@
                 'kicker' => 'Before you go',
                 'title' => 'Plan your visit',
                 'rows' => [
-                    ['icon' => 'clock', 'label' => 'Hours', 'value' => $hoursText ?? 'Contact establishment', 'pill' => $pill],
+                    ['icon' => 'clock', 'label' => 'Hours', 'value' => $hoursText === null ? 'Contact establishment' : $hoursText.($simulatedHours ? ' (simulated, for demonstration only)' : ''), 'pill' => $pill],
                 ],
             ])
         </div>

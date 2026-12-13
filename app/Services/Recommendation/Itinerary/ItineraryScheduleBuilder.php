@@ -1217,6 +1217,7 @@ class ItineraryScheduleBuilder
                 ($stop['cuisine'] ?? false) ? 'Serves '.$this->foodCuisine.', as you asked.' : null,
                 isset($stop['diet']) ? FoodRestrictions::matchNote($stop['diet'], $stop['listing']->name) : null,
                 ($stop['match']['level'] ?? 0) > 0 ? $this->closestNote($stop['match']) : null,
+                $stop['listing']->hasSimulatedHours() ? trim(RestaurantMealGuard::hoursNote($stop['listing'])) : null,
             ])));
             $attributes += [
                 'title' => $meal.' — '.$stop['listing']->name.($phase === 'road' ? ' (on the way)' : ''),
@@ -1238,7 +1239,7 @@ class ItineraryScheduleBuilder
                 $synthetic = (bool) ($proof['synthetic'] ?? false);
                 $attributes['note'] = ($short !== '' ? 'Meets '.$short.($synthetic ? ' (synthetic data). ' : ' (confirmed). ') : '')
                     .($synthetic ? 'Demonstration data only. ' : '')
-                    .(RestaurantMealGuard::hoursUnknown($stop['listing']) ? RestaurantMealGuard::HOURS_UNKNOWN : '')
+                    .RestaurantMealGuard::hoursNote($stop['listing'])
                     .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
                     .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
                     .'Check ingredients and cross-contact with staff; not an allergy guarantee.'
@@ -1309,8 +1310,8 @@ class ItineraryScheduleBuilder
             return false;
         }
         $windows = $date !== null
-            ? app(\App\Services\Recommendation\MealOpeningHours::class)->windows($restaurant->opening_hours, $date)
-            : OpeningHours::windows($restaurant->opening_hours);
+            ? app(\App\Services\Recommendation\MealOpeningHours::class)->windows($restaurant->effectiveHours(), $date)
+            : OpeningHours::windows($restaurant->effectiveHours());
 
         return $windows !== null && $windows !== [] && max(array_column($windows, 1)) <= 11 * 60;
     }
@@ -1649,7 +1650,7 @@ class ItineraryScheduleBuilder
             }
         }
 
-        $windows = $date ? OpeningHours::windowsOn($restaurant->opening_hours, $date) : OpeningHours::windows($restaurant->opening_hours);
+        $windows = $date ? OpeningHours::windowsOn($restaurant->effectiveHours(), $date) : OpeningHours::windows($restaurant->effectiveHours());
 
         if ($windows === null) {
             return true; // hours that cannot be read put no limit on the meal

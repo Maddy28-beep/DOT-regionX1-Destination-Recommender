@@ -64,8 +64,8 @@ class RestaurantController extends Controller
                     $date = null;
                 }
             }
-            $ids = (clone $query)->reorder()->get(['restaurants.id', 'restaurants.opening_hours'])
-                ->filter(fn ($r) => MealTimes::servedAt($r->opening_hours, $meal, $date))
+            $ids = (clone $query)->reorder()->get(['restaurants.id', 'restaurants.slug', 'restaurants.opening_hours'])
+                ->filter(fn ($r) => MealTimes::servedAt($r->effectiveHours(), $meal, $date))
                 ->pluck('id');
             $query->whereIn('restaurants.id', $ids);
         }
