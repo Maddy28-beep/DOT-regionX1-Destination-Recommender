@@ -399,7 +399,7 @@ class FreeTimeIdeasTest extends TestCase
         $page->assertSee("These are ideas only. They are not part of your plan, nothing is booked, and we can't promise they're open.", false);
         $page->assertSee('Souvenir shop');
         $page->assertSee('Approx. 1.3 km from your accommodation');
-        $page->assertSee('Opening hours not listed &mdash; check before visiting', false);
+        $page->assertDontSee('Opening hours not listed', false);   // said once, in the note above the list
         // A real button, open by default, whose aria-expanded follows the list; the note is a banner, the ideas solid cards.
         $page->assertSee('<button type="button" class="tl-ideas__toggle" aria-expanded="true" aria-controls="free-ideas-', false);
         $page->assertSee('class="tl-ideas__note"', false);

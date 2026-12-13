@@ -399,7 +399,6 @@
                                         @if (! \App\Support\DemoPresentation::hidesLabels() && app(\App\Support\SampleData::class)->isSample($idea['shop']))<span class="tl-idea__sample">Sample data</span>@endif
                                     </h5>
                                     <p class="tl-idea__meta">Souvenir shop &middot; Approx. {{ rtrim(rtrim(number_format($idea['km'], 1), '0'), '.') }} km from your accommodation</p>
-                                    <p class="tl-idea__hours"><x-icon name="clock" aria-hidden="true" /> Opening hours not listed &mdash; check before visiting</p>
                                 </li>
                             @endforeach
                         </ul>
