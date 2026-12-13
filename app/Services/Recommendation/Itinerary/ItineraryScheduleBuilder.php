@@ -185,11 +185,11 @@ class ItineraryScheduleBuilder
 
     /**
      * Titles for the on-site row, by destination type. Their example reads
-     * "Island hopping and beach activities" rather than the bare place name,
+     * "Beach and swimming activities" rather than the bare place name,
      * because what you go to do is the useful part of a schedule line.
      */
     private const ACTIVITY_BY_TYPE = [
-        'Beach & Leisure' => 'Island hopping and beach activities',
+        'Beach & Leisure' => 'Beach and swimming activities',
         'Beach & Surfing' => 'Beach and surfing activities',
         'Nature & Adventure' => 'Nature and adventure activities',
         'Nature & Leisure' => 'Nature walks and leisure activities',
@@ -1241,7 +1241,7 @@ class ItineraryScheduleBuilder
                     .($synthetic ? 'Demonstration data only. ' : '')
                     .RestaurantMealGuard::hoursNote($stop['listing'])
                     .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
-                    .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
+                    .RestaurantMealGuard::travelNote((int) $travel['max_minutes'])
                     .'Check ingredients and cross-contact with staff; not an allergy guarantee.'
                     .(($stop['match']['level'] ?? 0) > 0 ? ' '.$this->closestNote($stop['match']) : '');
                 $attributes['meal_match'] = ($attributes['meal_match'] ?? []) + ['food_evidence' => [
@@ -1268,12 +1268,13 @@ class ItineraryScheduleBuilder
     /** What to tell the traveller when a meal could only be the closest available option rather than a full match of their preferences. */
     private function closestNote(array $match): string
     {
-        $gaps = $match['gaps'] ?? [];
+        // A lower price than the budget is no drawback to the traveller, so it is not listed as one.
+        $gaps = array_values(array_filter($match['gaps'] ?? [], fn ($gap) => ! str_starts_with($gap, 'its prices are below')));
 
-        // Short forms of RestaurantScore's reasons, e.g. "it does not serve Filipino" -> "no Filipino".
+        // Short forms of RestaurantScore's reasons, e.g. "it does not serve Filipino" -> "not a Filipino restaurant".
         $gaps = array_map(fn ($gap) => preg_replace(
             ['/^it is not among the nearest$/', '/^it is a little farther away than ideal$/', '/^it does not serve (.+)$/', '/^its prices are (above|below) the budget you chose$/'],
-            ['not the nearest', 'a bit far', 'no $1', '$1 your budget'],
+            ['not the nearest', 'a little farther away', 'not a $1 restaurant', '$1 your budget'],
             $gap,
         ), $gaps);
         $gaps = array_map(fn ($gap) => preg_replace('/^it (is|does|has) /', '$1 ', preg_replace('/^its /', '', $gap)), $gaps);

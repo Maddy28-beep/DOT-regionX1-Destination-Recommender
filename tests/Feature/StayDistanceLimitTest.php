@@ -96,6 +96,68 @@ class StayDistanceLimitTest extends TestCase
         }
     }
 
+    public function test_a_cheaper_hotel_by_the_stops_beats_one_of_the_asked_price_band_hours_away(): void
+    {
+        $near = $this->stay('Town Inn', 3);
+        $near->update(['price_tier' => 'Budget-Friendly', 'price_per_night' => 1400]);
+        $this->stay('City Hotel', 58)->update(['price_per_night' => 3000]);
+        $this->setTripStops([2, 6]);
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'near']);
+
+        $this->assertSame([$near->id], $this->eligible($preference, 2)[1]->pluck('id')->all());
+    }
+
+    public function test_one_far_stop_does_not_send_the_traveller_to_a_hotel_far_from_all_the_others(): void
+    {
+        $near = $this->stay('Town Inn', 3);
+        $near->update(['price_tier' => 'Budget-Friendly', 'price_per_night' => 1400]);
+        $this->stay('City Hotel', 58)->update(['price_per_night' => 3000]);
+        $this->setTripStops([2, 4, 6, 50]);   // the last one is far from the town, and near the city hotel
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'near']);
+
+        $this->assertSame([$near->id], $this->eligible($preference, 2)[1]->pluck('id')->all());
+    }
+
+    public function test_a_stay_of_another_type_by_the_stops_beats_the_asked_type_hours_away(): void
+    {
+        $this->stay('City Hotel', 58)->update(['price_per_night' => 3000]);
+        $resort = $this->stay('Shore Resort', 3);
+        $resort->update(['type' => 'Beach Resort', 'price_per_night' => 3000]);
+        $this->setTripStops([2, 6]);
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'near', 'accommodation_pref' => 'Hotel']);
+        $this->assertSame([$resort->id], $this->eligible($preference, 2)[1]->pluck('id')->all());
+
+        $hotel = $this->stay('Shore Hotel', 5);
+        $hotel->update(['price_per_night' => 3000]);
+        $this->assertSame([$hotel->id], $this->eligible($preference, 2)[1]->pluck('id')->all(), 'the asked type is used as soon as one is close');
+    }
+
+    public function test_a_stay_across_the_water_counts_its_ferry_for_an_island_trip(): void
+    {
+        $island = Region::firstOrCreate(['name' => 'Island Garden City of Samal'])->id;
+        $this->stay('City Hotel', 12)->update(['price_per_night' => 3000]);
+        $here = $this->stay('Island Inn', 3);
+        $here->update(['price_per_night' => 1400, 'price_tier' => 'Budget-Friendly', 'region_id' => $island]);
+        $stops = collect([1, 2])->map(fn ($km) => ['lat' => self::LAT + $km / self::KM, 'lng' => self::LNG, 'region' => 'Island Garden City of Samal']);
+        (new ReflectionProperty(ItineraryGenerationService::class, 'tripStops'))->setValue($this->service(), $stops);
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'near']);
+
+        $this->assertSame([$here->id], $this->eligible($preference, 2)[1]->pluck('id')->all());
+    }
+
+    public function test_the_plan_says_when_the_stay_is_of_another_type_than_asked(): void
+    {
+        $itinerary = new \App\Models\Itinerary();
+        $itinerary->stay_plan = ['mode' => 'near', 'notices' => [['type' => 'stay_other_type', 'name' => 'Shore Resort [SAMPLE]', 'asked' => 'Hotel', 'stay_type' => 'Beach Resort']]];
+        $html = view('partials.itinerary-stay-notices', ['itinerary' => $itinerary, 'hasOvernight' => true])->render();
+        $this->assertStringContainsString('No Hotel was available close to your stops.', $html);
+        $this->assertStringContainsString('Shore Resort (Beach Resort)', $html);
+    }
+
     public function test_a_stay_within_60_km_of_every_stop_is_kept_even_when_far_from_the_start(): void
     {
         $edge = $this->stay('Edge Hotel', 55);
