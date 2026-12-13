@@ -74,7 +74,7 @@
                     <p class="itin-banner__sub">
                         {{ $itinerary->total_days }} {{ \Illuminate\Support\Str::plural('day', $itinerary->total_days) }}
                         @if ($itinerary->package)
-                            &middot; <a href="{{ route('packages.show', $itinerary->package) }}">Tour package</a>
+                            &middot; <a href="{{ route('packages.show', $itinerary->package) }}">Tour package</a>@if ($operatorName = $itinerary->package->tourOperator?->name ?? $itinerary->package->provider_name) by {{ $operatorName }}@endif
                             @if ($preference?->start_date)&middot; {{ \Illuminate\Support\Carbon::parse($preference->start_date)->format('F j, Y') }}@endif
                             @if ($itinerary->est_party_size)&middot; {{ $itinerary->est_party_size }} {{ \Illuminate\Support\Str::plural('person', $itinerary->est_party_size) }}@endif
                             @if ($itinerary->est_budget_total > 0)&middot; <strong>&#8369;{{ number_format($itinerary->est_budget_total) }} {{ ($itinerary->est_party_size ?? 1) > 1 ? 'in total' : 'per person' }}</strong>@endif

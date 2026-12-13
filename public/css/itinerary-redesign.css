@@ -380,6 +380,12 @@
 .itin-op__phone svg { width: 14px; height: 14px; }
 .itin-ops__more { display: inline-block; margin-top: 4px; padding: 10px 0 2px; border-top: 1px solid var(--border); width: 100%; font: 700 .86rem 'Poppins', sans-serif; color: var(--primary-dark); text-decoration: none; }
 .itin-ops__more:hover { text-decoration: underline; }
+.itin-op--own { border-top: 0; padding-bottom: 6px; }
+.itin-op__own { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.itin-op__own .dpost-badge-accredited { position: static; }
+.itin-op__meet { display: flex; gap: 8px; margin: 4px 0 0; padding-top: 11px; border-top: 1px solid var(--border); font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.itin-op__meet svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--primary); }
+.itin-op__meet strong { color: var(--ink); }
 
 .itin-around { background: #fff6e4; border-color: #f0dfb8; box-shadow: none; }
 .itin-around__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }

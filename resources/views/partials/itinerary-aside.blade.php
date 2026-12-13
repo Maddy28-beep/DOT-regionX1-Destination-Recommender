@@ -125,7 +125,9 @@
         </section>
     @endif
 
-    @unless ($itinerary->package)
+    @if ($itinerary->package)
+        @include('partials.itinerary-package-operators', ['operators' => $operators ?? collect()])
+    @else
         @include('partials.itinerary-planned-around', ['preference' => $preference, 'operators' => $operators ?? collect()])
-    @endunless
+    @endif
 </aside>
