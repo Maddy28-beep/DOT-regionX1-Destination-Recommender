@@ -51,7 +51,7 @@ class AdminFeedbackAnalysisController extends Controller
 
         // "kind:id" -- anything else means all establishments.
         $selected = null;
-        if (preg_match('/^([a-z_]+):(\d+)$/', (string) $request->get('establishment'), $m) && isset(self::KINDS[$m[1]])) {
+        if (preg_match('/^([a-z_]+):(\d+)$/', is_string($request->query('establishment')) ? $request->query('establishment') : '', $m) && isset(self::KINDS[$m[1]])) {
             $selected = [$m[1], (int) $m[2]];
         }
 

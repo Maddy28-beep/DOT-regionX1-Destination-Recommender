@@ -71,13 +71,13 @@
                                             <x-icon name="check" />
                                         </button>
                                     </form>
-                                    <form method="POST" action="{{ route('admin.establishments.reject', $e) }}">
+                                    <form method="POST" action="{{ route('admin.establishments.reject', $e) }}" onsubmit="return confirm('Reject this registration? You can put it back in review later.');">
                                         @csrf
                                         <button type="submit" class="adm-icon-btn approval-action approval-action--reject" title="Reject {{ $e->business_name }}" aria-label="Reject {{ $e->business_name }}"><x-icon name="x" /></button>
                                     </form>
                                 </div>
                             @else
-                                <span class="cell-muted">{{ $e->review_note }}</span>
+                                @include('admin.partials.partner-access', ['e' => $e])
                             @endif
                         </td>
                     </tr>
@@ -143,7 +143,7 @@
                                 <x-icon name="check" />Approve
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('admin.establishments.reject', $e) }}">
+                        <form method="POST" action="{{ route('admin.establishments.reject', $e) }}" onsubmit="return confirm('Reject this registration? You can put it back in review later.');">
                             @csrf
                             <button type="submit" class="btn btn-outline btn-xs approval-action--reject"><x-icon name="x" />Reject</button>
                         </form>
@@ -152,7 +152,7 @@
                         <p class="establishment-card__hint" style="margin-top:6px;">Link this establishment to an existing listing before approving.</p>
                     @endif
                 @else
-                    <p class="cell-muted" style="margin:10px 0 0;">{{ $e->review_note }}</p>
+                    <div style="margin-top:10px;">@include('admin.partials.partner-access', ['e' => $e])</div>
                 @endif
             </div>
         @empty

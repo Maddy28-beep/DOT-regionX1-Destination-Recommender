@@ -12,6 +12,7 @@ use App\Services\Amenities\AmenityStore;
 use App\Models\ListingSubmission;
 use App\Services\Listings\ListingDraft;
 use App\Support\Amenities;
+use App\Support\ItineraryText;
 use App\Services\Establishment\ListingInsights;
 use App\Services\Establishment\ListingReadiness;
 use App\Support\OpeningHoursText;
@@ -194,7 +195,7 @@ class EstablishmentDashboardController extends Controller
 
         if ($section === 'dietary') {
             $staged = $drafts->payload($drafts->current($establishment)?->load('changes'), 'dietary');
-            $data['current'] = \App\Support\DietaryInformation::current($listing);
+            $data['current'] = \App\Support\DietaryInformation::editable($listing);
             $data['staged'] = $staged['attributes'] ?? [];
             $data['description'] = $staged['description'] ?? $listing->dietary_description;
         }
@@ -262,7 +263,7 @@ class EstablishmentDashboardController extends Controller
             ...($part('details') ? [
             'description' => ['nullable', 'string', 'max:1000'],
             'price_tier' => ['nullable', 'string', 'max:20'],
-            'price_amount' => ['nullable', 'numeric', 'min:0'],
+            'price_amount' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
             ...($establishment->listing_kind === 'accommodation' ? ['price_per_day' => ['nullable', 'numeric', 'min:0', 'max:1000000']] : []),
             ] : []),
             ...($tracksStatus && $part('status') ? [
@@ -304,6 +305,10 @@ class EstablishmentDashboardController extends Controller
             'instagram_url.url' => 'Enter a full web address, starting with http:// or https://.',
             'tiktok_url.url' => 'Enter a full web address, starting with http:// or https://.',
         ]);
+
+        if ($establishment->listing_kind === 'package') {
+            ItineraryText::validated($data['itinerary'] ?? '');
+        }
 
         // Details and position wait for DOT in the draft; only the operating status below goes live at once.
         $draft = app(ListingDraft::class);
@@ -407,30 +412,12 @@ class EstablishmentDashboardController extends Controller
         return $text;
     }
 
-    /**
-     * One day per line, "Title | Description" -- the description half is
-     * optional (a bare title line is still a valid day). Day numbers are
-     * assigned by line order rather than typed by the operator, so removing
-     * or reordering a line can't leave a gap or a duplicate day number.
-     */
     /** Used when DOT approves a package's staged itinerary (see ListingDraft). */
     public function syncItineraryDaysFor($listing, string $itinerary): void
     {
         if ($listing instanceof Package) {
-            $this->syncItineraryDays($listing, $itinerary);
+            $listing->replaceDays(ItineraryText::parse($itinerary));
         }
-    }
-
-    private function syncItineraryDays(Package $package, string $itinerary): void
-    {
-        $package->replaceDays(collect(explode("\n", $itinerary))
-            ->map(fn ($line) => trim($line))
-            ->filter()
-            ->map(function (string $line) {
-                [$title, $description] = array_pad(explode('|', $line, 2), 2, null);
-
-                return ['title' => trim($title), 'description' => $description !== null ? (trim($description) ?: null) : null];
-            })->values()->all());
     }
 
     public function reviews(Request $request): View
@@ -487,7 +474,7 @@ class EstablishmentDashboardController extends Controller
          * rendered -- and left no way to keep something marked for later.
          * Reading is now an explicit action (markAllRead below).
          */
-        $filter = $request->string('filter')->toString() === 'unread' ? 'unread' : 'all';
+        $filter = $request->query('filter') === 'unread' ? 'unread' : 'all';
 
         $query = $establishment->notifications()->latest();
 

@@ -4,7 +4,7 @@
     @method('PUT')
 
     @if ($photos->isEmpty())
-        <p class="ptr-empty">Every photo already has a credit.</p>
+        <p class="ptr-empty">{{ app(\App\Services\Establishment\ListingReadiness::class)->realPhotos($listing)->isEmpty() ? 'There are no photos to credit yet. Upload one first; you say who took it as you add it.' : 'Every photo already has a credit.' }}</p>
         <div class="util-row" style="margin-top:22px;">
             <a href="{{ route('establishment.photos') }}" class="btn btn-primary" data-modal-close>Close</a>
         </div>

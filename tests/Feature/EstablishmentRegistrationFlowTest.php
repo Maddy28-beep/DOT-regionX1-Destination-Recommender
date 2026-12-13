@@ -173,7 +173,7 @@ class EstablishmentRegistrationFlowTest extends TestCase
         $this->post('/portal/login', $this->credentials())
             ->assertSessionHasErrors('identifier');
 
-        $this->assertStringContainsString('rejected',
+        $this->assertStringContainsString('was not approved',
             session('errors')->first('identifier'));
 
         $this->assertGuest('establishment');

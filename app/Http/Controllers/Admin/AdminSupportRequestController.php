@@ -26,6 +26,6 @@ class AdminSupportRequestController extends Controller
     {
         $supportRequest->update(['status' => 'resolved', 'resolved_at' => now()]);
 
-        return back()->with('status', 'Marked as resolved.');
+        return back()->with(\App\Support\Toast::success('Marked as resolved'));
     }
 }

@@ -41,7 +41,7 @@ final class ExitSurveyWindow
     /** The plan held in this browser's session, if any. */
     public static function sessionPreference(\Illuminate\Http\Request $request): ?TouristPreference
     {
-        $id = $request->session()->get(\App\Http\Controllers\TripPlannerController::PREFERENCE_KEY);
+        $id = ! $request->hasSession() ? null : $request->session()->get(\App\Http\Controllers\TripPlannerController::PREFERENCE_KEY);
 
         return $id ? TouristPreference::find($id) : null;
     }

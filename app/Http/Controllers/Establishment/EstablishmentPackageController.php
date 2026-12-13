@@ -11,13 +11,15 @@ use App\Models\ListingPhoto;
 use App\Services\Amenities\AmenityStore;
 use App\Services\Packages\PackageChecks;
 use App\Support\Amenities;
+use App\Support\ItineraryText;
+use App\Support\ListingSlug;
 use App\Support\Toast;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -56,8 +58,8 @@ class EstablishmentPackageController extends Controller
 
         $all = $operator->packages()->with('itineraryDays')->latest('id')->get();
         $counts = $all->countBy('status');
-        $status = (string) $request->query('status', 'all');
-        $term = trim((string) $request->query('q', ''));
+        $status = is_string($request->query('status')) ? $request->query('status') : 'all';
+        $term = is_string($request->query('q')) ? trim($request->query('q')) : '';
 
         $packages = $all
             ->when(isset(Package::STATUSES[$status]), fn ($c) => $c->where('status', $status))
@@ -113,7 +115,7 @@ class EstablishmentPackageController extends Controller
         $package = new Package([
             'tour_operator_id' => $operator->id, 'provider_name' => $operator->name, 'region_id' => $operator->region_id,
             'location' => $operator->location, 'status' => Package::STATUS_DRAFT, 'is_accredited' => false,
-            'slug' => $this->uniqueSlug((string) $request->input('name')),
+            'slug' => ListingSlug::for(Package::class, (string) $request->input('name'), 'package'),
         ]);
 
         $this->fill($request, $package, completeRequired: $submit);
@@ -158,11 +160,11 @@ class EstablishmentPackageController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'description' => [$completeRequired ? 'required' : 'nullable', 'string', 'max:1000', $completeRequired ? "min:{$min}" : 'nullable'],
-            'price_per_pax' => [$completeRequired ? 'required' : 'nullable', 'numeric', 'min:0'],
+            'price_per_pax' => [$completeRequired ? 'required' : 'nullable', 'numeric', 'min:0', 'max:1000000'],
             'price_tier' => ['nullable', 'in:Budget-Friendly,Mid-range,Premium'],
             'meeting_point' => ['nullable', 'string', 'max:150'],
             'inclusions' => ['nullable', 'array'],
-            'inclusions.*' => ['string', 'in:'.implode(',', Package::INCLUSION_CHOICES)],
+            'inclusions.*' => ['string', Rule::in($package->inclusionChoices())],
             'itinerary' => ['nullable', 'string', 'max:5000'],
             'difficulty' => ['nullable', 'in:'.implode(',', array_keys(Amenities::DIFFICULTY))],
             'features' => ['nullable', 'array'],
@@ -179,7 +181,7 @@ class EstablishmentPackageController extends Controller
             'price_per_pax.required' => 'Enter the price per person as a number, for example 2450.',
         ]);
 
-        $days = $this->parseDays((string) ($data['itinerary'] ?? ''));
+        $days = ItineraryText::validated($data['itinerary'] ?? '');
         if ($completeRequired && $days === []) {
             throw ValidationException::withMessages(['itinerary' => 'Add at least one day, each with a title.']);
         }
@@ -206,20 +208,9 @@ class EstablishmentPackageController extends Controller
         return collect(preg_split('/\R/u', (string) $text))->map(fn ($l) => Str::limit(trim($l), 120, ''))->filter()->unique()->take(15)->values()->all() ?: null;
     }
 
-    /** One day per line, "Title | Description", the same wire format the package owner's listing form uses. */
-    private function parseDays(string $text): array
-    {
-        return collect(explode("\n", $text))->map(fn ($l) => trim($l))->filter()->values()
-            ->map(function (string $line) {
-                [$title, $description] = array_pad(explode('|', $line, 2), 2, null);
-
-                return ['title' => trim($title), 'description' => $description !== null ? (trim($description) ?: null) : null];
-            })->filter(fn ($d) => $d['title'] !== '')->values()->all();
-    }
-
     private function saveChildren(Request $request, Package $package): void
     {
-        $package->replaceDays($this->parseDays((string) $request->input('itinerary', '')));
+        $package->replaceDays(ItineraryText::parse((string) $request->input('itinerary')));
 
         app(AmenityStore::class)->sync('package', $package, (array) $request->input('features', []));
 
@@ -227,18 +218,6 @@ class EstablishmentPackageController extends Controller
         foreach (array_unique((array) $request->input('inclusions', [])) as $item) {
             $package->inclusions()->create(['item' => $item]);
         }
-    }
-
-    private function uniqueSlug(string $name): string
-    {
-        $base = Str::slug($name) ?: 'package';
-        $slug = $base;
-
-        for ($n = 2; Package::where('slug', $slug)->exists(); $n++) {
-            $slug = $base.'-'.$n;
-        }
-
-        return $slug;
     }
 
     // ---------- photos ----------
@@ -304,9 +283,8 @@ class EstablishmentPackageController extends Controller
         $this->own($request, $package);
         abort_unless($photo->listing_kind === 'package' && $photo->listing_id === $package->id, 403);
 
-        Storage::disk('public')->delete($photo->path);
         $wasPrimary = $photo->is_primary;
-        $photo->delete();
+        $photo->deleteWithFile();
 
         if ($wasPrimary) {
             ListingPhoto::where('listing_kind', 'package')->where('listing_id', $package->id)->coverEligible()->orderBy('sort_order')->first()?->update(['is_primary' => true]);
@@ -373,6 +351,10 @@ class EstablishmentPackageController extends Controller
         $operator = $this->own($request, $package);
         abort_unless($package->status === Package::STATUS_PAUSED, 422);
 
+        if ($package->pausedByDot()) {
+            return back()->with(Toast::error('DOT paused this package', 'Contact DOT Region XI. Only DOT can make it live again.'));
+        }
+
         [$accredited] = app(PackageChecks::class)->operator($operator->load('accreditationRecords'));
         if (! $accredited) {
             return back()->with(Toast::error('Cannot go live', 'Your DOT accreditation has lapsed. Renew it first.'));
@@ -389,7 +371,7 @@ class EstablishmentPackageController extends Controller
         $package->load(['itineraryDays.stops', 'inclusions']);
 
         $copy = $package->replicate(['slug', 'status', 'is_accredited', 'submitted_at', 'reviewed_at', 'review_note', 'rating', 'review_count', 'featured', 'archived_at']);
-        $copy->fill(['name' => Str::limit($package->name, 135, '').' (copy)', 'slug' => $this->uniqueSlug($package->name.' copy'), 'status' => Package::STATUS_DRAFT, 'is_accredited' => false, 'tour_operator_id' => $operator->id]);
+        $copy->fill(['name' => Str::limit($package->name, 135, '').' (copy)', 'slug' => ListingSlug::for(Package::class, $package->name.' copy', 'package'), 'status' => Package::STATUS_DRAFT, 'is_accredited' => false, 'tour_operator_id' => $operator->id]);
         $copy->save();
 
         foreach ($package->itineraryDays as $day) {
@@ -399,6 +381,7 @@ class EstablishmentPackageController extends Controller
         foreach ($package->inclusions as $inclusion) {
             $copy->inclusions()->create(['item' => $inclusion->item]);
         }
+        app(AmenityStore::class)->sync('package', $copy, app(AmenityStore::class)->keys('package', $package));
 
         return redirect()->route('establishment.packages.show', $copy)->with(Toast::success('Copied as a draft', 'Change what you need, then send it to DOT.'));
     }

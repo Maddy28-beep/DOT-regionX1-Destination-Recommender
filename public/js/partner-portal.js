@@ -56,7 +56,7 @@
         const option = event.target.closest('[data-amenity-option]');
         const custom = event.target.value.trim();
         option.querySelector('[data-amenity-label]').textContent = custom || option.dataset.amenityOption;
-        option.querySelector('[data-amenity-renamed]').hidden = custom === '';
+        option.querySelector('[data-amenity-renamed]').hidden = custom === '' || custom.toLowerCase() === option.dataset.amenityOption.toLowerCase();
         refresh(option.closest('[data-amenity-editor]'));
     });
 

@@ -19,7 +19,7 @@
     </div>
 
     <div class="table-scroll">
-    <table class="data-table">
+    <table class="data-table adm-audit-table">
         <thead>
             <tr><th>When</th><th>Admin</th><th>Action</th><th>Record</th><th>Details</th></tr>
         </thead>

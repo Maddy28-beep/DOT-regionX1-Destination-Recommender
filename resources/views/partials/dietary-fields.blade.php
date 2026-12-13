@@ -3,7 +3,7 @@
     said). Used in two modes:
       $mode = 'declare'  the owner declares; it waits for DOT's review and is then shown as "declared by the establishment".
       $mode = 'verify'   a DOT administrator records independently verified information, which needs a source, evidence and a date.
-    Expects $mode, $current (App\Support\DietaryInformation::current), optional $description and $staged (the owner's unsent draft).
+    Expects $mode, $current (App\Support\DietaryInformation::editable), optional $description and $staged (the owner's unsent draft).
 --}}
 @php
     use App\Models\RestaurantFoodPreference as Rec;
@@ -34,8 +34,9 @@
             <fieldset class="dietary-row" style="border:1px solid var(--border, #ddd); border-radius:10px; padding:10px 12px; margin:0 0 8px;">
                 <legend style="padding:0 6px; font-weight:600;">
                     {{ $label }}{{ $title === 'Allergen information' ? ' (can the kitchen accommodate a guest with this allergy?)' : '' }}
-                    @if ($row['support'] !== Rec::UNKNOWN)
-                        <small style="font-weight:400; color:#555;">· now: {{ \App\Support\DietaryInformation::label($row['support']) }} ({{ \App\Support\DietaryInformation::originLabel($row['origin']) }})</small>
+                    @php($shown = $row['shown'] ?? $row)
+                    @if ($shown['support'] !== Rec::UNKNOWN)
+                        <small style="font-weight:400; color:#555;">· now: {{ \App\Support\DietaryInformation::label($shown['support']) }} ({{ \App\Support\DietaryInformation::originLabel($shown['origin']) }})</small>
                     @endif
                 </legend>
                 @if ($locked)

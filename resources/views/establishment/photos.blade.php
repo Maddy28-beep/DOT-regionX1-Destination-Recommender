@@ -56,11 +56,14 @@
                             <span class="ptr-photo__grip" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
                             <strong>{{ $photo->category }}@if ($photo->amenity)<span class="amen-chip amen-chip--access" style="margin:4px 0 0; display:flex; width:fit-content; font-size:.66rem; padding:1px 8px;">Shows: {{ \App\Support\Amenities::label($photo->amenity) }}</span>@endif</strong>
                             @php $credited = $readiness->credited($photo); @endphp
+                            {{-- A drawing or a generic picture is nobody's photo of this place, so there is no credit to ask for. --}}
+                            @unless ($photo->isIllustration())
                             <a href="{{ route('establishment.photos.credit.form', $photo) }}" class="ptr-credit {{ $credited ? 'is-ok' : 'is-missing' }}" data-modal-form data-title="Photo credit" data-sub="Travellers see who took each photo" data-size="narrow"
                                aria-label="{{ $credited ? 'Credit: '.($photo->credit_text ?: $photo->source_name).'. Change it' : 'Add a credit for this '.$photo->category.' photo' }}">{{ $credited ? 'Credited' : 'Add credit' }}</a>
+                            @endunless
                         </div>
                         <div class="ptr-photo__acts">
-                            @if (!$photo->is_primary && !$photo->isAmenityPhoto())
+                            @if (!$photo->is_primary && !$photo->isAmenityPhoto() && $photo->review_status === null)
                                 <form method="POST" action="{{ route('establishment.photos.primary', $photo) }}">@csrf<button type="submit" class="adm-icon-btn" title="Make cover photo" aria-label="Make this {{ $photo->category }} photo the cover"><x-icon name="star" /></button></form>
                             @endif
                             <form method="POST" action="{{ route('establishment.photos.up', $photo) }}">@csrf<button type="submit" class="adm-icon-btn" title="Move earlier" aria-label="Move this {{ $photo->category }} photo earlier"><x-icon name="chevron-left" /></button></form>

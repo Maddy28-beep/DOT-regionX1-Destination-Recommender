@@ -13,7 +13,7 @@
         <form method="POST" action="{{ route('establishment.packages.withdraw', $package) }}">@csrf<button type="submit" class="btn btn-outline">Withdraw</button></form>
     @elseif ($package->status === 'live')
         <form method="POST" action="{{ route('establishment.packages.pause', $package) }}">@csrf<button type="submit" class="btn btn-outline">Pause</button></form>
-    @elseif ($package->status === 'paused')
+    @elseif ($package->status === 'paused' && ! $package->pausedByDot())
         <form method="POST" action="{{ route('establishment.packages.resume', $package) }}">@csrf<button type="submit" class="btn btn-outline">Make it live again</button></form>
     @endif
     <form method="POST" action="{{ route('establishment.packages.duplicate', $package) }}">@csrf<button type="submit" class="btn btn-ghost" title="Copy it as a new draft">Duplicate</button></form>
@@ -48,6 +48,8 @@
                 <p class="ptr-callout"><b>Note from DOT:</b> {{ $package->review_note }}</p>
             @elseif ($status === 'in_review')
                 <p class="ptr-callout is-ok"><b>It is with DOT.</b> It stays hidden from travellers until DOT approves it. Small edits afterwards go live straight away.</p>
+            @elseif ($status === 'paused')
+                <p class="ptr-callout">@if ($package->pausedByDot())<b>DOT paused this package.</b> It is hidden from travellers. Contact DOT Region XI; only DOT can make it live again.@else<b>You paused it.</b> It is hidden from travellers until you make it live again.@endif</p>
             @elseif ($status === 'draft')
                 <p class="ptr-callout"><b>Not visible yet.</b>
                     @if ($missing !== [])Before you can send it: {{ collect($missing)->pluck('title')->map(fn ($t) => \Illuminate\Support\Str::lower($t))->implode(', ') }}.@else It is ready to send.@endif

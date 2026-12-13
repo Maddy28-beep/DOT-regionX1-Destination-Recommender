@@ -30,9 +30,9 @@ class AdminListingApprovalController extends Controller
 
     public function index(Request $request): View
     {
-        $tab = array_key_exists($request->query('tab'), self::TABS) ? $request->query('tab') : 'waiting';
-        $type = (string) $request->query('type', '');
-        $term = trim((string) $request->query('q', ''));
+        $tab = is_string($request->query('tab')) && array_key_exists($request->query('tab'), self::TABS) ? $request->query('tab') : 'waiting';
+        $type = is_string($request->query('type')) ? $request->query('type') : '';
+        $term = is_string($request->query('q')) ? trim($request->query('q')) : '';
 
         $all = ListingSubmission::whereIn('status', array_values(self::TABS))->with(['changes', 'account'])->get();
         $counts = collect(self::TABS)->map(fn ($status) => $all->where('status', $status)->count())->all();
@@ -107,7 +107,7 @@ class AdminListingApprovalController extends Controller
                     $out[] = ['type' => 'field', 'label' => 'Amenities', 'old' => null, 'new' => count($payload['amenities'] ?? []).' selected: '.implode(', ', $payload['amenities'] ?? [])];
                     break;
                 case 'dietary':
-                    $current = $listing instanceof \App\Models\Restaurant ? \App\Support\DietaryInformation::current($listing) : [];
+                    $current = $listing instanceof \App\Models\Restaurant ? \App\Support\DietaryInformation::editable($listing) : [];
                     foreach ($payload['attributes'] ?? [] as $attribute => $row) {
                         $old = $current[$attribute]['support'] ?? 'unknown';
                         $was = $current[$attribute]['origin'] ?? null;

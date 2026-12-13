@@ -27,9 +27,7 @@ class AdminEventController extends Controller
 
     public function index(Request $request): View
     {
-        $filter = in_array($request->string('show')->toString(), self::FILTERS, true)
-            ? $request->string('show')->toString()
-            : 'upcoming';
+        $filter = in_array($request->query('show'), self::FILTERS, true) ? $request->query('show') : 'upcoming';
 
         $query = match ($filter) {
             'archived' => Event::whereNotNull('archived_at')->orderByDesc('starts_on'),

@@ -93,7 +93,7 @@ class AdminPostcardSlideController extends Controller
             'alt_text' => ['required', 'string', 'min:10', 'max:255'],
             'focal_x' => ['required', 'integer', 'between:0,100'],
             'focal_y' => ['required', 'integer', 'between:0,100'],
-            'sort_order' => ['required', 'integer', 'between:0,65535'],
+            'sort_order' => ['required', 'integer', 'between:0,32767'],
             'image' => [
                 $imageRequired ? 'required' : 'nullable',
                 'image',

@@ -4,6 +4,8 @@
     $current = old('amenities', $ticked);
     $offered = \App\Support\Amenities::keysFor($kind);
     $names = old('amenity_names', app(\App\Services\Amenities\AmenityStore::class)->displayNames($kind, $listing));
+    // A saved name that is only the category's own name, with or without the sample-data mark, is not a renaming.
+    $names = collect($names)->filter(fn ($name) => is_string($name))->reject(fn ($name, $key) => strcasecmp(trim(str_ireplace('(simulated)', '', $name)), \App\Support\Amenities::label($key)) === 0)->all();
 @endphp
 <form method="POST" action="{{ route('establishment.listing.update') }}" data-amenity-editor>
     @csrf

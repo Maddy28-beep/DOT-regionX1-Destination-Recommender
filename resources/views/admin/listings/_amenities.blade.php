@@ -13,7 +13,7 @@
             : [\App\Support\Amenities::FACILITY => 'Facilities', \App\Support\Amenities::ACCESS => 'Accessibility'];
     @endphp
     <fieldset class="field" style="border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin:18px 0;">
-        <legend style="padding:0 6px; font-weight:600;">{{ $kind === 'package' ? 'Accessibility &amp; suitability' : 'Amenities' }}</legend>
+        <legend style="padding:0 6px; font-weight:600;">{{ $kind === 'package' ? 'Accessibility & suitability' : 'Amenities' }}</legend>
         <input type="hidden" name="amenities_form" value="1">
 
         @if ($kind === 'package')

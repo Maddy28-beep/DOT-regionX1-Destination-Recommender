@@ -28,7 +28,7 @@
 
     <div class="field">
         <label for="location">{{ $type === 'packages' ? 'Location / Coverage Area' : 'Location' }}</label>
-        <input type="text" id="location" name="location" value="{{ old('location', $listing->location) }}" @if($type === 'restaurants') required @endif>
+        <input type="text" id="location" name="location" value="{{ old('location', $listing->location) }}" @if(in_array($type, ['restaurants', 'destinations', 'accommodations'], true)) required @endif>
     </div>
 
     <div class="field">
@@ -341,7 +341,7 @@
             <input type="hidden" name="dietary_form" value="1">
             @include('partials.dietary-fields', [
                 'mode' => 'verify',
-                'current' => $listing->exists ? \App\Support\DietaryInformation::current($listing) : collect(\App\Models\RestaurantFoodPreference::attributes())->map(fn () => ['support' => 'unknown', 'origin' => null, 'row' => null])->all(),
+                'current' => $listing->exists ? \App\Support\DietaryInformation::editable($listing) : collect(\App\Models\RestaurantFoodPreference::attributes())->map(fn () => ['support' => 'unknown', 'origin' => null, 'row' => null])->all(),
                 'description' => $listing->dietary_description ?? '',
             ])
         </fieldset>

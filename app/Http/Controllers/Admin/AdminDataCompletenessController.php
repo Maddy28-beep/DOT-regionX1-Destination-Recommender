@@ -31,7 +31,8 @@ class AdminDataCompletenessController extends Controller
 
     public function index(Request $request): View|RedirectResponse
     {
-        $type = (string) $request->query('type', 'destinations');
+        $type = $request->query('type', 'destinations');
+        $type = is_string($type) ? $type : '';
         if (! $this->completeness->isType($type)) {
             return redirect()->route('admin.data-completeness');
         }
@@ -120,7 +121,7 @@ class AdminDataCompletenessController extends Controller
             throw ValidationException::withMessages(['hours' => 'This kind of listing has no opening hours.']);
         }
 
-        $hours = $request->validate(['hours' => ['required', 'string', 'max:255']])['hours'];
+        $hours = $request->validate(['hours' => ['required', 'string', 'max:100']])['hours'];
         $listing->update([$config['hours'] => trim($hours)]);
     }
 
@@ -129,7 +130,7 @@ class AdminDataCompletenessController extends Controller
     {
         $data = $request->validate([
             'source_name' => ['required', 'string', 'max:150'],
-            'source_url' => ['nullable', 'url', 'max:500'],
+            'source_url' => ['nullable', 'url:http,https', 'max:500'],
         ], ['source_url.url' => 'Enter the full address, starting with http:// or https://.']);
 
         DB::table('listing_photos')

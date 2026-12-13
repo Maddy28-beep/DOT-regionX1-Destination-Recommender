@@ -13,7 +13,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use App\Services\Listings\ListingDraft;
 use App\Support\Toast;
@@ -135,12 +134,10 @@ class EstablishmentPhotoController extends Controller
 
         $ids = $request->validate(['order' => ['required', 'array'], 'order.*' => ['integer']])['order'];
 
-        $own = ListingPhoto::where('listing_kind', $establishment->listing_kind)
+        $own = ListingPhoto::withoutGlobalScopes()->where('listing_kind', $establishment->listing_kind)
             ->where('listing_id', $establishment->matched_listing_id)->pluck('id')->all();
 
-        foreach (array_values(array_intersect($ids, $own)) as $position => $id) {
-            ListingPhoto::whereKey($id)->update(['sort_order' => $position]);
-        }
+        $this->number(array_intersect($ids, $own));
 
         return response()->json(['ok' => true]);
     }
@@ -174,7 +171,7 @@ class EstablishmentPhotoController extends Controller
         $credit = $request->boolean('own') ? $establishment->business_name : trim((string) ($data['credit_text'] ?? ''));
 
         $nextSort = (int) $listing->photosWithDrafts()->max('sort_order') + 1;
-        $hasPhotos = $listing->photos()->coverEligible()->exists();
+        $hasPhotos = $listing->photosWithDrafts()->coverEligible()->exists();
         $drafts = app(ListingDraft::class);
 
         foreach ($data['photos'] as $i => $file) {
@@ -210,6 +207,11 @@ class EstablishmentPhotoController extends Controller
             throw \Illuminate\Validation\ValidationException::withMessages(['photo' => 'Amenity and accessibility photos appear with their features. Choose a general, exterior or other listing photo for the cover.']);
         }
 
+        // A cover travellers cannot see yet would leave the public page without one.
+        if ($photo->review_status !== null) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['photo' => 'This photo is still waiting for DOT. You can make it the cover once DOT approves it.']);
+        }
+
         ListingPhoto::where('listing_kind', $photo->listing_kind)
             ->where('listing_id', $photo->listing_id)
             ->update(['is_primary' => false]);
@@ -228,10 +230,9 @@ class EstablishmentPhotoController extends Controller
         $listingKind = $photo->listing_kind;
         $listingId = $photo->listing_id;
 
-        Storage::disk('public')->delete($photo->path);
         // A photo still waiting leaves its draft or submission too, so DOT never reviews a picture that is gone.
-        \App\Models\ListingChange::where('kind', 'photo')->where('payload->id', $photo->id)->delete();
-        $photo->delete();
+        app(ListingDraft::class)->forgetItem('photo', $photo->id);
+        $photo->deleteWithFile();
 
         if ($wasPrimary) {
             ListingPhoto::where('listing_kind', $listingKind)
@@ -262,23 +263,27 @@ class EstablishmentPhotoController extends Controller
     {
         $this->authorizePhoto($request->user('establishment'), $photo);
 
-        $siblings = ListingPhoto::where('listing_kind', $photo->listing_kind)
-            ->where('listing_id', $photo->listing_id)
-            ->orderBy('sort_order')
-            ->get();
-
+        // The same photos, in the same order, as the Photos page shows them, waiting ones included. Numbered afresh, because
+        // photos added together can share a number and swapping two equal numbers moves nothing.
+        $siblings = $request->user('establishment')->matchedListing->photosWithDrafts()->get()->values();
         $index = $siblings->search(fn ($p) => $p->id === $photo->id);
-        $swapIndex = $index + $direction;
+        $swap = $index === false ? -1 : $index + $direction;
 
-        if (! isset($siblings[$swapIndex])) {
+        if (! isset($siblings[$swap])) {
             return;
         }
 
-        $neighbor = $siblings[$swapIndex];
-        [$photoSort, $neighborSort] = [$photo->sort_order, $neighbor->sort_order];
+        $order = $siblings->pluck('id')->all();
+        [$order[$index], $order[$swap]] = [$order[$swap], $order[$index]];
+        $this->number($order);
+    }
 
-        $photo->update(['sort_order' => $neighborSort]);
-        $neighbor->update(['sort_order' => $photoSort]);
+    /** @param  list<int>  $ids  first to last */
+    private function number(array $ids): void
+    {
+        foreach (array_values($ids) as $position => $id) {
+            ListingPhoto::withoutGlobalScopes()->whereKey($id)->update(['sort_order' => $position]);
+        }
     }
 
     private function authorizePhoto(EstablishmentAccount $establishment, ListingPhoto $photo): void

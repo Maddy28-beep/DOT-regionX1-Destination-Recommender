@@ -209,6 +209,7 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
     Route::get('/establishments', [AdminDashboardController::class, 'establishments'])->name('establishments');
     Route::post('/establishments/{establishment}/approve', [AdminDashboardController::class, 'approveEstablishment'])->name('establishments.approve');
     Route::post('/establishments/{establishment}/reject', [AdminDashboardController::class, 'rejectEstablishment'])->name('establishments.reject');
+    Route::post('/establishments/{establishment}/reconsider', [AdminDashboardController::class, 'reconsiderEstablishment'])->name('establishments.reconsider');
     Route::post('/establishments/{establishment}/match', [AdminDashboardController::class, 'matchEstablishmentListing'])->name('establishments.match');
 
     // Packages tour operators sent in: approved here before travellers can see them
@@ -288,7 +289,7 @@ Route::prefix('portal/admin')->name('admin.')->middleware(['auth:admin', \App\Ht
 });
 
 // Establishment partner console (2.2.1.11)
-Route::prefix('portal/establishment')->name('establishment.')->middleware('auth:establishment')->group(function () {
+Route::prefix('portal/establishment')->name('establishment.')->middleware(['auth:establishment', \App\Http\Middleware\EnsurePartnerApproved::class])->where(['photo' => '[0-9]+', 'promotion' => '[0-9]+', 'review' => '[0-9]+'])->group(function () {
     Route::get('/', [EstablishmentDashboardController::class, 'overview'])->name('overview');
     Route::get('/listing', [EstablishmentDashboardController::class, 'editListing'])->name('listing.edit');
     Route::put('/listing', [EstablishmentDashboardController::class, 'updateListing'])->name('listing.update');
@@ -339,3 +340,7 @@ Route::prefix('portal/establishment')->name('establishment.')->middleware('auth:
     Route::post('/promotions', [EstablishmentPromotionController::class, 'store'])->name('promotions.store');
     Route::delete('/promotions/{promotion}', [EstablishmentPromotionController::class, 'destroy'])->name('promotions.destroy');
 });
+
+// An address that does not exist. Without this, no route matches, the session never starts, and the site's own "page not found"
+// cannot be drawn: visitors got the framework's bare error page instead. Keep it last.
+Route::fallback(fn () => abort(404));

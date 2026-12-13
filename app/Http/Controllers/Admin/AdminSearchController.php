@@ -15,7 +15,7 @@ class AdminSearchController extends Controller
 {
     public function __invoke(Request $request, AdminSearch $search): JsonResponse
     {
-        $term = (string) $request->query('q', '');
+        $term = is_string($request->query('q')) ? $request->query('q') : '';
 
         return response()->json(['results' => $search->search(mb_substr($term, 0, 80))]);
     }
