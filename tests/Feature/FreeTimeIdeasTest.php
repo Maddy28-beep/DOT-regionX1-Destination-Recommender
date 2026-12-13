@@ -99,7 +99,10 @@ class FreeTimeIdeasTest extends TestCase
             'distance_pref' => 'near', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time Visitor',
             'place_of_origin' => 'Cebu City', 'start_date' => '2026-10-28', 'arrival_time' => $arrival,
         ]);
-        PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => 'Wildlife']);
+        // One interest for each kind of place in this catalogue: a trip holds only places of the interests picked.
+        foreach (['Wildlife', 'Cultural Heritage', 'Beach & Island', 'Nature & Adventure', 'Hiking & Trekking'] as $interest) {
+            PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => $interest]);
+        }
 
         return $preference;
     }

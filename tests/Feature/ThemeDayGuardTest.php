@@ -58,7 +58,10 @@ class ThemeDayGuardTest extends TestCase
             'distance_pref' => 'far', 'travel_purpose' => 'Leisure', 'visitor_type' => 'First-time visitor',
             'place_of_origin' => 'Cebu City',
         ]);
-        PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => 'Wildlife']);
+        // One interest for each kind of place in this catalogue: a trip holds only places of the interests picked.
+        foreach (['Wildlife', 'Cultural Heritage', 'Beach & Island', 'Nature & Adventure', 'Hiking & Trekking'] as $interest) {
+            PreferenceActivity::create(['preference_id' => $preference->id, 'activity' => $interest]);
+        }
         PreferenceAmenity::create(['preference_id' => $preference->id, 'amenity' => 'Parking Area']);
 
         return $preference->load('activities', 'amenities');

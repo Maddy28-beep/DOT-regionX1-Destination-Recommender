@@ -149,7 +149,7 @@ class InterestEmbeddingTest extends TestCase
         $this->interest('Nature & Adventure', [0.9, 0.1, 0]);
         $pref = $this->preference(['Nature & Adventure']);
 
-        $rows = app(ContentBasedRecommendationService::class)->rank($pref)->keyBy(fn ($r) => $r['destination']->name);
+        $rows = app(ContentBasedRecommendationService::class)->rank($pref, Destination::with('tags')->get())->keyBy(fn ($r) => $r['destination']->name);
 
         $this->assertSame('semantic', $rows['Zoo']['interest_source']);
         $this->assertSame(1.0, $rows['Zoo']['interest_fit'], 'By meaning the zoo is the nature place.');
@@ -163,7 +163,7 @@ class InterestEmbeddingTest extends TestCase
         $this->place('Zoo', [0.9, 0.1, 0], ['type' => 'Wildlife']);
         $pref = $this->preference(['Nature & Adventure']);
 
-        $rows = app(ContentBasedRecommendationService::class)->rank($pref)->keyBy(fn ($r) => $r['destination']->name);
+        $rows = app(ContentBasedRecommendationService::class)->rank($pref, Destination::with('tags')->get())->keyBy(fn ($r) => $r['destination']->name);
 
         $this->assertSame('keyword', $rows['Golf Club']['interest_source']);
         $this->assertSame(1.0, $rows['Golf Club']['interest_fit'], 'The table calls a golf club Nature & Adventure.');
@@ -176,9 +176,9 @@ class InterestEmbeddingTest extends TestCase
         $this->place('Zoo', [0.9, 0.1, 0], ['type' => 'Wildlife']);
         $pref = $this->preference(['Nature & Adventure']);
 
-        $before = app(ContentBasedRecommendationService::class)->rank($pref)->keyBy(fn ($r) => $r['destination']->name);
+        $before = app(ContentBasedRecommendationService::class)->rank($pref, Destination::with('tags')->get())->keyBy(fn ($r) => $r['destination']->name);
         $this->interest('Nature & Adventure', [0.9, 0.1, 0]);
-        $after = app(ContentBasedRecommendationService::class)->rank($pref)->keyBy(fn ($r) => $r['destination']->name);
+        $after = app(ContentBasedRecommendationService::class)->rank($pref, Destination::with('tags')->get())->keyBy(fn ($r) => $r['destination']->name);
 
         foreach (['Golf Club', 'Zoo'] as $name) {
             foreach (['rs', 'ps', 'ds', 'as'] as $factor) {

@@ -56,7 +56,7 @@
             @foreach ($openTime as $gap)
                 <li><strong>Day {{ $gap['day'] }}</strong>: about {{ intdiv((int) $gap['minutes'], 60) > 0 ? intdiv((int) $gap['minutes'], 60).' h ' : '' }}{{ (int) $gap['minutes'] % 60 > 0 ? ((int) $gap['minutes'] % 60).' min' : '' }} of free time.
                     @if (($gap['reason'] ?? '') === 'no_other_destination_in_reach')
-                        No other accredited destination is within reach of your chosen distance and budget.
+                        No other accredited destination that fits your interests is within reach of your chosen distance and budget.
                     @else
                         Of the {{ $gap['candidates_considered'] }} other {{ \Illuminate\Support\Str::plural('place', (int) $gap['candidates_considered']) }} within reach, we tried the {{ (int) ($gap['candidates_tried'] ?? 0) }} nearest across every matching level; none was open and reachable in time to fit before your next meal or the end of the day.
                     @endif

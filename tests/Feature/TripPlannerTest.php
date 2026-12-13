@@ -1599,6 +1599,9 @@ class TripPlannerTest extends TestCase
             ]);
         }
 
+        // The trail is a nature place too, so it belongs in a nature trip.
+        Destination::where('slug', 'peak-trail')->sole()->tags()->create(['kind' => 'category', 'value' => 'Nature']);
+
         $this->post('/plan', $this->surveyPayload([
             'activities' => ['Nature & Adventure'],
             'health_conditions' => ['cardiac'],

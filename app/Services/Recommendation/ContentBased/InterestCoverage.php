@@ -18,12 +18,19 @@ final class InterestCoverage
 {
     /**
      * Whether a place counts as the interest: its type is one the interest covers, or one of its category tags
-     * contains one of the interest's keywords (the test the ranking itself uses).
+     * contains one of the interest's keywords.
+     *
+     * Beach & Island goes by type alone. Its tags ("Turtle Sanctuary", "Beach") also sit on mangrove walks, viewpoints and
+     * wildlife centres by the sea, and a traveller who asked only for the beach must not be sent to one of those as a beach.
      */
     public static function covers(Destination $destination, string $interest): bool
     {
         if (in_array($destination->type, ContentBasedRecommendationService::typesForInterest($interest), true)) {
             return true;
+        }
+
+        if ($interest === 'Beach & Island') {
+            return false;
         }
 
         $keywords = ContentBasedRecommendationService::tagsForInterest($interest);

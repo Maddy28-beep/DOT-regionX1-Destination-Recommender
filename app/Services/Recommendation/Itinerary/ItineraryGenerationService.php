@@ -1653,6 +1653,7 @@ class ItineraryGenerationService
                 )['stays'];
                 if ($this->mealCoverage?->active()) {
                     $mealReady = $byNight[$night]->filter(fn ($s) => ($this->tripStops === null || !$this->tooFarFromTrip($s, $this->tripStops))
+                        && $this->leavesTimeForTheStops($s, $preference)
                         && $this->mealCoverage->overnightMealsNear($s, $date));
                     if ($mealReady->isNotEmpty()) {
                         $byNight[$night] = $mealReady->values();
@@ -1672,6 +1673,26 @@ class ItineraryGenerationService
         // A Remote trip may sleep on the way (Stage C2 moves a late first night to a stay the traveller reaches in time, and
         // stays can change as the trip moves on), so its multi-night planner keeps its own drive-time cost instead of this limit.
         return $this->stayMode($preference) === 'far' ? $best : $this->withinReachOfTrip($best);
+    }
+
+    /** The share of a day's driving that going from the stay to a stop and back may take; the rest is for the other stops and the meals. */
+    private const STAY_ROUND_TRIP_SHARE = 2 / 3;
+
+    /**
+     * Whether a stay chosen for the restaurants around it still leaves the day for the trip's own stops. Documented meals
+     * near a hotel an hour and a half from every stop used up the day's driving before anything was visited, and the trip
+     * came out with no sightseeing at all. A Remote trip sleeps on the way and is costed by its own planner.
+     */
+    private function leavesTimeForTheStops(Accommodation $stay, TouristPreference $preference): bool
+    {
+        if ($this->tripStops === null || $this->stayMode($preference) === 'far') {
+            return true;
+        }
+
+        $limit = self::STAY_ROUND_TRIP_SHARE * (ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? ItineraryScheduleBuilder::DEFAULT_DRIVE_BUDGET_MINUTES);
+        $from = $this->placeOf($stay);
+
+        return $this->tripStops->every(fn (array $stop) => 2 * $this->stayMinutes($from, $stop + ['region' => null], $preference) <= $limit);
     }
 
     /** The stops (coordinates) of the trip being planned; every stay path is held to the same limit from them. */

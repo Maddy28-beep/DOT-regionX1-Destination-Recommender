@@ -25,7 +25,7 @@ class ClosestAlternativesTest extends TestCase
         ], $extra));
     }
 
-    public function test_a_category_with_no_places_shows_the_closest_available_with_a_notice(): void
+    public function test_a_category_with_no_places_shows_the_closest_available(): void
     {
         $this->place('green-park', 'Nature & Adventure', 4.0);
         $this->place('old-church', 'Cultural Heritage', 3.0);
@@ -34,35 +34,32 @@ class ClosestAlternativesTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('id="closest-alternatives"', false);
-        $response->assertSee('Nothing matches everything you chose.');
-        $response->assertSee('They do not match your category');
+        // The notice above the cards was removed on purpose on 13 December 2026.
+        $response->assertDontSee('Nothing matches everything you chose.');
         $response->assertSee('Green-park');
         $response->assertSee('Old-church');
         $response->assertDontSee('No destinations match your filters');
     }
 
-    public function test_the_closest_alternatives_give_up_the_least_essential_filter_first(): void
+    public function test_a_rating_nothing_reaches_still_offers_the_closest_place(): void
     {
         $this->place('green-park', 'Nature & Adventure', 3.0);
 
-        // The rating choice alone is what excludes it: the notice must name that and not the category.
+        // The rating choice alone is what excludes it.
         $response = $this->get('/destinations?type=Nature%20%26%20Adventure&rating_min=4.5');
 
         $response->assertSee('id="closest-alternatives"', false);
-        $response->assertSee('They do not match your rating, opening and amenity choices');
-        $response->assertDontSee('your rating, opening and amenity choices, budget');
-        $response->assertDontSee('category.');
+        $response->assertSee('Green-park');
     }
 
-    public function test_search_words_that_match_nothing_say_so_plainly(): void
+    public function test_search_words_that_match_nothing_show_the_closest_available(): void
     {
         $this->place('green-park', 'Nature & Adventure', 4.0);
 
         $response = $this->get('/destinations?q=zzzzqqqq');
 
         $response->assertSee('id="closest-alternatives"', false);
-        $response->assertSee('Nothing matched your search');
-        $response->assertSee('do not match what you typed');
+        $response->assertSee('Green-park');
     }
 
     public function test_a_place_the_page_would_not_list_is_never_offered(): void
