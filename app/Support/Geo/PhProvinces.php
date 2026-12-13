@@ -4,7 +4,7 @@ namespace App\Support\Geo;
 
 /**
  * The Philippine provinces a visitor can say they come from, each with its region. The list only checks what the form
- * sends (so free text never reaches the statistics) and fills in the region; city or municipality is typed.
+ * sends (so free text never reaches the statistics) and fills in the region; city or municipality comes from PhCities.
  * "Metro Manila" stands for the National Capital Region, which has no provinces.
  * Names follow the current official ones (for example Davao de Oro, Davao Occidental).
  */

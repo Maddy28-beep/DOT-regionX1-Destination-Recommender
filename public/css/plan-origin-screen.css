@@ -42,6 +42,9 @@
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-origin-pick][aria-checked="true"]::after { content: "✓"; position: absolute; top: 6px; right: 9px; color: #0b6b4f; font-size: 13px; }
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-origin-v2] > :is(select, .site-dropdown) { grid-column: 1; grid-row: 3; min-width: 0; width: 100%; margin: 0; }
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-origin-city] { grid-column: 2; grid-row: 3; margin: 0; }
+/* The "Did you mean …?" line shares the city box's cell, right under it; the boxes keep their height when that cell grows. */
+.plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-origin-v2] > :is(select, .site-dropdown, [data-origin-city]) { align-self: start; }
+.plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-city-note { grid-column: 2; grid-row: 3; align-self: start; margin: 52px 0 0; }
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-control-label { grid-column: 1; grid-row: 2; font-size: 12px; margin: 0; }
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-city-label { grid-column: 2; }
 .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-control-label span { font-weight: 400; color: #60756a; }
@@ -76,6 +79,7 @@
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-choice__caption { display: none; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-city-label { grid-column: 1; grid-row: 4; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-origin-city] { grid-column: 1; grid-row: 5; }
+    .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-city-note { grid-column: 1; grid-row: 5; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 .pc-origin-privacy { grid-row: 6; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-confirm-origin-status] { grid-row: 7; }
     .plan-origin-gating #planWizard[data-origin-pending] #plan-step-0 [data-confirm-origin] { grid-row: 8; width: 100%; }

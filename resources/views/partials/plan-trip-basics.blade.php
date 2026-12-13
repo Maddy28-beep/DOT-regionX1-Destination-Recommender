@@ -286,7 +286,8 @@
 
             <label class="pc-origin-control-label pc-origin-city-label" for="visitor_origin_city">City or municipality <span>· optional</span></label>
             <input type="text" id="visitor_origin_city" name="visitor_origin_city" value="{{ $cityTyped }}" maxlength="100" autocomplete="off"
-                   aria-label="City or municipality" placeholder="City or municipality (type it)" data-origin-city
+                   aria-label="City or municipality" placeholder="Type or choose a place" data-origin-city
+                   data-cities="{{ asset('data/ph-cities.json') }}?v={{ filemtime(public_path('data/ph-cities.json')) }}"
                    @if ($countryChosen === '' || $countryChosen === null) hidden @endif>
             <p class="pc-hint" data-origin-hint>Pick Philippines and then your province, or choose another country. A city or municipality is optional. We never ask for your home address.</p>
             <div class="pc-hint pc-origin-privacy" data-origin-privacy>
@@ -294,6 +295,16 @@
             </div>
             <button type="button" class="btn btn-outline btn-sm" data-confirm-origin data-confirm-url="{{ route('plan.origin-confirmation') }}">Continue</button>
             <p class="pc-hint" role="status" data-confirm-origin-status></p>
+            @error('visitor_origin_city')<p class="pc-hint is-error" role="alert">{{ $message }}</p>@enderror
+            <style>
+                .pc-city-list { position: absolute; z-index: 40; margin: 0; padding: 6px; list-style: none; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid #cfe0d6; border-radius: 12px; box-shadow: 0 12px 28px rgba(16, 54, 38, .16); }
+                .pc-city-list[hidden] { display: none; }
+                .pc-city-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; line-height: 1.3; }
+                .pc-city-list li:hover, .pc-city-list li[aria-selected="true"] { background: #eaf5ee; color: #0b4f38; font-weight: 600; }
+                .pc-city-note { color: #8a4b00; }
+                .pc-city-note button { padding: 6px 4px; border: 0; background: none; color: #0b6b49; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+            </style>
+            <script src="{{ asset('js/plan-origin-city.js') }}?v={{ filemtime(public_path('js/plan-origin-city.js')) }}" defer></script>
             <script src="{{ asset('js/plan-origin-capture.js') }}?v={{ filemtime(public_path('js/plan-origin-capture.js')) }}" defer></script>
         </div>
         @endif

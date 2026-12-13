@@ -238,11 +238,11 @@ class VisitorOriginStatsTest extends TestCase
 
     public function test_two_spellings_of_a_city_are_one_group(): void
     {
-        $this->post(route('plan.update'), $this->form(['visitor_origin_country' => 'PH', 'visitor_origin_province' => 'Cebu', 'visitor_origin_city' => 'davao city']))->assertSessionHasNoErrors();
+        $this->post(route('plan.update'), $this->form(['visitor_origin_country' => 'PH', 'visitor_origin_province' => 'Davao del Sur', 'visitor_origin_city' => 'davao city']))->assertSessionHasNoErrors();
         $this->flushSession();
-        $this->post(route('plan.update'), $this->form(['visitor_origin_country' => 'PH', 'visitor_origin_province' => 'Cebu', 'visitor_origin_city' => ' Davao  City ']))->assertSessionHasNoErrors();
+        $this->post(route('plan.update'), $this->form(['visitor_origin_country' => 'PH', 'visitor_origin_province' => 'Davao del Sur', 'visitor_origin_city' => ' Davao  City ']))->assertSessionHasNoErrors();
 
-        $this->assertSame(2, $this->groupCount('PH', 'Cebu', 'Davao City'));
+        $this->assertSame(2, $this->groupCount('PH', 'Davao del Sur', 'Davao City'));
         $this->assertSame(1, DB::table('visitor_origin_daily')->count());
     }
 

@@ -28,6 +28,7 @@ use App\Support\Features;
 use App\Support\VisitorType;
 use App\Support\TripWindow;
 use App\Support\Geo\Countries;
+use App\Support\Geo\PhCities;
 use App\Support\Geo\PhProvinces;
 use App\Support\Geo\RegionXi;
 use App\Support\ItineraryCalendar;
@@ -418,7 +419,7 @@ class TripPlannerController extends Controller
             'visitor_origin_city' => ['nullable', 'string', 'max:100'],
         ]);
         $preference = new TouristPreference();
-        $this->applyVisitorOrigin($preference, $data);
+        $this->applyVisitorOrigin($preference, $data, askAgain: true);
         \App\Services\Privacy\VisitorOriginCapture::record(
             $request, VisitorOriginStats::answerOf($preference), false, $this->currentPreference($request)
         );
@@ -661,10 +662,10 @@ class TripPlannerController extends Controller
 
     /**
      * Where the visitor comes from: a country from our list (or "Prefer not to say"), a province for the Philippines and a
-     * typed city or municipality. Only these names are stored, never a position. Anything not on our lists is refused, so
+     * city or municipality (from our list in the Philippines, typed for any other country). Only these names are stored, never a position. Anything not on our lists is refused, so
      * free text cannot reach the statistics.
      */
-    private function applyVisitorOrigin(TouristPreference $preference, array $data): void
+    private function applyVisitorOrigin(TouristPreference $preference, array $data, bool $askAgain = false): void
     {
         $country = strtoupper(trim((string) ($data['visitor_origin_country'] ?? '')));
         $reset = ['visitor_origin_country_code' => null, 'visitor_origin_region' => null, 'visitor_origin_province' => null, 'visitor_origin_city' => null, 'visitor_origin_source' => null];
@@ -698,6 +699,15 @@ class TripPlannerController extends Controller
         // A typed place: plain text only, one line, no markup.
         $city = trim(preg_replace('/\s+/u', ' ', strip_tags((string) ($data['visitor_origin_city'] ?? ''))) ?? '');
         $city = Str::limit(preg_replace('/[\x00-\x1F\x7F]/u', '', $city) ?? '', 100, '');
+        // In the Philippines it is one of the province's own places, in the listed spelling. Anything else is asked again on the origin screen
+        // and left out later on: an optional answer never stops a trip from being planned.
+        if ($province !== '' && $city !== '') {
+            $listed = PhCities::match($province, $city);
+            if ($listed === null && $askAgain) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['visitor_origin_city' => 'Choose a city or municipality of '.$province.' from the list, or leave it blank.']);
+            }
+            $city = $listed ?? '';
+        }
 
         $preference->forceFill([
             'visitor_origin_country_code' => $country,
