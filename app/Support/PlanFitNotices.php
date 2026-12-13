@@ -120,6 +120,8 @@ final class PlanFitNotices
             'unmatched_meals' => $unmatched,
             // Meals at a restaurant that meets every restriction but only as the closest available option (below the first threshold).
             'closest_meals' => $closest,
+            // Meals that only name a place to try, not confirmed for the restriction (counted in unmatched_meals too).
+            'ask_first_meals' => $mandatory === [] ? 0 : $meals->filter(fn ($meal) => $meal->suggestedPlace() !== null)->count(),
             'demo' => $demo,
         ];
     }

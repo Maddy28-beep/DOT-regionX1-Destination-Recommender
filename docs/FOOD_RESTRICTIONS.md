@@ -443,3 +443,17 @@ Expanded sightseeing coverage is not proof of nearby meal coverage. For a known 
 Restaurant variety is a preference, not a mandatory exclusion: the only compatible restaurant may repeat. Breakfast may wait for opening within its allowed window, with the actual departure clock advanced. Daily driving checks reserve documented meal detours before committing additional sightseeing. A final recovery pass checks remaining meal gaps against the completed route, current global mode, evidence, opening hours, return travel and remaining driving budget. It can use existing breakfast idle time without moving fixed visits or deadlines. All assigned restricted meals pass the existing final guard again.
 
 The global server setting remains authoritative. No synthetic meal evidence is eligible while it is OFF. Unrecognized allergies and missing combined-meal proof remain unresolved/manual; neither separate dietary flags nor an unrelated compatible dish establish compatibility for combined requirements. Remaining fallback records retain per-stage candidate counts and a specific evidence, opening-hours, meal-travel or driving-budget reason.
+
+## When no restaurant meets the restriction (December 2026)
+
+A meal is filled in this order (`FallbackMealPlanner`, `MealSuggestion`):
+
+1. A restaurant that meets every restriction, open and near.
+2. The same, farther: on the way to the next place, or with a longer meal taken from free time already in the day.
+3. Vegan only: a restaurant listed with vegetarian dishes, "ask first".
+4. The restaurant of the hotel or sight the traveller is at, then the closest open restaurant, "ask first".
+5. "Your choice".
+
+Steps 3 and 4 apply only when every restriction is vegan or vegetarian. An allergy, halal, gluten-free or "avoid" answer stops at step 2. A place
+named in steps 3 and 4 is never a match: the meal has no `restaurant_id`, it is not counted as matched, and `RestaurantMealGuard` takes it back when
+it is no longer allowed. A real "not supported" record always rules a place out; a made-up one only means the dish is not listed.

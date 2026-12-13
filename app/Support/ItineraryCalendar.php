@@ -53,7 +53,7 @@ class ItineraryCalendar
                 $end = $start->copy()->addMinutes(self::DEFAULT_MINUTES);
             }
 
-            $listing = $item->listing();
+            $listing = $item->listing() ?? $item->suggestedPlace();
             $summary = match ($item->kind) {
                 'overnight' => 'Check in: '.($listing->name ?? 'your stay'),
                 'activity' => $listing->name ?? $item->title,

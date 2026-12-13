@@ -48,6 +48,16 @@ final class RestaurantMealGuard
         foreach ($items->where('kind', 'meal') as $index => $item) {
             $date = $preference->travelWindow()[0]->copy()->addDays(max(0, (int) $item->day_number - 1));
             if (!$item->restaurant_id && !$item->destination_id && !$item->accommodation_id) {
+                if (($item->meal_match['suggestion'] ?? null) !== null) {
+                    // A place named as "(ask first)" must still be open to the public and still allowed for these restrictions.
+                    if (! app(MealSuggestion::class)->stillValid($item, $context, $date)) {
+                        $drive[$item->day_number] -= (int) $item->travel_max_minutes;
+                        $item->update(['title' => \Illuminate\Support\Str::before((string) $item->title, ' ').' break (your choice)', 'note' => self::manualNote($context, true),
+                            'distance_km' => null, 'travel_min_minutes' => null, 'travel_max_minutes' => null, 'meal_match' => null]);
+                    }
+
+                    continue;
+                }
                 // Directory alternatives are unconfirmed, never assigned meals. Refresh identities and evidence so
                 // cached synthetic alternatives cannot survive a mode switch or become compatibility claims.
                 $alternatives = [];
@@ -71,8 +81,15 @@ final class RestaurantMealGuard
             $restaurant = $item->restaurant_id ? OfficialOnlyMode::apply(Restaurant::publiclyVisible()->availableDuring($date, $date))
                 ->with('foodPreferences', 'region')->find($item->restaurant_id) : null;
             $minutes = $item->starts_at && $item->ends_at ? (int) Carbon::parse($item->starts_at)->diffInMinutes(Carbon::parse($item->ends_at), false) : 0;
-            $journey = $restaurant ? app(MealTravelFeasibility::class)->assess(
-                app(MealTravelFeasibility::class)->anchorForMeal($itinerary, $preference, $items, $index), $restaurant, $preference->transport_pref, $minutes) : null;
+            // The meal may have been planned as a return trip or as a stop on the way: it must still be exactly one of them.
+            $journey = null;
+            if ($restaurant) {
+                $anchor = app(MealTravelFeasibility::class)->anchorForMeal($itinerary, $preference, $items, $index);
+                $journey = app(MealTravelFeasibility::class)->assess($anchor, $restaurant, $preference->transport_pref, $minutes);
+                if ((int) $item->travel_max_minutes !== $journey['max_minutes']) {
+                    $journey = app(MealTravelFeasibility::class)->assess(array_diff_key($anchor, ['from' => 1, 'to' => 1]), $restaurant, $preference->transport_pref, $minutes);
+                }
+            }
             $proof = $restaurant ? $this->eligibility->assess($restaurant, $context, $date) : null;
             $valid = $restaurant && $proof['eligible'] && $journey['feasible']
                 && $item->travel_max_minutes !== null && $item->travel_min_minutes !== null
@@ -100,8 +117,12 @@ final class RestaurantMealGuard
     public const HOURS_UNKNOWN = 'Opening hours are not on record, so call before you go. ';
 
     /** The travel inside a meal block, so its hour is not read as an hour of eating. */
-    public static function travelNote(int $roundTripMinutes): string
+    public static function travelNote(int $roundTripMinutes, bool $onTheWay = false): string
     {
+        if ($onTheWay) {
+            return $roundTripMinutes === 0 ? 'On your way. ' : 'On your way: adds up to '.$roundTripMinutes.' min of travel, with at least 30 min to eat. ';
+        }
+
         return $roundTripMinutes === 0 ? 'No extra travel. '
             : 'This time includes up to '.(int) ceil($roundTripMinutes / 2).' min of travel each way, with at least 30 min to eat. ';
     }

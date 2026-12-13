@@ -204,6 +204,23 @@ class ItineraryItem extends Model
         return $this->destination ?: ($this->accommodation ?: ($this->restaurant ?: $this->souvenirCenter));
     }
 
+    /** The place this meal only suggests trying ("ask first"); it is not a match and is never returned by listing(). See MealSuggestion. */
+    public function suggestedPlace(): ?Model
+    {
+        $suggestion = $this->restaurant_id ? null : ($this->meal_match['suggestion'] ?? null);
+        $class = ['restaurant' => Restaurant::class, 'accommodation' => Accommodation::class, 'destination' => Destination::class][$suggestion['kind'] ?? ''] ?? null;
+        if ($class === null) {
+            return null;
+        }
+        if (! $this->askFirstPlace instanceof $class || $this->askFirstPlace->getKey() !== (int) $suggestion['id']) {
+            $this->askFirstPlace = $class::publiclyVisible()->find($suggestion['id']);
+        }
+
+        return $this->askFirstPlace;
+    }
+
+    private ?Model $askFirstPlace = null;
+
     public function itinerary(): BelongsTo
     {
         return $this->belongsTo(Itinerary::class);
