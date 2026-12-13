@@ -63,7 +63,8 @@ class StrictFoodDemonstrationEvidenceTest extends TestCase
         $on = $this->assess($r);
         $this->assertTrue($on['eligible']);
         $this->assertTrue($on['synthetic']);
-        $this->assertStringContainsString('Demonstration', $on['demonstration_notice']);
+        $this->assertStringContainsString('Synthetic dietary data', $on['demonstration_notice']);
+        $this->assertStringContainsString('not verified', $on['demonstration_notice']);
         config(['food_restrictions.demo_mode' => false]);
         $this->assertFalse($this->assess($r)['eligible']);
     }

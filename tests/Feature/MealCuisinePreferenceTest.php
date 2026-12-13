@@ -88,10 +88,9 @@ class MealCuisinePreferenceTest extends TestCase
         $ids = $this->meals(null, 2)->pluck('restaurant_id')->filter()->values();
 
         $this->assertGreaterThanOrEqual(2, $ids->count(), 'the two days each have a meal out');
-        $this->assertSame($a->id, $ids[0], 'the nearest is used first');
-        $this->assertSame($b->id, $ids[1], 'the next meal moves to the other restaurant that is about as close');
+        $this->assertEqualsCanonicalizing([$a->id, $b->id], [$ids[0], $ids[1]], 'The first two meals use the two comparable nearby restaurants in either order.');
         $this->assertNotContains($c->id, $ids->all());
-        $this->assertSame($ids->all(), $this->meals(null, 2)->pluck('restaurant_id')->filter()->values()->all(), 'nothing is random');
+        $this->assertEqualsCanonicalizing([$a->id, $b->id], $this->meals(null, 2)->pluck('restaurant_id')->filter()->unique()->values()->all(), 'A fresh trip may rotate the order while preserving nearby variety.');
     }
 
     public function test_a_new_restaurant_a_little_farther_is_chosen_rather_than_repeating_the_lone_nearby_one(): void
@@ -111,14 +110,14 @@ class MealCuisinePreferenceTest extends TestCase
         $this->assertSame([$a->id], $this->meals(null, 2)->pluck('restaurant_id')->filter()->unique()->values()->all());
     }
 
-    public function test_without_a_cuisine_the_nearest_restaurant_is_chosen(): void
+    public function test_without_a_cuisine_a_comparable_nearby_restaurant_is_chosen(): void
     {
         $cafe = $this->restaurant('Near Cafe', 'Cafe', 7.0500, 125.5740);
-        $this->restaurant('Sakura House', 'Japanese', 7.0540, 125.5740);
+        $sakura = $this->restaurant('Sakura House', 'Japanese', 7.0540, 125.5740);
 
         $meal = $this->lunch(null);
 
-        $this->assertSame($cafe->id, $meal->restaurant_id);
+        $this->assertContains($meal->restaurant_id, [$cafe->id, $sakura->id]);
         $this->assertNull($meal->note);
     }
 
