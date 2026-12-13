@@ -194,6 +194,8 @@
                                 $stayNight = ($stayNights ?? [])[($stay ?? $item)->id] ?? null;
                             @endphp
                             @include('partials.itinerary-place-line')
+                            {{-- A tour package already has the room in its price, or says it does not. --}}
+                            @php $stayRate = ($fromPackage ?? false) ? null : $stayRate; @endphp
                             @if ($stayCheckIn || filled($stayRate['amount'] ?? null))
                                 <p class="tl-card__meta">
                                     @if ($stayCheckIn)<x-icon name="key" /> Check-in {{ $stayCheckIn }}@endif
@@ -225,7 +227,8 @@
                         @endif
                     @else
                         <h4>{{ \App\Support\SampleData::displayName($item->title) }}</h4>
-                        <p class="tl-card__what">{{ $item->travelSummary() }}</p>
+                        {{-- A package's own rows ("Climb to the summit") are not at one place, so nothing is said about where. --}}
+                        @unless ($fromPackage ?? false)<p class="tl-card__what">{{ $item->travelSummary() }}</p>@endunless
                     @endif
 
                     @if ($item->durationShort() && in_array($kind, ['activity', 'meal'], true))
@@ -259,7 +262,7 @@
                         $pairing = $item->ruleFacts($provenance['transactions_demo'] ?? null, $provenance['transactions'] ?? null);
                         // Every other stop gets the same "Why this pick?" panel, built only from what the planner knows:
                         // the interests it matches, its rating, and whether its price level fits the budget.
-                        $why = (! $pairing && $kind === 'activity' && $listing instanceof \App\Models\Destination)
+                        $why = (! $pairing && ! ($fromPackage ?? false) && $kind === 'activity' && $listing instanceof \App\Models\Destination)
                             ? \App\Support\StopReasons::for($listing, $preference) : null;
                         // A place added to use idle time says so, and its real match, instead of "one of the best-scoring places".
                         if ($why && isset(($alternatives ?? [])[$item->destination_id])) {
@@ -354,6 +357,9 @@
                     @if ($kind === 'baseline' && (int) $item->day_number > 1)
                         <strong>Start at {{ \App\Support\SampleData::displayName($item->accommodation?->name ?? preg_replace('/^Start at /', '', (string) $item->title)) }}</strong>
                         <small>Where you stayed last night.</small>
+                    @elseif ($kind === 'baseline' && str_starts_with((string) $item->title, 'Meet at '))
+                        <strong>{{ $item->title }}</strong>
+                        @if ($item->note)<small>{{ $item->note }}</small>@endif
                     @elseif ($kind === 'baseline' && $preference)
                         <strong>Start in {{ $preference->startLabel() }}</strong>
                         <small>
@@ -372,7 +378,7 @@
                         {{-- The free time before dinner: said plainly, and where to spend it. --}}
                         <small>Nothing planned &mdash; rest at your {{ ($preference?->accommodation_pref ?? null) === 'Resort' ? 'resort' : 'stay' }} or explore nearby.</small>
                     @elseif (($kind !== 'baseline' || ! $preference) && ! ($kind === 'baseline' && (int) $item->day_number > 1))
-                        <small>{{ $item->travelSummary() }}</small>
+                        @unless (($fromPackage ?? false) && $kind !== 'departure')<small>{{ $item->travelSummary() }}</small>@endunless
                         @if ($item->note)
                             <small>{{ $item->note }}</small>
                         @endif

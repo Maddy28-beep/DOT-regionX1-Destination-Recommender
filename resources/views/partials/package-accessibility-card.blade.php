@@ -6,7 +6,7 @@
     $difficulty = $package->difficulty ? \App\Support\Amenities::DIFFICULTY[$package->difficulty] ?? null : null;
 @endphp
 @if ($difficulty || $features !== [] || $package->accessibility_note)
-    <div class="side-card about-card">
+    <div class="side-card about-card pkg-access">
         <h3 class="mt-0">Accessibility &amp; who it suits</h3>
         @if ($difficulty)
             <div class="about-card__label">How demanding</div>

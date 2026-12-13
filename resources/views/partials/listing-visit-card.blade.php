@@ -10,7 +10,8 @@
     $rows: list of ['icon', 'label', 'value', 'pill' => 'open'|'closed'|null, 'href' => link for the value],
     $type (URL segment for the save heart; leave out for listings that are not saveable),
     $primary (optional, replaces Get Directions with the page's own main action):
-        ['label', 'icon', 'href' => url] or ['label', 'icon', 'post' => url], plus an optional 'hint',
+        ['label', 'icon', 'href' => url] or ['label', 'icon', 'post' => url], plus an optional 'hint'; or ['view' => name] for a form of its own,
+    $placeBlock (bool, default true): the small map and the address; a tour package is not one place, so it leaves them out,
     $guide (bool, default false)
 --}}
 @php
@@ -45,13 +46,13 @@
         </div>
     @endif
 
-    @if ($listing->latitude && $listing->longitude)
+    @if (($placeBlock ?? true) && $listing->latitude && $listing->longitude)
         <div class="visit-card__map">
             @include('partials.map-embed', ['latitude' => $listing->latitude, 'longitude' => $listing->longitude, 'name' => $listing->displayName()])
         </div>
     @endif
 
-    @if ($address !== '')
+    @if (($placeBlock ?? true) && $address !== '')
         <p class="visit-card__address"><x-icon name="map-pin" /> <span>{{ $address }}</span></p>
     @endif
 
@@ -62,7 +63,9 @@
         </p>
     @endif
 
-    @if (! empty($primary))
+    @if (! empty($primary['view']))
+        @include($primary['view'], ['package' => $listing])
+    @elseif (! empty($primary))
         <div class="visit-card__actions">
             @if (! empty($primary['post']))
                 <form method="POST" action="{{ $primary['post'] }}" class="visit-card__form">

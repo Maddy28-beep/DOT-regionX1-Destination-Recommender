@@ -157,7 +157,7 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        $packages = Package::publiclyVisible()->with('region', 'photos', 'tourOperator')
+        $packages = Package::publiclyVisible()->with(['region', 'photos', 'tourOperator', ...Package::WITH_STOPS])
             ->orderByDesc('featured')
             ->orderByWeightedRating()
             ->take(3)

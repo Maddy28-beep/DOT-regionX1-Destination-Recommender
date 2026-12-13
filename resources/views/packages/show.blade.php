@@ -6,6 +6,7 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/accommodation-gallery.css') }}?v={{ filemtime(public_path('css/accommodation-gallery.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/destination-detail.css') }}?v={{ filemtime(public_path('css/destination-detail.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/package-trip.css') }}?v={{ filemtime(public_path('css/package-trip.css')) }}">
 @endpush
 
 @section('content')
@@ -37,7 +38,7 @@
 
     @include('partials.gallery-hero', [
         'keepOtherPhotos' => true,
-        'photos' => $package->photos,
+        'photos' => $package->galleryPhotos(),
         'title' => $package->name,
         'subtitle' => $package->posterMeta(),
         'isAccredited' => $package->is_accredited,
@@ -63,39 +64,30 @@
                 'groups' => ['Package type' => [$package->type]],
             ])
 
-            @include('partials.package-accessibility-card', ['package' => $package])
+            @if ($hasSchedule)
+                @include('packages.partials.schedule', ['package' => $package, 'timeline' => $timeline])
+            @endif
 
-            @if ($package->itineraryDays->isNotEmpty())
-                <div class="side-card">
-                    <h3 class="mt-0">Day-by-Day Itinerary</h3>
-                    @foreach ($package->itineraryDays as $day)
-                        <div class="itinerary-day">
-                            <h3>Day {{ $day->day_number }}</h3>
-                            <div class="day-timeline">
-                                <div class="itinerary-item">
-                                    <div class="itinerary-item__body">
-                                        <strong>{{ $day->title }}</strong>
-                                        @if ($day->description)
-                                            <div class="sub">{{ $day->description }}</div>
-                                        @endif
-                                    </div>
-                                </div>
+            @include('packages.partials.stops-map', ['package' => $package, 'mapStops' => $mapStops])
+
+            @if ($package->inclusions->isNotEmpty() || $package->not_included || $package->what_to_bring)
+                <div class="side-card pkg-lists">
+                    @foreach ([
+                        ["What's included", $package->inclusions->pluck('item')->all(), 'check', 'is-in'],
+                        ['Not included', $package->not_included ?? [], 'x', 'is-out'],
+                        ['What to bring', $package->what_to_bring ?? [], 'bag', 'is-bring'],
+                    ] as [$heading, $items, $icon, $class])
+                        @if ($items !== [])
+                            <div class="{{ $class }}">
+                                <h3>{{ $heading }}</h3>
+                                <ul>@foreach ($items as $item)<li><x-icon :name="$icon" aria-hidden="true" /> <span>{{ $item }}</span></li>@endforeach</ul>
                             </div>
-                        </div>
+                        @endif
                     @endforeach
                 </div>
             @endif
 
-            @if ($package->inclusions->count())
-                <div class="side-card">
-                    <h3 class="mt-0">What's included</h3>
-                    @foreach ($package->inclusions as $inclusion)
-                        <div class="review-item">
-                            <p class="comment" style="margin:0;">&#10003; {{ $inclusion->item }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
+            @include('partials.package-accessibility-card', ['package' => $package])
 
             @include('partials.reviews-section', ['listing' => $package, 'type' => 'packages', 'kind' => 'package', 'emptyHint' => 'Be the first to try it and share your experience.'])
         </div>
@@ -106,11 +98,14 @@
                 'mapUrl' => null,
                 'kicker' => 'Before you book',
                 'title' => 'Plan this package',
-                'rows' => [
+                'rows' => array_values(array_filter([
                     ['icon' => 'building', 'label' => 'Provided by', 'value' => ($providerLabel ?? 'Tour operator').($providerIsSample ? ' (sample data, not DOT-verified)' : ''), 'href' => $operatorLinkable ? route('tour-operators.show', $package->tourOperator) : null],
-                ],
+                    $package->meeting_point ? ['icon' => 'map-pin', 'label' => 'Meeting point', 'value' => $package->meeting_point] : null,
+                    $package->group_max ? ['icon' => 'users', 'label' => 'Group size', 'value' => $package->groupMin().' to '.$package->groupMax().' people'] : null,
+                ])),
+                'placeBlock' => false,
                 'primary' => $hasSchedule
-                    ? ['label' => 'Plan with this Package', 'icon' => 'compass', 'post' => route('packages.plan-with', $package)]
+                    ? ['view' => 'packages.partials.plan-form']
                     : ['label' => 'Plan My Trip', 'icon' => 'compass', 'href' => route('plan.edit'), 'hint' => "This provider hasn't published a day-by-day schedule for this package yet."],
             ])
         </div>
@@ -131,13 +126,11 @@
 </div>
 
 <div class="sticky-cta">
-    @if ($package->itineraryDays->isNotEmpty())
-        <form method="POST" action="{{ route('packages.plan-with', $package) }}">
-            @csrf
-            <button type="submit" class="btn btn-primary btn-block">Plan with this Package</button>
-        </form>
+    @if ($hasSchedule)
+        <a href="#plan-package" class="btn btn-primary btn-block">Choose a date @if ($package->price_per_pax)&middot; &#8369;{{ number_format($package->price_per_pax) }} each @endif</a>
     @else
         <a href="{{ route('plan.edit') }}" class="btn btn-primary btn-block">Plan My Trip</a>
     @endif
 </div>
+<script src="{{ asset('js/package-trip.js') }}?v={{ filemtime(public_path('js/package-trip.js')) }}" defer></script>
 @endsection

@@ -4,6 +4,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/stays-catalog.css') }}?v={{ filemtime(public_path('css/stays-catalog.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/package-trip.css') }}?v={{ filemtime(public_path('css/package-trip.css')) }}">
 @endpush
 
 @section('content')
@@ -55,9 +56,22 @@
                 @if ($packages->count())
                     <div class="card-grid">
                         @foreach ($packages as $package)
-                            @include('partials.listing-poster-card', ['listing' => $package])
+                            <div class="pkg-pick">
+                                @include('partials.listing-poster-card', ['listing' => $package])
+                                @if ($packages->count() > 1)
+                                    <label class="pkg-pick__box"><input type="checkbox" name="p[]" value="{{ $package->id }}" form="compare-form" data-compare> Compare<span class="sr-only"> {{ $package->name }}</span></label>
+                                @endif
+                            </div>
                         @endforeach
                     </div>
+                    @if ($packages->count() > 1)
+                        <form method="GET" action="{{ route('packages.compare') }}" id="compare-form" class="pkg-comparebar" data-compare-bar>
+                            <span data-compare-text role="status">Tick 2 or 3 packages to compare them.</span>
+                            <button type="button" data-compare-clear>Clear</button>
+                            <button type="submit">Compare</button>
+                        </form>
+                        <script src="{{ asset('js/package-trip.js') }}?v={{ filemtime(public_path('js/package-trip.js')) }}" defer></script>
+                    @endif
 
                     @include('partials.pagination', ['paginator' => $packages])
                 @elseif (! empty($closest))

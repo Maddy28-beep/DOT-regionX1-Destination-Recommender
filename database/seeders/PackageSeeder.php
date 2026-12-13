@@ -60,7 +60,7 @@ class PackageSeeder extends Seeder
                 'type' => $p['type'],
                 'duration_label' => $p['duration_label'],
                 'duration_days' => $p['duration_days'],
-                'description' => "{$p['name']} is a curated tour package covering DOT-accredited stops in {$p['region']?->name}.",
+                'description' => "{$p['name']}: a ready-made trip in {$p['region']?->name}.",
                 'is_accredited' => true,
                 /*
                  * Ratings are not seeded. These columns are recomputed from

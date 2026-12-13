@@ -104,6 +104,7 @@ Route::get('/accommodations/{accommodation:slug}', [AccommodationController::cla
 
 // Public tour packages catalog
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
+Route::get('/packages/compare', [PackageController::class, 'compare'])->name('packages.compare');
 Route::get('/packages/{package:slug}', [PackageController::class, 'show'])->name('packages.show');
 Route::post('/packages/{package:slug}/plan-with', [PackageController::class, 'planWith'])->middleware('throttle:trip-build')->name('packages.plan-with');
 

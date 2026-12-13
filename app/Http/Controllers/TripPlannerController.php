@@ -83,7 +83,9 @@ class TripPlannerController extends Controller
      */
     public function choose(): View
     {
-        return view('plan.choose');
+        $packages = \App\Models\Package::publiclyVisible();
+
+        return view('plan.choose', ['packageCount' => $packages->count(), 'packageFrom' => (clone $packages)->min('price_per_pax')]);
     }
 
     public function edit(Request $request): View

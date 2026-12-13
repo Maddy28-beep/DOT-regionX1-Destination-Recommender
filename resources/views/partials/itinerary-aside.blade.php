@@ -37,11 +37,11 @@
             'count' => $dayMeta[$day]['stops'] ?? 0,
             'km' => $dayMeta[$day]['km'] ?? 0,
             // Day 1's link starts from the traveller's chosen start point, when they gave one; later days from last night's stay.
-            'start' => (int) $day > 1 && ! $itinerary->package ? $itinerary->startOfDay((int) $day) : null,
+            'start' => $itinerary->routeStart((int) $day),
             'gmaps' => \App\Models\Itinerary::googleMapsUrl(
                 ((int) $day === 1 && ! $itinerary->package)
                     ? \App\Models\Itinerary::withStartPoint($dayStops, $preference?->origin(), $preference?->startLabel())
-                    : (((int) $day > 1 && ! $itinerary->package && ($dayStart = $itinerary->startOfDay((int) $day)))
+                    : (($dayStart = $itinerary->routeStart((int) $day))
                         ? \App\Models\Itinerary::withStartPoint($dayStops, $dayStart, $dayStart['label'])
                         : $dayStops)
             ),

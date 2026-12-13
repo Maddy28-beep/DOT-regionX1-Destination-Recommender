@@ -65,13 +65,13 @@
                     </div>
                     </div>
                     <ul class="pcx-meta">
-                        <li>Ready-made itineraries</li>
-                        <li>Price per person shown</li>
+                        <li>{{ $packageCount > 0 ? $packageCount.' ready-made '.\Illuminate\Support\Str::plural('trip', $packageCount) : 'Ready-made itineraries' }}</li>
+                        <li>@if ($packageFrom)From &#8369;{{ number_format($packageFrom) }} per person @else Price per person shown @endif</li>
                     </ul>
                     <ul class="pcx-get">
                         <li>{!! $tick !!} See the operator behind each trip</li>
-                        <li>{!! $tick !!} View inclusions and day-by-day schedules</li>
-                        <li>{!! $tick !!} {{ \App\Support\DemoPresentation::hidesLabels() ? 'DOT accreditation shown' : 'Accreditation and sample-data labels shown' }}</li>
+                        <li>{!! $tick !!} View inclusions, times and a map of the stops</li>
+                        <li>{!! $tick !!} Only DOT-accredited operators carry the DOT mark</li>
                     </ul>
                     <p class="pcx-best">For travelers who prefer an operator-led trip.</p>
                     <a href="{{ route('packages.index') }}" class="btn btn-primary">Browse Tour Packages &rarr;</a>
@@ -82,7 +82,7 @@
                 <h2 id="pcxHelpTitle">Not sure which to pick?</h2>
                 <div class="pcx-help__options" data-pcx-options>
                     <button type="button" aria-pressed="false" data-answer="Go with a personalized itinerary: it adapts to your budget, time and interests.">I want it built around me</button>
-                    <button type="button" aria-pressed="false" data-answer="Browse tour packages: the days are already planned and an accredited operator provides the trip.">I'd rather have a guide</button>
+                    <button type="button" aria-pressed="false" data-answer="Browse tour packages: the days are already planned, and you only choose the date and how many people will go.">I'd rather have a guide</button>
                     <button type="button" aria-pressed="false" data-answer="Start with a personalized itinerary, then look at the packages for ideas. You can switch anytime.">I'm just exploring</button>
                 </div>
                 <p class="pcx-help__answer" data-pcx-answer role="status" hidden></p>

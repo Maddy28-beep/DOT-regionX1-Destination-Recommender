@@ -39,5 +39,8 @@ class DatabaseSeeder extends Seeder
             RecommendationDataSeeder::class,
             DestinationEmbeddingSeeder::class,
         ]);
+
+        // The timed stops, photos of the places and the extra tour packages (needs the destinations and operators above).
+        \Illuminate\Support\Facades\Artisan::call('packages:fill-tours', ['--apply' => true]);
     }
 }
