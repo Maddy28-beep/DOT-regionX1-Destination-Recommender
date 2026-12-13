@@ -1,0 +1,10 @@
+{
+    "note": "Price tier of the five sample tour operators, for the thesis demonstration: the tier most of their own packages have (the lower one when tied).",
+    "updates": [
+        {"kind": "tour_operator", "slug": "davao-island-explorers", "name": "Davao Island Explorers", "fill": {"price_tier": "Mid-range"}},
+        {"kind": "tour_operator", "slug": "highland-trails-davao", "name": "Highland Trails Davao", "fill": {"price_tier": "Mid-range"}},
+        {"kind": "tour_operator", "slug": "apo-summit-guides", "name": "Apo Summit Guides", "fill": {"price_tier": "Mid-range"}},
+        {"kind": "tour_operator", "slug": "davao-heritage-walks", "name": "Davao Heritage Walks", "fill": {"price_tier": "Budget-Friendly"}},
+        {"kind": "tour_operator", "slug": "mati-surf-co", "name": "Mati Surf Co.", "fill": {"price_tier": "Mid-range"}}
+    ]
+}

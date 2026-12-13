@@ -150,6 +150,29 @@ class TourPackageTripTest extends TestCase
         $this->assertNull($own->fresh()->contact_number);
     }
 
+    public function test_a_sample_operators_empty_price_tier_is_filled_and_can_be_taken_back(): void
+    {
+        $file = 'database/data/demo-operator-tiers-2026-12-14.json';
+        $tiers = ['Budget-Friendly', 'Mid-range', 'Premium'];
+        $catalogue = json_decode(file_get_contents(base_path($file)), true)['updates'];
+        $this->assertCount(5, $catalogue);
+        foreach ($catalogue as $row) {
+            $this->assertContains($row['fill']['price_tier'], $tiers);
+        }
+
+        $empty = $this->operator('Davao Heritage Walks', 7.06, true);
+        $kept = $this->operator('Highland Trails Davao', 7.06, true);
+        $kept->update(['price_tier' => 'Premium']);
+
+        $this->artisan('listings:fill-demo-gaps', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertSame('Budget-Friendly', $empty->fresh()->price_tier);
+        $this->assertSame('Premium', $kept->fresh()->price_tier, 'a tier on record wins');
+
+        $this->artisan('listings:fill-demo-gaps', ['--file' => $file, '--undo' => true, '--apply' => true])->assertSuccessful();
+        $this->assertNull($empty->fresh()->price_tier);
+        $this->assertSame('Premium', $kept->fresh()->price_tier);
+    }
+
     public function test_with_no_real_operator_the_list_to_call_is_left_out(): void
     {
         $package = $this->packageWithStops();
