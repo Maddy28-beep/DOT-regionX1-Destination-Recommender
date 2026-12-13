@@ -96,6 +96,23 @@ class FallbackMealPlannerTest extends TestCase
         $this->assertSame('20:00:00', Carbon::parse($meal->ends_at)->format('H:i:s'), '90 minutes, so there is still time to eat');
     }
 
+    public function test_a_dinner_repeating_an_earlier_day_moves_to_a_new_place_only_when_one_is_in_reach(): void
+    {
+        extract($this->dayWithDinner());
+        $trip->items()->where('day_number', 1)->whereKeyNot($breakfast->id)->update(['day_number' => 2]);
+        $dinner->update(['title' => 'Dinner — '.$r->name, 'restaurant_id' => $r->id, 'note' => $breakfast->fresh()->note,
+            'travel_min_minutes' => 0, 'travel_max_minutes' => 0, 'distance_km' => 0]);
+        app(FallbackMealPlanner::class)->recover($trip, $p);
+        $this->assertSame($r->id, $dinner->fresh()->restaurant_id, 'nothing new in reach: the dinner is left as it was');
+
+        $farther = $r->replicate()->fill(['name' => 'CONTROL ONLY dinner', 'slug' => 'control-dinner', 'latitude' => 7.129]);
+        $farther->save();
+        $farther->foodPreferences()->save($r->foodPreferences()->first()->replicate());
+        app(FallbackMealPlanner::class)->recover($trip, $p);
+        $this->assertSame($farther->id, $dinner->fresh()->restaurant_id);
+        $this->assertSame($r->id, $breakfast->fresh()->restaurant_id);
+    }
+
     public function test_opening_hours_are_not_relaxed_when_the_fixed_visit_leaves_no_slack(): void
     {
         extract($this->scenario(false));

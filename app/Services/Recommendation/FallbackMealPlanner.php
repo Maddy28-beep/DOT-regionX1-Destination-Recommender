@@ -25,6 +25,19 @@ final class FallbackMealPlanner
         $items = $trip->items()->with('restaurant', 'destination.region', 'accommodation.region', 'souvenirCenter.region')
             ->orderBy('day_number')->orderBy('sort_order')->get();
         $missing = $items->filter(fn ($i) => $i->kind === 'meal' && !$i->restaurant_id && !$i->destination_id && !$i->accommodation_id);
+        // A dinner that repeats an earlier day's restaurant may reach farther for a new one; when there is none it stays as it is.
+        $eaten = [];
+        $repeated = $items->filter(function ($i, $index) use (&$eaten, $items) {
+            if ($i->kind !== 'meal' || !$i->restaurant_id) {
+                return false;
+            }
+            $brand = MealVariety::brand((string) $i->restaurant?->name);
+            $again = isset($eaten[$brand]);
+            $eaten[$brand] = true;
+
+            return $again && $this->closesTheDay($items, $index);
+        });
+        $missing = $missing->union($repeated)->sortKeys();
         if ($missing->isEmpty()) {
             return;
         }
@@ -47,15 +60,24 @@ final class FallbackMealPlanner
             $anchor = $this->travel->anchorForMeal($trip, $preference, $items, $index);
             $driving = $items->where('day_number', $meal->day_number)->filter(fn ($i) => in_array($i->kind, ['travel', 'meal'], true))->sum('travel_max_minutes');
             $counts = ['catalogue' => $restaurants->count(), 'evidence' => 0, 'hours' => 0, 'travel' => 0, 'daily_budget' => 0];
+            $isRepeat = $repeated->has($index);
+            if ($isRepeat) {
+                $driving -= (int) $meal->travel_max_minutes; // its own detour is replaced, not added to
+            }
             $found = null;
             $attempts = [];
             // The same restaurant, or another branch of it, is never given two meals on one day.
             $usedToday = $items->where('kind', 'meal')->where('day_number', $meal->day_number)->whereNotNull('restaurant_id')
                 ->map(fn ($i) => MealVariety::brand((string) $i->restaurant?->name))->all();
+            $usedOnTrip = $items->where('kind', 'meal')->whereNotNull('restaurant_id')
+                ->mapWithKeys(fn ($i) => [MealVariety::brand((string) $i->restaurant?->name) => true])->all();
             $alreadyToday = [];
             $tries = array_map(fn ($at) => [$at, $minutes], $this->startsWithinExistingSlack($items, $index, $start, $minutes));
             if ($minutes < self::LONG_DINNER_MINUTES && $this->closesTheDay($items, $index)) {
                 $tries[] = [$start, self::LONG_DINNER_MINUTES];
+            }
+            if ($isRepeat) {
+                $tries = [[$start, max($minutes, self::LONG_DINNER_MINUTES)]];
             }
             foreach ($tries as [$at, $block]) {
                 $before = $counts;
@@ -67,7 +89,7 @@ final class FallbackMealPlanner
                         continue;
                     }
                     $counts['evidence']++;
-                    if (!$this->guard->hoursFit($r, $date, $at, $block)) {
+                    if (!$this->guard->hoursAllow($r, $date, $at, $block)) {
                         continue;
                     }
                     $counts['hours']++;
@@ -91,7 +113,12 @@ final class FallbackMealPlanner
                     $cuisine = filled($preference->food_cuisine) ? in_array($preference->food_cuisine,
                         CategoryChips::cuisineGroupsOf((string) $r->cuisine_type) ?: [(string) $r->cuisine_type], true) : null;
                     $score = RestaurantScore::score($km, 10, $cuisine, $r->price_tier, $preference->budget, $preference->food_cuisine);
-                    $pool[] = compact('r', 'proof', 'travel', 'score', 'km');
+                    // New to the trip with known hours, then new without hours on record, then one from an earlier day.
+                    $tier = isset($usedOnTrip[MealVariety::brand((string) $r->name)]) ? 2 : (RestaurantMealGuard::hoursUnknown($r) ? 1 : 0);
+                    if ($isRepeat && $tier === 2) {
+                        continue;
+                    }
+                    $pool[] = compact('r', 'proof', 'travel', 'score', 'km', 'tier');
                 }
                 $remaining = ['available_mapped' => $restaurants->count()];
                 foreach (['evidence', 'hours', 'travel', 'daily_budget'] as $gate) {
@@ -101,6 +128,8 @@ final class FallbackMealPlanner
                 if ($pool === []) {
                     continue;
                 }
+                $tier = min(array_column($pool, 'tier'));
+                $pool = array_values(array_filter($pool, fn ($c) => $c['tier'] === $tier));
                 $leastTravel = min(array_column(array_column($pool, 'travel'), 'max_minutes'));
                 $pool = array_values(array_filter($pool, fn ($c) => $c['travel']['max_minutes'] === $leastTravel));
                 $level = RestaurantScore::level(max(array_column(array_column($pool, 'score'), 'score')));
@@ -115,6 +144,9 @@ final class FallbackMealPlanner
                 usort($pool, fn ($a, $b) => $variety($a) <=> $variety($b));
                 $found = $pool[0] + compact('at', 'block', 'level', 'threshold');
                 break;
+            }
+            if ($found === null && $isRepeat) {
+                continue;
             }
             if ($found === null) {
                 $reason = $counts['evidence'] === 0 ? 'No current meal evidence supports every selected restriction together.'
@@ -141,6 +173,7 @@ final class FallbackMealPlanner
                         'synthetic' => $proof['synthetic'] ?? false, 'option_name' => $proof['option_name'] ?? null, 'requirements' => $context['requirements']]],
                 'note' => (($proof['synthetic'] ?? false) ? 'Demonstration data only. '
                     : ($context['requirements'] !== [] ? 'Documented meal option. ' : 'Nearby restaurant. '))
+                    .(RestaurantMealGuard::hoursUnknown($found['r']) ? RestaurantMealGuard::HOURS_UNKNOWN : '')
                     .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
                     .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
                     .($shift !== 0 ? 'Uses free time; other stops unchanged. ' : '')

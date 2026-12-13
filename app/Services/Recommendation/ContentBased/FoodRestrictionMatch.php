@@ -44,6 +44,7 @@ final class FoodRestrictionMatch
 
     private ?array $strictContext;
 
+    /** @var list<array{0: float, 1: float, 2: float|int}> latitude, longitude and share of the requirements met */
     private array $strictValues = [];
 
     public function __construct(array $restrictions, ?array $strictContext = null, ?\Illuminate\Support\Carbon $mealDate = null)
@@ -71,7 +72,10 @@ final class FoodRestrictionMatch
                     $matched += $assessment['eligible'] ? 1 : 0;
                     $ruledOut = $ruledOut || $assessment['status'] === 'not_supported';
                 }
-                $this->strictValues[$restaurant->id] = $known && !$ruledOut ? $matched / max(1, count($strictContext['requirements'] ?? [])) : null;
+                // Only restaurants with something to say are kept, as plain numbers: every destination is compared with each of them.
+                if ($known && !$ruledOut) {
+                    $this->strictValues[] = [(float) $restaurant->latitude, (float) $restaurant->longitude, $matched / max(1, count($strictContext['requirements'] ?? []))];
+                }
             }
         }
     }
@@ -97,14 +101,17 @@ final class FoodRestrictionMatch
     {
         $best = null;
 
-        foreach ($this->restaurants as $row) {
-            if ($this->strictContext !== null) {
-                $value = $this->strictValues[$row['restaurant']->id] ?? null;
-                if ($value !== null && $this->km($lat, $lng, $row['lat'], $row['lng']) <= $this->radiusKm) {
-                    $best = max($best ?? 0.0, $value);
+        if ($this->strictContext !== null) {
+            foreach ($this->strictValues as [$rLat, $rLng, $value]) {
+                if ($value > ($best ?? -1.0) && $this->km($lat, $lng, $rLat, $rLng) <= $this->radiusKm) {
+                    $best = $value;
                 }
-                continue;
             }
+
+            return $best === null ? null : (float) $best;
+        }
+
+        foreach ($this->restaurants as $row) {
             if ($row['states'] === [] || $this->km($lat, $lng, $row['lat'], $row['lng']) > $this->radiusKm) {
                 continue;
             }

@@ -13,6 +13,7 @@ use App\Models\Itinerary;
 use App\Models\TouristPreference;
 use Illuminate\Support\Carbon;
 use App\Services\Recommendation\MealVariety;
+use App\Services\Recommendation\RestaurantMealGuard;
 use App\Services\Recommendation\Travel\TravelTimeEstimator;
 use App\Services\Recommendation\Apriori\AprioriService;
 use App\Services\Recommendation\Travel\TransportMode;
@@ -249,6 +250,7 @@ class ItineraryScheduleBuilder
         $this->mealUses = [];
         $this->dayMealUsed = [];
         $this->dayBrandUsed = [];
+        $this->tripBrandUsed = [];
         $this->lastMealRestaurant = null;
         $this->alternativesShown = [];
         $this->mealDay = 0;
@@ -257,19 +259,16 @@ class ItineraryScheduleBuilder
         $this->strictFoodContext = app(\App\Services\Recommendation\FoodRestrictionContext::class)->forPreference($preference);
         // One generation builds the trip several times with the same traveller; the food proofs (restaurant x date) are the same each
         // time, so they are kept while the requirements are unchanged. forgetMealProofs() clears them at the start of every generation.
-        $proofSignature = md5(json_encode($this->strictFoodContext).':'.(int) config('food_restrictions.demo_mode').':'.(int) config('food_restrictions.synthetic_dietary'));
+        $proofSignature = md5(json_encode([$this->strictFoodContext, $preference->getKey(), $this->foodCuisine, $this->transport, $preference->travelWindow(), $preference->variation]).':'.(int) config('food_restrictions.demo_mode').':'.(int) config('food_restrictions.synthetic_dietary'));
         if ($proofSignature !== $this->strictMealProofSignature) {
-            $this->strictMealProofs = [];
+            $this->forgetMealProofs();
             $this->strictMealProofSignature = $proofSignature;
         }
         $this->mealDriveMinutes = [];
-        $this->mealDrivePreview = $this->documentedMealPools = [];
-        $this->dietaryStates = null;
         $this->remoteTrip = $preference->distance_pref === 'far';
         $this->gentlerPace = null;
         $this->softDriveBudget = $this->driveBudget($preference);
         $this->pendingActivityNote = null;
-        $this->mealRestaurants = null;
         $lastDay = array_key_last($dayCapacities);
 
         /*
@@ -1203,6 +1202,7 @@ class ItineraryScheduleBuilder
             $this->mealUses[$id] = ($this->mealUses[$id] ?? 0) + 1;
             $this->dayMealUsed[$dayNumber][$id] = true;
             $this->dayBrandUsed[$dayNumber][MealVariety::brand($stop['listing']->name)] = true;
+            $this->tripBrandUsed[MealVariety::brand($stop['listing']->name)] = true;
             $this->lastMealRestaurant = $id;
         } else {
             $this->lastMealRestaurant = null;
@@ -1238,6 +1238,7 @@ class ItineraryScheduleBuilder
                 $synthetic = (bool) ($proof['synthetic'] ?? false);
                 $attributes['note'] = ($short !== '' ? 'Meets '.$short.($synthetic ? ' (synthetic data). ' : ' (confirmed). ') : '')
                     .($synthetic ? 'Demonstration data only. ' : '')
+                    .(RestaurantMealGuard::hoursUnknown($stop['listing']) ? RestaurantMealGuard::HOURS_UNKNOWN : '')
                     .(isset($proof['option_name']) ? 'Ask for '.$proof['option_name'].'. ' : '')
                     .'Up to '.$travel['max_minutes'].' min round trip, 30+ min to eat. '
                     .'Check ingredients and cross-contact with staff; not an allergy guarantee.'
@@ -1353,17 +1354,18 @@ class ItineraryScheduleBuilder
             return ['kind' => 'restaurant', 'listing' => $suggestion['listing'], 'rule' => $suggestion['rule']];
         }
 
-        $fits = [];
+        $key = $this->mealKey($start, $minutes, $near, $date);
 
-        foreach ($this->mealRestaurants() as $restaurant) {
-            if (! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
-                continue;
+        if (! isset($this->mealFitCache[$key])) {
+            $this->mealFitCache[$key] = [];
+            foreach ($this->mealRestaurantsNear($near) as $restaurant) {
+                if ($this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
+                    $this->mealFitCache[$key][] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
+                }
             }
-
-            $fits[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
         }
 
-        $fits = $this->freshFirst($fits);
+        $fits = $this->freshFirst($this->mealFitCache[$key]);
 
         if ($fits === []) {
             return ['kind' => 'none'];
@@ -1412,15 +1414,17 @@ class ItineraryScheduleBuilder
     {
         $suggestion = $onSite ? $this->nearbyRestaurant($onSite, $start, $minutes, $near, $date) : null;
         $suggestionId = $suggestion && $this->mealFits($suggestion['listing'], $start, $minutes, $near, $date) ? $suggestion['listing']->id : null;
-        $candidates = $this->mealRestaurants()->all();
+        $candidates = $this->mealRestaurantsNear($near);
 
         if ($suggestionId !== null && ! collect($candidates)->contains('id', $suggestionId)) {
             $candidates[] = $suggestion['listing'];
         }
 
-        $scored = [];
+        // The same meal (time, place, food rules) is asked for again in every build of the generation, so its answer is kept.
+        $key = $this->mealKey($start, $minutes, $near, $date).':'.$suggestionId;
+        $scored = $this->mealFitCache[$key] ?? [];
 
-        foreach ($candidates as $restaurant) {
+        foreach (isset($this->mealFitCache[$key]) ? [] : $candidates as $restaurant) {
             if (! $this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
                 continue;
             }
@@ -1441,6 +1445,7 @@ class ItineraryScheduleBuilder
                 $scored[] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude), $fit, $cuisine === true];
             }
         }
+        $this->mealFitCache[$key] = $scored;
 
         $pool = array_values(array_filter($scored, fn ($row) => $row[2]['full']));
         // The widened search is only for finding a new confirmed restaurant: the unconfirmed alternatives stay within the usual radius.
@@ -1566,6 +1571,11 @@ class ItineraryScheduleBuilder
         return $out;
     }
 
+    private function mealKey(Carbon $start, int $minutes, array $near, ?Carbon $date): string
+    {
+        return json_encode([$date?->toDateString(), $start->format('H:i'), $minutes, $near]);
+    }
+
     /** @return array<int, array<string, array{support: string, origin: string}>> */
     private function dietStates(): array
     {
@@ -1579,31 +1589,39 @@ class ItineraryScheduleBuilder
     }
 
     /**
-     * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found: those not yet used on the
-     * trip within MEAL_SEARCH_KM; else, when the only ones within MEAL_SEARCH_KM were used on an earlier day, those not yet used within
-     * MEAL_WIDE_KM; else those used on an earlier day within MEAL_SEARCH_KM. A restaurant already given a meal today is never a candidate:
-     * breakfast and dinner at the same place is worse than a meal left to the traveller (FallbackMealPlanner may still reach farther for dinner).
+     * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found. The first group with anyone in it
+     * wins: a name new to the trip within MEAL_SEARCH_KM; a new name within MEAL_WIDE_KM; another branch of a name already used; else the
+     * least-used restaurant of an earlier day. Inside a group of new names, a restaurant with opening hours on record goes before one without.
+     * A restaurant (or another branch of it) already given a meal today is never a candidate: breakfast and dinner at the same place is
+     * worse than a meal left to the traveller (FallbackMealPlanner may still reach farther for dinner).
      *
      * @param  list<array{0: Restaurant, 1: float}>  $rows  restaurant and distance in km, plus anything else the caller carries
      * @return list<array{0: Restaurant, 1: float}>
      */
     private function freshFirst(array $rows): array
     {
-        $rows = array_values(array_filter($rows, fn ($row) => ! $this->eatenToday($row[0])));
-        $fresh = array_values(array_filter($rows, fn ($row) => ! isset($this->usedRestaurants[$row[0]->id])));
-        $near = array_values(array_filter($fresh, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
+        $isNear = fn ($row) => $row[1] <= self::MEAL_SEARCH_KM;
 
-        if ($near !== []) {
-            return $near;
-        }
-
-        $repeats = array_values(array_filter($rows, fn ($row) => $row[1] <= self::MEAL_SEARCH_KM));
-
-        if ($repeats === []) {
+        if (array_filter($rows, $isNear) === []) {
             return []; // nothing within the usual radius: no reason to reach farther
         }
 
-        return $fresh !== [] ? $fresh : $repeats;
+        $rows = array_filter($rows, fn ($row) => ! $this->eatenToday($row[0]));
+        $newName = array_filter($rows, fn ($row) => ! isset($this->tripBrandUsed[MealVariety::brand((string) $row[0]->name)]));
+        $newBranch = array_filter($rows, fn ($row) => ! isset($this->usedRestaurants[$row[0]->id]));
+        $strict = $this->hasStrictFoodRequirements();
+
+        foreach ([array_filter($newName, $isNear), $newName, array_filter($newBranch, $isNear), $newBranch] as $group) {
+            $known = $strict ? array_filter($group, fn ($row) => ! RestaurantMealGuard::hoursUnknown($row[0])) : $group;
+            if ($group !== []) {
+                return array_values($known !== [] ? $known : $group);
+            }
+        }
+
+        $repeats = array_filter($rows, $isNear);
+        $least = $repeats === [] ? 0 : min(array_map(fn ($row) => $this->mealUses[$row[0]->id] ?? 0, $repeats));
+
+        return array_values(array_filter($repeats, fn ($row) => ($this->mealUses[$row[0]->id] ?? 0) === $least));
     }
 
     /** Within MEAL_SEARCH_KM (or the radius given), in the same region when both are known, and open for the meal. */
@@ -1625,7 +1643,7 @@ class ItineraryScheduleBuilder
 
         // Cheap geography first; the same strict predicates still apply, without parsing hours for distant regions.
         if ($this->hasStrictFoodRequirements()) {
-            if ($date === null || !app(\App\Services\Recommendation\RestaurantMealGuard::class)->hoursFit($restaurant, $date, $start, $minutes)
+            if ($date === null || !app(RestaurantMealGuard::class)->hoursAllow($restaurant, $date, $start, $minutes)
                 || !app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $restaurant, $this->transport, $minutes)['feasible']) {
                 return false;
             }
@@ -1670,6 +1688,34 @@ class ItineraryScheduleBuilder
         // availableForTrip(): a restaurant that is closed on the trip dates (its own status, or a closing advisory) is never offered.
         return $this->mealRestaurants ??= \App\Support\OfficialOnlyMode::apply(Restaurant::publiclyVisible()->availableForTrip()->with('region', 'foodPreferences'))
             ->whereNotNull('latitude')->whereNotNull('longitude')->orderBy('id')->get();
+    }
+
+    /** @var list<array{0: float, 1: float, 2: Restaurant}>|null */
+    private ?array $mealPositions = null;
+
+    /**
+     * The restaurants in a square a little larger than MEAL_WIDE_KM around a point. It only saves work: mealFits() still measures each one.
+     *
+     * @return list<Restaurant>
+     */
+    private function mealRestaurantsNear(array $near): array
+    {
+        if ($near['lat'] === null || $near['lng'] === null) {
+            return [];
+        }
+        $this->mealPositions ??= $this->mealRestaurants()->map(fn ($r) => [(float) $r->latitude, (float) $r->longitude, $r])->values()->all();
+        $key = $near['lat'].','.$near['lng'];
+
+        if (! isset($this->nearbyPools[$key])) {
+            $this->nearbyPools[$key] = [];
+            foreach ($this->mealPositions as [$lat, $lng, $restaurant]) {
+                if (abs($near['lat'] - $lat) <= 0.14 && abs($near['lng'] - $lng) <= 0.14) {
+                    $this->nearbyPools[$key][] = $restaurant;
+                }
+            }
+        }
+
+        return $this->nearbyPools[$key];
     }
 
     /**
@@ -2192,7 +2238,7 @@ class ItineraryScheduleBuilder
 
     private array $mealDrivePreview = [];
 
-    private array $documentedMealPools = [];
+    private array $nearbyPools = [];
 
     private function previewMealDriving(int $day, array $visit, array $there, Destination $destination, ?Carbon $date, ?array $stay): int
     {
@@ -2234,11 +2280,9 @@ class ItineraryScheduleBuilder
         if (array_key_exists($key, $this->mealDrivePreview)) {
             return $this->mealDrivePreview[$key];
         }
-        $day = $date->toDateString();
-        $pool = $this->documentedMealPools[$day] ??= $this->mealRestaurants()->filter(fn ($r) => $this->strictMealProof($r, $date)['eligible']);
         $least = null;
-        foreach ($pool as $r) {
-            if ($this->mealFits($r, $at, self::MEAL_MINUTES, $near, $date, self::MEAL_WIDE_KM)) {
+        foreach ($this->mealRestaurantsNear($near) as $r) {
+            if ($this->mealFits($r, $at, self::MEAL_MINUTES, $near, $date, self::MEAL_WIDE_KM) && $this->strictMealProof($r, $date)['eligible']) {
                 $minutes = app(\App\Services\Recommendation\MealTravelFeasibility::class)->assess($near, $r, $this->transport, self::MEAL_MINUTES)['max_minutes'];
                 $least = min($least ?? $minutes, $minutes);
                 if ($least === 0) {
@@ -2258,6 +2302,10 @@ class ItineraryScheduleBuilder
     {
         $this->strictMealProofs = [];
         $this->strictMealProofSignature = null;
+        $this->mealFitCache = $this->mealDrivePreview = $this->nearbyPools = [];
+        $this->mealPositions = null;
+        $this->dietaryStates = null;
+        $this->mealRestaurants = null;
     }
 
     private function hasStrictFoodRequirements(): bool
@@ -2283,6 +2331,12 @@ class ItineraryScheduleBuilder
 
     /** @var array<int, array<string, bool>> day => names already eaten at, branches counted together */
     private array $dayBrandUsed = [];
+
+    /** @var array<string, bool> names already eaten at on this trip, branches counted together */
+    private array $tripBrandUsed = [];
+
+    /** @var array<string, array> restaurants that fit one meal (time, place, food rules), kept between the builds of one generation */
+    private array $mealFitCache = [];
 
     /** @var array<int, true>  restaurants already listed as "you could try" beside an earlier meal of this trip */
     private array $alternativesShown = [];

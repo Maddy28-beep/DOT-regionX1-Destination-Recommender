@@ -174,6 +174,35 @@ class FoodRestrictionsPlannerTest extends TestCase
         $this->assertSame([$r->id], $meals->pluck('restaurant_id')->filter()->unique()->values()->all(), 'never an unconfirmed substitute');
     }
 
+    public function test_meals_vary_over_the_whole_trip_before_one_is_repeated_and_unknown_hours_come_second(): void
+    {
+        $known = $this->restaurant('Known Hours Cafe', 'Cafe', 7.0500, 125.5740);
+        $this->record($known, 'vegan');
+        foreach (['Chain - North', 'Chain - South', 'Leaf Corner', 'Root Table'] as $i => $name) {
+            $r = $this->restaurant($name, 'Cafe', 7.0492 + $i / 10000, 125.5740);
+            $r->update(['opening_hours' => null]);
+            $this->record($r, 'vegan');
+        }
+        $meals = $this->meals(['food_restrictions' => ['vegan']], 4)->whereNotNull('restaurant_id')->values();
+        $names = $meals->map(fn ($m) => \App\Services\Recommendation\MealVariety::brand(Restaurant::find($m->restaurant_id)->name));
+
+        $this->assertGreaterThanOrEqual(4, $meals->count());
+        $this->assertSame($known->id, $meals[0]->restaurant_id, 'known hours first');
+        $this->assertCount(4, $names->take(4)->unique(), 'four names, two branches counted as one, before any repeat');
+        $this->assertStringContainsString('call before you go', (string) $meals[1]->note);
+    }
+
+    public function test_breakfast_without_hours_on_record_only_goes_to_a_place_that_plausibly_serves_it(): void
+    {
+        $guard = app(\App\Services\Recommendation\RestaurantMealGuard::class);
+        $at = fn (int $hour) => Carbon::parse('2026-10-28')->setTime($hour, 0);
+        $bar = new Restaurant(['name' => 'Rustic Bar & Grill', 'cuisine_type' => 'Grill']);
+        $cafe = new Restaurant(['name' => 'Corner', 'cuisine_type' => 'Cafe']);
+        $this->assertFalse($guard->hoursAllow($bar, $at(7), $at(7), 60));
+        $this->assertTrue($guard->hoursAllow($bar, $at(12), $at(12), 60));
+        $this->assertTrue($guard->hoursAllow($cafe, $at(7), $at(7), 60));
+    }
+
     public function test_two_branches_of_one_restaurant_are_not_both_given_meals_on_one_day(): void
     {
         foreach (['Green Chain - Bolton' => 7.0490, 'Green Chain - Bankerohan' => 7.0500] as $name => $lat) {
