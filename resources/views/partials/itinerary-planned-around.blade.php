@@ -44,29 +44,7 @@
         </p>
         <ul class="itin-ops__list">
             @foreach ($operators->values() as $row)
-                @php
-                    $operator = $row['operator'];
-                    $onMap = $operator->latitude !== null && $operator->longitude !== null;
-                    $mapsUrl = \App\Support\MapLinks::directionsTo($operator->latitude, $operator->longitude, $operator->name, $operator->location ?: 'Davao');
-                    // Some entries list two numbers ("0917... / (082) ..."): the first is the one to call.
-                    $number = trim((string) preg_split('/[\/;,]/', (string) $operator->contact_number)[0]);
-                    $dial = preg_replace('/[^0-9+]/', '', $number);
-                @endphp
-                <li class="itin-op">
-                    <div class="itin-op__main">
-                        <a class="itin-op__name" href="{{ route('tour-operators.show', $operator) }}">{{ $operator->name }}</a>
-                        @if ($sampleData->isSample($operator))
-                            <x-sample-tag label="Sample data, not DOT-verified" title="This operator's accreditation number is a placeholder, not an official DOT number." />
-                        @endif
-                        <span class="itin-op__meta">
-                            {{ $row['km'] !== null ? $fmtKm($row['km']).' km away' : ($operator->location ?: 'Davao region') }}
-                            &middot; <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer">Map<span class="sr-only"> for {{ $operator->name }} (opens in a new tab)</span></a>
-                        </span>
-                    </div>
-                    @if ($dial !== '')
-                        <a class="itin-op__phone" href="tel:{{ $dial }}"><x-icon name="phone" /> {{ $number }}</a>
-                    @endif
-                </li>
+                @include('partials.itinerary-operator-row', ['row' => $row])
             @endforeach
         </ul>
         <a class="itin-ops__more" href="{{ $isRentalCar ? route('tour-operators.index', ['specialization' => 'Tourist Transport']) : route('tour-operators.index') }}">{{ $isRentalCar ? 'See all transport & tour operators' : 'See all tour operators' }} &rarr;</a>

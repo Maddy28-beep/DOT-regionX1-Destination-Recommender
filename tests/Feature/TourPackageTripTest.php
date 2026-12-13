@@ -99,6 +99,44 @@ class TourPackageTripTest extends TestCase
         $this->get(route('plan.itinerary.calendar'))->assertOk()->assertSee('First Park')->assertSee('SUMMARY:Meet at City Hall');
     }
 
+    private function operator(string $name, float $lat, bool $sample): TourOperator
+    {
+        $operator = TourOperator::create(['slug' => str($name)->slug(), 'name' => $name, 'location' => 'Davao City', 'region_id' => $this->region()->id, 'is_accredited' => true,
+            'rating' => 0, 'review_count' => 0, 'latitude' => $lat, 'longitude' => 125.60, 'contact_number' => '0917 000 0000 / 082 111']);
+        AccreditationRecord::create(['listing_kind' => 'tour_operator', 'listing_id' => $operator->id, 'accreditation_number' => 'N-'.$operator->id, 'status' => 'Active',
+            'issue_date' => now()->subMonth(), 'expiration_date' => now()->addYear(), 'is_placeholder' => $sample]);
+
+        return $operator;
+    }
+
+    public function test_the_trip_names_its_operator_and_lists_only_real_ones_to_call(): void
+    {
+        $package = $this->packageWithStops();
+        $package->update(['tour_operator_id' => $this->operator('Package Owner Tours', 7.06, true)->id]);
+        $this->operator('Another Sample Tours', 7.061, true);
+        $this->operator('Far Real Tours', 7.50, false);
+        $this->operator('Near Real Tours', 7.07, false);
+        $this->operator('Boat Rides', 7.063, false)->update(['specialization' => 'Island Cruises']);
+        $this->operator('Other Province Tours', 7.064, false)->update(['region_id' => $this->region('Davao del Norte')->id]);
+        $this->operator('No Number Tours', 7.062, false)->update(['contact_number' => null]);
+
+        $this->go($package);
+        $page = $this->get(route('plan.itinerary'))->assertOk()
+            ->assertSee('by Package Owner Tours')->assertSee('Your tour operator')->assertSeeInOrder(['Meet at', 'City Hall', '8:00 AM'])
+            ->assertSee('They do not sell this package')->assertSeeInOrder(['Near Real Tours', '1.1 km from your meeting point', 'Far Real Tours', 'Other Province Tours'])->assertDontSee('Boat Rides')->assertSee('tel:09170000000', false)
+            ->assertDontSee('Another Sample Tours')->assertDontSee('No Number Tours');
+        $this->assertSame(1, substr_count($page->getContent(), 'tour-operators/package-owner-tours"'));
+    }
+
+    public function test_with_no_real_operator_the_list_to_call_is_left_out(): void
+    {
+        $package = $this->packageWithStops();
+        $package->update(['tour_operator_id' => $this->operator('Package Owner Tours', 7.06, true)->id]);
+
+        $this->go($package);
+        $this->get(route('plan.itinerary'))->assertOk()->assertSee('Your tour operator')->assertDontSee('They do not sell this package');
+    }
+
     public function test_a_missing_past_or_far_date_and_a_wrong_group_size_are_refused(): void
     {
         $package = $this->packageWithStops();

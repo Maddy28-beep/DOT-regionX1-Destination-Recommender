@@ -478,15 +478,15 @@ class TripPlannerController extends Controller
         // Optional ideas for Day 1's free time before dinner: read-only, never part of the schedule.
         $ideas = app(FreeTimeIdeas::class)->forItinerary($itinerary, $preference);
 
-        // Suggest nearby operators for tour pick-up or car rental; packages already name their provider.
-        $operators = ! $itinerary->package_id && TransportMode::suggestsOperators($preference->transport_pref)
+        // Suggest nearby operators for tour pick-up or car rental. A package names its own, and real ones that can be called.
+        $operators = $itinerary->package_id ? $this->operatorsNearPackage($itinerary) : (TransportMode::suggestsOperators($preference->transport_pref)
             ? app(TourOperatorSuggester::class)->near(
                 $preference->origin_lat !== null ? (float) $preference->origin_lat : null,
                 $preference->origin_lng !== null ? (float) $preference->origin_lng : null,
                 TourOperatorSuggester::LIMIT,
                 $preference->transport_pref,
             )
-            : collect();
+            : collect());
 
         $keep = app(\App\Services\Itineraries\ItineraryKeep::class)->links($itinerary, $request->session()->get(\App\Services\Itineraries\ItineraryKeep::SESSION_KEY));
 
@@ -999,5 +999,16 @@ class TripPlannerController extends Controller
         }
 
         return $itinerary;
+    }
+
+    /** Real DOT-accredited operators for a package's province and meeting point; without a pin, its first mapped place is used. */
+    private function operatorsNearPackage(Itinerary $itinerary): \Illuminate\Support\Collection
+    {
+        $package = $itinerary->loadMissing('package.tourOperator')->package;
+        $point = collect([$package])->concat($itinerary->items->sortBy([['day_number', 'asc'], ['sort_order', 'asc']])->map(fn ($item) => $item->listing()))
+            ->first(fn ($place) => $place !== null && $place->latitude !== null && $place->longitude !== null);
+
+        return $point === null ? collect()
+            : app(\App\Services\Packages\OperatorsToCall::class)->near((float) $point->latitude, (float) $point->longitude, $package->region_id, $package->tour_operator_id);
     }
 }
