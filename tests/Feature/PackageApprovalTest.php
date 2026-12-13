@@ -92,6 +92,19 @@ class PackageApprovalTest extends TestCase
         $this->get(route('packages.show', $package))->assertNotFound();
     }
 
+    public function test_the_group_size_and_the_two_lists_are_saved_and_shown_again(): void
+    {
+        $account = $this->account($this->operator());
+        $client = $this->actingAs($account, 'establishment');
+
+        $client->postJson('/portal/establishment/packages', $this->draft(['group_min' => 6, 'group_max' => 3]))->assertStatus(422)->assertJsonValidationErrors(['group_max']);
+        $client->postJson('/portal/establishment/packages', $this->draft(['group_min' => 2, 'group_max' => 8, 'not_included' => "Drinks\r\n\r\nTips", 'what_to_bring' => 'Sun protection']))->assertOk();
+
+        $package = Package::sole();
+        $this->assertSame([2, 8, ['Drinks', 'Tips'], ['Sun protection']], [$package->group_min, $package->group_max, $package->not_included, $package->what_to_bring]);
+        $client->get("/portal/establishment/packages/{$package->id}/edit")->assertOk()->assertSee("Drinks\nTips", false);
+    }
+
     public function test_a_draft_needs_only_a_name(): void
     {
         $account = $this->account($this->operator());

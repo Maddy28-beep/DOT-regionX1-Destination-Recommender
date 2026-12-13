@@ -13,7 +13,9 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Package extends Model
 {
-    use HasListingPhotos, HasArchiving, PresentsAsPosterCard, RanksByRating;
+    use HasArchiving, HasListingPhotos, PresentsAsPosterCard, RanksByRating {
+        HasListingPhotos::coverPhoto as ownCoverPhoto;
+    }
 
     const UPDATED_AT = null;
 
@@ -23,7 +25,14 @@ class Package extends Model
         'rating', 'review_count', 'type', 'featured', 'provider_name', 'tour_operator_id', 'latitude', 'longitude',
         'website_url', 'facebook_url', 'instagram_url', 'tiktok_url',
         'status', 'meeting_point', 'submitted_at', 'reviewed_at', 'review_note', 'difficulty', 'accessibility_note',
+        'not_included', 'what_to_bring', 'group_min', 'group_max',
     ];
+
+    /** What a card or the package page needs to name and picture the stops without a query per stop. */
+    public const WITH_STOPS = ['itineraryDays.stops.destination.photos'];
+
+    /** The most people one request can be priced for when the package sets no group size. */
+    public const DEFAULT_GROUP_MAX = 20;
 
     public const STATUS_DRAFT = 'draft';
 
@@ -109,7 +118,90 @@ class Package extends Model
             'longitude' => 'decimal:7',
             'submitted_at' => 'datetime',
             'reviewed_at' => 'datetime',
+            'not_included' => 'array',
+            'what_to_bring' => 'array',
         ];
+    }
+
+    /**
+     * Photos of the places this package stops at, one per place in the order they are visited, each labelled with the place's name.
+     *
+     * @return \Illuminate\Support\Collection<int, ListingPhoto>
+     */
+    public function stopPhotos(): \Illuminate\Support\Collection
+    {
+        return $this->itineraryDays->flatMap->stops->where('kind', '!=', 'baseline')
+            ->map(fn (PackageItineraryStop $stop) => $stop->destination)->filter()->unique('id')
+            ->map(function (Destination $place) {
+                $photo = $place->photos->first(fn ($p) => ! $p->isAmenityPhoto() && ! $p->isIllustration());
+                if (! $photo) {
+                    return null;
+                }
+                $copy = clone $photo;
+                $copy->stopName = $place->displayName();
+
+                return $copy;
+            })->filter()
+            // A still from somebody's video is a poor cover, so those go last.
+            ->sortBy(fn ($photo) => preg_match('~youtu\.?be|video~i', $photo->source_url.' '.$photo->source_name))->values();
+    }
+
+    /** The operator's own photo first; without one, a photo of a place on the trip; only then the generic illustration. */
+    public function coverPhoto(): ?ListingPhoto
+    {
+        $own = $this->ownCoverPhoto();
+
+        return $own && ! $own->isIllustration() ? $own : ($this->stopPhotos()->first() ?? $own);
+    }
+
+    /** The pictures for the package's own page: its own photographs, then its stops. */
+    public function galleryPhotos(): \Illuminate\Support\Collection
+    {
+        $own = $this->photos->reject(fn ($photo) => $photo->isIllustration());
+        $all = $own->concat($this->stopPhotos());
+
+        return $all->isNotEmpty() ? $all->values() : $this->photos;
+    }
+
+    public function hasTimedStops(): bool
+    {
+        return $this->itineraryDays->contains(fn ($day) => $day->stops->isNotEmpty());
+    }
+
+    public function groupMin(): int
+    {
+        return max(1, (int) $this->group_min);
+    }
+
+    public function groupMax(): int
+    {
+        return max($this->groupMin(), (int) ($this->group_max ?: self::DEFAULT_GROUP_MAX));
+    }
+
+    /**
+     * Replace the day-by-day list. A day whose title was not changed keeps its timed stops, so fixing a typo in one day's
+     * text does not empty the schedule of the others.
+     *
+     * @param  array<int, array{title: string, description: string|null}>  $days  in order
+     */
+    public function replaceDays(array $days): void
+    {
+        $existing = $this->itineraryDays()->get()->keyBy('day_number');
+
+        foreach (array_values($days) as $i => $day) {
+            $number = $i + 1;
+            $old = $existing->pull($number);
+            if ($old && $old->title === $day['title']) {
+                $old->update(['description' => $day['description']]);
+
+                continue;
+            }
+            $old?->delete();
+            $this->itineraryDays()->create($day + ['day_number' => $number]);
+        }
+
+        $existing->each->delete();
+        $this->unsetRelation('itineraryDays');
     }
 
     public function posterUrl(): string

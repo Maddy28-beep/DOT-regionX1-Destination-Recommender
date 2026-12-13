@@ -7,6 +7,7 @@ use App\Models\ItineraryItem;
 use App\Models\Package;
 use App\Models\Region;
 use App\Models\TouristPreference;
+use App\Services\Packages\PackageTimeline;
 use App\Services\Recommendation\ContentBased\ContentBasedRecommendationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,12 @@ use App\Support\Toast;
 
 class PackageController extends Controller
 {
+    /** Enough for every package on one page for now, so any two can be ticked and compared. */
+    private const PER_PAGE = 24;
+
+    /** How many packages can be put side by side. */
+    private const COMPARE_MAX = 3;
+
     /**
      * The day range a duration band covers, as [min, max]; a null max means
      * open-ended. Keyed by the values the homepage search bar submits.
@@ -36,7 +43,7 @@ class PackageController extends Controller
     {
         $query = $this->listing($request);
 
-        $packages = $query->paginate(12)->withQueryString();
+        $packages = $query->paginate(self::PER_PAGE)->withQueryString();
         \App\Support\SearchLog::record($request, 'packages', $packages->total());
         $closest = $packages->total() === 0 ? \App\Support\ClosestAlternatives::find($request, fn ($r) => $this->listing($r)) : null;
 
@@ -51,7 +58,7 @@ class PackageController extends Controller
     /** The page's query for a request: every filter and the sort, before paging. Also rebuilt with fewer filters for the closest alternatives. */
     private function listing(Request $request): \Illuminate\Database\Eloquent\Builder
     {
-        $query = Package::publiclyVisible()->with('region', 'photos', 'tourOperator')->withCount('reviews');
+        $query = Package::publiclyVisible()->with(['region', 'photos', 'tourOperator', ...Package::WITH_STOPS])->withCount('reviews');
 
         // Keywords, not one exact phrase: budget words fill the budget, the other words are matched in any of these columns.
         \App\Support\KeywordSearch::prepare($request, 'packages');
@@ -130,9 +137,9 @@ class PackageController extends Controller
     {
         abort_if($package->archived_at || ! $package->is_accredited, 404);
 
-        $package->load(['region', 'inclusions', 'itineraryDays', 'photos', 'tourOperator', 'reviews' => fn ($q) => $q->latest()->take(10)]);
+        $package->load(['region', 'inclusions', 'photos', 'tourOperator', ...self::SCHEDULE, 'reviews' => fn ($q) => $q->latest()->take(10)]);
 
-        $nearby = Package::publiclyVisible()->with('region', 'photos', 'tourOperator')
+        $nearby = Package::publiclyVisible()->with(['region', 'photos', 'tourOperator', ...Package::WITH_STOPS])
             ->where('region_id', $package->region_id)
             ->where('id', '!=', $package->id)
             ->orderByDesc('rating')
@@ -140,30 +147,91 @@ class PackageController extends Controller
             ->get()
             ->pipe(fn ($found) => \App\Support\RelatedListings::pick($found));
 
-        return view('packages.show', compact('package', 'nearby'));
+        $timeline = $this->timeline($package);
+        $mapStops = $this->mapStops($timeline);
+
+        return view('packages.show', compact('package', 'nearby', 'timeline', 'mapStops'));
+    }
+
+    /** Two or three packages side by side. */
+    public function compare(Request $request): View|RedirectResponse
+    {
+        $ids = collect((array) $request->query('p', []))->filter(fn ($id) => is_string($id) && ctype_digit($id))->map(fn ($id) => (int) $id)->unique()->take(self::COMPARE_MAX);
+        $packages = Package::publiclyVisible()->with(['region', 'photos', 'tourOperator', 'inclusions', ...self::SCHEDULE])
+            ->whereIn('id', $ids)->get()->sortBy(fn ($p) => $ids->search($p->id))->values();
+
+        if ($packages->count() < 2) {
+            return redirect()->route('packages.index')->with(Toast::success('Choose 2 or 3 packages', 'Tick "Compare" under the packages you like.'));
+        }
+
+        $rows = collect([
+            'Price per person' => fn (Package $p) => $p->price_per_pax ? '₱'.number_format($p->price_per_pax) : null,
+            'How long' => fn (Package $p) => $p->duration_label,
+            'Where' => fn (Package $p) => $p->region?->name,
+            'Meeting point' => fn (Package $p) => $p->meeting_point,
+            'Group size' => fn (Package $p) => $p->group_max ? $p->groupMin().' to '.$p->groupMax().' people' : null,
+            'How demanding' => fn (Package $p) => \App\Support\Amenities::DIFFICULTY[$p->difficulty][0] ?? null,
+            'Places you visit' => fn (Package $p) => $this->placeNames($p),
+            'Included' => fn (Package $p) => $p->inclusions->pluck('item')->all(),
+            'Not included' => fn (Package $p) => $p->not_included ?? [],
+            'Provided by' => fn (Package $p) => $p->tourOperator?->name ?? $p->provider_name,
+        ])->map(fn ($value) => $packages->map($value)->all())->all();
+
+        return view('packages.compare', compact('packages', 'rows'));
+    }
+
+    /** The days with their stops and the places behind them, loaded together. */
+    private const SCHEDULE = [
+        'itineraryDays.stops.destination.photos', 'itineraryDays.stops.destination.region',
+        'itineraryDays.stops.restaurant.photos', 'itineraryDays.stops.restaurant.region',
+        'itineraryDays.stops.accommodation.photos', 'itineraryDays.stops.accommodation.region',
+        'itineraryDays.stops.day',
+    ];
+
+    /** @return array<int, array<int, array<string, mixed>>> day number => rows */
+    private function timeline(Package $package): array
+    {
+        return $package->itineraryDays->mapWithKeys(fn ($day) => [$day->day_number => app(PackageTimeline::class)->day($package, $day)])->all();
+    }
+
+    /** The places of the trip that have a pin, one entry for each, in the order they are first visited. */
+    private function mapStops(array $timeline): array
+    {
+        $stops = [];
+        foreach ($timeline as $day => $rows) {
+            foreach ($rows as $row) {
+                $place = $row['kind'] === 'baseline' ? null : $row['stop']?->place();
+                if ($place && $place->latitude !== null && $place->longitude !== null) {
+                    $stops[$place::class.$place->id] ??= ['lat' => (float) $place->latitude, 'lng' => (float) $place->longitude, 'label' => $place->displayName(), 'day' => $day];
+                }
+            }
+        }
+
+        return array_values($stops);
+    }
+
+    /** @return array<int, string> */
+    private function placeNames(Package $package): array
+    {
+        return $package->itineraryDays->flatMap->stops->where('kind', 'activity')->map(fn ($stop) => $stop->destination?->displayName())->filter()->unique()->values()->all();
     }
 
     /**
-     * Adopt this package's day-by-day breakdown as the traveller's plan,
+     * Adopt this package's day-by-day schedule as the traveller's plan, for the date and the number of people they chose,
      * skipping the preference survey and the recommender entirely.
      *
-     * Reuses the ordinary Itinerary/ItineraryItem tables (and so the whole
-     * My Itinerary page, unchanged) rather than a separate display path --
-     * an ItineraryItem with no destination/accommodation/restaurant id
-     * already renders as plain text with no map link, which is exactly what
-     * a package day (a title and a description, not a real listing) is.
+     * It becomes an ordinary Itinerary, so My Itinerary shows it like any other: a timed stop keeps its time and its place (and so its
+     * photo and its pin), and the journeys between are added. A day with no timed stops is one plain row with the provider's own words.
      *
-     * A fresh TouristPreference is created each time rather than reusing
-     * whatever the session already had: this is a deliberate "give me this
-     * instead" action, not an edit to an existing custom plan, and the
-     * fields below exist only to satisfy the session-based plan machinery
-     * every other page reads -- they are never scored against anything.
+     * A fresh TouristPreference is created each time rather than reusing whatever the session already had: this is a deliberate "give me
+     * this instead" action, not an edit to an existing custom plan. Apart from the date and the group, its fields exist only to satisfy
+     * the session-based plan machinery every other page reads -- they are never scored against anything.
      */
     public function planWith(Request $request, Package $package): RedirectResponse
     {
         abort_if($package->archived_at || ! $package->is_accredited, 404);
 
-        $package->loadMissing('itineraryDays');
+        $package->loadMissing(self::SCHEDULE);
 
         if ($package->itineraryDays->isEmpty()) {
             return back()->with(Toast::success(
@@ -172,33 +240,49 @@ class PackageController extends Controller
             ));
         }
 
-        [$preference, $itinerary] = DB::transaction(function () use ($package) {
+        $today = now('Asia/Manila');
+        $data = $request->validate([
+            'start_date' => ['required', 'date_format:Y-m-d', 'after:'.$today->toDateString(), 'before_or_equal:'.$today->copy()->addYear()->toDateString()],
+            'people' => ['required', 'integer', 'min:'.$package->groupMin(), 'max:'.$package->groupMax()],
+        ], [
+            'start_date.required' => 'Choose the date you want to go.',
+            'start_date.date_format' => 'Choose a date from the calendar.',
+            'start_date.after' => 'Choose a date from tomorrow onwards.',
+            'start_date.before_or_equal' => 'Choose a date within one year from today.',
+            'people.*' => 'Choose '.$package->groupMin().' to '.$package->groupMax().' people for this package.',
+        ]);
+        $people = (int) $data['people'];
+        $timeline = $this->timeline($package);
+
+        [$preference, $itinerary] = DB::transaction(function () use ($package, $data, $people, $timeline) {
             $preference = TouristPreference::create([
                 'travel_days' => $package->itineraryDays->max('day_number'),
-                'travel_type' => 'Solo',
+                'travel_type' => $people === 1 ? 'Solo' : 'Friends',
                 'budget' => $package->price_tier ?? 'Mid-range',
                 'accommodation_pref' => 'Any',
                 'distance_pref' => 'moderate',
+                'start_date' => $data['start_date'],
             ]);
 
             $itinerary = Itinerary::create([
                 'preference_id' => $preference->id,
                 'package_id' => $package->id,
                 'total_days' => $package->itineraryDays->max('day_number'),
-                'est_budget_total' => $package->price_per_pax,
+                'est_budget_total' => $package->price_per_pax === null ? null : $package->price_per_pax * $people,
+                'est_party_size' => $people,
                 'generated_at' => now(),
             ]);
 
             foreach ($package->itineraryDays as $day) {
-                ItineraryItem::create([
-                    'itinerary_id' => $itinerary->id,
-                    'day_number' => $day->day_number,
-                    'sort_order' => 0,
-                    'slot' => 'Full Day',
-                    'kind' => 'activity',
-                    'title' => $day->title,
-                    'note' => $day->description,
-                ]);
+                $rows = $timeline[$day->day_number] ?: [['kind' => 'activity', 'title' => $day->title, 'note' => $day->description]];
+                foreach ($rows as $order => $row) {
+                    ItineraryItem::create(array_diff_key($row, ['stop' => true]) + [
+                        'itinerary_id' => $itinerary->id,
+                        'day_number' => $day->day_number,
+                        'sort_order' => $order,
+                        'slot' => 'Full Day',
+                    ]);
+                }
             }
 
             return [$preference, $itinerary];

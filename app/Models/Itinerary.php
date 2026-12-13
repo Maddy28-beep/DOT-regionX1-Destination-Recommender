@@ -173,6 +173,23 @@ class Itinerary extends Model
     }
 
     /**
+     * What a day's route starts from: for a tour package the meeting point on Day 1, then the stay of the night before. A plan built by
+     * the planner has its own starting point on Day 1, so this is null there.
+     *
+     * @return array{label: string, lat: float, lng: float}|null
+     */
+    public function routeStart(int $day): ?array
+    {
+        if ($day > 1) {
+            return $this->startOfDay($day);
+        }
+
+        return $this->package?->meeting_point && $this->package->latitude !== null && $this->package->longitude !== null
+            ? ['label' => $this->package->meeting_point, 'lat' => (float) $this->package->latitude, 'lng' => (float) $this->package->longitude]
+            : null;
+    }
+
+    /**
      * Put the traveller's chosen starting point in front of a day's stops, so that day's route (the OSRM request and
      * the Google Maps link) runs from where they start to the first planned stop. Used for Day 1 only.
      *

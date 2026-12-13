@@ -168,7 +168,12 @@ class EstablishmentPackageController extends Controller
             'features' => ['nullable', 'array'],
             'features.*' => ['string', 'in:'.implode(',', Amenities::FOR_KIND['package'])],
             'accessibility_note' => ['nullable', 'string', 'max:300'],
+            'not_included' => ['nullable', 'string', 'max:1000'],
+            'what_to_bring' => ['nullable', 'string', 'max:1000'],
+            'group_min' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'group_max' => array_merge(['nullable', 'integer', 'min:1', 'max:100'], $request->filled('group_min') ? ['gte:group_min'] : []),
         ], [
+            'group_max.gte' => 'The most people must be the same as, or more than, the fewest.',
             'description.min' => "Write at least a couple of sentences ({$min}+ characters) so DOT and travellers know what this is.",
             'description.required' => 'Write a description so DOT and travellers know what this is.',
             'price_per_pax.required' => 'Enter the price per person as a number, for example 2450.',
@@ -179,13 +184,26 @@ class EstablishmentPackageController extends Controller
             throw ValidationException::withMessages(['itinerary' => 'Add at least one day, each with a title.']);
         }
 
+        // The pin belongs to the meeting point it was set for.
+        if ($package->exists && trim((string) $package->meeting_point) !== trim((string) ($data['meeting_point'] ?? ''))) {
+            $package->fill(['latitude' => null, 'longitude' => null]);
+        }
+
         $package->fill([
+            'not_included' => $this->lines($data['not_included'] ?? null), 'what_to_bring' => $this->lines($data['what_to_bring'] ?? null),
+            'group_min' => $data['group_min'] ?? null, 'group_max' => $data['group_max'] ?? null,
             'name' => $data['name'], 'description' => $data['description'] ?? null, 'price_per_pax' => $data['price_per_pax'] ?? null,
             'price_tier' => $data['price_tier'] ?? null, 'meeting_point' => $data['meeting_point'] ?? null,
             'difficulty' => $data['difficulty'] ?? null, 'accessibility_note' => $data['accessibility_note'] ?? null,
             'duration_days' => $days === [] ? null : count($days),
             'duration_label' => $days === [] ? null : count($days).(count($days) === 1 ? ' day' : ' days'),
         ]);
+    }
+
+    /** One item per line. @return array<int, string>|null */
+    private function lines(?string $text): ?array
+    {
+        return collect(preg_split('/\R/u', (string) $text))->map(fn ($l) => Str::limit(trim($l), 120, ''))->filter()->unique()->take(15)->values()->all() ?: null;
     }
 
     /** One day per line, "Title | Description", the same wire format the package owner's listing form uses. */
@@ -201,10 +219,7 @@ class EstablishmentPackageController extends Controller
 
     private function saveChildren(Request $request, Package $package): void
     {
-        $package->itineraryDays()->delete();
-        foreach ($this->parseDays((string) $request->input('itinerary', '')) as $i => $day) {
-            $package->itineraryDays()->create($day + ['day_number' => $i + 1]);
-        }
+        $package->replaceDays($this->parseDays((string) $request->input('itinerary', '')));
 
         app(AmenityStore::class)->sync('package', $package, (array) $request->input('features', []));
 
@@ -371,14 +386,15 @@ class EstablishmentPackageController extends Controller
     public function duplicate(Request $request, Package $package): RedirectResponse
     {
         $operator = $this->own($request, $package);
-        $package->load(['itineraryDays', 'inclusions']);
+        $package->load(['itineraryDays.stops', 'inclusions']);
 
         $copy = $package->replicate(['slug', 'status', 'is_accredited', 'submitted_at', 'reviewed_at', 'review_note', 'rating', 'review_count', 'featured', 'archived_at']);
         $copy->fill(['name' => Str::limit($package->name, 135, '').' (copy)', 'slug' => $this->uniqueSlug($package->name.' copy'), 'status' => Package::STATUS_DRAFT, 'is_accredited' => false, 'tour_operator_id' => $operator->id]);
         $copy->save();
 
         foreach ($package->itineraryDays as $day) {
-            $copy->itineraryDays()->create(['day_number' => $day->day_number, 'title' => $day->title, 'description' => $day->description]);
+            $newDay = $copy->itineraryDays()->create(['day_number' => $day->day_number, 'title' => $day->title, 'description' => $day->description]);
+            $day->stops->each(fn ($stop) => $stop->replicate()->fill(['package_itinerary_day_id' => $newDay->id])->save());
         }
         foreach ($package->inclusions as $inclusion) {
             $copy->inclusions()->create(['item' => $inclusion->item]);

@@ -74,6 +74,26 @@
                 <label class="ptr-chk"><input type="checkbox" name="inclusions[]" value="{{ $choice }}" @checked(in_array($choice, (array) $included, true))> {{ $choice }}</label>
             @endforeach
         </div>
+        <div class="ptr-two" style="margin-top:14px;">
+            <div class="field">
+                <label for="pkg_not_included">Not included</label>
+                <textarea id="pkg_not_included" name="not_included" rows="4" maxlength="1000" placeholder="e.g. Personal expenses">{{ old('not_included', implode("\n", $package->not_included ?? [])) }}</textarea>
+                <p class="field-hint">One item per line.</p>
+            </div>
+            <div class="field">
+                <label for="pkg_bring">What to bring</label>
+                <textarea id="pkg_bring" name="what_to_bring" rows="4" maxlength="1000" placeholder="e.g. Sun protection">{{ old('what_to_bring', implode("\n", $package->what_to_bring ?? [])) }}</textarea>
+                <p class="field-hint">One item per line.</p>
+            </div>
+            <div class="field">
+                <label for="pkg_group_min">Fewest people</label>
+                <input type="number" id="pkg_group_min" name="group_min" min="1" max="100" value="{{ old('group_min', $package->group_min) }}">
+            </div>
+            <div class="field">
+                <label for="pkg_group_max">Most people</label>
+                <input type="number" id="pkg_group_max" name="group_max" min="1" max="100" value="{{ old('group_max', $package->group_max) }}">
+            </div>
+        </div>
     </section>
 
     <section id="pane-days" role="tabpanel" aria-labelledby="tab-days" data-pane="days" hidden>

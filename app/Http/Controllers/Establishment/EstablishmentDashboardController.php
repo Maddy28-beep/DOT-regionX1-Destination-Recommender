@@ -423,21 +423,14 @@ class EstablishmentDashboardController extends Controller
 
     private function syncItineraryDays(Package $package, string $itinerary): void
     {
-        $package->itineraryDays()->delete();
-
-        collect(explode("\n", $itinerary))
+        $package->replaceDays(collect(explode("\n", $itinerary))
             ->map(fn ($line) => trim($line))
             ->filter()
-            ->values()
-            ->each(function (string $line, int $index) use ($package) {
+            ->map(function (string $line) {
                 [$title, $description] = array_pad(explode('|', $line, 2), 2, null);
 
-                $package->itineraryDays()->create([
-                    'day_number' => $index + 1,
-                    'title' => trim($title),
-                    'description' => $description !== null ? trim($description) ?: null : null,
-                ]);
-            });
+                return ['title' => trim($title), 'description' => $description !== null ? (trim($description) ?: null) : null];
+            })->values()->all());
     }
 
     public function reviews(Request $request): View

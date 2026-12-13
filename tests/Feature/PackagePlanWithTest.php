@@ -38,11 +38,17 @@ class PackagePlanWithTest extends TestCase
         return $package;
     }
 
+    /** What the form on the package page sends. */
+    private function trip(): array
+    {
+        return ['start_date' => now('Asia/Manila')->addWeek()->toDateString(), 'people' => 1];
+    }
+
     public function test_adopting_a_package_creates_a_matching_itinerary(): void
     {
         $package = $this->packageWithDays();
 
-        $response = $this->post(route('packages.plan-with', $package));
+        $response = $this->post(route('packages.plan-with', $package), $this->trip());
 
         $response->assertRedirect(route('plan.itinerary'));
 
@@ -63,7 +69,7 @@ class PackagePlanWithTest extends TestCase
     {
         $package = $this->packageWithDays();
 
-        $this->post(route('packages.plan-with', $package));
+        $this->post(route('packages.plan-with', $package), $this->trip());
 
         $itinerary = Itinerary::sole();
         $this->assertSame($itinerary->preference_id, session(TripPlannerController::PREFERENCE_KEY));
@@ -74,7 +80,7 @@ class PackagePlanWithTest extends TestCase
     {
         $package = $this->packageWithDays();
 
-        $this->post(route('packages.plan-with', $package));
+        $this->post(route('packages.plan-with', $package), $this->trip());
 
         $this->get(route('plan.itinerary'))
             ->assertOk()
@@ -93,7 +99,7 @@ class PackagePlanWithTest extends TestCase
             'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'price_tier' => 'Mid-range',
         ]);
 
-        $this->post(route('packages.plan-with', $package))->assertRedirect();
+        $this->post(route('packages.plan-with', $package), $this->trip())->assertRedirect();
 
         $this->assertSame(0, Itinerary::count());
     }
@@ -103,14 +109,14 @@ class PackagePlanWithTest extends TestCase
         $package = $this->packageWithDays();
         $package->update(['archived_at' => now()]);
 
-        $this->post(route('packages.plan-with', $package))->assertNotFound();
+        $this->post(route('packages.plan-with', $package), $this->trip())->assertNotFound();
     }
 
     public function test_regenerating_a_package_based_itinerary_is_refused(): void
     {
         $package = $this->packageWithDays();
 
-        $this->post(route('packages.plan-with', $package));
+        $this->post(route('packages.plan-with', $package), $this->trip());
         $itinerary = Itinerary::sole();
 
         $this->post(route('plan.regenerate'))->assertRedirect(route('plan.itinerary'));

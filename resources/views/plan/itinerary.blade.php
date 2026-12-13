@@ -74,7 +74,10 @@
                     <p class="itin-banner__sub">
                         {{ $itinerary->total_days }} {{ \Illuminate\Support\Str::plural('day', $itinerary->total_days) }}
                         @if ($itinerary->package)
-                            &middot; from the <a href="{{ route('packages.show', $itinerary->package) }}">{{ $itinerary->package->name }}</a> package
+                            &middot; <a href="{{ route('packages.show', $itinerary->package) }}">Tour package</a>
+                            @if ($preference?->start_date)&middot; {{ \Illuminate\Support\Carbon::parse($preference->start_date)->format('F j, Y') }}@endif
+                            @if ($itinerary->est_party_size)&middot; {{ $itinerary->est_party_size }} {{ \Illuminate\Support\Str::plural('person', $itinerary->est_party_size) }}@endif
+                            @if ($itinerary->est_budget_total > 0)&middot; <strong>&#8369;{{ number_format($itinerary->est_budget_total) }} {{ ($itinerary->est_party_size ?? 1) > 1 ? 'in total' : 'per person' }}</strong>@endif
                         @else
                             @if (filled($preference?->travel_type))&middot; {{ $preference->travel_type }}@endif
                             @if (filled($preference?->budget))&middot; {{ $preference->budget }}@endif
@@ -330,8 +333,8 @@
                                 // Day 1 starts from the traveller's chosen start point (only when they gave one); later days are unchanged.
                                 if ((int) $day === 1 && ! $itinerary->package) {
                                     $stops = \App\Models\Itinerary::withStartPoint($stops, $preference?->origin(), $preference?->startLabel());
-                                } elseif ((int) $day > 1 && ! $itinerary->package && ($dayStart = $itinerary->startOfDay((int) $day))) {
-                                    // Later days start from the stay of the night before.
+                                } elseif ($dayStart = $itinerary->routeStart((int) $day)) {
+                                    // Later days start from the stay of the night before; a package's first day from its meeting point.
                                     $stops = \App\Models\Itinerary::withStartPoint($stops, $dayStart, $dayStart['label']);
                                 }
                                 $plottable = array_values(array_filter(
@@ -428,7 +431,7 @@
                                         @if ($byOperator && $item->id === $pickupBeforeId)
                                             @include('partials.itinerary-pickup-row', ['at' => $pickupAt, 'transport' => $transport])
                                         @endif
-                                        @include('partials.itinerary-timeline-row', ['alternatives' => collect(data_get($itinerary->stay_plan, 'notices', []))->where('type', 'suggested_alternative')->keyBy('destination_id')->all(), 'beyondKm' => collect($provenance['beyond_distance']['stops'] ?? [])->pluck('km', 'id')->all(), 'item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
+                                        @include('partials.itinerary-timeline-row', ['fromPackage' => (bool) $itinerary->package, 'alternatives' => collect(data_get($itinerary->stay_plan, 'notices', []))->where('type', 'suggested_alternative')->keyBy('destination_id')->all(), 'beyondKm' => collect($provenance['beyond_distance']['stops'] ?? [])->pluck('km', 'id')->all(), 'item' => $item, 'swap' => $swap, 'ideas' => ($ideas ?? [])[$item->id] ?? [], 'preference' => $preference, 'stay' => $stayAfterDinner[$item->id] ?? null, 'stayNights' => $stayNights, 'arrivalRest' => $item->id === $arrivalRestId ? $earlyArrival : null])
                                     @endforeach
                                 </div>
 
@@ -576,8 +579,8 @@
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h2>Starting Point</h2>
-                            <p>Get directions to {{ $itinerary->package->name }} from wherever your trip begins. This only sets up navigation &mdash; it doesn't change the package's itinerary.</p>
+                            <h2>Getting to the meeting point</h2>
+                            <p>Get directions to {{ $itinerary->package->meeting_point ?: $itinerary->package->name }} from wherever your trip begins. This only sets up navigation &mdash; it doesn't change the package's itinerary.</p>
                         </div>
                     </div>
                     <div class="panel-body">

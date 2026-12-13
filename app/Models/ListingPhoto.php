@@ -53,9 +53,16 @@ class ListingPhoto extends Model
         return str_ends_with(strtolower((string) $this->path), '.svg') || $this->category === self::SAMPLE_CATEGORY;
     }
 
+    /** Set when a tour package shows the photo of one of its stops: the picture then says which place it is (Package::stopPhotos()). */
+    public ?string $stopName = null;
+
     /** Shared-building imagery must never be presented as a photo of the rental unit. */
     public function scopeLabel(): ?string
     {
+        if ($this->stopName !== null) {
+            return 'Stop: '.$this->stopName;
+        }
+
         return str_starts_with((string) $this->category, 'Complex exterior')
             ? 'Complex exterior · Unit not shown' : null;
     }

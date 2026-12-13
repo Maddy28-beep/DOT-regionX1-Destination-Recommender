@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
  *
  * One event for each stop, meal and night's stay, on the date the day falls on. The plan's times are Manila
  * time and are written as UTC, which every calendar app reads the same way. Journeys, the starting row,
- * free time and the departure are left out: they are not things to attend.
+ * free time and the departure are left out: they are not things to attend. A tour package's meeting time is kept.
  *
  * Needs the trip's arrival date; without one there is no day to put an event on, and null is returned.
  */
@@ -40,7 +40,8 @@ class ItineraryCalendar
         ];
 
         foreach ($itinerary->items->sortBy([['day_number', 'asc'], ['sort_order', 'asc']]) as $item) {
-            if (! in_array($item->kind, ['activity', 'meal', 'overnight'], true) || blank($item->starts_at)) {
+            $meeting = $item->kind === 'baseline' && $itinerary->package_id && str_starts_with((string) $item->title, 'Meet at ');
+            if ((! $meeting && ! in_array($item->kind, ['activity', 'meal', 'overnight'], true)) || blank($item->starts_at)) {
                 continue;
             }
 
@@ -79,7 +80,9 @@ class ItineraryCalendar
             $lines[] = 'DTSTART:'.$start->copy()->utc()->format('Ymd\THis\Z');
             $lines[] = 'DTEND:'.$end->copy()->utc()->format('Ymd\THis\Z');
             $lines[] = 'SUMMARY:'.$this->escape($summary);
-            if ($listing && filled($listing->location ?? null)) {
+            if ($meeting) {
+                $lines[] = 'LOCATION:'.$this->escape(mb_substr($item->title, mb_strlen('Meet at ')));
+            } elseif ($listing && filled($listing->location ?? null)) {
                 $lines[] = 'LOCATION:'.$this->escape($listing->location);
             }
             $lines[] = 'DESCRIPTION:'.$this->escape($description);
