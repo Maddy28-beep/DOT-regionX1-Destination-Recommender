@@ -6,7 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Fills details a listing does not have (opening hours, visit length, best time, map position) from a reviewed file, for the thesis
+ * Fills details a listing does not have (opening hours, visit length, best time, map position, an operator's number) from a reviewed file, for the thesis
  * demonstration. Only an empty field is ever written, so a value from DOT, a partner or an admin always wins; --undo empties only the
  * fields that still hold the file's value. A dry run unless --apply is given.
  */
@@ -17,6 +17,7 @@ class FillDemoListingGaps extends Command
     private const TABLES = [
         'destination' => ['destinations', ['hours' => 'hours', 'visit_duration' => 'visit_duration', 'best_time' => 'best_time', 'latitude' => 'latitude', 'longitude' => 'longitude']],
         'restaurant' => ['restaurants', ['latitude' => 'latitude', 'longitude' => 'longitude']],
+        'tour_operator' => ['tour_operators', ['contact_number' => 'contact_number']],
         'souvenir_center' => ['souvenir_centers', ['latitude' => 'latitude', 'longitude' => 'longitude']],
     ];
 

@@ -1,0 +1,10 @@
+{
+    "note": "Invented contact numbers of the five sample tour operators, for the thesis demonstration. Never shown as a link to call (App\\Support\\SampleContact).",
+    "updates": [
+        {"kind": "tour_operator", "slug": "davao-island-explorers", "name": "Davao Island Explorers", "fill": {"contact_number": "0902 555 0147"}},
+        {"kind": "tour_operator", "slug": "highland-trails-davao", "name": "Highland Trails Davao", "fill": {"contact_number": "0902 555 0283"}},
+        {"kind": "tour_operator", "slug": "apo-summit-guides", "name": "Apo Summit Guides", "fill": {"contact_number": "0902 555 0316"}},
+        {"kind": "tour_operator", "slug": "davao-heritage-walks", "name": "Davao Heritage Walks", "fill": {"contact_number": "0902 555 0472"}},
+        {"kind": "tour_operator", "slug": "mati-surf-co", "name": "Mati Surf Co.", "fill": {"contact_number": "0902 555 0595"}}
+    ]
+}

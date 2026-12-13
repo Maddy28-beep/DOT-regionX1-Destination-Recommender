@@ -13,7 +13,7 @@
     $ownLink = $own && $own->is_accredited && ! $own->archived_at;
     $meetAt = $itinerary->items->where('day_number', 1)->firstWhere('kind', 'baseline')?->starts_at;
     $ownNumber = trim((string) preg_split('/[\/;,]/', (string) $own?->contact_number)[0]);
-    $ownDial = preg_replace('/[^0-9+]/', '', $ownNumber);
+    $ownDial = \App\Support\SampleContact::dial($ownNumber);
 @endphp
 
 @if (filled($ownName))
@@ -27,8 +27,10 @@
                 </span>
                 <span class="itin-op__meta">Leads this package</span>
             </div>
-            @if ($ownDial !== '')
+            @if ($ownDial !== null)
                 <a class="itin-op__phone" href="tel:{{ $ownDial }}"><x-icon name="phone" /> {{ $ownNumber }}</a>
+            @elseif ($ownNumber !== '')
+                <span class="itin-op__phone is-text"><x-icon name="phone" /> {{ $ownNumber }}</span>
             @endif
         </div>
         @if ($package->meeting_point)

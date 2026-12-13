@@ -128,6 +128,28 @@ class TourPackageTripTest extends TestCase
         $this->assertSame(1, substr_count($page->getContent(), 'tour-operators/package-owner-tours"'));
     }
 
+    public function test_a_sample_operators_number_is_shown_but_cannot_be_tapped_and_can_be_taken_back(): void
+    {
+        $own = $this->operator('Highland Trails Davao', 7.06, true);
+        $kept = $this->operator('Mati Surf Co', 7.06, true);
+        $own->update(['contact_number' => null]);
+        $package = $this->packageWithStops();
+        $package->update(['tour_operator_id' => $own->id]);
+        $file = 'database/data/demo-operator-numbers-2026-12-14.json';
+
+        $this->artisan('listings:fill-demo-gaps', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $number = $own->fresh()->contact_number;
+        $this->assertMatchesRegularExpression('/^0902 555 \d{4}$/', $number);
+        $this->assertSame('0917 000 0000 / 082 111', $kept->fresh()->contact_number, 'a number on record wins');
+
+        $this->get(route('tour-operators.show', $own))->assertOk()->assertSee($number)->assertDontSee('tel:0902', false);
+        $this->go($package);
+        $this->get(route('plan.itinerary'))->assertOk()->assertSee($number)->assertDontSee('tel:0902', false);
+
+        $this->artisan('listings:fill-demo-gaps', ['--file' => $file, '--undo' => true, '--apply' => true])->assertSuccessful();
+        $this->assertNull($own->fresh()->contact_number);
+    }
+
     public function test_with_no_real_operator_the_list_to_call_is_left_out(): void
     {
         $package = $this->packageWithStops();
