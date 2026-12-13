@@ -376,7 +376,7 @@
     border: 1px solid var(--border); border-radius: 999px; background: #fff;
     font: 700 .8rem 'Poppins', sans-serif; color: var(--primary-dark); text-decoration: none; white-space: nowrap;
 }
-.itin-op__phone:hover { background: var(--primary-light); }
+.itin-op__phone:not(.is-text):hover { background: var(--primary-light); }
 .itin-op__phone svg { width: 14px; height: 14px; }
 .itin-ops__more { display: inline-block; margin-top: 4px; padding: 10px 0 2px; border-top: 1px solid var(--border); width: 100%; font: 700 .86rem 'Poppins', sans-serif; color: var(--primary-dark); text-decoration: none; }
 .itin-ops__more:hover { text-decoration: underline; }

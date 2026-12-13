@@ -5,7 +5,7 @@
     $mapsUrl = \App\Support\MapLinks::directionsTo($operator->latitude, $operator->longitude, $operator->name, $operator->location ?: 'Davao');
     // Some entries list two numbers ("0917... / (082) ..."): the first is the one to call.
     $number = trim((string) preg_split('/[\/;,]/', (string) $operator->contact_number)[0]);
-    $dial = preg_replace('/[^0-9+]/', '', $number);
+    $dial = \App\Support\SampleContact::dial($number);
 @endphp
 <li class="itin-op">
     <div class="itin-op__main">
@@ -18,7 +18,9 @@
             &middot; <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer">Map<span class="sr-only"> for {{ $operator->name }} (opens in a new tab)</span></a>
         </span>
     </div>
-    @if ($dial !== '')
+    @if ($dial !== null)
         <a class="itin-op__phone" href="tel:{{ $dial }}"><x-icon name="phone" /> {{ $number }}</a>
+    @elseif ($number !== '')
+        <span class="itin-op__phone is-text"><x-icon name="phone" /> {{ $number }}</span>
     @endif
 </li>

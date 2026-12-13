@@ -87,7 +87,7 @@
                 'kicker' => 'Before you book',
                 'title' => 'Get in touch',
                 'rows' => [
-                    ['icon' => 'phone', 'label' => 'Contact', 'value' => $phone ?? 'Not provided', 'href' => $phone ? 'tel:'.preg_replace('/[^\d+]/', '', $phone) : null],
+                    ['icon' => 'phone', 'label' => 'Contact', 'value' => $phone ?? 'Not provided', 'href' => ($dial = \App\Support\SampleContact::dial($phone)) ? 'tel:'.$dial : null],
                 ],
             ])
         </div>
