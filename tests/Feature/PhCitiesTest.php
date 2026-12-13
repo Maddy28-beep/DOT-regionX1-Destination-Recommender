@@ -24,7 +24,8 @@ class PhCitiesTest extends TestCase
             }
             $total += count($places);
         }
-        $this->assertSame(1634, $total);
+        $this->assertSame(149 + 1493, $total);   // the PSA totals as of 30 September 2026
+        $this->assertCount(82 + 1, PhProvinces::all());   // and Metro Manila
     }
 
     public function test_usual_ways_of_writing_a_place_give_the_listed_name(): void
@@ -35,6 +36,9 @@ class PhCitiesTest extends TestCase
         $this->assertSame('Santo Tomas', PhCities::match('Davao del Norte', 'Sto. Tomas'));
         $this->assertSame('Island Garden City of Samal', PhCities::match('Davao del Norte', 'IGACOS'));
         $this->assertSame('Parañaque City', PhCities::match('Metro Manila', 'paranaque'));
+        $this->assertSame('Sawata', PhCities::match('Davao del Norte', 'San Isidro'));   // a former name, in its own province only
+        $this->assertSame('San Isidro', PhCities::match('Davao Oriental', 'San Isidro'));
+        $this->assertSame('Baliwag City', PhCities::match('Bulacan', 'Baliuag'));
         $this->assertNull(PhCities::match('Davao del Sur', 'Davo City'));
         $this->assertNull(PhCities::match('Cebu', 'Davao City'));
         $this->assertNull(PhCities::match('Cebu', ''));

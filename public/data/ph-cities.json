@@ -4,6 +4,26 @@
 "cdo": "Cagayan de Oro City",
 "igacos": "Island Garden City of Samal"
 },
+"former": {
+"Bulacan": {
+"baliuag": "Baliwag City"
+},
+"Palawan": {
+"rizal": "Dr. Jose P. Rizal"
+},
+"Masbate": {
+"pio v corpuz": "Pio V. Corpus"
+},
+"Zamboanga del Norte": {
+"bacungan": "Leon T. Postigo"
+},
+"Misamis Occidental": {
+"don victoriano chiongbian": "Don Victoriano"
+},
+"Davao del Norte": {
+"san isidro": "Sawata"
+}
+},
 "provinces": {
 "Ilocos Norte": [
 "Adams",
@@ -268,7 +288,7 @@
 "Bulacan": [
 "Angat",
 "Balagtas",
-"Baliuag",
+"Baliwag City",
 "Bocaue",
 "Bulacan",
 "Bustos",
@@ -392,7 +412,7 @@
 "Balete",
 "Batangas City",
 "Bauan",
-"Calaca",
+"Calaca City",
 "Calatagan",
 "Cuenca",
 "Ibaan",
@@ -587,6 +607,7 @@
 "Coron",
 "Culion",
 "Cuyo",
+"Dr. Jose P. Rizal",
 "Dumaran",
 "El Nido",
 "Kalayaan",
@@ -595,7 +616,6 @@
 "Narra",
 "Puerto Princesa City",
 "Quezon",
-"Rizal",
 "Roxas",
 "San Vicente",
 "Sofronio Española",
@@ -722,7 +742,7 @@
 "Mobo",
 "Monreal",
 "Palanas",
-"Pio v. Corpuz",
+"Pio V. Corpus",
 "Placer",
 "San Fernando",
 "San Jacinto",
@@ -1187,7 +1207,6 @@
 "Tomas Oppus"
 ],
 "Zamboanga del Norte": [
-"Bacungan",
 "Baliguian",
 "Dapitan City",
 "Dipolog City",
@@ -1198,6 +1217,7 @@
 "Katipunan",
 "La Libertad",
 "Labason",
+"Leon T. Postigo",
 "Liloy",
 "Manukan",
 "Mutia",
@@ -1326,7 +1346,7 @@
 "Calamba",
 "Clarin",
 "Concepcion",
-"Don Victoriano Chiongbian",
+"Don Victoriano",
 "Jimenez",
 "Lopez Jaena",
 "Oroquieta City",
@@ -1387,8 +1407,8 @@
 "Kapalong",
 "New Corella",
 "Panabo City",
-"San Isidro",
 "Santo Tomas",
+"Sawata",
 "Tagum City",
 "Talaingod"
 ],
@@ -1433,16 +1453,24 @@
 "Banisilan",
 "Carmen",
 "Kabacan",
+"Kadayangan",
+"Kapalawan",
 "Kidapawan City",
 "Libungan",
+"Ligawasan",
 "M'lang",
 "Magpet",
 "Makilala",
+"Malidegao",
 "Matalam",
 "Midsayap",
+"Nabalawag",
+"Old Kaabakan",
+"Pahamuddin",
 "Pigkawayan",
 "Pikit",
 "President Roxas",
+"Tugunan",
 "Tulunan"
 ],
 "Sarangani": [
