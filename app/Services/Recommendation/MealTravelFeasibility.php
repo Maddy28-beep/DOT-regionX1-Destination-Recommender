@@ -10,7 +10,10 @@ use App\Models\Restaurant;
 use App\Models\TouristPreference;
 use Illuminate\Support\Collection;
 
-/** Conservative return detours fit inside the meal block; radius alone never establishes feasibility. */
+/**
+ * The travel a meal adds has to fit inside the meal block; radius alone never establishes feasibility. It is the shorter of a return trip from
+ * where the traveller is, and (when the anchor knows the places before and after the meal) a stop on the way between them.
+ */
 final class MealTravelFeasibility
 {
     public function __construct(private TravelTimeEstimator $travel) {}
@@ -30,12 +33,34 @@ final class MealTravelFeasibility
             $leg = ['distance_km' => round($distance, 2), 'min_minutes' => $distance < 0.001 ? 0 : 2.5, 'max_minutes' => $distance < 0.001 ? 0 : 5];
         }
         $roundTrip = ['min_minutes' => (int) ceil($leg['min_minutes'] * 2), 'max_minutes' => (int) ceil($leg['max_minutes'] * 2), 'distance_km' => round($leg['distance_km'] * 2, 2)];
+        $added = ['on_the_way' => false] + $roundTrip;
+        if (($onTheWay = $this->onTheWay($anchor, $restaurant, $mode)) !== null && $onTheWay['max_minutes'] < $roundTrip['max_minutes']) {
+            $added = $onTheWay;
+        }
         // A usual meal allows a short detour. The long dinner (FallbackMealPlanner) is the only block of 90 minutes or more: up to an hour there and back.
         $longest = max((int) config('food_restrictions.maximum_round_trip_minutes', 30), $blockMinutes >= 90 ? 60 : 0);
         $allowance = min($longest, $blockMinutes - (int) config('food_restrictions.minimum_dining_minutes', 30));
 
-        return ['feasible' => $roundTrip['max_minutes'] <= $allowance,
-            'reason' => $roundTrip['max_minutes'] <= $allowance ? 'Estimated return detour fits within the meal block.' : 'Additional travel would leave insufficient dining time.'] + $roundTrip;
+        return ['feasible' => $added['max_minutes'] <= $allowance,
+            'reason' => $added['max_minutes'] <= $allowance ? 'Estimated detour fits within the meal block.' : 'Additional travel would leave insufficient dining time.'] + $added;
+    }
+
+    /** What stopping at the restaurant adds to the journey already in the plan: before -> restaurant -> after, less before -> after. */
+    private function onTheWay(array $anchor, Restaurant $restaurant, ?string $mode): ?array
+    {
+        [$from, $to] = [$anchor['from'] ?? null, $anchor['to'] ?? null];
+        if (($from['lat'] ?? null) === null || ($from['lng'] ?? null) === null || ($to['lat'] ?? null) === null || ($to['lng'] ?? null) === null) {
+            return null;
+        }
+        $leg = fn (float $aLat, float $aLng, ?string $aRegion, float $bLat, float $bLng, ?string $bRegion) => $this->travel->estimate($this->distance($aLat, $aLng, $bLat, $bLng), $aRegion, $bRegion, $mode);
+        [$lat, $lng, $region] = [(float) $restaurant->latitude, (float) $restaurant->longitude, $restaurant->region?->name];
+        $first = $leg((float) $from['lat'], (float) $from['lng'], $from['region'] ?? null, $lat, $lng, $region);
+        $second = $leg($lat, $lng, $region, (float) $to['lat'], (float) $to['lng'], $to['region'] ?? null);
+        $planned = $leg((float) $from['lat'], (float) $from['lng'], $from['region'] ?? null, (float) $to['lat'], (float) $to['lng'], $to['region'] ?? null);
+        $add = fn (string $key) => max(0, $first[$key] + $second[$key] - $planned[$key]);
+        $max = (int) ceil($add('max_minutes'));
+
+        return ['on_the_way' => true, 'min_minutes' => min($max, (int) ceil($add('min_minutes'))), 'max_minutes' => $max, 'distance_km' => round($add('distance_km'), 2)];
     }
 
     /** Reconstruct the scheduler's anchor, including a split journey, without adding schema or storing sensitive positions again. */
@@ -78,11 +103,13 @@ final class MealTravelFeasibility
                 }
             }
         }
+        // Both ends of the journey the meal falls in, for a stop on the way. Only when the plan really has that journey.
+        $journey = $total > 0 ? ['from' => $before, 'to' => $after] : [];
         if ($elapsed === 0) {
-            return $before;
+            return $before + $journey;
         }
         if ($elapsed === $total) {
-            return $after;
+            return $after + $journey;
         }
         if (($before['lat'] ?? null) === null || ($after['lat'] ?? null) === null || ($before['lng'] ?? null) === null || ($after['lng'] ?? null) === null) {
             return ['lat' => null, 'lng' => null, 'region' => null];

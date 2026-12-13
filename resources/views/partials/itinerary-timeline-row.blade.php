@@ -17,11 +17,13 @@
             They are suggestions beside the schedule, never rows of it: no time, nothing booked.
 --}}
 @php
-    $listing = $item->listing();
+    // A meal with no confirmed restaurant may name one to try; its card says "Ask first".
+    $askFirst = $item->kind === 'meal' ? $item->suggestedPlace() : null;
+    $listing = $item->listing() ?? $askFirst;
     $route = match (true) {
-        (bool) $item->destination_id => 'destinations.show',
-        (bool) $item->accommodation_id => 'accommodations.show',
-        (bool) $item->restaurant_id => 'restaurants.show',
+        $item->destination_id || $askFirst instanceof \App\Models\Destination => 'destinations.show',
+        $item->accommodation_id || $askFirst instanceof \App\Models\Accommodation => 'accommodations.show',
+        $item->restaurant_id || $askFirst => 'restaurants.show',
         (bool) $item->souvenir_center_id => 'souvenir-centers.show',
         default => null,
     };
@@ -215,8 +217,11 @@
                     @elseif ($kind === 'meal' && $route && $listing)
                         <h4><a href="{{ route($route, $listing) }}">{{ $listing->displayName() }}</a></h4>
                         <x-provenance-badge :ok="$accreditationOk" :label="$accreditationLabel" />
-                        @if ($isRestaurantMeal)
+                        @if ($isRestaurantMeal || $askFirst)
                             @include('partials.itinerary-place-line')
+                        @endif
+                        @if ($askFirst)
+                            <p class="tl-card__tags"><span class="tl-tag tl-tag--beyond" title="Not confirmed for your food restriction"><x-icon name="info" /> Ask first</span></p>
                         @endif
                     @else
                         <h4>{{ \App\Support\SampleData::displayName($item->title) }}</h4>

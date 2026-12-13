@@ -227,7 +227,8 @@
                                 $food = $provenance['food_restrictions'];
                                 $fullMeals = max(0, $food['matched_meals'] - ($food['closest_meals'] ?? 0));
                                 $closestMeals = $food['closest_meals'] ?? 0;
-                                $openMeals = $food['unmatched_meals'];
+                                $askMeals = $food['ask_first_meals'] ?? 0;
+                                $openMeals = max(0, $food['unmatched_meals'] - $askMeals);
                                 $isDemo = $food['demo'] || config('food_restrictions.demo_mode') || config('food_restrictions.synthetic_dietary');
                             @endphp
                             {{-- Compact: the restrictions, how the meals came out, and whether the dietary data is synthetic. Each meal row
@@ -255,6 +256,9 @@
                                         @endif
                                         @if ($closestMeals > 0)
                                             <span class="fr-stat is-close" title="Meets your restrictions; farther, or a different cuisine or budget than you asked"><strong>{{ $closestMeals }}</strong> closest option</span>
+                                        @endif
+                                        @if ($askMeals > 0)
+                                            <span class="fr-stat is-open" title="A nearby restaurant to try. It is not confirmed for your restriction, so ask before you order"><strong>{{ $askMeals }}</strong> ask first</span>
                                         @endif
                                         @if ($openMeals > 0)
                                             <span class="fr-stat is-open" title="No restaurant is confirmed for this meal: nearby, not confirmed ones are listed with it"><strong>{{ $openMeals }}</strong> your choice</span>
