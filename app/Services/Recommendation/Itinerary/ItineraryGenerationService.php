@@ -1601,7 +1601,8 @@ class ItineraryGenerationService
      * and either without an expiry date, expiring on or after that night, or covered by the test grace period).
      *
      * If the stated type leaves some night without any stay, the stated type is relaxed (a resort of any setting, then
-     * any type) when that covers more nights; the accreditation test is never relaxed. A night nothing is eligible for
+     * any type) when that covers more nights, or as many nights with a stay close enough to the trip's stops (a resort by the
+     * beach rather than a hotel two hours away; the plan says so, see stayNotices()); the accreditation test is never relaxed. A night nothing is eligible for
      * has no stay, and the itinerary says so.
      *
      * @return array<int, \Illuminate\Support\Collection<int, Accommodation>>  night => stays
@@ -1638,17 +1639,17 @@ class ItineraryGenerationService
 
         $tripStart = $preference->travelWindow()[0];
         $best = [];
-        $bestCovered = -1;
+        $bestCovered = [-1, -1];
         foreach ($tiers as $query) {
             $stays = $query->with('accreditationRecords')->orderBy('id')->get();
             $byNight = [];
-            $covered = 0;
+            $covered = [0, 0];   // nights with a stay, nights with one close to at least half of the stops
             foreach (range(1, $nights) as $night) {
                 $date = $tripStart->copy()->addDays($night - 1);
                 // The spending style limits what is offered: the stays that fit it, or only when none does the cheapest ones
                 // (the plan then says so, see stayNotices()).
                 $byNight[$night] = \App\Support\StayBudget::apply(
-                    $stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values(),
+                    $this->closeEnoughFirst($stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values(), $preference),
                     $preference->budget,
                 )['stays'];
                 if ($this->mealCoverage?->active()) {
@@ -1659,13 +1660,14 @@ class ItineraryGenerationService
                         $byNight[$night] = $mealReady->values();
                     }
                 }
-                $covered += $byNight[$night]->isNotEmpty() ? 1 : 0;
+                $covered[0] += $byNight[$night]->isNotEmpty() ? 1 : 0;
+                $covered[1] += $byNight[$night]->contains(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= 0.5) ? 1 : 0;
             }
             if ($covered > $bestCovered) {
                 $best = $byNight;
                 $bestCovered = $covered;
             }
-            if ($covered === $nights) {
+            if ($covered === [$nights, $nights]) {
                 break;
             }
         }
@@ -1673,6 +1675,39 @@ class ItineraryGenerationService
         // A Remote trip may sleep on the way (Stage C2 moves a late first night to a stay the traveller reaches in time, and
         // stays can change as the trip moves on), so its multi-night planner keeps its own drive-time cost instead of this limit.
         return $this->stayMode($preference) === 'far' ? $best : $this->withinReachOfTrip($best);
+    }
+
+    /**
+     * Where to sleep is decided by distance before price band: otherwise a Mid-range traveller in Mati is sent to a Mid-range hotel
+     * three hours away in Davao City, with nothing left of the day, while a cheaper one stands next to the beaches. Among the stays
+     * that are not dearer than allowed, the ones close to every stop are weighed, or to the most stops (at least half) when one
+     * stop lies far from the rest; the plan says so when the one chosen is below the asked band (stayNotices()). Remote trips sleep
+     * on the way and keep their own planner.
+     *
+     * @param  \Illuminate\Support\Collection<int, Accommodation>  $stays
+     * @return \Illuminate\Support\Collection<int, Accommodation>
+     */
+    private function closeEnoughFirst(\Illuminate\Support\Collection $stays, TouristPreference $preference): \Illuminate\Support\Collection
+    {
+        $ceiling = \App\Support\StayBudget::ceiling($preference->budget);
+        $best = $stays->filter(fn (Accommodation $s) => \App\Support\StayBudget::fits($s, $ceiling))
+            ->max(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference)) ?? 0.0;
+
+        return $best >= 0.5 ? $stays->filter(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= $best)->values() : $stays;
+    }
+
+    /** How much of the trip (0 to 1) is close enough to this stay to leave time for it. Always 1 for a Remote trip, or one whose stops have no position. */
+    private function shareOfStopsClose(Accommodation $stay, TouristPreference $preference): float
+    {
+        if ($this->tripStops === null || $this->tripStops->isEmpty() || $this->stayMode($preference) === 'far') {
+            return 1.0;
+        }
+        if ($stay->latitude === null || $stay->longitude === null) {
+            return 0.0;
+        }
+
+        return $this->tripStops->filter(fn (array $stop) => ! $this->tooFarFromTrip($stay, collect([$stop])) && $this->leavesTimeFor($stop, $stay, $preference))->count()
+            / $this->tripStops->count();
     }
 
     /** The share of a day's driving that going from the stay to a stop and back may take; the rest is for the other stops and the meals. */
@@ -1689,10 +1724,15 @@ class ItineraryGenerationService
             return true;
         }
 
-        $limit = self::STAY_ROUND_TRIP_SHARE * (ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? ItineraryScheduleBuilder::DEFAULT_DRIVE_BUDGET_MINUTES);
-        $from = $this->placeOf($stay);
+        return $this->tripStops->every(fn (array $stop) => $this->leavesTimeFor($stop, $stay, $preference));
+    }
 
-        return $this->tripStops->every(fn (array $stop) => 2 * $this->stayMinutes($from, $stop + ['region' => null], $preference) <= $limit);
+    /** Whether going from the stay to this one stop and back stays within the share of the day's driving it may take. */
+    private function leavesTimeFor(array $stop, Accommodation $stay, TouristPreference $preference): bool
+    {
+        $limit = self::STAY_ROUND_TRIP_SHARE * (ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES[$preference->distance_pref] ?? ItineraryScheduleBuilder::DEFAULT_DRIVE_BUDGET_MINUTES);
+
+        return 2 * $this->stayMinutes($this->placeOf($stay), $stop + ['region' => null], $preference) <= $limit;
     }
 
     /** The stops (coordinates) of the trip being planned; every stay path is held to the same limit from them. */
@@ -2171,6 +2211,16 @@ class ItineraryGenerationService
             }
         }
 
+        // A stay of another type than the one asked for: none of that type was open and close enough to the trip.
+        [$wanted, $setting] = $preference ? $this->statedStay($preference) : [null, null];
+        if ($wanted !== null && $final['stays'] !== []) {
+            foreach (Accommodation::whereIn('id', array_values(array_unique($final['stays'])))->orderBy('id')->get() as $stay) {
+                if (! $this->fitsStayPreference($stay, $wanted, $setting) && ! ($setting !== null && in_array($stay->type, self::RESORT_TYPES, true))) {
+                    $notices[] = ['type' => 'stay_other_type', 'name' => $stay->name, 'asked' => $wanted, 'stay_type' => $stay->type];
+                }
+            }
+        }
+
         return array_merge($notices, $this->unplacedNotices($final['placed'], $planned, $attempts));
     }
 
@@ -2404,6 +2454,7 @@ class ItineraryGenerationService
         return $mapped->map(fn ($destination) => [
             'lat' => (float) $destination->latitude,
             'lng' => (float) $destination->longitude,
+            'region' => $this->placeOf($destination)['region'],   // so a stay across the water is costed with its ferry
         ]);
     }
 

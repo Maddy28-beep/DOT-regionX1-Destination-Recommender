@@ -1,0 +1,2853 @@
+{
+ "checked_on": "2026-12-13",
+ "attribution": "Map positions (c) OpenStreetMap contributors (ODbL); town borders and coastline geoBoundaries PHL (CC BY 3.0 IGO).",
+ "updates": [
+  {
+   "kind": "destination",
+   "slug": "sample-northern-tiered-falls-park-sample",
+   "name": "Sample Northern Tiered Falls Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.74,
+    "longitude": 126.295,
+    "location": "Sample site, Cateel, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.737185,
+    "longitude": 126.2978438,
+    "location": "Barangay Aliwagwag, Cateel, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-eastern-ridge-walk-sample",
+   "name": "Sample Eastern Ridge Walk [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.89,
+    "longitude": 126.18,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9079005,
+    "longitude": 126.1277984,
+    "location": "Barangay Danao, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-highland-flower-park-sample",
+   "name": "Sample Highland Flower Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.945,
+    "longitude": 125.278,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9385386,
+    "longitude": 125.2774372,
+    "location": "Barangay Mainit, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-town-heritage-weaving-house-sample",
+   "name": "Sample Town Heritage & Weaving House [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.408,
+    "longitude": 125.615,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.408,
+    "longitude": 125.615,
+    "location": "Barangay Felis, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-southern-coastal-viewpoint-sample",
+   "name": "Sample Southern Coastal Viewpoint [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 5.985,
+    "longitude": 125.335,
+    "location": "Sample site, Sarangani, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.8158269,
+    "longitude": 125.5636252,
+    "location": "Barangay Carahayan, Jose Abad Santos, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-sunrise-surf-beach-sample",
+   "name": "Sample Sunrise Surf Beach [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.96,
+    "longitude": 126.27,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9327412,
+    "longitude": 126.2627752,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-bay-island-day-park-sample",
+   "name": "Sample Bay Island Day Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.88,
+    "longitude": 126.28,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.8819135,
+    "longitude": 126.280455,
+    "location": "Barangay Tamisan, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-turtle-mangrove-nursery-sample",
+   "name": "Sample Turtle & Mangrove Nursery [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.915,
+    "longitude": 126.26,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9177153,
+    "longitude": 126.259746,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-provincial-museum-annex-sample",
+   "name": "Sample Provincial Museum Annex [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.945,
+    "longitude": 126.245,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.945,
+    "longitude": 126.245,
+    "location": "Barangay Matiao, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-gulfview-public-beach-sample",
+   "name": "Sample Gulfview Public Beach [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.045,
+    "longitude": 125.595,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.045,
+    "longitude": 125.595,
+    "location": "Barangay 76-A Bucana, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-durian-food-hall-market-sample",
+   "name": "Sample Durian Food Hall & Market [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.07,
+    "longitude": 125.615,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.07,
+    "longitude": 125.615,
+    "location": "Barangay Poblacion, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-artisan-craft-souvenir-centre-sample",
+   "name": "Sample Artisan Craft & Souvenir Centre [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.068,
+    "longitude": 125.609,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.068,
+    "longitude": 125.609,
+    "location": "Barangay Poblacion, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-riverside-heritage-museum-sample",
+   "name": "Sample Riverside Heritage Museum [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.098,
+    "longitude": 125.582,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.098,
+    "longitude": 125.582,
+    "location": "Barangay Ma-a, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-upland-botanical-park-sample",
+   "name": "Sample Upland Botanical Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.035,
+    "longitude": 125.54,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.0610522,
+    "longitude": 125.5201989,
+    "location": "Barangay Bago Gallera, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-hillcrest-wellness-garden-sample",
+   "name": "Sample Hillcrest Wellness Garden [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.06,
+    "longitude": 125.565,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.0726944,
+    "longitude": 125.5661653,
+    "location": "Barangay Matina Pangi, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-south-coast-white-beach-sample",
+   "name": "Sample South Coast White Beach [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.985,
+    "longitude": 125.705,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.9869007,
+    "longitude": 125.7275739,
+    "location": "Barangay Kaputian, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-coral-garden-snorkel-park-sample",
+   "name": "Sample Coral Garden Snorkel Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.945,
+    "longitude": 125.695,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.960815,
+    "longitude": 125.7257174,
+    "location": "Barangay Kaputian, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-island-mangrove-boardwalk-sample",
+   "name": "Sample Island Mangrove Boardwalk [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.125,
+    "longitude": 125.665,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.1192816,
+    "longitude": 125.6734468,
+    "location": "Barangay Kinawitnon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-island-pearl-farm-tour-sample",
+   "name": "Sample Island Pearl Farm Tour [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.065,
+    "longitude": 125.725,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.065,
+    "longitude": 125.725,
+    "location": "Barangay Cawag, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-island-ridge-viewpoint-trail-sample",
+   "name": "Sample Island Ridge Viewpoint Trail [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.955,
+    "longitude": 125.71,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.9656698,
+    "longitude": 125.7318521,
+    "location": "Barangay Kaputian, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-north-coast-heritage-park-sample",
+   "name": "Sample North Coast Heritage Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.118,
+    "longitude": 125.66,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.1123076,
+    "longitude": 125.6670644,
+    "location": "Barangay Caliclic, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-east-reef-marine-learning-park-sample",
+   "name": "Sample East Reef Marine Learning Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.055,
+    "longitude": 125.735,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.0522833,
+    "longitude": 125.7208426,
+    "location": "Barangay Cawag, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-island-highland-garden-sample",
+   "name": "Sample Island Highland Garden [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.04,
+    "longitude": 125.7,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.0365691,
+    "longitude": 125.7292972,
+    "location": "Barangay San Jose, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-northern-coastal-beach-park-sample",
+   "name": "Sample Northern Coastal Beach Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.36,
+    "longitude": 125.72,
+    "location": "Sample site, Carmen, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.3159847,
+    "longitude": 125.7306743,
+    "location": "Barangay La Paz, Carmen, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-banana-cacao-farm-experience-sample",
+   "name": "Sample Banana & Cacao Farm Experience [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.3,
+    "longitude": 125.68,
+    "location": "Sample site, Panabo City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.3,
+    "longitude": 125.68,
+    "location": "Barangay Gredu, Panabo City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-wetland-bird-sanctuary-sample",
+   "name": "Sample Wetland Bird Sanctuary [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.355,
+    "longitude": 125.7,
+    "location": "Sample site, Carmen, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.355,
+    "longitude": 125.7,
+    "location": "Barangay Ising, Carmen, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-city-heritage-plaza-museum-sample",
+   "name": "Sample City Heritage Plaza & Museum [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.45,
+    "longitude": 125.812,
+    "location": "Sample site, Tagum City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.45,
+    "longitude": 125.812,
+    "location": "Barangay Magugpo East, Tagum City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-southern-river-nature-trail-sample",
+   "name": "Sample Southern River Nature Trail [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.29,
+    "longitude": 125.695,
+    "location": "Sample site, Panabo City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.2883876,
+    "longitude": 125.6934883,
+    "location": "Barangay Cagangohan, Panabo City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-upland-nature-park-sample",
+   "name": "Sample Upland Nature Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.58,
+    "longitude": 125.505,
+    "location": "Sample site, Kapalong, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.5972668,
+    "longitude": 125.558955,
+    "location": "Barangay Mamacao, Kapalong, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-inland-agri-park-sample",
+   "name": "Sample Inland Agri Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.538,
+    "longitude": 125.622,
+    "location": "Sample site, Santo Tomas, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.538,
+    "longitude": 125.622,
+    "location": "Barangay Tibal-og, Santo Tomas, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-highland-hot-spring-garden-sample",
+   "name": "Sample Highland Hot Spring Garden [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.585,
+    "longitude": 125.828,
+    "location": "Sample site, New Corella, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.585,
+    "longitude": 125.828,
+    "location": "Barangay Carcor, New Corella, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-valley-hot-spring-pools-sample",
+   "name": "Sample Valley Hot Spring Pools [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.53,
+    "longitude": 125.995,
+    "location": "Sample site, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.5347248,
+    "longitude": 126.0046005,
+    "location": "Barangay Anislagan, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-highland-wellness-tea-garden-sample",
+   "name": "Sample Highland Wellness & Tea Garden [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.35,
+    "longitude": 126.18,
+    "location": "Sample site, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.3538268,
+    "longitude": 126.1751595,
+    "location": "Barangay Lahi, Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-highland-tiered-falls-trail-sample",
+   "name": "Sample Highland Tiered Falls & Trail [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.335,
+    "longitude": 126.155,
+    "location": "Sample site, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.335,
+    "longitude": 126.155,
+    "location": "Barangay New Albay, Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-crater-lake-viewpoint-trek-sample",
+   "name": "Sample Crater Lake Viewpoint Trek [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.39,
+    "longitude": 126.055,
+    "location": "Sample site, Maco, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.39,
+    "longitude": 126.055,
+    "location": "Barangay New Leyte, Maco, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-valley-craft-pasalubong-market-sample",
+   "name": "Sample Valley Craft & Pasalubong Market [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.6,
+    "longitude": 125.965,
+    "location": "Sample site, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.6,
+    "longitude": 125.965,
+    "location": "Barangay San Roque, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-eastern-river-falls-park-sample",
+   "name": "Sample Eastern River Falls Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.548,
+    "longitude": 126.135,
+    "location": "Sample site, New Bataan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.548,
+    "longitude": 126.135,
+    "location": "Barangay Fatima, New Bataan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-highland-view-park-sample",
+   "name": "Sample Highland View Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.668,
+    "longitude": 126.052,
+    "location": "Sample site, Compostela, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.668,
+    "longitude": 126.052,
+    "location": "Barangay Lagab, Compostela, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-northern-cultural-craft-village-sample",
+   "name": "Sample Northern Cultural & Craft Village [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.705,
+    "longitude": 126.038,
+    "location": "Sample site, Monkayo, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.7225802,
+    "longitude": 126.0553908,
+    "location": "Barangay Macopa, Monkayo, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-western-white-beach-sample",
+   "name": "Sample Western White Beach [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.545,
+    "longitude": 125.475,
+    "location": "Sample site, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5665543,
+    "longitude": 125.4842747,
+    "location": "Barangay San Agustin, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-western-marine-sanctuary-sample",
+   "name": "Sample Western Marine Sanctuary [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.535,
+    "longitude": 125.49,
+    "location": "Sample site, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5392625,
+    "longitude": 125.5129355,
+    "location": "Barangay Santo Niño, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-coastal-mangrove-river-park-sample",
+   "name": "Sample Coastal Mangrove & River Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.41,
+    "longitude": 125.6,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.4168368,
+    "longitude": 125.6062235,
+    "location": "Barangay Felis, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-upland-cultural-village-experience-sample",
+   "name": "Sample Upland Cultural Village Experience [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.43,
+    "longitude": 125.59,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.4232188,
+    "longitude": 125.5606467,
+    "location": "Barangay Talogoy, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-southern-cove-viewpoint-trail-sample",
+   "name": "Sample Southern Cove Viewpoint Trail [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 5.92,
+    "longitude": 125.645,
+    "location": "Sample site, Jose Abad Santos, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.9182434,
+    "longitude": 125.6455807,
+    "location": "Barangay Marabatuan, Jose Abad Santos, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-central-coastal-park-sample",
+   "name": "Sample Central Coastal Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.268,
+    "longitude": 125.535,
+    "location": "Sample site, Don Marcelino, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.2985734,
+    "longitude": 125.6537788,
+    "location": "Barangay Talagutong, Don Marcelino, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-northern-heritage-river-park-sample",
+   "name": "Sample Northern Heritage & River Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.475,
+    "longitude": 126.558,
+    "location": "Sample site, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.479925,
+    "longitude": 126.5602094,
+    "location": "Barangay Batawan, Baganga, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-southern-headland-viewpoint-sample",
+   "name": "Sample Southern Headland Viewpoint [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.652,
+    "longitude": 126.158,
+    "location": "Sample site, Governor Generoso, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.6796846,
+    "longitude": 126.094648,
+    "location": "Barangay Manuel Roxas, Governor Generoso, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-foothills-forest-trail-sample",
+   "name": "Sample Foothills Forest Trail [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.935,
+    "longitude": 125.265,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9301425,
+    "longitude": 125.2719015,
+    "location": "Barangay Mainit, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-weaving-culture-house-sample",
+   "name": "Sample Weaving & Culture House [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.852,
+    "longitude": 125.408,
+    "location": "Sample site, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.852,
+    "longitude": 125.408,
+    "location": "Barangay Zone II, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-coastal-fish-market-food-row-sample",
+   "name": "Sample Coastal Fish Market & Food Row [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.74,
+    "longitude": 125.36,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.7295312,
+    "longitude": 125.3736025,
+    "location": "Barangay Aplaya, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-coastal-mangrove-boardwalk-sample",
+   "name": "Sample Coastal Mangrove Boardwalk [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.845,
+    "longitude": 125.415,
+    "location": "Sample site, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.845,
+    "longitude": 125.415,
+    "location": "Barangay Zone II, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-inland-farm-food-park-sample",
+   "name": "Sample Inland Farm & Food Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.795,
+    "longitude": 125.348,
+    "location": "Sample site, Bansalan, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.8060419,
+    "longitude": 125.2669287,
+    "location": "Barangay Tinongtongan, Bansalan, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-cave-river-park-sample",
+   "name": "Sample Cave & River Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.705,
+    "longitude": 125.265,
+    "location": "Sample site, Matanao, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.7256259,
+    "longitude": 125.2524662,
+    "location": "Barangay San Jose, Matanao, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sample-southern-coastal-eco-park-sample",
+   "name": "Sample Southern Coastal Eco Park [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.595,
+    "longitude": 125.345,
+    "location": "Sample site, Sulop, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.6027809,
+    "longitude": 125.384746,
+    "location": "Barangay Balasinon, Sulop, Davao del Sur"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-central-grill-house-sample",
+   "name": "Sample Central Grill House [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.071,
+    "longitude": 125.613,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.071,
+    "longitude": 125.613,
+    "location": "Barangay Poblacion, Davao City"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-coastal-seafood-kitchen-sample",
+   "name": "Sample Coastal Seafood Kitchen [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.048,
+    "longitude": 125.598,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.0478604,
+    "longitude": 125.5998308,
+    "location": "Barangay 76-A Bucana, Davao City"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-garden-restaurant-split-sample",
+   "name": "Sample Garden Restaurant (split) [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.096,
+    "longitude": 125.584,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.096,
+    "longitude": 125.584,
+    "location": "Barangay Ma-a, Davao City"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-north-port-eatery-sample",
+   "name": "Sample North Port Eatery [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.118,
+    "longitude": 125.668,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.1157244,
+    "longitude": 125.6708439,
+    "location": "Barangay Kinawitnon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-east-beach-cafe-sample",
+   "name": "Sample East Beach Cafe [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.062,
+    "longitude": 125.728,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.0601688,
+    "longitude": 125.719188,
+    "location": "Barangay Cawag, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-south-island-grill-sample",
+   "name": "Sample South Island Grill [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.988,
+    "longitude": 125.702,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.9909713,
+    "longitude": 125.7276309,
+    "location": "Barangay Adecor, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-west-island-kitchen-sample",
+   "name": "Sample West Island Kitchen [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.952,
+    "longitude": 125.708,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.952,
+    "longitude": 125.708,
+    "location": "Barangay Santa Cruz, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-city-food-plaza-sample",
+   "name": "Sample City Food Plaza [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.449,
+    "longitude": 125.808,
+    "location": "Sample site, Tagum City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.449,
+    "longitude": 125.808,
+    "location": "Barangay Magugpo Poblacion, Tagum City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-coastal-seafood-house-north-sample",
+   "name": "Sample Coastal Seafood House North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.362,
+    "longitude": 125.722,
+    "location": "Sample site, Carmen, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.3098485,
+    "longitude": 125.7256569,
+    "location": "Barangay La Paz, Carmen, Davao del Norte"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-farm-kitchen-north-sample",
+   "name": "Sample Farm Kitchen North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.298,
+    "longitude": 125.683,
+    "location": "Sample site, Panabo City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.298,
+    "longitude": 125.683,
+    "location": "Barangay New Pandan, Panabo City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-upland-town-cafe-sample",
+   "name": "Sample Upland Town Cafe [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.583,
+    "longitude": 125.506,
+    "location": "Sample site, Kapalong, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.5988058,
+    "longitude": 125.5603033,
+    "location": "Barangay Mamacao, Kapalong, Davao del Norte"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-valley-home-kitchen-split-sample",
+   "name": "Sample Valley Home Kitchen (split) [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.601,
+    "longitude": 125.966,
+    "location": "Sample site, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.601,
+    "longitude": 125.966,
+    "location": "Barangay San Roque, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-highland-cafe-east-sample",
+   "name": "Sample Highland Cafe East [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.349,
+    "longitude": 126.178,
+    "location": "Sample site, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.3530979,
+    "longitude": 126.1734858,
+    "location": "Barangay Lahi, Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-lakeview-restaurant-sample",
+   "name": "Sample Lakeview Restaurant [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.389,
+    "longitude": 126.054,
+    "location": "Sample site, Maco, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.389,
+    "longitude": 126.054,
+    "location": "Barangay New Leyte, Maco, Davao de Oro"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-eastern-river-cafe-sample",
+   "name": "Sample Eastern River Cafe [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.551,
+    "longitude": 126.133,
+    "location": "Sample site, New Bataan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.551,
+    "longitude": 126.133,
+    "location": "Barangay Cogonon, New Bataan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-bay-seafood-house-west-sample",
+   "name": "Sample Bay Seafood House West [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.412,
+    "longitude": 125.609,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.4160196,
+    "longitude": 125.6117655,
+    "location": "Barangay Felis, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-western-beach-grill-sample",
+   "name": "Sample Western Beach Grill [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.547,
+    "longitude": 125.477,
+    "location": "Sample site, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5630036,
+    "longitude": 125.4928686,
+    "location": "Barangay Santo Niño, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-upland-kitchen-west-sample",
+   "name": "Sample Upland Kitchen West [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.426,
+    "longitude": 125.594,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.3944493,
+    "longitude": 125.5923235,
+    "location": "Barangay Culaman, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-southern-town-eatery-sample",
+   "name": "Sample Southern Town Eatery [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 5.921,
+    "longitude": 125.644,
+    "location": "Sample site, Jose Abad Santos, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.921,
+    "longitude": 125.644,
+    "location": "Barangay Marabatuan, Jose Abad Santos, Davao Occidental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-bay-grill-east-sample",
+   "name": "Sample Bay Grill East [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.944,
+    "longitude": 126.246,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9406339,
+    "longitude": 126.2412167,
+    "location": "Barangay Matiao, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-sunrise-surfer-cafe-split-sample",
+   "name": "Sample Sunrise Surfer Cafe (split) [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.959,
+    "longitude": 126.269,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9329376,
+    "longitude": 126.2589574,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-northern-coastal-kitchen-sample",
+   "name": "Sample Northern Coastal Kitchen [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.592,
+    "longitude": 126.582,
+    "location": "Sample site, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.6070868,
+    "longitude": 126.5718938,
+    "location": "Barangay Lambajon, Baganga, Davao Oriental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-river-town-restaurant-sample",
+   "name": "Sample River Town Restaurant [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.79,
+    "longitude": 126.45,
+    "location": "Sample site, Cateel, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.79,
+    "longitude": 126.45,
+    "location": "Barangay Santa Filomena, Cateel, Davao Oriental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-southern-grill-row-sample",
+   "name": "Sample Southern Grill Row [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.755,
+    "longitude": 125.354,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.755,
+    "longitude": 125.354,
+    "location": "Barangay Zone 1, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-highland-restaurant-south-sample",
+   "name": "Sample Highland Restaurant South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.947,
+    "longitude": 125.279,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9513245,
+    "longitude": 125.2824359,
+    "location": "Barangay Mainit, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-seaside-eatery-south-sample",
+   "name": "Sample Seaside Eatery South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.85,
+    "longitude": 125.418,
+    "location": "Sample site, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.85,
+    "longitude": 125.418,
+    "location": "Barangay Zone I, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "sample-farm-restaurant-south-sample",
+   "name": "Sample Farm Restaurant South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.793,
+    "longitude": 125.352,
+    "location": "Sample site, Bansalan, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.8081619,
+    "longitude": 125.2653033,
+    "location": "Barangay Tinongtongan, Bansalan, Davao del Sur"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-central-city-hotel-sample",
+   "name": "Sample Central City Hotel [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.072,
+    "longitude": 125.611,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.072,
+    "longitude": 125.611,
+    "location": "Barangay Poblacion, Davao City"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-coastal-road-resort-sample",
+   "name": "Sample Coastal Road Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.05,
+    "longitude": 125.6,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.0478885,
+    "longitude": 125.6019234,
+    "location": "Barangay 76-A Bucana, Davao City"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-riverside-homestay-sample",
+   "name": "Sample Riverside Homestay [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.095,
+    "longitude": 125.585,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.095,
+    "longitude": 125.585,
+    "location": "Barangay Ma-a, Davao City"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-north-bay-beach-resort-sample",
+   "name": "Sample North Bay Beach Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.12,
+    "longitude": 125.67,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.1170006,
+    "longitude": 125.67397,
+    "location": "Barangay Kinawitnon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-east-island-resort-sample",
+   "name": "Sample East Island Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.06,
+    "longitude": 125.73,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.062493,
+    "longitude": 125.7309897,
+    "location": "Barangay Guilon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-south-island-beach-inn-sample",
+   "name": "Sample South Island Beach Inn [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.99,
+    "longitude": 125.7,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.9887829,
+    "longitude": 125.7279012,
+    "location": "Barangay Adecor, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-west-island-homestay-sample",
+   "name": "Sample West Island Homestay [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.95,
+    "longitude": 125.705,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.95,
+    "longitude": 125.705,
+    "location": "Barangay Santa Cruz, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-central-city-hotel-north-sample",
+   "name": "Sample Central City Hotel North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.448,
+    "longitude": 125.81,
+    "location": "Sample site, Tagum City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.448,
+    "longitude": 125.81,
+    "location": "Barangay Magugpo Poblacion, Tagum City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-coastal-beach-resort-north-sample",
+   "name": "Sample Coastal Beach Resort North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.365,
+    "longitude": 125.725,
+    "location": "Sample site, Carmen, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.3081657,
+    "longitude": 125.7186958,
+    "location": "Barangay La Paz, Carmen, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-farm-homestay-north-sample",
+   "name": "Sample Farm Homestay North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.295,
+    "longitude": 125.685,
+    "location": "Sample site, Panabo City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.295,
+    "longitude": 125.685,
+    "location": "Barangay New Pandan, Panabo City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-upland-town-hotel-sample",
+   "name": "Sample Upland Town Hotel [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.582,
+    "longitude": 125.508,
+    "location": "Sample site, Kapalong, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.6010444,
+    "longitude": 125.5602068,
+    "location": "Barangay Mamacao, Kapalong, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-valley-town-hotel-sample",
+   "name": "Sample Valley Town Hotel [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.601,
+    "longitude": 125.967,
+    "location": "Sample site, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.601,
+    "longitude": 125.967,
+    "location": "Barangay San Roque, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-highland-mountain-resort-sample",
+   "name": "Sample Highland Mountain Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.348,
+    "longitude": 126.175,
+    "location": "Sample site, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.3449471,
+    "longitude": 126.1725604,
+    "location": "Barangay Lahi, Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-lakeside-homestay-sample",
+   "name": "Sample Lakeside Homestay [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.388,
+    "longitude": 126.052,
+    "location": "Sample site, Maco, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.388,
+    "longitude": 126.052,
+    "location": "Barangay New Leyte, Maco, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-eastern-valley-inn-sample",
+   "name": "Sample Eastern Valley Inn [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.55,
+    "longitude": 126.132,
+    "location": "Sample site, New Bataan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.55,
+    "longitude": 126.132,
+    "location": "Barangay Fatima, New Bataan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-coastal-town-hotel-west-sample",
+   "name": "Sample Coastal Town Hotel West [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.413,
+    "longitude": 125.612,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.413,
+    "longitude": 125.612,
+    "location": "Barangay Felis, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-western-bay-beach-resort-sample",
+   "name": "Sample Western Bay Beach Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.548,
+    "longitude": 125.478,
+    "location": "Sample site, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5679069,
+    "longitude": 125.4868708,
+    "location": "Barangay San Agustin, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-upland-homestay-west-sample",
+   "name": "Sample Upland Homestay West [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.428,
+    "longitude": 125.592,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.4213344,
+    "longitude": 125.5606775,
+    "location": "Barangay Talogoy, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-southern-coastal-inn-sample",
+   "name": "Sample Southern Coastal Inn [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 5.922,
+    "longitude": 125.642,
+    "location": "Sample site, Jose Abad Santos, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.9209961,
+    "longitude": 125.6474885,
+    "location": "Barangay Culaman, Jose Abad Santos, Davao Occidental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-bay-city-hotel-east-sample",
+   "name": "Sample Bay City Hotel East [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.943,
+    "longitude": 126.247,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9372423,
+    "longitude": 126.2424508,
+    "location": "Barangay Matiao, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-sunrise-surf-beach-resort-sample",
+   "name": "Sample Sunrise Surf Beach Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.958,
+    "longitude": 126.268,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9315537,
+    "longitude": 126.2612129,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-northern-coastal-resort-sample",
+   "name": "Sample Northern Coastal Resort [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.59,
+    "longitude": 126.58,
+    "location": "Sample site, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.5730932,
+    "longitude": 126.5741944,
+    "location": "Barangay Lucod, Baganga, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-river-town-inn-sample",
+   "name": "Sample River Town Inn [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.788,
+    "longitude": 126.452,
+    "location": "Sample site, Cateel, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.788,
+    "longitude": 126.452,
+    "location": "Barangay San Rafael, Cateel, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-southern-city-hotel-sample",
+   "name": "Sample Southern City Hotel [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.757,
+    "longitude": 125.352,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.757,
+    "longitude": 125.352,
+    "location": "Barangay Zone 1, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-highland-mountain-resort-south-sample",
+   "name": "Sample Highland Mountain Resort South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.946,
+    "longitude": 125.28,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9502315,
+    "longitude": 125.2839553,
+    "location": "Barangay Mainit, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-coastal-homestay-south-sample",
+   "name": "Sample Coastal Homestay South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.848,
+    "longitude": 125.412,
+    "location": "Sample site, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.8474106,
+    "longitude": 125.4156639,
+    "location": "Barangay Zone I, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "sample-inland-farm-stay-sample",
+   "name": "Sample Inland Farm Stay [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.792,
+    "longitude": 125.35,
+    "location": "Sample site, Bansalan, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.809905,
+    "longitude": 125.2645589,
+    "location": "Barangay Tinongtongan, Bansalan, Davao del Sur"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-central-pasalubong-centre-sample",
+   "name": "Sample Central Pasalubong Centre [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.069,
+    "longitude": 125.61,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.069,
+    "longitude": 125.61,
+    "location": "Barangay Poblacion, Davao City"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-coastal-craft-shop-sample",
+   "name": "Sample Coastal Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.052,
+    "longitude": 125.601,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.0513997,
+    "longitude": 125.6039342,
+    "location": "Barangay 76-A Bucana, Davao City"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-riverside-craft-garden-shop-sample",
+   "name": "Sample Riverside Craft & Garden Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.094,
+    "longitude": 125.586,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.094,
+    "longitude": 125.586,
+    "location": "Barangay Ma-a, Davao City"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-southern-pasalubong-row-sample",
+   "name": "Sample Southern Pasalubong Row [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.018,
+    "longitude": 125.498,
+    "location": "Sample site, Davao City, Davao City"
+   },
+   "after": {
+    "latitude": 7.018,
+    "longitude": 125.498,
+    "location": "Barangay Toril, Davao City"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-ferry-port-craft-row-sample",
+   "name": "Sample Ferry Port Craft Row [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.119,
+    "longitude": 125.669,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.1141328,
+    "longitude": 125.6696832,
+    "location": "Barangay Kinawitnon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-island-pearl-craft-shop-sample",
+   "name": "Sample Island Pearl & Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.063,
+    "longitude": 125.729,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.063,
+    "longitude": 125.729,
+    "location": "Barangay Guilon, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-south-beach-craft-stall-sample",
+   "name": "Sample South Beach Craft Stall [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.989,
+    "longitude": 125.703,
+    "location": "Sample site, Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.9851349,
+    "longitude": 125.7279622,
+    "location": "Barangay Kaputian, Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-city-pasalubong-hub-north-sample",
+   "name": "Sample City Pasalubong Hub North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.4485,
+    "longitude": 125.809,
+    "location": "Sample site, Tagum City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.4485,
+    "longitude": 125.809,
+    "location": "Barangay Magugpo Poblacion, Tagum City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-banana-craft-shop-sample",
+   "name": "Sample Banana Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.297,
+    "longitude": 125.684,
+    "location": "Sample site, Panabo City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.297,
+    "longitude": 125.684,
+    "location": "Barangay New Pandan, Panabo City, Davao del Norte"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-coastal-craft-shop-north-sample",
+   "name": "Sample Coastal Craft Shop North [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.361,
+    "longitude": 125.723,
+    "location": "Sample site, Carmen, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.3199059,
+    "longitude": 125.72967,
+    "location": "Barangay La Paz, Carmen, Davao del Norte"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-valley-craft-market-sample",
+   "name": "Sample Valley Craft Market [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.6005,
+    "longitude": 125.9665,
+    "location": "Sample site, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.6005,
+    "longitude": 125.9665,
+    "location": "Barangay San Roque, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-highland-weave-shop-sample",
+   "name": "Sample Highland Weave Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.3495,
+    "longitude": 126.177,
+    "location": "Sample site, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.3527508,
+    "longitude": 126.1714929,
+    "location": "Barangay Lahi, Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-eastern-pasalubong-stall-sample",
+   "name": "Sample Eastern Pasalubong Stall [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.5505,
+    "longitude": 126.1325,
+    "location": "Sample site, New Bataan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.5505,
+    "longitude": 126.1325,
+    "location": "Barangay Cogonon, New Bataan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-town-craft-weave-centre-sample",
+   "name": "Sample Town Craft & Weave Centre [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.413,
+    "longitude": 125.6115,
+    "location": "Sample site, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.413,
+    "longitude": 125.6115,
+    "location": "Barangay Felis, Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-western-shell-craft-shop-sample",
+   "name": "Sample Western Shell Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.5465,
+    "longitude": 125.4765,
+    "location": "Sample site, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5465,
+    "longitude": 125.4765,
+    "location": "Barangay Santo Niño, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-southern-craft-stall-sample",
+   "name": "Sample Southern Craft Stall [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 5.9215,
+    "longitude": 125.6435,
+    "location": "Sample site, Jose Abad Santos, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.9215,
+    "longitude": 125.6435,
+    "location": "Barangay Marabatuan, Jose Abad Santos, Davao Occidental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-city-pasalubong-centre-east-sample",
+   "name": "Sample City Pasalubong Centre East [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.9435,
+    "longitude": 126.2475,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9435,
+    "longitude": 126.2475,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-sunrise-surf-craft-shop-sample",
+   "name": "Sample Sunrise Surf & Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.9585,
+    "longitude": 126.2685,
+    "location": "Sample site, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.933331,
+    "longitude": 126.2829655,
+    "location": "Barangay Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-northern-weave-craft-shop-sample",
+   "name": "Sample Northern Weave & Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 7.591,
+    "longitude": 126.581,
+    "location": "Sample site, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.5922017,
+    "longitude": 126.5618992,
+    "location": "Barangay Saoquigue, Baganga, Davao Oriental"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-city-pasalubong-row-south-sample",
+   "name": "Sample City Pasalubong Row South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.756,
+    "longitude": 125.3535,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.756,
+    "longitude": 125.3535,
+    "location": "Barangay Zone 1, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-highland-coffee-craft-shop-sample",
+   "name": "Sample Highland Coffee & Craft Shop [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.9465,
+    "longitude": 125.2795,
+    "location": "Sample site, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.948851,
+    "longitude": 125.2852321,
+    "location": "Barangay Mainit, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "sample-coastal-craft-shop-south-sample",
+   "name": "Sample Coastal Craft Shop South [SAMPLE]",
+   "basis": "fictional place, put on a mapped road",
+   "before": {
+    "latitude": 6.853,
+    "longitude": 125.414,
+    "location": "Sample site, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.8482208,
+    "longitude": 125.4175478,
+    "location": "Barangay Zone I, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "balut-island-sabang-hot-spring-sample",
+   "name": "Balut Island & Sabang Hot Spring [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 5.505,
+    "longitude": 125.42,
+    "location": "Barangay Lipol, Sarangani, Davao Occidental",
+    "itinerary_role": "optional"
+   },
+   "after": {
+    "latitude": 5.4038225,
+    "longitude": 125.3493347,
+    "location": "Barangay Lipol, Sarangani, Davao Occidental",
+    "itinerary_role": "excluded"
+   },
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "olanivan-island-sample",
+   "name": "Olanivan Island [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 5.52,
+    "longitude": 125.515,
+    "location": "Sarangani, Davao Occidental",
+    "itinerary_role": "optional"
+   },
+   "after": {
+    "latitude": 5.5130285,
+    "longitude": 125.4889283,
+    "location": "Sarangani, Davao Occidental",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/675954933",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "tuka-beach-little-boracay-of-santa-maria-sample",
+   "name": "Tuka Beach (\"Little Boracay of Santa Maria\") [SAMPLE]",
+   "basis": "nearest mapped shore road (approximate)",
+   "before": {
+    "latitude": 6.5458,
+    "longitude": 125.4746,
+    "location": "Barangay Sto. Niño, Santa Maria, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.5682729,
+    "longitude": 125.4841447,
+    "location": "Barangay Sto. Niño, Santa Maria, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "davao-occidental-provincial-capitol-complex-sample",
+   "name": "Davao Occidental Provincial Capitol Complex [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.398,
+    "longitude": 125.612,
+    "location": "Barangay Lais, Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.321998,
+    "longitude": 125.6413386,
+    "location": "Barangay Lais, Malita, Davao Occidental"
+   },
+   "source": "https://www.openstreetmap.org/way/1593401574"
+  },
+  {
+   "kind": "destination",
+   "slug": "tuke-makil-tuke-nunsol-marine-cove-sample",
+   "name": "Tuke Makil / Tuke Nunsol Marine Cove [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 5.795,
+    "longitude": 125.625,
+    "location": "Barangay Sugal, Jose Abad Santos, Davao Occidental"
+   },
+   "after": {
+    "latitude": 5.6706967,
+    "longitude": 125.4735064,
+    "location": "Barangay Sugal, Jose Abad Santos, Davao Occidental"
+   },
+   "source": "https://www.openstreetmap.org/node/8756934613"
+  },
+  {
+   "kind": "destination",
+   "slug": "mainit-hot-springs-protected-landscape-toyozu-mountain-resort-sample",
+   "name": "Mainit Hot Springs Protected Landscape & Toyozu Mountain Resort [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.525,
+    "longitude": 125.998,
+    "location": "Barangay Mainit, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.5127596,
+    "longitude": 126.0199285,
+    "location": "Barangay Mainit, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "lake-leonard-sample",
+   "name": "Lake Leonard [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.3892,
+    "longitude": 126.0594,
+    "location": "Barangay Upper New Leyte, Maco, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.3938257,
+    "longitude": 126.0588284,
+    "location": "Barangay Upper New Leyte, Maco, Davao de Oro"
+   },
+   "source": "https://www.openstreetmap.org/relation/19825236"
+  },
+  {
+   "kind": "destination",
+   "slug": "awao-falls-sample",
+   "name": "Awao Falls [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.7661,
+    "longitude": 126.1553,
+    "location": "Barangay Awao, Monkayo, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.9461145,
+    "longitude": 126.002221,
+    "location": "Barangay Awao, Monkayo, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kopiat-island-sample",
+   "name": "Kopiat Island [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.165,
+    "longitude": 125.86,
+    "location": "Mabini Protected Landscape and Seascape, Mabini, Davao de Oro",
+    "itinerary_role": "sightseeing"
+   },
+   "after": {
+    "latitude": 7.2773718,
+    "longitude": 125.8320025,
+    "location": "Mabini Protected Landscape and Seascape, Mabini, Davao de Oro",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/4243814",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "lunod-island-mangrove-forest-sample",
+   "name": "Lunod Island Mangrove Forest [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.175,
+    "longitude": 125.845,
+    "location": "Barangay San Antonio, Mabini, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.2874825,
+    "longitude": 125.8570365,
+    "location": "Barangay San Antonio, Mabini, Davao de Oro"
+   },
+   "source": "https://www.openstreetmap.org/node/2074055290"
+  },
+  {
+   "kind": "destination",
+   "slug": "calamba-farm-sea-of-clouds-sample",
+   "name": "Calamba Farm Sea of Clouds [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.355,
+    "longitude": 126.185,
+    "location": "Barangay Calamba, Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.2645385,
+    "longitude": 126.1473531,
+    "location": "Barangay Calamba, Maragusan, Davao de Oro"
+   },
+   "source": "https://www.openstreetmap.org/node/7159866285"
+  },
+  {
+   "kind": "destination",
+   "slug": "magnaga-waters-beach-resort-sample",
+   "name": "Magnaga Waters Beach Resort [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.155,
+    "longitude": 125.889,
+    "location": "Barangay Magnaga, Pantukan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.1733506,
+    "longitude": 125.8941046,
+    "location": "Barangay Magnaga, Pantukan, Davao de Oro"
+   },
+   "source": "https://www.openstreetmap.org/node/3931523864"
+  },
+  {
+   "kind": "destination",
+   "slug": "passig-islet-aqua-eco-park-sample",
+   "name": "Passig Islet Aqua Eco Park [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.8772,
+    "longitude": 125.4325,
+    "location": "Barangay Bato, Santa Cruz, Davao del Sur",
+    "itinerary_role": "sightseeing"
+   },
+   "after": {
+    "latitude": 6.7866814,
+    "longitude": 125.3950257,
+    "location": "Barangay Bato, Santa Cruz, Davao del Sur",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/166717942",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "camp-sabros-sample",
+   "name": "Camp Sabros [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.9583,
+    "longitude": 125.2667,
+    "location": "Sitio Baras, Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9051616,
+    "longitude": 125.3472521,
+    "location": "Sitio Baras, Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "source": "https://www.openstreetmap.org/way/534355689"
+  },
+  {
+   "kind": "destination",
+   "slug": "virgin-falls-sample",
+   "name": "Virgin Falls [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.938,
+    "longitude": 125.269,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9164898,
+    "longitude": 125.3259493,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "source": "https://www.openstreetmap.org/node/5180942912"
+  },
+  {
+   "kind": "destination",
+   "slug": "kublai-art-garden-agong-house-sample",
+   "name": "Kublai Art Garden (Agong House) [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.942,
+    "longitude": 125.275,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.911725,
+    "longitude": 125.3477475,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "source": "https://www.openstreetmap.org/way/1024185636"
+  },
+  {
+   "kind": "destination",
+   "slug": "subon-cave-underground-stream-sample",
+   "name": "Sub'on Cave & Underground Stream [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 6.775,
+    "longitude": 125.138,
+    "location": "Barangay Asbang, Matanao, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.6484709,
+    "longitude": 125.1183585,
+    "location": "Barangay Asbang, Matanao, Davao del Sur"
+   },
+   "source": "https://www.openstreetmap.org/node/6917099769"
+  },
+  {
+   "kind": "destination",
+   "slug": "jardin-de-senorita-mountain-resort-sample",
+   "name": "Jardin de Señorita Mountain Resort [SAMPLE]",
+   "basis": "pin of the same establishment in the DOT stay list",
+   "before": {
+    "latitude": 6.948,
+    "longitude": 125.281,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.9302658,
+    "longitude": 125.3304084,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "montefrio-garden-resort-sample",
+   "name": "Montefrio Garden Resort [SAMPLE]",
+   "basis": "pin of the same establishment in the DOT stay list",
+   "before": {
+    "latitude": 6.946,
+    "longitude": 125.279,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.916706,
+    "longitude": 125.26978,
+    "location": "Barangay Kapatagan, Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-dinor-peak-sample",
+   "name": "Mount Dinor Peak [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.921,
+    "longitude": 125.362,
+    "location": "Barangay Sibulan, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.8970624,
+    "longitude": 125.3888941,
+    "location": "Barangay Sibulan, Santa Cruz, Davao del Sur"
+   },
+   "source": "https://www.openstreetmap.org/node/8380191075"
+  },
+  {
+   "kind": "destination",
+   "slug": "cape-san-agustin-historic-lighthouses-sample",
+   "name": "Cape San Agustin & Historic Lighthouses [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.273,
+    "longitude": 126.195,
+    "location": "Barangay Lavigan, Governor Generoso, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.2698904,
+    "longitude": 126.1930195,
+    "location": "Barangay Lavigan, Governor Generoso, Davao Oriental"
+   },
+   "source": "https://www.openstreetmap.org/node/1271041049"
+  },
+  {
+   "kind": "destination",
+   "slug": "san-victor-island-sample",
+   "name": "San Victor Island [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.595,
+    "longitude": 126.588,
+    "location": "Barangay San Victor, Baganga, Davao Oriental",
+    "itinerary_role": "sightseeing"
+   },
+   "after": {
+    "latitude": 7.6639326,
+    "longitude": 126.5593746,
+    "location": "Barangay San Victor, Baganga, Davao Oriental",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/62151847",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "carolina-lake-sample",
+   "name": "Carolina Lake [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.525,
+    "longitude": 126.538,
+    "location": "Barangay Lamiawan, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.5148786,
+    "longitude": 126.5721915,
+    "location": "Barangay Lamiawan, Baganga, Davao Oriental"
+   },
+   "source": "https://www.openstreetmap.org/way/783620073"
+  },
+  {
+   "kind": "destination",
+   "slug": "centennial-balite-tree-500-year-old-balite-sample",
+   "name": "Centennial Balite Tree (500-Year-Old Balite) [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 6.585,
+    "longitude": 126.128,
+    "location": "Barangay Magdug, Governor Generoso, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.5367672,
+    "longitude": 126.0987984,
+    "location": "Barangay Magdug, Governor Generoso, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-hamiguitan-natural-science-museum-sample",
+   "name": "Mount Hamiguitan Natural Science Museum [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.758,
+    "longitude": 126.125,
+    "location": "Barangay San Roque, San Isidro, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.7349556,
+    "longitude": 126.1413744,
+    "location": "Barangay San Roque, San Isidro, Davao Oriental"
+   },
+   "source": "https://www.openstreetmap.org/node/6593377426"
+  },
+  {
+   "kind": "destination",
+   "slug": "waniban-island-sample",
+   "name": "Waniban Island [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.875,
+    "longitude": 126.28,
+    "location": "Pujada Bay, Mati City, Davao Oriental",
+    "itinerary_role": "sightseeing"
+   },
+   "after": {
+    "latitude": 6.8322894,
+    "longitude": 126.2740039,
+    "location": "Pujada Bay, Mati City, Davao Oriental",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/69706191",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "pintatagan-coastal-overlook-sample",
+   "name": "Pintatagan Coastal Overlook [SAMPLE]",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.035,
+    "longitude": 126.015,
+    "location": "Barangay Pintatagan, Banaybanay, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.0740692,
+    "longitude": 125.9577938,
+    "location": "Barangay Pintatagan, Banaybanay, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "san-agustin-botanical-park-sample",
+   "name": "San Agustin Botanical Park [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.415,
+    "longitude": 125.792,
+    "location": "Barangay San Agustin, Tagum City, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.4845626,
+    "longitude": 125.8359855,
+    "location": "Barangay San Agustin, Tagum City, Davao del Norte"
+   },
+   "source": "https://www.openstreetmap.org/node/13196867440"
+  },
+  {
+   "kind": "destination",
+   "slug": "vanishing-island-arboles-island-sample",
+   "name": "Vanishing Island (Arboles Island) [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.161,
+    "longitude": 125.665,
+    "location": "Barangay Tambo, Babak District, Island Garden City of Samal",
+    "itinerary_role": "sightseeing"
+   },
+   "after": {
+    "latitude": 7.1578449,
+    "longitude": 125.6816988,
+    "location": "Barangay Tambo, Babak District, Island Garden City of Samal",
+    "itinerary_role": "excluded"
+   },
+   "source": "https://www.openstreetmap.org/way/31754135",
+   "boat_only": true
+  },
+  {
+   "kind": "destination",
+   "slug": "canibad-secret-paradise-beach-sample",
+   "name": "Canibad Secret Paradise Beach [SAMPLE]",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 7.135,
+    "longitude": 125.765,
+    "location": "Barangay Aundanao, Island Garden City of Samal"
+   },
+   "after": {
+    "latitude": 7.0880075,
+    "longitude": 125.7819316,
+    "location": "Barangay Aundanao, Island Garden City of Samal"
+   },
+   "source": "https://www.openstreetmap.org/node/6319309208"
+  },
+  {
+   "kind": "destination",
+   "slug": "dahican-beach",
+   "name": "Dahican Beach",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.9553,
+    "longitude": 126.2758,
+    "location": "Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9243488,
+    "longitude": 126.2808986,
+    "location": "Mati City, Davao Oriental"
+   },
+   "source": "https://www.openstreetmap.org/way/651370443"
+  },
+  {
+   "kind": "destination",
+   "slug": "waniban-island",
+   "name": "Waniban Island",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.853713,
+    "longitude": 126.241762,
+    "location": "Pujada Bay, Mati City"
+   },
+   "after": {
+    "latitude": 6.8322894,
+    "longitude": 126.2740039,
+    "location": "Pujada Bay, Mati City"
+   },
+   "source": "https://www.openstreetmap.org/way/69706191"
+  },
+  {
+   "kind": "destination",
+   "slug": "pujada-bay-protected-landscape-and-seascape",
+   "name": "Pujada Bay Protected Landscape and Seascape",
+   "basis": "Mati Baywalk, the mapped shore access to the bay",
+   "before": {
+    "latitude": 6.853713,
+    "longitude": 126.241762,
+    "location": "Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.9500185,
+    "longitude": 126.2167806,
+    "location": "Mati City, Davao Oriental"
+   },
+   "source": "https://www.openstreetmap.org/node/12292988719"
+  },
+  {
+   "kind": "destination",
+   "slug": "babu-santa-beach",
+   "name": "Babu Santa Beach",
+   "basis": "mapped feature",
+   "before": {
+    "latitude": 6.949323,
+    "longitude": 125.668768,
+    "location": "Talikud Island, Island Garden City of Samal"
+   },
+   "after": {
+    "latitude": 6.9496144,
+    "longitude": 125.6691807,
+    "location": "Talikud Island, Island Garden City of Samal"
+   },
+   "source": "https://www.openstreetmap.org/relation/14960755"
+  },
+  {
+   "kind": "accommodation",
+   "slug": "leticia-by-the-sea",
+   "name": "Leticia by the Sea",
+   "basis": "barangay centre (the exact spot is not mapped)",
+   "before": {
+    "latitude": 7.00841,
+    "longitude": 125.67376,
+    "location": "Brgy. Santa Cruz, Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.937514,
+    "longitude": 125.7176187,
+    "location": "Brgy. Santa Cruz, Island Garden City of Samal, Davao del Norte"
+   }
+  }
+ ],
+ "note": "Fictional sample places were put on mapped roads inside the town they name (beach and coastal ones by the shore). Real places use the mapped feature, or the barangay centre when the exact spot is not mapped. Islands reached only by boat are left out of automatic itineraries, like Oak Island already is, because the planner cannot time boat trips.",
+ "prices_note": "Fictional stays whose nightly rate contradicted the price band they are labelled with: the rate and its rooms were raised to fit the label, or the label was lowered to fit the rate where the town has no other budget stay.",
+ "prices": [
+  {
+   "kind": "accommodation",
+   "name": "Sample Central City Hotel [SAMPLE]",
+   "tier": "Mid-range",
+   "before": 1800.0,
+   "after": 2800,
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "before": [
+      1500.0,
+      1900.0
+     ],
+     "after": [
+      2350,
+      2950
+     ]
+    },
+    {
+     "name": "Deluxe Room",
+     "before": [
+      2000.0,
+      2600.0
+     ],
+     "after": [
+      3100,
+      4050
+     ]
+    }
+   ],
+   "slug": "sample-central-city-hotel-sample"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Coastal Road Resort [SAMPLE]",
+   "tier": "Premium",
+   "before": 3500.0,
+   "after": 7500,
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "before": [
+      3000.0,
+      3800.0
+     ],
+     "after": [
+      6450,
+      8150
+     ]
+    },
+    {
+     "name": "Pool Villa",
+     "before": [
+      5500.0,
+      7500.0
+     ],
+     "after": [
+      11800,
+      16050
+     ]
+    }
+   ],
+   "slug": "sample-coastal-road-resort-sample"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample East Island Resort [SAMPLE]",
+   "tier": "Premium",
+   "before": 4200.0,
+   "after": 7500,
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "before": [
+      3600.0,
+      4600.0
+     ],
+     "after": [
+      6450,
+      8200
+     ]
+    },
+    {
+     "name": "Suite",
+     "before": [
+      6000.0,
+      8000.0
+     ],
+     "after": [
+      10700,
+      14300
+     ]
+    }
+   ],
+   "slug": "sample-east-island-resort-sample"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Central City Hotel North [SAMPLE]",
+   "before": 1600.0,
+   "after": 1600.0,
+   "rooms": [],
+   "slug": "sample-central-city-hotel-north-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Coastal Beach Resort North [SAMPLE]",
+   "before": 2400.0,
+   "after": 2400.0,
+   "rooms": [],
+   "slug": "sample-coastal-beach-resort-north-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Western Bay Beach Resort [SAMPLE]",
+   "before": 2200.0,
+   "after": 2200.0,
+   "rooms": [],
+   "slug": "sample-western-bay-beach-resort-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Bay City Hotel East [SAMPLE]",
+   "before": 1700.0,
+   "after": 1700.0,
+   "rooms": [],
+   "slug": "sample-bay-city-hotel-east-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Southern City Hotel [SAMPLE]",
+   "before": 1500.0,
+   "after": 1500.0,
+   "rooms": [],
+   "slug": "sample-southern-city-hotel-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  },
+  {
+   "kind": "accommodation",
+   "name": "Sample Inland Farm Stay [SAMPLE]",
+   "before": 1500.0,
+   "after": 1500.0,
+   "rooms": [],
+   "slug": "sample-inland-farm-stay-sample",
+   "tier_before": "Mid-range",
+   "tier_after": "Budget-Friendly"
+  }
+ ]
+}

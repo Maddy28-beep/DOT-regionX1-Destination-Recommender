@@ -99,6 +99,13 @@ final class RestaurantMealGuard
     /** Said under a meal whose restaurant has no opening hours on record. */
     public const HOURS_UNKNOWN = 'Opening hours are not on record, so call before you go. ';
 
+    /** The travel inside a meal block, so its hour is not read as an hour of eating. */
+    public static function travelNote(int $roundTripMinutes): string
+    {
+        return $roundTripMinutes === 0 ? 'No extra travel. '
+            : 'This time includes up to '.(int) ceil($roundTripMinutes / 2).' min of travel each way, with at least 30 min to eat. ';
+    }
+
     /** What a meal must say about its restaurant's hours: nothing when they are on record. */
     public static function hoursNote(Restaurant $restaurant): string
     {
