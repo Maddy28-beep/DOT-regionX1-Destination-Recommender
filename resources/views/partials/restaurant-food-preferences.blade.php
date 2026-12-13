@@ -4,6 +4,8 @@
     $confirmed = $restaurant->foodPreferences()->confirmed()->pluck('preference')->all();
     $evidence = $restaurant->foodPreferences->keyBy('preference');
     $dietary = \App\Support\DietaryInformation::current($restaurant);
+    // Made-up evidence is never shown as a certificate: in the defense view it reads as a listed option to confirm with the restaurant.
+    $plain = fn ($origin) => \App\Support\DemoPresentation::hidesLabels() && in_array($origin, ['synthetic', 'demonstration'], true);
     $others = collect($dietary)->except(array_keys(\App\Models\RestaurantFoodPreference::OPTIONS))
         ->filter(fn ($row) => $row['support'] !== 'unknown' && ($row['origin'] !== 'demonstration' || config('food_restrictions.demo_mode')));
 @endphp
@@ -18,8 +20,10 @@
             $stated = ! $isConfirmed && $row['support'] !== 'unknown' && ($row['origin'] !== 'demonstration' || config('food_restrictions.demo_mode'));
         @endphp
         <div class="food-preferences__row">
-            <div class="food-preferences__heading"><strong>{{ $label }}</strong><span class="food-preferences__status {{ ($isConfirmed || ($stated && $row['support'] === 'supported')) ? 'is-confirmed' : '' }}">{{ ($row['origin'] ?? null) === 'synthetic' ? 'Synthetic data' : ($isConfirmed ? ($key === 'halal_certified' ? 'Confirmed' : 'Available') : ($stated ? \App\Support\DietaryInformation::label($row['support']) : 'Not confirmed')) }}</span></div>
-            @if ($isConfirmed)
+            <div class="food-preferences__heading"><strong>{{ $label }}</strong><span class="food-preferences__status {{ ($isConfirmed || ($stated && $row['support'] === 'supported')) ? 'is-confirmed' : '' }}">{{ $plain($row['origin'] ?? null) ? ($row['support'] === 'supported' ? 'Listed' : \App\Support\DietaryInformation::label($row['support'])) : (($row['origin'] ?? null) === 'synthetic' ? 'Synthetic data' : ($isConfirmed ? ($key === 'halal_certified' ? 'Confirmed' : 'Available') : ($stated ? \App\Support\DietaryInformation::label($row['support']) : 'Not confirmed'))) }}</span></div>
+            @if ($plain($row['origin'] ?? null))
+                <p><small>{{ \App\Support\DietaryInformation::originLabel($row['origin']) }}</small></p>
+            @elseif ($isConfirmed)
                 <p>{{ $record->evidence }}</p>
                 @if ($key === 'halal_certified')<p>{{ $record->certifier }} · {{ $record->certificate_reference }}<br>{{ $record->coverage }}<br>Valid until {{ $record->expires_on->format('j M Y') }}</p>@endif
                 <p><a href="{{ $record->source_url }}" target="_blank" rel="noopener noreferrer">{{ $record->source_name }}</a> · Checked {{ $record->checked_on->format('j M Y') }}</p>
@@ -31,7 +35,7 @@
     @foreach ($others as $attribute => $row)
         <div class="food-preferences__row">
             <div class="food-preferences__heading"><strong>{{ \App\Models\RestaurantFoodPreference::attributes()[$attribute] }}</strong>
-                <span class="food-preferences__status {{ $row['support'] === 'supported' ? 'is-confirmed' : '' }}">{{ $row['origin'] === 'synthetic' ? 'Synthetic data' : \App\Support\DietaryInformation::label($row['support']) }}</span></div>
+                <span class="food-preferences__status {{ $row['support'] === 'supported' ? 'is-confirmed' : '' }}">{{ $row['origin'] === 'synthetic' && ! \App\Support\DemoPresentation::hidesLabels() ? 'Synthetic data' : \App\Support\DietaryInformation::label($row['support']) }}</span></div>
             <p><small>{{ \App\Support\DietaryInformation::originLabel($row['origin']) }}</small></p>
         </div>
     @endforeach

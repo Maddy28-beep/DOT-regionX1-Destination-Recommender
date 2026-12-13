@@ -571,6 +571,8 @@
                     @php $featuredProvenance = app(\App\Support\SampleData::class)->status($featuredDestination); @endphp
                     @if ($featuredProvenance === \App\Support\SampleData::OFFICIAL)
                         <p class="dpost-banner__blurb">Region XI's highest-rated destination &mdash; a DOT-accredited must-see that sets the bar for every other stop on your itinerary.</p>
+                    @elseif (\App\Support\DemoPresentation::hidesLabels())
+                        <p class="dpost-banner__blurb">A featured place to start your Davao Region trip.</p>
                     @elseif ($featuredProvenance === \App\Support\SampleData::SAMPLE)
                         <p class="dpost-banner__blurb">A featured sample place &mdash; a temporary demonstration record, shown while the official DOT list is being completed.</p>
                     @else
@@ -629,7 +631,7 @@
         <div class="section-head">
             <div>
                 <h2 class="poster-title" style="color:var(--ocean-teal-dark);">Your Davao days, planned around you</h2>
-                <p>ExploreDVO connects travelers directly with destinations, stays, and experiences across the Davao Region. Official DOT records are marked DOT Accredited; temporary demonstration records are marked Sample Data.</p>
+                <p>ExploreDVO connects travelers directly with destinations, stays, and experiences across the Davao Region. Official DOT records are marked DOT Accredited{{ \App\Support\DemoPresentation::hidesLabels() ? '.' : '; temporary demonstration records are marked Sample Data.' }}</p>
             </div>
         </div>
 
@@ -661,7 +663,7 @@
                     </svg>
                 </div>
                 <h3>Accredited means accredited</h3>
-                <p>Official DOT Region XI records are marked DOT Accredited, temporary demonstration records are marked Sample Data, and anything we cannot confirm is marked Not Yet Verified.</p>
+                <p>Official DOT Region XI records are marked DOT Accredited{{ \App\Support\DemoPresentation::hidesLabels() ? ', so you can tell at a glance which places hold one.' : ', temporary demonstration records are marked Sample Data, and anything we cannot confirm is marked Not Yet Verified.' }}</p>
             </div>
             <div class="feature-card">
                 <div class="feature-stamp feature-stamp--ocean">

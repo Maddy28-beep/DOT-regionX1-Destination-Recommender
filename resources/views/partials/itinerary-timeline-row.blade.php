@@ -54,6 +54,9 @@
         default => 'DOT accreditation not verified',
     } : null;
     $accreditationOk = $listing && app(\App\Support\SampleData::class)->status($listing) === \App\Support\SampleData::OFFICIAL;
+    if ($listing && ! $accreditationOk && \App\Support\DemoPresentation::hidesLabels()) {
+        $accreditationLabel = \App\Support\SampleData::label(app(\App\Support\SampleData::class)->status($listing));   // the (i) mark only, in two words
+    }
 
     $hours = $listing && filled($listing->hours ?? null) && \App\Support\OpeningHours::windows($listing->hours) !== null
         ? $listing->hours
@@ -286,7 +289,8 @@
                                         <li>Support {{ $pairing['support'] }}%</li>
                                         <li>Based on {{ $pairing['trips'] }} {{ \Illuminate\Support\Str::plural('trip', $pairing['trips']) }}</li>
                                     </ul>
-                                    @if ($pairing['simulated'] === 'all')
+                                    @if (\App\Support\DemoPresentation::hidesLabels())
+                                    @elseif ($pairing['simulated'] === 'all')
                                         <p class="pairing-why__note">These are simulated demonstration trips, not real traveller visits.</p>
                                     @elseif ($pairing['simulated'] === 'some')
                                         <p class="pairing-why__note">Includes simulated demonstration trips.</p>
@@ -392,7 +396,7 @@
                                 <li class="tl-idea">
                                     <h5 class="tl-idea__title">
                                         <a href="{{ route('souvenir-centers.show', $idea['shop']) }}">{{ $idea['shop']->displayName() }}</a>
-                                        @if (app(\App\Support\SampleData::class)->isSample($idea['shop']))<span class="tl-idea__sample">Sample data</span>@endif
+                                        @if (! \App\Support\DemoPresentation::hidesLabels() && app(\App\Support\SampleData::class)->isSample($idea['shop']))<span class="tl-idea__sample">Sample data</span>@endif
                                     </h5>
                                     <p class="tl-idea__meta">Souvenir shop &middot; Approx. {{ rtrim(rtrim(number_format($idea['km'], 1), '0'), '.') }} km from your accommodation</p>
                                     <p class="tl-idea__hours"><x-icon name="clock" aria-hidden="true" /> Opening hours not listed &mdash; check before visiting</p>

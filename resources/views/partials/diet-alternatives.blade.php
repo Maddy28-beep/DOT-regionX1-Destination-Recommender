@@ -21,7 +21,7 @@
                             @php
                                 $supported = $dietary['state'] === 'supported';
                                 $word = $supported
-                                    ? 'supported ('.($dietary['basis'] === 'declared' ? 'declared by the restaurant, not verified' : ($dietary['basis'] === 'demonstration' ? 'demonstration data, not real' : 'verified')).')'
+                                    ? 'supported ('.($dietary['basis'] === 'declared' ? 'declared by the restaurant, not verified' : ($dietary['basis'] === 'demonstration' ? (\App\Support\DemoPresentation::hidesLabels() ? 'please confirm with the restaurant' : 'demonstration data, not real') : 'verified')).')'
                                     : 'not confirmed';
                             @endphp
                             <span class="diet-chip" style="padding:2px 9px; border-radius:99px; font-size:.82rem; border:1px solid {{ $supported ? '#9cc79c' : '#c9c9c9' }}; background:{{ $supported ? '#eef6ee' : '#f3f3f3' }};">

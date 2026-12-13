@@ -591,7 +591,7 @@ final class FoodRestrictions
         $demo = in_array(Record::DEMONSTRATION, $fit['basis'], true);
         // Short: the restaurant's name is already the meal's title. "Meets vegetarian (synthetic data)."
         $text = 'Meets '.self::list($restrictions)
-            .($demo ? ' (synthetic data).' : (in_array(Record::DECLARED, $fit['basis'], true) ? ' (declared by the establishment).' : ' (confirmed).'));
+            .($demo ? (DemoPresentation::hidesLabels() ? '. Please confirm with the restaurant.' : ' (synthetic data).') : (in_array(Record::DECLARED, $fit['basis'], true) ? ' (declared by the establishment).' : ' (confirmed).'));
 
         if (array_filter($restrictions, fn ($r) => $r['kind'] === 'allergen') !== []) {
             $text .= ' Tell them about your allergy.';

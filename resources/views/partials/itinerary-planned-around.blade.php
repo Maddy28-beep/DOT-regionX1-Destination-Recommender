@@ -34,7 +34,9 @@
     <section class="itin-side__card itin-ops" id="itin-ops" aria-labelledby="itin-ops-title">
         <h2 id="itin-ops-title"><x-icon :name="$isRentalCar ? 'key' : 'van'" /> {{ $isRentalCar ? 'Rent-a-car operators near you' : 'Tour operators for your pick-up' }}</h2>
         <p class="itin-ops__lead">
-            @if ($anySampleOperator)
+            @if (\App\Support\DemoPresentation::hidesLabels() && $anySampleOperator)
+                Close to your start. They set the time, place and price, so confirm with them first.
+            @elseif ($anySampleOperator)
                 Close to your start. Operators marked sample data are not DOT-verified. They set the time, place and price, so confirm with them first.
             @else
                 DOT-accredited, close to your start. They set the time, place and price, so confirm with them first.

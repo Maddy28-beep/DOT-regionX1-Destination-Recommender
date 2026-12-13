@@ -280,7 +280,7 @@ class ChatbotReplyGuard
             function ($m) use ($matcher, $named, $original, &$sample, &$unverified) {
                 [$mention, $offset] = $m[0];
                 $status = $this->sampleData->status($named[$matcher[1][mb_strtolower($mention)]][0]);
-                if ($status === SampleData::OFFICIAL) {
+                if ($status === SampleData::OFFICIAL || \App\Support\DemoPresentation::hidesLabels()) {
                     return $mention;
                 }
 

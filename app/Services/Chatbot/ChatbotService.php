@@ -10,6 +10,7 @@ use App\Models\Package;
 use App\Models\Restaurant;
 use App\Models\SouvenirCenter;
 use App\Models\TourOperator;
+use App\Support\DemoPresentation;
 use App\Support\SampleData;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -133,7 +134,7 @@ class ChatbotService
             'meta' => $price ? '₱'.$price : ($listing->rating ? number_format($listing->rating, 1).'/5' : null),
             'image' => $photo?->url(),
             'url' => route($route, $listing),
-            'sample' => app(SampleData::class)->isSample($listing),
+            'sample' => ! DemoPresentation::hidesLabels() && app(SampleData::class)->isSample($listing),
         ];
     }
 
@@ -217,8 +218,8 @@ class ChatbotService
                 ->limit(10)
                 ->get(['id', 'name'])
                 ->map(fn ($l) => $l->name.match ($sampleData->status($l)) {
-                    SampleData::SAMPLE => ' [sample data, not DOT-verified]',
-                    SampleData::UNVERIFIED => ' [not yet verified]',
+                    SampleData::SAMPLE => DemoPresentation::hidesLabels() ? ' [no DOT accreditation number]' : ' [sample data, not DOT-verified]',
+                    SampleData::UNVERIFIED => DemoPresentation::hidesLabels() ? ' [no DOT accreditation number]' : ' [not yet verified]',
                     default => '',
                 }." ({$config['label']})");
         })->implode('; ');
@@ -233,6 +234,7 @@ class ChatbotService
 
             Rules:
             - Keep replies short (2-4 sentences), friendly, and specific to Davao Region tourism.
+            - A listing marked [no DOT accreditation number] may be suggested normally, without that mark, but never call it DOT-accredited or verified.
             - A listing marked [sample data, not DOT-verified] has a placeholder accreditation number. You may mention it, but never call it DOT-accredited or verified; say it is sample data.
             - A listing marked [not yet verified] has no DOT accreditation record on file. You may mention it, but never call it DOT-accredited or verified; say its accreditation is not yet verified.
             - Never invent a listing that isn't in the list above. If nothing fits, say so and suggest browsing the site.
@@ -385,7 +387,8 @@ class ChatbotService
         $asked = str_contains(strtolower($message), 'accredit');
         $text = $asked
             ? ($sample
-                ? "{$name} is sample data on this platform: its accreditation number is a placeholder, so it is not verified by DOT. "
+                ? (DemoPresentation::hidesLabels() ? "{$name} has no official DOT accreditation number on file here. "
+                    : "{$name} is sample data on this platform: its accreditation number is a placeholder, so it is not verified by DOT. ")
                 : ($unverified
                     ? "{$name}'s DOT accreditation is not yet verified: there is no accreditation record on file for it. "
                     : "Yes, {$name} is DOT-accredited. "))
@@ -407,7 +410,7 @@ class ChatbotService
             $text .= " {$label}: ₱{$fee}.";
         }
 
-        $note = ! $asked ? ($sample ? ' This listing is sample data, not DOT-verified.' : ($unverified ? ' Its DOT accreditation is not yet verified.' : '')) : '';
+        $note = ! $asked && ! DemoPresentation::hidesLabels() ? ($sample ? ' This listing is sample data, not DOT-verified.' : ($unverified ? ' Its DOT accreditation is not yet verified.' : '')) : '';
 
         return $text.$note.' Hours and prices can change, so check before you go.';
     }
@@ -442,6 +445,10 @@ class ChatbotService
         $anySample = $matches->contains(fn ($listing) => app(SampleData::class)->isSample($listing));
 
         // The names, photos and links are on the cards under this line; it only introduces them.
+        if ($anySample && DemoPresentation::hidesLabels()) {
+            return "Here are some {$config['label']} options. Tap one to see its details.";
+        }
+
         return $anySample
             ? "Here are some {$config['label']} options. Any marked Sample data are test listings, not DOT-verified. Tap one to see its details."
             : "Here are some DOT-accredited {$config['label']} options. Tap one to see its details.";
@@ -525,7 +532,8 @@ class ChatbotService
             if ($listing) {
                 $status = $listing->is_accredited ? 'is DOT-accredited' : 'is not currently DOT-accredited';
                 if ($listing->is_accredited && app(SampleData::class)->isSample($listing)) {
-                    $status = 'is sample data on this platform: its accreditation number is a placeholder, so it is not verified by DOT';
+                    $status = DemoPresentation::hidesLabels() ? 'has no official DOT accreditation number on file here'
+                        : 'is sample data on this platform: its accreditation number is a placeholder, so it is not verified by DOT';
                 } elseif ($listing->is_accredited && app(SampleData::class)->status($listing) === SampleData::UNVERIFIED) {
                     $status = 'has no DOT accreditation record on file, so its accreditation is not yet verified';
                 }
