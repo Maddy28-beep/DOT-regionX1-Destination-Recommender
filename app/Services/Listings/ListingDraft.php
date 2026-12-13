@@ -11,7 +11,6 @@ use App\Models\Promotion;
 use App\Services\Amenities\AmenityStore;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * What an establishment changes on its listing waits for DOT before travelers see it.
@@ -101,11 +100,19 @@ class ListingDraft
         if (! $draft) {
             return;
         }
-        DB::transaction(function () use ($draft) {
-            foreach ($draft->changes as $change) {
-                $this->removeItem($change);
+        $this->remove($draft);
+    }
+
+    /** Take a submission away with the photos and offers that were only waiting in it. What DOT already approved stays on the listing. */
+    public function remove(ListingSubmission $submission): void
+    {
+        DB::transaction(function () use ($submission) {
+            if ($submission->status !== ListingSubmission::APPROVED) {
+                foreach ($submission->changes as $change) {
+                    $this->removeItem($change);
+                }
             }
-            $draft->delete();
+            $submission->delete();
         });
     }
 
@@ -173,7 +180,8 @@ class ListingDraft
                 break;
             case 'photo':
                 if ($photo = ListingPhoto::withoutGlobalScopes()->find($payload['id'] ?? 0)) {
-                    $photo->update(['review_status' => null]);
+                    $hasCover = ListingPhoto::where('listing_kind', $photo->listing_kind)->where('listing_id', $photo->listing_id)->where('is_primary', true)->exists();
+                    $photo->update(['review_status' => null, 'is_primary' => $photo->is_primary && ! $hasCover]);
                     if ($listing && ! empty($payload['amenity'])) {
                         app(AmenityStore::class)->add($submission->listing_kind, $listing, $payload['amenity']);
                     }
@@ -194,11 +202,22 @@ class ListingDraft
         }
     }
 
+    /** A waiting photo or offer its owner took down leaves the draft or submission; one left with nothing in it goes too. */
+    public function forgetItem(string $kind, int $id): void
+    {
+        foreach (ListingChange::where('kind', $kind)->where('payload->id', $id)->get() as $change) {
+            $submission = ListingSubmission::find($change->listing_submission_id);
+            $change->delete();
+            if ($submission && $submission->status !== ListingSubmission::APPROVED && ! $submission->changes()->exists()) {
+                $submission->delete();
+            }
+        }
+    }
+
     private function removeItem(ListingChange $change): void
     {
         if ($change->kind === 'photo' && ($photo = ListingPhoto::withoutGlobalScopes()->find($change->payload['id'] ?? 0))) {
-            Storage::disk('public')->delete($photo->path);
-            $photo->delete();
+            $photo->deleteWithFile();
         }
         if ($change->kind === 'promotion') {
             Promotion::withoutGlobalScopes()->whereKey($change->payload['id'] ?? 0)->delete();

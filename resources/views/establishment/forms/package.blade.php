@@ -8,9 +8,7 @@
     $status = $package->exists ? $package->status : null;
     $sendable = ! $package->exists || in_array($status, ['draft', 'changes_requested'], true);
     $included = old('inclusions', $package->exists ? $package->inclusions->pluck('item')->all() : []);
-    $text = $package->exists
-        ? $package->itineraryDays->map(fn ($d) => $d->description ? "{$d->title} | {$d->description}" : $d->title)->implode("\n")
-        : '';
+    $text = $package->exists ? \App\Support\ItineraryText::of($package) : '';
     $features = old('features', $package->exists ? app(\App\Services\Amenities\AmenityStore::class)->keys('package', $package) : []);
     $difficulty = old('difficulty', $package->difficulty);
     $action = $package->exists ? route('establishment.packages.update', $package) : route('establishment.packages.store');
@@ -49,7 +47,7 @@
         <div class="ptr-two">
             <div class="field">
                 <label for="pkg_price">Price per person (₱)</label>
-                <input type="number" id="pkg_price" name="price_per_pax" min="0" step="0.01" value="{{ old('price_per_pax', $package->price_per_pax) }}">
+                <input type="number" id="pkg_price" name="price_per_pax" min="0" max="1000000" step="0.01" value="{{ old('price_per_pax', $package->price_per_pax) }}">
             </div>
             <div class="field">
                 <label for="pkg_tier">Budget tier</label>
@@ -70,7 +68,7 @@
     <section id="pane-included" role="tabpanel" aria-labelledby="tab-included" data-pane="included" hidden>
         <span class="ptr-eyebrow">Included in the price</span>
         <div class="ptr-incl">
-            @foreach (\App\Models\Package::INCLUSION_CHOICES as $choice)
+            @foreach ($package->inclusionChoices() as $choice)
                 <label class="ptr-chk"><input type="checkbox" name="inclusions[]" value="{{ $choice }}" @checked(in_array($choice, (array) $included, true))> {{ $choice }}</label>
             @endforeach
         </div>

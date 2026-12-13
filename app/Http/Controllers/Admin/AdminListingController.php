@@ -93,9 +93,9 @@ class AdminListingController extends Controller
         $config = $this->config($type);
         $data = $request->validate($this->rules($type), self::LINK_MESSAGES);
         $data = $this->withNormalisedStatus($this->withoutBlankRole($data));
-        $data = $this->withEncodedResortSettings($type, $data);
+        $data = \Illuminate\Support\Arr::except($this->withEncodedResortSettings($type, $data), ['room_types', 'inclusions']);
 
-        $data['slug'] = $this->uniqueSlug($config['model'], $data['name']);
+        $data['slug'] = \App\Support\ListingSlug::for($config['model'], $data['name']);
 
         foreach (['is_accredited', 'featured'] as $flag) {
             if (array_key_exists($flag, $data)) {
@@ -146,7 +146,7 @@ class AdminListingController extends Controller
 
         $data = $request->validate($this->rules($type, $listing->id), self::LINK_MESSAGES);
         $data = $this->withNormalisedStatus($this->withoutBlankRole($data));
-        $data = $this->withEncodedResortSettings($type, $data);
+        $data = \Illuminate\Support\Arr::except($this->withEncodedResortSettings($type, $data), ['room_types', 'inclusions']);
 
         foreach (['is_accredited', 'featured'] as $flag) {
             if (array_key_exists($flag, $data)) {
@@ -159,11 +159,11 @@ class AdminListingController extends Controller
         $this->syncDietary($request, $type, $listing);
 
         if ($type === 'packages') {
-            $this->syncInclusions($listing, $request->input('inclusions', ''));
+            $this->syncInclusions($listing, (string) $request->input('inclusions'));
         }
 
         if ($type === 'accommodations') {
-            $this->syncRoomTypes($listing, $request->input('room_types', ''));
+            $this->syncRoomTypes($listing, (string) $request->input('room_types'));
         }
 
         return $this->modalSaved($request, route('admin.listings.index', $type), Toast::success("{$config['singular']} updated", "Your changes to \"{$listing->name}\" have been saved.".$this->hoursNote($type, $listing)));
@@ -176,7 +176,7 @@ class AdminListingController extends Controller
             return;
         }
 
-        \App\Support\DietaryInformation::applyVerification($listing, \App\Support\DietaryInformation::validated($request, true, \App\Support\DietaryInformation::current($listing)));
+        \App\Support\DietaryInformation::applyVerification($listing, \App\Support\DietaryInformation::validated($request, true, \App\Support\DietaryInformation::editable($listing)));
     }
 
     /** The ticked amenities (or, for a package, who it suits and what is on the trip), when the form carried them. */
@@ -260,20 +260,6 @@ class AdminListingController extends Controller
         abort_unless(isset(self::TYPES[$type]), 404);
 
         return self::TYPES[$type];
-    }
-
-    private function uniqueSlug(string $modelClass, string $name, ?int $ignoreId = null): string
-    {
-        $base = Str::slug($name);
-        $slug = $base;
-        $i = 2;
-
-        while ($modelClass::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
-            $slug = "{$base}-{$i}";
-            $i++;
-        }
-
-        return $slug;
     }
 
     private function syncInclusions(Package $package, string $inclusions): void
@@ -391,24 +377,42 @@ class AdminListingController extends Controller
         return $data;
     }
 
+    /** A rule for a box with one item per line: $problem names what is wrong with a line, or returns null. */
+    private function eachLine(\Closure $problem): \Closure
+    {
+        return function ($attribute, $value, $fail) use ($problem) {
+            foreach (array_values(array_filter(array_map('trim', preg_split('/\R/u', (string) $value)))) as $i => $line) {
+                if ($what = $problem($line)) {
+                    $fail('Line '.($i + 1).': '.$what);
+
+                    return;
+                }
+            }
+        };
+    }
+
     private function baseRules(string $type, ?int $ignoreId = null): array
     {
         $common = [
-            'name' => ['required', 'string', 'max:150'],
+            'name' => ['bail', 'required', 'string', 'max:150', fn ($attribute, $value, $fail) => Str::slug((string) $value) === '' ? $fail('The name needs at least one letter or number.') : null],
             'location' => ['nullable', 'string', 'max:255'],
-            'region_id' => ['nullable', 'exists:regions,id'],
+            'region_id' => ['bail', 'nullable', 'integer', 'between:1,32767', 'exists:regions,id'],
             'description' => ['nullable', 'string', 'max:1000'],
             'is_accredited' => ['nullable', 'boolean'],
         ];
 
+        // These columns are never empty: needed on a new listing, and never blanked on one that exists.
+        $placed = [...($ignoreId === null ? [] : ['sometimes']), 'required', 'string', 'max:255'];
+
         return match ($type) {
             'destinations' => array_merge($common, [
+                'location' => $placed,
                 'itinerary_role' => ['nullable', Rule::in(array_keys(Destination::ITINERARY_ROLES))],
                 'type' => ['nullable', 'string', 'max:80'],
                 'price_tier' => ['nullable', 'string', 'max:20'],
-                'entry_fee_min' => ['nullable', 'numeric', 'min:0'],
-                'entry_fee_max' => ['nullable', 'numeric', 'min:0', 'gte:entry_fee_min'],
-                'distance_km' => ['nullable', 'numeric', 'min:0'],
+                'entry_fee_min' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
+                'entry_fee_max' => array_merge(['nullable', 'numeric', 'min:0', 'max:1000000'], request()->filled('entry_fee_min') ? ['gte:entry_fee_min'] : []),
+                'distance_km' => ['nullable', 'numeric', 'min:0', 'max:9999'],
                 'visit_duration' => ['nullable', 'string', 'max:50'],
                 'best_time' => ['nullable', 'string', 'max:80'],
                 'hours' => ['nullable', 'string', 'max:100'],
@@ -417,42 +421,55 @@ class AdminListingController extends Controller
                 'featured' => ['nullable', 'boolean'],
             ]),
             'accommodations' => array_merge($common, [
+                'location' => $placed,
                 'type' => ['nullable', 'string', 'max:80'],
                 'dot_classification' => ['nullable', 'string', 'max:50'],
                 'resort_settings' => ['nullable', 'array'],
                 'resort_settings.*' => [Rule::in(Accommodation::RESORT_SETTINGS)],
                 'price_tier' => ['nullable', 'string', 'max:20'],
-                'price_per_night' => ['nullable', 'numeric', 'min:0'],
+                'price_per_night' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
                 'price_per_day' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
                 'check_in' => ['nullable', 'date_format:H:i'],
                 'check_out' => ['nullable', 'date_format:H:i'],
-                'distance_km' => ['nullable', 'numeric', 'min:0'],
+                'distance_km' => ['nullable', 'numeric', 'min:0', 'max:9999'],
                 'latitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lat'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lat'][1]],
                 'longitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lng'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lng'][1]],
                 'featured' => ['nullable', 'boolean'],
+                'room_types' => ['bail', 'nullable', 'string', 'max:5000', $this->eachLine(function (string $line) {
+                    $parts = array_map('trim', explode('|', $line));
+                    foreach ([1, 2] as $i) {
+                        if (filled($parts[$i] ?? null) && (! is_numeric($parts[$i]) || $parts[$i] < 0 || $parts[$i] > 1000000)) {
+                            return 'a price must be a plain number, for example "Deluxe Suite | 3500 | 5000".';
+                        }
+                    }
+
+                    return $parts[0] === '' ? 'the room needs a name.' : (mb_strlen($parts[0]) > 100 ? 'keep the room name to 100 characters.' : null);
+                })],
             ]),
             'restaurants' => array_merge($common, [
                 'location' => ['required', 'string', 'max:255'],
                 'cuisine_type' => ['nullable', 'string', 'max:80'],
                 'price_tier' => ['nullable', 'string', 'max:20'],
                 'opening_hours' => ['nullable', 'string', 'max:100'],
-                'contact_number' => ['nullable', 'string', 'max:20'],
+                // A restaurant may list two numbers; its column holds 80 characters.
+                'contact_number' => ['nullable', 'string', 'max:80'],
                 'latitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lat'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lat'][1]],
                 'longitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lng'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lng'][1]],
             ]),
             'packages' => array_merge($common, [
                 'duration_label' => ['nullable', 'string', 'max:50'],
-                'duration_days' => ['nullable', 'integer', 'min:1'],
-                'price_per_pax' => ['nullable', 'numeric', 'min:0'],
+                'duration_days' => ['nullable', 'integer', 'min:1', 'max:60'],
+                'price_per_pax' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
                 'price_tier' => ['nullable', 'string', 'max:20'],
                 'type' => ['nullable', 'string', 'max:80'],
                 'provider_name' => ['nullable', 'string', 'max:150'],
-                'tour_operator_id' => ['nullable', 'exists:tour_operators,id'],
+                'tour_operator_id' => ['bail', 'nullable', 'integer', 'exists:tour_operators,id'],
                 'latitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lat'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lat'][1]],
                 'longitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lng'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lng'][1]],
                 'featured' => ['nullable', 'boolean'],
                 'difficulty' => ['nullable', Rule::in(array_keys(\App\Support\Amenities::DIFFICULTY))],
                 'accessibility_note' => ['nullable', 'string', 'max:300'],
+                'inclusions' => ['bail', 'nullable', 'string', 'max:5000', $this->eachLine(fn (string $line) => mb_strlen($line) > 150 ? 'keep it to 150 characters.' : null)],
             ]),
             'souvenir-centers' => array_merge($common, [
                 'latitude' => ['nullable', 'numeric', 'between:'.EstablishmentDashboardController::REGION_BOUNDS['lat'][0].','.EstablishmentDashboardController::REGION_BOUNDS['lat'][1]],

@@ -15,9 +15,7 @@
     };
 
     // One line per day, "Title | Description", matching what the form posts back.
-    $itineraryText = $establishment->listing_kind === 'package'
-        ? $listing->itineraryDays->map(fn ($day) => $day->description ? "{$day->title} | {$day->description}" : $day->title)->implode("\n")
-        : '';
+    $itineraryText = $establishment->listing_kind === 'package' ? \App\Support\ItineraryText::of($listing) : '';
 @endphp
 <form method="POST" action="{{ route('establishment.listing.update') }}" id="listing-form">
     @csrf

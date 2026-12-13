@@ -102,6 +102,23 @@ final class DietaryInformation
         return $out;
     }
 
+    /**
+     * The same, as a form may show and save it: only what an establishment declared or DOT verified. A made-up demonstration answer
+     * counts as Unknown here and its "evidence" is left out, so saving a form never turns it into a declaration or a verification.
+     * What visitors are shown now stays in 'shown'.
+     *
+     * @return array<string, array{support: string, origin: ?string, row: ?Record, shown: array{support: string, origin: ?string}}>
+     */
+    public static function editable(Restaurant $restaurant): array
+    {
+        return array_map(function (array $now) {
+            $real = $now['row'] && in_array($now['row']->data_origin, [Record::VERIFIED, Record::DECLARED], true)
+                && ! in_array($now['origin'], [Record::DEMONSTRATION, Record::SYNTHETIC], true);
+
+            return ($real ? $now : ['support' => Record::UNKNOWN, 'origin' => null, 'row' => null]) + ['shown' => ['support' => $now['support'], 'origin' => $now['origin']]];
+        }, self::current($restaurant));
+    }
+
     /** Whether the demonstration overlay is in play for this request. */
     public static function overlayOn(): bool
     {
@@ -145,13 +162,21 @@ final class DietaryInformation
                 $now = $current[$attribute] ?? ['support' => Record::UNKNOWN, 'origin' => null, 'row' => null];
                 $support = $row['support'] ?? Record::UNKNOWN;
                 $stored = $now['row'];
-                $proof = filled($row['source_name'] ?? null) || filled($row['source_url'] ?? null) || filled($row['evidence'] ?? null);
-                $edited = $now['origin'] === Record::VERIFIED && $stored && (
-                    (string) ($row['evidence'] ?? '') !== (string) $stored->evidence || (string) ($row['source_url'] ?? '') !== (string) $stored->source_url
-                    || (string) ($row['source_name'] ?? '') !== (string) $stored->source_name || (string) ($row['checked_on'] ?? '') !== (string) $stored->checked_on?->toDateString()
-                    || (string) ($row['certifier'] ?? '') !== (string) $stored->certifier || (string) ($row['expires_on'] ?? '') !== (string) $stored->expires_on?->toDateString()
-                );
-                if ($support === $now['support'] && ! $edited && ($now['origin'] === Record::VERIFIED || ! $proof)) {
+                $verified = $now['origin'] === Record::VERIFIED;
+                // Compared with what the form was filled with: proof that was already there is not new proof. Emptying a box is a change
+                // to a verification only; a declaration never had to have proof.
+                $edited = false;
+                foreach (['evidence', 'source_url', 'source_name', 'checked_on', 'certifier', 'certificate_reference', 'coverage', 'valid_from', 'expires_on'] as $field) {
+                    // A field the form does not have (only halal has a certificate) is not a change.
+                    if ($verified && ! array_key_exists($field, (array) $row)) {
+                        continue;
+                    }
+                    $was = $stored?->{$field};
+                    $was = $was instanceof \DateTimeInterface ? $was->format('Y-m-d') : str_replace("\r\n", "\n", (string) $was);
+                    $is = str_replace("\r\n", "\n", (string) ($row[$field] ?? ''));
+                    $edited = $edited || ($is !== $was && ($verified || $is !== ''));
+                }
+                if ($support === $now['support'] && ! $edited) {
                     $skip[$attribute] = true;
                 }
             }
@@ -229,7 +254,7 @@ final class DietaryInformation
                 }
 
                 if (($row['support'] ?? Record::UNKNOWN) === Record::UNKNOWN) {
-                    $existing?->delete();
+                    self::forget($existing);
 
                     continue;
                 }
@@ -261,7 +286,7 @@ final class DietaryInformation
                 $existing = Record::query()->where('restaurant_id', $restaurant->id)->where('preference', $attribute)->first();
 
                 if ($support === Record::UNKNOWN) {
-                    $existing?->delete();
+                    self::forget($existing);
 
                     continue;
                 }
@@ -279,6 +304,14 @@ final class DietaryInformation
                 $restaurant->forceFill(['dietary_description' => $payload['description']])->save();
             }
         });
+    }
+
+    /** "Unknown" clears what was declared or verified. A demonstration row belongs to demonstration mode and is left alone. */
+    private static function forget(?Record $existing): void
+    {
+        if ($existing && ! in_array($existing->data_origin, [Record::DEMONSTRATION, Record::SYNTHETIC], true)) {
+            $existing->delete();
+        }
     }
 
     /** How a support state is worded. */

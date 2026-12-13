@@ -80,7 +80,7 @@ class EstablishmentPromotionController extends Controller
     {
         $this->authorizePromotion($request->user('establishment'), $promotion);
 
-        \App\Models\ListingChange::where('kind', 'promotion')->where('payload->id', $promotion->id)->delete();
+        app(ListingDraft::class)->forgetItem('promotion', $promotion->id);
         $promotion->delete();
 
         return back()->with(Toast::success('Promo removed', 'It no longer appears on your listing.'));

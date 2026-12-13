@@ -216,6 +216,10 @@ class AdminDashboardController extends Controller
             ));
         }
 
+        if ($other = $this->otherPartnerOf($establishment, (int) $establishment->matched_listing_id)) {
+            return back()->with(Toast::error('That listing already has a partner', "{$other->business_name} ({$other->email}) manages it. Link this account to another listing first."));
+        }
+
         $establishment->update([
             'status' => 'approved',
             'reviewed_by' => $request->user('admin')->id,
@@ -226,16 +230,38 @@ class AdminDashboardController extends Controller
         return back()->with(Toast::success('Establishment approved', "{$establishment->business_name} is now able to sign in."));
     }
 
+    /** Turns a registration down, or takes access away from a partner who had it (they are signed out on their next page). */
     public function rejectEstablishment(Request $request, EstablishmentAccount $establishment)
     {
+        $had = $establishment->status === 'approved';
         $establishment->update([
             'status' => 'rejected',
             'reviewed_by' => $request->user('admin')->id,
             'reviewed_at' => now(),
-            'review_note' => 'Rejected via DOT Admin portal.',
+            'review_note' => $had ? 'Access removed via DOT Admin portal.' : 'Rejected via DOT Admin portal.',
         ]);
 
+        if ($had) {
+            return back()->with(Toast::success('Access removed', "{$establishment->business_name} can no longer sign in. Its listing is unchanged."));
+        }
+
         return back()->with(Toast::success('Establishment rejected', "{$establishment->business_name} is marked as rejected. Nothing is sent automatically, so let them know directly."));
+    }
+
+    /** Puts a rejected registration back in the queue, so a mistaken rejection is not final. */
+    public function reconsiderEstablishment(EstablishmentAccount $establishment)
+    {
+        abort_unless($establishment->status === 'rejected', 422);
+        $establishment->update(['status' => 'pending', 'reviewed_by' => null, 'reviewed_at' => null, 'review_note' => null]);
+
+        return back()->with(Toast::success('Back in review', "{$establishment->business_name} is pending again. Approve it when you are ready."));
+    }
+
+    /** Another account that manages, or waits to manage, the same listing. One listing has one partner. */
+    private function otherPartnerOf(EstablishmentAccount $establishment, int $listingId): ?EstablishmentAccount
+    {
+        return EstablishmentAccount::where('listing_kind', $establishment->listing_kind)->where('matched_listing_id', $listingId)
+            ->where('users.id', '!=', $establishment->id)->where('users.status', '!=', 'rejected')->first();
     }
 
     /**
@@ -252,9 +278,22 @@ class AdminDashboardController extends Controller
             'matched_listing_id' => ['nullable', 'integer', 'exists:'.(new $modelClass)->getTable().',id'],
         ]);
 
-        $establishment->update(['matched_listing_id' => $data['matched_listing_id'] ?? null]);
+        $new = isset($data['matched_listing_id']) ? (int) $data['matched_listing_id'] : null;
 
-        $toast = $data['matched_listing_id']
+        if ($new && $other = $this->otherPartnerOf($establishment, $new)) {
+            return back()->with(Toast::error('That listing already has a partner', "{$other->business_name} ({$other->email}) manages it. Nothing was changed."));
+        }
+
+        // Edits waiting for the listing it had before must not follow the account to another one.
+        if ((int) $establishment->matched_listing_id !== (int) $new) {
+            $draft = app(\App\Services\Listings\ListingDraft::class);
+            \App\Models\ListingSubmission::where('establishment_account_id', $establishment->id)->where('status', '!=', \App\Models\ListingSubmission::APPROVED)
+                ->where('listing_id', '!=', (int) $new)->get()->each(fn ($submission) => $draft->remove($submission));
+        }
+
+        $establishment->update(['matched_listing_id' => $new]);
+
+        $toast = $new
             ? Toast::success('Listing linked', "{$establishment->business_name} is now matched to its catalog listing.")
             : Toast::success('Listing link cleared', "{$establishment->business_name} is no longer matched to a listing.");
 
@@ -285,7 +324,7 @@ class AdminDashboardController extends Controller
     public function renewAccreditation(Request $request, AccreditationRecord $accreditation): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
-            'expiration_date' => ['required', 'date', 'after:today'],
+            'expiration_date' => ['required', 'date', 'after:today', 'before:2100-01-01'],
         ]);
 
         $this->applyRenewal($accreditation, $data['expiration_date']);
@@ -334,7 +373,7 @@ class AdminDashboardController extends Controller
         $data = $request->validate([
             'ids' => ['required', 'array'],
             'ids.*' => ['integer'],
-            'expiration_date' => ['required', 'date', 'after:today'],
+            'expiration_date' => ['required', 'date', 'after:today', 'before:2100-01-01'],
         ]);
 
         $records = AccreditationRecord::whereIn('id', $data['ids'])->get();
@@ -362,8 +401,8 @@ class AdminDashboardController extends Controller
     public function exitSurveys(Request $request): View
     {
         $filters = [
-            'from' => $request->get('from') ?: null,
-            'to' => $request->get('to') ?: null,
+            'from' => self::dateOrNull($request->query('from')),
+            'to' => self::dateOrNull($request->query('to')),
             'residency' => in_array($request->get('residency'), ExitSurveyController::RESIDENCY_TYPES, true) ? $request->get('residency') : null,
             'visitor_type' => in_array($request->get('visitor_type'), ExitSurveyController::VISITOR_TYPES, true) ? $request->get('visitor_type') : null,
             'purpose' => in_array($request->get('purpose'), ExitSurveyController::TRAVEL_PURPOSES, true) ? $request->get('purpose') : null,
@@ -597,6 +636,14 @@ class AdminDashboardController extends Controller
             fputcsv($out, ['Note', 'Self-reported ranges, not exact expenditure or measured tourism revenue.']);
             fclose($out);
         }, 'visitor-expenditure-'.now('Asia/Manila')->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** A date from the address bar, or null when it is not one: a mistyped filter shows everything, never an error page. */
+    private static function dateOrNull(mixed $value): ?string
+    {
+        $date = is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) ? explode('-', $value) : null;
+
+        return $date && checkdate((int) $date[1], (int) $date[2], (int) $date[0]) ? $value : null;
     }
 
     private function validateExpenditureDates(Request $request): void

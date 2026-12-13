@@ -34,8 +34,8 @@ class AdminPackageApprovalController extends Controller
 
     public function index(Request $request): View
     {
-        $tab = array_key_exists($request->query('tab'), self::TABS) || $request->query('tab') === 'all' ? $request->query('tab') : 'waiting';
-        $term = trim((string) $request->query('q', ''));
+        $tab = is_string($request->query('tab')) && (array_key_exists($request->query('tab'), self::TABS) || $request->query('tab') === 'all') ? $request->query('tab') : 'waiting';
+        $term = is_string($request->query('q')) ? trim($request->query('q')) : '';
 
         // Packages that went through review: everything an operator sent in, whatever became of it. DOT's own
         // packages (never submitted) are not part of this queue.
@@ -76,7 +76,7 @@ class AdminPackageApprovalController extends Controller
         $package->load(['tourOperator.accreditationRecords', 'itineraryDays', 'inclusions', 'events', 'photos']);
 
         return $this->modalView($request, 'admin.package-approvals.review', 'admin.package-approvals._review', [
-            'package' => $package, 'featureKeys' => app(AmenityStore::class)->keys('package', $package), 'checks' => app(PackageChecks::class)->for($package), 'tab' => (string) $request->query('tab', 'waiting'),
+            'package' => $package, 'featureKeys' => app(AmenityStore::class)->keys('package', $package), 'checks' => app(PackageChecks::class)->for($package), 'tab' => is_string($request->query('tab')) ? $request->query('tab') : 'waiting',
         ]);
     }
 

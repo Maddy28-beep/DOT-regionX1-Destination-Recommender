@@ -37,7 +37,7 @@
         </table>
     </div>
 
-    <form method="POST" action="{{ route('admin.food-demo.toggle') }}" class="util-row"
+    <form method="POST" action="{{ route('admin.food-demo.toggle') }}" class="util-row adm-demo-actions"
           onsubmit="return confirm('{{ $on ? 'Turn demonstration mode OFF for everyone?' : 'Turn demonstration mode ON for every visitor on every device?' }}');">
         @csrf
         <input type="hidden" name="enable" value="{{ $on ? 0 : 1 }}">

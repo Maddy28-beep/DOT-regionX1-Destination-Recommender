@@ -104,7 +104,7 @@
                                     <div class="la-return-buttons"><button type="button" class="btn btn-outline" data-la-cancel hidden>Cancel</button><button type="submit" class="btn btn-primary">Send back with note</button></div>
                                 </form>
                             </details>
-                            <form method="POST" action="{{ route('admin.listing-approvals.decide', $submission) }}" class="la-approve-form">@csrf<input type="hidden" name="decision" value="approve"><button type="submit" class="btn btn-primary"><x-icon name="check" />Approve all {{ $submission->changes->count() }}</button></form>
+                            <form method="POST" action="{{ route('admin.listing-approvals.decide', $submission) }}" class="la-approve-form">@csrf<input type="hidden" name="decision" value="approve"><button type="submit" class="btn btn-primary"><x-icon name="check" />{{ $submission->changes->count() === 1 ? "Approve" : "Approve all ".$submission->changes->count() }}</button></form>
                         </div>
                     </footer>
                 @endif

@@ -100,6 +100,17 @@ class ListingPhoto extends Model
         return $source !== '' ? 'Source: '.$source : null;
     }
 
+    /** Remove the photo, and its file too unless another listing shows the same picture. */
+    public function deleteWithFile(): void
+    {
+        $path = (string) $this->path;
+        $this->delete();
+
+        if ($path !== '' && ! static::withoutGlobalScopes()->where('path', $path)->exists()) {
+            Storage::disk('public')->delete($path);
+        }
+    }
+
     public function listing(): MorphTo
     {
         return $this->morphTo('listing', 'listing_kind', 'listing_id');

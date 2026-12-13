@@ -16,8 +16,8 @@
                 <button type="button" data-remove aria-label="Remove this day" title="Remove day">&#10005;</button>
             </div>
         </div>
-        <input type="text" data-day-title placeholder="What happens this day? e.g. Arrival &amp; Camp 1">
-        <textarea data-day-description rows="2" placeholder="More detail (optional)"></textarea>
+        <input type="text" data-day-title maxlength="150" aria-label="Title of this day" placeholder="What happens this day? e.g. Arrival &amp; Camp 1">
+        <textarea data-day-description rows="2" maxlength="500" aria-label="Detail of this day" placeholder="More detail (optional)"></textarea>
     </div>
 </template>
 <button type="button" class="btn btn-outline btn-sm" id="itinerary-add-day" style="margin-top:4px;">+ Add another day</button>
@@ -70,9 +70,11 @@
         form.addEventListener('submit', function () {
             var out = [];
             editor.querySelectorAll('.itinerary-day-card').forEach(function (card) {
-                var title = card.querySelector('[data-day-title]').value.trim();
-                var description = card.querySelector('[data-day-description]').value.trim();
-                if (!title) return;
+                // One day is one line: a line break or a bar typed inside a box must not read as another day.
+                var title = card.querySelector('[data-day-title]').value.replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
+                var description = card.querySelector('[data-day-description]').value.replace(/\s+/g, ' ').trim();
+                if (!title && !description) return;
+                title = title || 'Day ' + (out.length + 1);
                 out.push(description ? title + ' | ' + description : title);
             });
             hidden.value = out.join('\n');

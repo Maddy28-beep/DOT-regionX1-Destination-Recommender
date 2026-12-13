@@ -119,7 +119,7 @@ class ListingApprovalTest extends TestCase
         $this->actingAs($owner, 'establishment')->post('/portal/establishment/listing/submit');
 
         $this->actingAs($this->admin(), 'admin')->get('/portal/admin/listing-approvals')->assertOk()
-            ->assertSee('Pearl Farm Beach Resort')->assertSee('Old words.')->assertSee('Words in a draft.')->assertSee('Approve all 1');
+            ->assertSee('Pearl Farm Beach Resort')->assertSee('Old words.')->assertSee('Words in a draft.')->assertSee('Approve')->assertDontSee('Approve all');
     }
 
     public function test_approving_publishes_every_change_and_tells_the_establishment(): void

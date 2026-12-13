@@ -600,3 +600,27 @@ body.admin-workspace form.adm-filter-form input[type="date"],
 body.admin-workspace form.adm-filter-form select,
 body.admin-workspace form.adm-filter-form .site-dropdown-trigger { height: 42px; min-height: 42px; box-sizing: border-box; }
 body.admin-workspace form.adm-filter-form .field .site-dropdown { height: 42px; }
+
+/* Phones: the filter fields stack two by two inside their card, and a search box beside tabs takes its own row. Without this the
+   420px minimum above pushed the second column off the screen. */
+@media (max-width: 700px) {
+    body.admin-workspace .adm-filterbar__fields { flex: 1 0 100%; min-width: 0; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+    body.admin-workspace .adm-filterbar__fields input, body.admin-workspace .adm-filterbar__fields .site-dropdown-trigger { padding-inline: 10px; }
+    body.admin-workspace .adm-toolbar { flex-wrap: wrap; }
+    body.admin-workspace .adm-toolbar .adm-seg { max-width: 100%; overflow-x: auto; }
+    body.admin-workspace .adm-toolbar .adm-search { flex: 1 0 100%; max-width: none; min-width: 0; }
+}
+
+/* Ticks and their words keep a gap inside a form's bordered groups (the amenity list). */
+body.admin-workspace fieldset .field-check { display: inline-flex; align-items: center; gap: 7px; }
+body.admin-workspace fieldset .field-check input { margin: 0; flex: none; }
+
+/* Phones: wide tables scroll sideways, so words keep their shape instead of breaking every few letters. */
+@media (max-width: 700px) {
+    body.admin-workspace .data-table:not(.establishments-table) td { overflow-wrap: break-word; word-break: normal; }
+    body.admin-workspace .adm-card--table .data-table td.col-check + td { min-width: 150px; }
+    body.admin-workspace .adm-card--table .data-table td.col-check + td a { overflow-wrap: break-word; word-break: normal; }
+}
+body.admin-workspace .adm-demo-actions { margin: 0; padding: 14px 18px 4px; }
+body.admin-workspace .adm-demo-actions ~ p { padding: 0 18px 14px; }
+@media (max-width: 700px) { body.admin-workspace .adm-audit-table td:first-child { min-width: 110px; } }

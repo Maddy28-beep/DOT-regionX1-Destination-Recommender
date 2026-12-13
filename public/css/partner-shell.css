@@ -252,3 +252,14 @@
 .draft-bar--returned { border-color: #e3b0a8; background: #fdf3f1; }
 .draft-bar--returned .draft-bar__pill { background: #fde0da; color: #8a2c1d; }
 .draft-tag { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: #fff0c7; color: #6b4a0b; font-size: .7rem; font-weight: 700; }
+
+/* Search and time boxes match the other fields, and the analysis cards keep the page's side space. */
+[data-amenity-editor] input[type="search"] { flex: 1 1 200px; min-width: 0; min-height: 42px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font: inherit; font-size: .88rem; }
+.ptr-hours input[type="time"], input[type="time"][name^="hours["] { min-height: 40px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; font-size: .84rem; }
+.adm-card__body > .fb-index { margin: 0; padding: 14px 18px; }
+.ptr-amenity-renamed[hidden] { display: none; }
+@media (max-width: 700px) {
+    .adm-toolbar .adm-seg { max-width: 100%; overflow-x: auto; }
+    .adm-toolbar .adm-search { flex: 1 0 100%; max-width: none; min-width: 0; }
+    .adm-table td:first-child { min-width: 150px; }
+}

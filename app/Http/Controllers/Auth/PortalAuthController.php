@@ -29,7 +29,10 @@ class PortalAuthController extends Controller
         ]);
 
         $portal = $data['portal'] ?? null;
-        $credentials = ['email' => $data['identifier'], 'password' => $data['password']];
+        // Letter case and stray spaces never matter in an e-mail address (registration treats them as the same too).
+        $typed = trim($data['identifier']);
+        $email = \App\Models\User::whereRaw('lower(email) = ?', [mb_strtolower($typed)])->orderByRaw('email = ? desc', [$typed])->value('email') ?? $typed;
+        $credentials = ['email' => $email, 'password' => $data['password']];
         $remember = $request->boolean('remember');
 
         // Admin first. A failed attempt on a real admin account is written to the audit log by the Failed listener; an
@@ -52,11 +55,13 @@ class PortalAuthController extends Controller
             return back()->withErrors(['identifier' => 'Those credentials do not match our records.'])->onlyInput('identifier');
         }
 
-        $account = \App\Models\EstablishmentAccount::where('email', $data['identifier'])->first();
+        $account = \App\Models\EstablishmentAccount::where('email', $email)->first();
 
         if (! $account || $account->status !== 'approved') {
             return back()
-                ->withErrors(['identifier' => 'This establishment account is still '.($account->status ?? 'pending').' and cannot sign in yet.'])
+                ->withErrors(['identifier' => $account?->status === 'rejected'
+                    ? 'This establishment account was not approved, so it cannot sign in. Contact DOT Region XI if you think this is a mistake.'
+                    : 'This establishment account is still pending. DOT Region XI has to approve it before you can sign in.'])
                 ->onlyInput('identifier');
         }
 

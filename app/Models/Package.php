@@ -55,6 +55,18 @@ class Package extends Model
     /** What a package can include, as a tour operator ticks them. Saved as PackageInclusion rows. */
     public const INCLUSION_CHOICES = ['Hotel transfers', 'Meals', 'Entrance fees', 'Licensed guide', 'Boat or van', 'Equipment', 'Insurance', 'Overnight stay', 'Snacks and water'];
 
+    /** The inclusions a form may tick for this package: the usual ones, and any DOT or an earlier edit wrote on it, so a save never drops those. @return list<string> */
+    public function inclusionChoices(): array
+    {
+        return array_values(array_unique(array_merge(self::INCLUSION_CHOICES, $this->exists ? $this->inclusions()->pluck('item')->all() : [])));
+    }
+
+    /** Whether DOT, not the operator, put this package on hold. Only DOT can then make it live again. */
+    public function pausedByDot(): bool
+    {
+        return $this->status === self::STATUS_PAUSED && $this->events()->where('action', 'paused')->first()?->actor_type === 'admin';
+    }
+
     protected static function booted(): void
     {
         // DOT's own form can still switch a package on or off with "accredited". Keep the status honest when it does,
@@ -69,6 +81,7 @@ class Package extends Model
         // Its ticked features go with it (they are keyed by kind and id, so nothing cascades them).
         static::deleting(function (Package $package) {
             ListingAmenity::where('listing_kind', 'package')->where('listing_id', $package->id)->delete();
+            ListingPhoto::withoutGlobalScopes()->where('listing_kind', 'package')->where('listing_id', $package->id)->get()->each->deleteWithFile();
         });
 
         static::saving(function (Package $package) {
