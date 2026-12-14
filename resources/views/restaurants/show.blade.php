@@ -94,6 +94,8 @@
         </div>
     </div>
 
+    @include('partials.visited-together', ['place' => $restaurant, 'grid' => 'card-grid'])
+
     @if ($nearby->count())
         <div class="section-tight detail-related">
             <div class="section-head">
