@@ -55,6 +55,8 @@ final class HealthNeeds
     private const STRENUOUS_TYPES = ['Adventure & Hiking'];
     private const STRENUOUS_WORDS = ['hiking', 'trek', 'zipline', 'highest peak', 'surfing', 'climb'];
     private const STRENUOUS_AMENITIES = ['Adventure Facilities'];
+    /** A sports venue is not strenuous by its type (golf and swimming are fine), so these are read from its name. */
+    private const STRENUOUS_NAMES = ['horseback', 'paintball', 'adventure park', 'kayak', 'trampoline', 'boulder', 'zipline', 'canyoneering'];
 
     /**
      * The consented conditions of a plan (keys of TripPlannerController::HEALTH_CONDITIONS).
@@ -94,6 +96,10 @@ final class HealthNeeds
     public static function isStrenuous(Destination $destination): bool
     {
         if (in_array($destination->type, self::STRENUOUS_TYPES, true)) {
+            return true;
+        }
+        $name = strtolower((string) $destination->name);
+        if (collect(self::STRENUOUS_NAMES)->contains(fn ($w) => str_contains($name, $w))) {
             return true;
         }
         foreach ($destination->tags as $tag) {

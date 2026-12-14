@@ -83,6 +83,15 @@ class HealthNeedsTest extends TestCase
         $this->assertSame(HealthNeeds::UNRECORDED_FIT, HealthNeeds::similarity($hike, $this->trip(), $this->profile(['vision'])));
     }
 
+    public function test_a_sports_venue_is_judged_by_its_name(): void
+    {
+        foreach (['Baliok Horseback Riding Ranch' => true, 'Island Kayak Station' => true, 'Toril Golf Range' => false, 'City Swimming Complex' => false] as $name => $hard) {
+            $place = $this->place('Sports & Recreation');
+            $place->name = $name;
+            $this->assertSame($hard, HealthNeeds::isStrenuous($place), $name);
+        }
+    }
+
     public function test_picking_hiking_yourself_keeps_hikes_in_play(): void
     {
         $hike = $this->place('Adventure & Hiking', ['First aid on site']);

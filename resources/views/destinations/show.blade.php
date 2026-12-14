@@ -52,6 +52,8 @@
         </div>
     </div>
 
+    @include('partials.visited-together', ['place' => $destination, 'grid' => 'dpost-grid'])
+
     @if ($nearby->count())
         <div class="section-tight detail-related">
             <div class="section-head">

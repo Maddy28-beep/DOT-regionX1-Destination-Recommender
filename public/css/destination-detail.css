@@ -75,6 +75,10 @@
 .listing-detail-refresh .detail-related { padding-block: 28px 0; }
 .listing-detail-refresh .detail-related .section-head { margin-bottom: 14px; }
 .listing-detail-refresh .detail-related__title { margin: 0; font-size: 1.4rem; }
+.visited-together__intro { margin: 4px 0 0; font-size: .92rem; color: #5b6472; }
+.visited-together__item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.visited-together__item > :first-child { flex: 1; }
+.visited-together__why { margin: 0; font-size: .86rem; color: #3f4855; }
 .listing-detail-refresh .detail-related :is(.dpost-grid, .card-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; grid-auto-rows: auto; }
 .listing-detail-refresh .dpost-card { border-radius: 16px; background: #fffefa; border-color: #e0e8e1; box-shadow: 0 4px 14px rgb(17 61 44 / 4%); }
 .listing-detail-refresh .dcard__art { aspect-ratio: 16 / 10; }
