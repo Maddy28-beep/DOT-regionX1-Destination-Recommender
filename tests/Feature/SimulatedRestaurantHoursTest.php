@@ -62,7 +62,7 @@ class SimulatedRestaurantHoursTest extends TestCase
     public function test_every_listed_time_can_be_read(): void
     {
         $hours = require config_path('simulated_restaurant_hours.php');
-        $this->assertCount(118, $hours);
+        $this->assertCount(129, $hours);
         foreach ($hours as $slug => $text) {
             $this->assertNotEmpty(OpeningHours::windows($text), $slug);
         }
