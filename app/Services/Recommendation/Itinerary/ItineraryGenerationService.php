@@ -1639,11 +1639,11 @@ class ItineraryGenerationService
 
         $tripStart = $preference->travelWindow()[0];
         $best = [];
-        $bestCovered = [-1, -1];
+        $bestCovered = [-1, -1, -1.0];
         foreach ($tiers as $query) {
             $stays = $query->with('accreditationRecords')->orderBy('id')->get();
             $byNight = [];
-            $covered = [0, 0];   // nights with a stay, nights with one close to at least half of the stops
+            $covered = [0, 0, 0.0];   // nights with a stay, nights with one close to at least half of the stops, and how close the others come
             foreach (range(1, $nights) as $night) {
                 $date = $tripStart->copy()->addDays($night - 1);
                 // The spending style limits what is offered: the stays that fit it, or only when none does the cheapest ones
@@ -1661,13 +1661,20 @@ class ItineraryGenerationService
                     }
                 }
                 $covered[0] += $byNight[$night]->isNotEmpty() ? 1 : 0;
-                $covered[1] += $byNight[$night]->contains(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= 0.5) ? 1 : 0;
+                $closest = (float) ($byNight[$night]->max(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference)) ?? 0.0);
+                $covered[1] += $closest >= 0.5 ? 1 : 0;
+                // None close to any stop: the type whose nearest stay is nearest counts as the better one.
+                $covered[2] += match (true) {
+                    $closest >= 0.5 || $byNight[$night]->isEmpty() => 0.0,
+                    $closest > 0.0 => $closest,
+                    default => -$byNight[$night]->min(fn (Accommodation $s) => $this->typicalMinutesToStops($s, $preference)) / 100000,
+                };
             }
             if ($covered > $bestCovered) {
                 $best = $byNight;
                 $bestCovered = $covered;
             }
-            if ($covered === [$nights, $nights]) {
+            if ($covered[0] === $nights && $covered[1] === $nights) {
                 break;
             }
         }
@@ -1680,26 +1687,47 @@ class ItineraryGenerationService
     /**
      * Where to sleep is decided by distance before price band: otherwise a Mid-range traveller in Mati is sent to a Mid-range hotel
      * three hours away in Davao City, with nothing left of the day, while a cheaper one stands next to the beaches. Among the stays
-     * that are not dearer than allowed, the ones close to every stop are weighed, or to the most stops (at least half) when one
-     * stop lies far from the rest; the plan says so when the one chosen is below the asked band (stayNotices()). Remote trips sleep
-     * on the way and keep their own planner.
+     * that are not dearer than allowed, the ones close to every stop are weighed, or to the most stops when some lie far from the
+     * rest; the plan says so when the one chosen is below the asked band (stayNotices()). A Remote trip sleeps on the way and keeps
+     * its own planner, unless the asked band has nothing close to at least half of its stops.
      *
      * @param  \Illuminate\Support\Collection<int, Accommodation>  $stays
      * @return \Illuminate\Support\Collection<int, Accommodation>
      */
     private function closeEnoughFirst(\Illuminate\Support\Collection $stays, TouristPreference $preference): \Illuminate\Support\Collection
     {
+        if ($this->stayMode($preference) === 'far' && \App\Support\StayBudget::apply($stays, $preference->budget)['stays']
+            ->contains(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= 0.5)) {
+            return $stays;
+        }
         $ceiling = \App\Support\StayBudget::ceiling($preference->budget);
         $best = $stays->filter(fn (Accommodation $s) => \App\Support\StayBudget::fits($s, $ceiling))
             ->max(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference)) ?? 0.0;
 
-        return $best >= 0.5 ? $stays->filter(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= $best)->values() : $stays;
+        if ($best > 0.0) {
+            return $stays->filter(fn (Accommodation $s) => $this->shareOfStopsClose($s, $preference) >= $best)->values();
+        }
+
+        // No stay is close to any stop: the ones nearest to them (give or take half an hour), not just any of the asked price band.
+        $allowed = $stays->filter(fn (Accommodation $s) => \App\Support\StayBudget::fits($s, $ceiling) && $s->latitude !== null && $s->longitude !== null);
+        if ($allowed->isEmpty() || $this->tripStops === null || $this->tripStops->isEmpty()) {
+            return $stays;
+        }
+        $minutes = $allowed->mapWithKeys(fn (Accommodation $s) => [$s->id => $this->typicalMinutesToStops($s, $preference)]);
+
+        return $allowed->filter(fn (Accommodation $s) => $minutes[$s->id] <= $minutes->min() + 30)->values();
     }
 
-    /** How much of the trip (0 to 1) is close enough to this stay to leave time for it. Always 1 for a Remote trip, or one whose stops have no position. */
+    /** The middle journey time (slow end) from a stay to the trip's stops. */
+    private function typicalMinutesToStops(Accommodation $stay, TouristPreference $preference): float
+    {
+        return (float) ($this->tripStops ?? collect())->map(fn (array $stop) => $this->stayMinutes($this->placeOf($stay), $stop + ['region' => null], $preference))->median();
+    }
+
+    /** How much of the trip (0 to 1) is close enough to this stay to leave time for it. Always 1 for a trip whose stops have no position. */
     private function shareOfStopsClose(Accommodation $stay, TouristPreference $preference): float
     {
-        if ($this->tripStops === null || $this->tripStops->isEmpty() || $this->stayMode($preference) === 'far') {
+        if ($this->tripStops === null || $this->tripStops->isEmpty()) {
             return 1.0;
         }
         if ($stay->latitude === null || $stay->longitude === null) {

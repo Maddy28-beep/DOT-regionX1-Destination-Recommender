@@ -241,6 +241,18 @@ class MealWindowsTest extends TestCase
         $this->assertSame('Lunch break (your choice)', $lunch['title']);
     }
 
+    public function test_a_24_hour_clock_schedule_is_read_too_so_a_place_opening_at_eleven_is_no_breakfast(): void
+    {
+        $park = $this->place('City Park', 'Davao City', 7.0600, 125.5800);
+        $this->restaurant('Late Palace', 'Davao City', 7.0500, 125.5740, 'Daily 11:00-22:00');
+        $breakfast = fn () => $this->meals($this->rows($this->plan('07:00', [$park], [1 => ['Morning']])))[0];
+
+        $this->assertSame('Breakfast break (your choice)', $breakfast()['title']);
+
+        $early = $this->restaurant('Early Diner', 'Davao City', 7.0700, 125.5900, 'Daily 06:00-22:00');
+        $this->assertSame($early->id, $breakfast()['restaurant']);
+    }
+
     public function test_every_meal_row_is_a_food_stop_and_inside_its_window(): void
     {
         $falls = $this->place('Hagimit Falls', 'Island Garden City of Samal', 7.0666, 125.7230);

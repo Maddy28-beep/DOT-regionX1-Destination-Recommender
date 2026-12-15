@@ -1663,7 +1663,8 @@ class ItineraryScheduleBuilder
             }
         }
 
-        $windows = $date ? OpeningHours::windowsOn($restaurant->effectiveHours(), $date) : OpeningHours::windows($restaurant->effectiveHours());
+        // MealOpeningHours also reads 24-hour schedules ("Daily 11:00-22:00"), which the plain reader takes as unreadable.
+        $windows = $date ? app(\App\Services\Recommendation\MealOpeningHours::class)->windows($restaurant->effectiveHours(), $date) : OpeningHours::windows($restaurant->effectiveHours());
 
         if ($windows === null) {
             return true; // hours that cannot be read put no limit on the meal
@@ -1754,11 +1755,16 @@ class ItineraryScheduleBuilder
             return;
         }
 
-        $arrival = $this->commitLeg(
+        // A day with no outing starts and ends at the same stay: there is no journey to write.
+        $stayPlace = $this->place($accommodation);
+        $alreadyThere = $dayNumber > 1 && $lastNight?->id === $accommodation->id && $here['lat'] !== null && $here['lat'] === $stayPlace['lat'] && $here['lng'] === $stayPlace['lng']
+            && $itinerary->items()->where('day_number', $dayNumber)->where('kind', 'activity')->doesntExist();
+
+        $arrival = $alreadyThere ? $clock->copy() : $this->commitLeg(
             $itinerary,
             $dayNumber,
             $sortOrder,
-            $this->planDinnerLeg($this->toQuarterHour($clock->copy()->addMinutes(self::DEPARTURE_BUFFER_MINUTES)), $here, $this->place($accommodation)),
+            $this->planDinnerLeg($this->toQuarterHour($clock->copy()->addMinutes(self::DEPARTURE_BUFFER_MINUTES)), $here, $stayPlace),
             $here,
             $this->place($accommodation),
             null,
@@ -1789,6 +1795,10 @@ class ItineraryScheduleBuilder
         // Neutral on purpose, like the early-arrival free time: no listing is attached, and nothing about a room,
         // a meal or any service is claimed.
         if (($dinner->getTimestamp() - $returned->getTimestamp()) / 60 >= self::MIN_FREE_TIME_BEFORE_DINNER_MINUTES) {
+            // Back (or staying put) before lunch is over, with no lunch yet today: the free time gets one near the stay.
+            if ($returned->lessThanOrEqualTo(Carbon::parse(self::LUNCH_LATEST)) && ! $this->dayHasLunch($itinerary, $dayNumber)) {
+                $returned = $this->lunchInFreeTime($itinerary, $dayNumber, $sortOrder, $returned, $this->place($accommodation), $date);
+            }
             $this->row($itinerary, $dayNumber, $sortOrder, [
                 'kind' => 'free',
                 'title' => 'Free time until dinner',
@@ -1812,6 +1822,56 @@ class ItineraryScheduleBuilder
         ], $this->ruleColumns($stayRule)));
     }
 
+    /** Free time until noon, then lunch near where the traveller is; returns the clock when lunch is over. */
+    private function lunchInFreeTime(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $clock, array $here, ?Carbon $date): Carbon
+    {
+        $lunch = Carbon::parse(self::LUNCH_DEFAULT);
+        if ($clock->lessThan($lunch)) {
+            $this->row($itinerary, $dayNumber, $sortOrder, [
+                'kind' => 'free',
+                'title' => 'Free time until lunch',
+                'starts_at' => $clock->copy(),
+                'ends_at' => $lunch->copy(),
+                'note' => 'Nothing is arranged for this time.',
+            ]);
+        } else {
+            $lunch = $clock;
+        }
+
+        return $this->toQuarterHour($this->addMeal($itinerary, $dayNumber, $sortOrder, $lunch, 'Lunch', $here, null, $date, 'after'));
+    }
+
+    private function dayHasLunch(Itinerary $itinerary, int $dayNumber): bool
+    {
+        return $itinerary->items()->where('day_number', $dayNumber)->where('kind', 'meal')->where('title', 'like', 'Lunch%')->exists();
+    }
+
+    /**
+     * On the final day, whether to have lunch before leaving the last sight: it ended inside the lunch window or up to
+     * EAT_FIRST_LEAD_MINUTES before it, and what comes next (the souvenir shop, else the journey out) would run past the window.
+     */
+    private function lunchBeforeLeaving(Carbon $clock, bool $lunchTaken, array $here, ?array $shop, array $out): bool
+    {
+        if ($lunchTaken || $clock->greaterThan(Carbon::parse(self::LUNCH_LATEST))
+            || $this->minutesBetween($clock, Carbon::parse(self::LUNCH_EARLIEST)) > self::EAT_FIRST_LEAD_MINUTES) {
+            return false;
+        }
+        $next = $this->toQuarterHour($clock->copy()->addMinutes(self::DEPARTURE_BUFFER_MINUTES))->addMinutes($this->estimateLeg($here, $shop ?? $out)['max_minutes']);
+        if ($shop !== null) {
+            $next = $this->toQuarterHour($next)->addMinutes(self::MEAL_MINUTES);
+        }
+
+        return $next->greaterThan(Carbon::parse(self::LUNCH_LATEST));
+    }
+
+    /** When a lunch taken before leaving would start: now, or when the lunch window opens. */
+    private function lunchStart(Carbon $clock): Carbon
+    {
+        $earliest = Carbon::parse(self::LUNCH_EARLIEST);
+
+        return $this->toQuarterHour($clock->lessThan($earliest) ? $earliest : $clock);
+    }
+
     /** Says so when tonight's stay is not last night's: the traveller packs up in the morning. */
     private function stayChangeNote(?Accommodation $lastNight, Accommodation $tonight): ?string
     {
@@ -1825,6 +1885,14 @@ class ItineraryScheduleBuilder
     {
         $suggestion = $this->souvenirStop($here, $lastDestination, $clock);
         $souvenirs = $suggestion['listing'] ?? null;
+
+        if ($lastDestination && $this->lunchBeforeLeaving($clock, $lunchTaken, $here, $souvenirs ? $this->place($souvenirs) : null, $origin)
+            && $this->projectHomeArrival($this->lunchStart($clock)->addMinutes(self::MEAL_MINUTES), $here, $origin, true)->lessThan(Carbon::parse(self::LATEST_ARRIVAL_HOME))) {
+            $clock = $this->addMeal($itinerary, $dayNumber, $sortOrder, $this->lunchStart($clock), 'Lunch', $here, $lastDestination instanceof Destination ? $lastDestination : null, $date, 'after');
+            $lunchTaken = true;
+            $suggestion = $this->souvenirStop($here, $lastDestination, $clock);
+            $souvenirs = $suggestion['listing'] ?? null;
+        }
 
         if ($souvenirs) {
             // souvenirFits() only looks at the shop; here the whole journey home is counted, dinner break included.
@@ -2059,6 +2127,12 @@ class ItineraryScheduleBuilder
         $deadline = $d['deadline'];
 
         $suggestion = $sawSights ? $this->souvenirStop($here, $lastDestination, $clock) : null;
+        if ($sawSights && $this->lunchBeforeLeaving($clock, $lunchTaken, $here, $suggestion ? $this->place($suggestion['listing']) : null, $point)
+            && $this->departureArrival($this->lunchStart($clock)->addMinutes(self::MEAL_MINUTES), $here)->lessThanOrEqualTo($deadline)) {
+            $clock = $this->addMeal($itinerary, $dayNumber, $sortOrder, $this->lunchStart($clock), 'Lunch', $here, $lastDestination instanceof Destination ? $lastDestination : null, $date, 'after');
+            $lunchTaken = true;
+            $suggestion = $this->souvenirStop($here, $lastDestination, $clock);
+        }
         if ($suggestion) {
             $shop = $this->place($suggestion['listing']);
             $shopArrival = $this->toQuarterHour($this->toQuarterHour($clock->copy()->addMinutes(self::DEPARTURE_BUFFER_MINUTES))->addMinutes($this->estimateLeg($here, $shop)['max_minutes']));
@@ -2103,6 +2177,11 @@ class ItineraryScheduleBuilder
             $floor = $dayNumber === 1 ? $clock : Carbon::parse($this->lastStart[$itinerary->id.'-'.$dayNumber] ?? '00:00:00');
             if ($latest->toDateString() === $clock->toDateString() && $latest->greaterThanOrEqualTo($floor)) {
                 $setOff = $latest;
+                if (! $lunchTaken && $clock->lessThanOrEqualTo(Carbon::parse(self::LUNCH_LATEST))
+                    && $setOff->greaterThanOrEqualTo(Carbon::parse(self::LUNCH_DEFAULT)->max($clock)->copy()->addMinutes(self::MEAL_MINUTES))) {
+                    $clock = $this->lunchInFreeTime($itinerary, $dayNumber, $sortOrder, $clock, $here, $date);
+                    $lunchTaken = true;
+                }
                 if ($this->minutesBetween($clock, $setOff) >= self::MIN_FREE_TIME_BEFORE_DINNER_MINUTES) {
                     $this->row($itinerary, $dayNumber, $sortOrder, [
                         'kind' => 'free',
@@ -2127,6 +2206,10 @@ class ItineraryScheduleBuilder
         $notes[] = $estimate['distance_km'] === null
             ? 'The distance to '.$point['label'].' could not be measured from here, so a time allowance was used.'
             : 'The journey time is an estimate, not a routed time.';
+        if (! $lunchTaken && $sawSights && ! $this->dayHasLunch($itinerary, $dayNumber)
+            && $setOff->lessThanOrEqualTo(Carbon::parse(self::LUNCH_LATEST)->addMinutes(self::DEPARTURE_BUFFER_MINUTES)) && $arrival->greaterThan(Carbon::parse(self::LUNCH_LATEST))) {
+            $notes[] = 'There is no time for a lunch stop before this journey, so bring something to eat or have lunch when you arrive.';
+        }
         if ($arrival->greaterThan($deadline)) {
             $notes[] = 'Even so, this estimate reaches '.$point['label'].' at '.$arrival->format('g:i A').', after the allowance starts. Consider an earlier start or a later departure.';
         }

@@ -135,6 +135,43 @@ class StayDistanceLimitTest extends TestCase
         $this->assertSame([$hotel->id], $this->eligible($preference, 2)[1]->pluck('id')->all(), 'the asked type is used as soon as one is close');
     }
 
+    public function test_a_stay_close_to_only_some_stops_still_beats_one_of_the_asked_price_band_hours_away(): void
+    {
+        $near = $this->stay('Town Inn', 3);
+        $near->update(['price_tier' => 'Budget-Friendly', 'price_per_night' => 1400]);
+        $this->stay('Distant Hotel', 250)->update(['price_per_night' => 3000]);
+        $this->setTripStops([2, 70, -70, 80]);   // only one of the four is close to the town
+        foreach (['near', 'moderate', 'far'] as $reach) {
+            $preference = $this->preference(3);
+            $preference->update(['distance_pref' => $reach]);
+
+            $this->assertSame([$near->id], $this->eligible($preference, 2)[1]->pluck('id')->all(), $reach);
+        }
+    }
+
+    public function test_with_no_stay_close_to_any_stop_the_nearest_one_is_used_whatever_its_type_or_band(): void
+    {
+        $nearest = $this->stay('Next Town Inn', 90);
+        $nearest->update(['price_tier' => 'Budget-Friendly', 'price_per_night' => 1400]);
+        $this->stay('Distant Resort', 250)->update(['type' => 'Resort', 'price_per_night' => 3000]);
+        $this->setTripStops([2, 4, 6]);
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'near', 'accommodation_pref' => 'Resort']);
+
+        $this->assertSame([$nearest->id], $this->eligible($preference, 2)[1]->pluck('id')->all());
+    }
+
+    public function test_the_asked_type_gives_way_on_a_remote_trip_when_it_is_only_found_hours_from_every_stop(): void
+    {
+        $this->stay('Distant Resort', 250)->update(['type' => 'Resort']);
+        $hotel = $this->stay('Town Hotel', 3);
+        $this->setTripStops([2, 10]);
+        $preference = $this->preference(3);
+        $preference->update(['distance_pref' => 'far', 'accommodation_pref' => 'Resort']);
+
+        $this->assertContains($hotel->id, $this->eligible($preference, 2)[1]->pluck('id')->all());
+    }
+
     public function test_a_stay_across_the_water_counts_its_ferry_for_an_island_trip(): void
     {
         $island = Region::firstOrCreate(['name' => 'Island Garden City of Samal'])->id;

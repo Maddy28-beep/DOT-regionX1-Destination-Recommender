@@ -346,8 +346,13 @@ final class FallbackMealPlanner
                     + ($row->ends_at ? ['ends_at' => Carbon::parse($row->ends_at)->addMinutes($minutes)->format('H:i:s')] : []));
             } elseif ($row->kind === 'free' && $row->starts_at && $row->ends_at) {
                 $begin = Carbon::parse($row->starts_at)->addMinutes($minutes);
+                $free = (int) Carbon::parse($row->starts_at)->diffInMinutes(Carbon::parse($row->ends_at), false);
                 // Free time that is used up leaves the plan instead of staying as a row of no length.
-                $begin->format('H:i:s') < Carbon::parse($row->ends_at)->format('H:i:s') ? $row->update(['starts_at' => $begin->format('H:i:s')]) : $row->delete();
+                $free > $minutes ? $row->update(['starts_at' => $begin->format('H:i:s')]) : $row->delete();
+                // What the free time took in does not push the rows after it.
+                if (($minutes -= $free) <= 0) {
+                    break;
+                }
             }
         }
     }

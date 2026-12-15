@@ -39,13 +39,14 @@ class ChatbotService
         'accreditation' => ['accredited', 'accreditation', 'is it legit', 'verify', 'official dot', 'dot approved'],
         'itinerary' => ['itinerary', 'trip plan', 'my plan', 'travel plan', 'my trip', 'my schedule',
             'plan a', 'plan my', 'plan our', 'plan the', 'plan for', 'plan trip', 'planning a', 'trip planner', 'day trip'],
-        'accommodation' => ['hotel', 'resort', 'accommodation', 'where to stay', 'where can i stay', 'lodging', 'room to rent', 'homestay', 'hostel', 'place to sleep'],
-        'restaurant' => ['restaurant', 'food', 'eat', 'dining', 'cuisine', 'where to eat', 'meal'],
+        'accommodation' => ['hotel', 'resort', 'accommodation', 'where to stay', 'where can i stay', 'lodging', 'room to rent', 'homestay', 'hostel', 'place to sleep', 'matulog'],
+        'restaurant' => ['restaurant', 'food', 'eat', 'dining', 'cuisine', 'where to eat', 'meal', 'halal', 'vegan', 'vegetarian',
+            'breakfast', 'lunch', 'dinner', 'kain', 'kainan', 'kumain', 'pagkain'],
         'souvenir' => ['souvenir', 'pasalubong', 'shopping', 'gift shop', 'gift item'],
         'tour_operator' => ['tour operator', 'travel agency', 'tour guide', 'guided tour company'],
         'package' => ['package', 'tour package', 'travel package', 'day tour'],
         'destination' => ['destination', 'place to visit', 'beach', 'waterfall', 'mountain', 'park', 'sightseeing',
-            'tourist spot', 'where can i go', 'recommend a place', 'things to do', 'attraction', 'hiking', 'wildlife'],
+            'tourist spot', 'where can i go', 'recommend a place', 'things to do', 'attraction', 'hiking', 'wildlife', 'falls', 'museum', 'cave', 'hot spring', 'snorkeling', 'diving'],
     ];
 
     /** @var array<string, array{model: class-string, kind: string, route: string, label: string}> */
@@ -58,6 +59,21 @@ class ChatbotService
         'package' => ['model' => Package::class, 'kind' => 'package', 'route' => 'packages.show', 'label' => 'tour package'],
     ];
 
+    /** Region XI's cities and municipalities, then its provinces: a question naming one is answered with places there only. */
+    private const TOWNS = ['Davao City', 'Samal', 'Tagum', 'Panabo', 'Asuncion', 'Braulio E. Dujali', 'Carmen', 'Kapalong', 'New Corella', 'San Isidro', 'Santo Tomas',
+        'Talaingod', 'Digos', 'Bansalan', 'Hagonoy', 'Kiblawan', 'Magsaysay', 'Malalag', 'Matanao', 'Padada', 'Santa Cruz', 'Sulop', 'Mati', 'Baganga', 'Banaybanay',
+        'Boston', 'Caraga', 'Cateel', 'Governor Generoso', 'Lupon', 'Manay', 'Tarragona', 'Compostela', 'Laak', 'Mabini', 'Maco', 'Maragusan', 'Mawab', 'Monkayo',
+        'Montevista', 'Nabunturan', 'New Bataan', 'Pantukan', 'Malita', 'Don Marcelino', 'Jose Abad Santos', 'Santa Maria', 'Sarangani',
+        'Davao del Norte', 'Davao del Sur', 'Davao de Oro', 'Davao Oriental', 'Davao Occidental'];
+
+    /** A food restriction a question can name => the attribute a restaurant's dietary information records it under. */
+    private const DIETS = ['halal' => 'halal_certified', 'vegan' => 'vegan', 'vegetarian' => 'vegetarian'];
+
+    /** Words that only say "a place to eat / stay / see": nothing particular was asked for. */
+    private const ASKING_WORDS = ['eat', 'food', 'foods', 'meal', 'restaurant', 'restaurants', 'stay', 'sleep', 'accommodation', 'accommodations', 'visit', 'place', 'places',
+        'destination', 'destinations', 'attraction', 'attractions', 'tourist', 'spot', 'spots', 'things', 'sightseeing', 'see', 'there', 'any', 'have', 'some', 'with', 'options',
+        'mga', 'may', 'meron', 'ang', 'saan', 'pwede', 'pwedeng', 'kain', 'kainan', 'kumain', 'pagkain', 'matulog', 'dining', 'cuisine', 'best'];
+
     /** The most cards one reply carries. */
     private const MAX_CARDS = 3;
 
@@ -69,11 +85,15 @@ class ChatbotService
      */
     private array $cardListings = [];
 
+    /** Set when a town was named and nothing in it matched the rest of the question, so the cards are only other places there. */
+    private bool $onlyOthersInTown = false;
+
     public function __construct(private readonly GroqChatbotClient $groq, private readonly ChatbotReplyGuard $guard) {}
 
     public function respond(string $message): array
     {
         $this->cardListings = [];
+        $this->onlyOthersInTown = false;
 
         // A question about one named place is answered from the listing itself, never by a model: hours, fees and
         // whether it is open or accredited are facts the database has, and a model can get them wrong.
@@ -85,6 +105,9 @@ class ChatbotService
             [$response, $source, $intent] = [ChatbotReplyGuard::REFUSAL, 'rule_based', 'refused'];
         } elseif ($placeAnswer !== null) {
             [$response, $source] = [$placeAnswer, 'rule_based'];
+        } elseif (isset(self::LISTING_CONFIG[$intent]) && ($this->townIn($message) !== null || $this->dietsIn($message) !== [])) {
+            // What there is in a town, or for a diet, is in the database too: a model only sees a few names and no places.
+            [$response, $source] = [$this->buildResponse($intent, $message), 'rule_based'];
         } else {
             [$response, $source] = $this->groq->isConfigured()
                 ? $this->tryGroqResponse($message, $intent)
@@ -331,12 +354,15 @@ class ChatbotService
             }
         }
 
+        // A town or a diet describes what is being looked for ("halal in Mati"), not which listing.
+        $describes = array_merge(self::GENERIC_NAME_WORDS, $this->nameTokens(implode(' ', self::TOWNS)), array_keys(self::DIETS));
+
         $best = null;
         $bestScore = 0.0;
         foreach ($rows as [$listing, $config, $tokens]) {
             $hit = array_values(array_intersect($tokens, $messageWords));
             // "hotel" and "davao" in a question about hotel prices are not the name of Acacia Hotel Davao.
-            if (array_diff($hit, self::GENERIC_NAME_WORDS) === []) {
+            if (array_diff($hit, $describes) === []) {
                 continue;
             }
             $coverage = count($hit) / count($tokens);
@@ -429,10 +455,31 @@ class ChatbotService
         return "I'm not sure I understood that. You could ask things like \"where can I see wildlife?\", \"is Eden Nature Park open?\", \"where to stay in Davao City\", or \"plan a 3-day trip\". Here are a few places visitors like in the meantime.";
     }
 
+    /** The town or province a message names, or null. */
+    private function townIn(string $message): ?string
+    {
+        // "Sta. Cruz", "Sto. Tomas": the way they are usually written.
+        $text = preg_replace(['/\bsta\.?\s/i', '/\bsto\.?\s/i'], ['santa ', 'santo '], $message);
+
+        return collect(self::TOWNS)->first(fn (string $town) => preg_match('/\b'.preg_quote($town, '/').'\b/iu', $text) === 1);
+    }
+
+    /** @return array<int, string> the food restrictions a message names */
+    private function dietsIn(string $message): array
+    {
+        return array_values(array_filter(array_keys(self::DIETS), fn (string $diet) => preg_match('/\b'.$diet.'\b/i', $message) === 1));
+    }
+
     private function listingResponse(string $type, string $message): string
     {
         $config = self::LISTING_CONFIG[$type];
         $matches = $this->searchListings($config['model'], $message, $type === 'destination');
+
+        $town = $this->townIn($message);
+        $diets = $type === 'restaurant' ? $this->dietsIn($message) : [];
+        if ($matches->isEmpty() && ($town !== null || $diets !== [])) {
+            return "I couldn't find a ".implode(' and ', $diets).($diets !== [] ? ' ' : '').$config['label'].($town !== null ? " in {$town}" : '').' on this site yet. Try a nearby town, or browse the full '.$config['label'].' list.';
+        }
 
         if ($matches->isEmpty()) {
             return "I couldn't find a {$config['label']} matching that. Try browsing the full {$config['label']} list on the site instead.";
@@ -443,6 +490,16 @@ class ChatbotService
         // Provenance decides the wording: a set containing sample data (placeholder accreditation) must
         // never be introduced as DOT-accredited. Only an official-only set earns that line.
         $anySample = $matches->contains(fn ($listing) => app(SampleData::class)->isSample($listing));
+
+        if ($diets !== []) {
+            return 'Here are some restaurants'.($town !== null ? " in {$town}" : '').' that list '.implode(' and ', $diets).' options. Please confirm with the restaurant before you order.'
+                .($anySample && ! DemoPresentation::hidesLabels() ? ' Any marked Sample data are test listings, not DOT-verified.' : '');
+        }
+
+        if ($this->onlyOthersInTown) {
+            return "I couldn't find exactly that in {$town}. Here are other {$config['label']} options there. Tap one to see its details."
+                .($anySample && ! DemoPresentation::hidesLabels() ? ' Any marked Sample data are test listings, not DOT-verified.' : '');
+        }
 
         // The names, photos and links are on the cards under this line; it only introduces them.
         if ($anySample && DemoPresentation::hidesLabels()) {
@@ -468,6 +525,24 @@ class ChatbotService
         }
 
         $candidates = $query->get();
+
+        $town = $this->townIn($message);
+        if ($town !== null) {
+            $inTown = '/\b'.preg_quote($town, '/').'\b/iu';
+            $regions = \App\Models\Region::pluck('name', 'id');
+            $candidates = $candidates->filter(fn ($l) => preg_match($inTown, (string) ($l->location ?? '')) === 1
+                || preg_match($inTown, (string) ($regions[$l->region_id ?? 0] ?? '')) === 1)->values();
+            $keywords = array_values(array_diff($keywords, explode(' ', strtolower($town)), ['santa', 'santo', 'city']));
+        }
+
+        $diets = $modelClass === Restaurant::class ? $this->dietsIn($message) : [];
+        if ($diets !== []) {
+            $states = \App\Support\DietaryInformation::statesFor($candidates->pluck('id')->all());
+            $candidates = $candidates->filter(fn ($l) => collect($diets)->every(
+                fn ($diet) => ($states[$l->id][self::DIETS[$diet]]['support'] ?? null) === \App\Models\RestaurantFoodPreference::SUPPORTED
+            ))->values();
+        }
+
         if ($candidates->isEmpty()) {
             return collect();
         }
@@ -491,7 +566,8 @@ class ChatbotService
 
             $score = 0;
             foreach ($keywords as $keyword) {
-                if (str_contains($haystack, $keyword)) {
+                // "beaches" finds a beach, "waterfalls" a place called Falls.
+                if (str_contains($haystack, $keyword) || str_contains($haystack, str_starts_with($keyword, 'waterfall') ? 'falls' : Str::singular($keyword))) {   // "beaches" finds a beach
                     $score++;
                 }
             }
@@ -501,6 +577,8 @@ class ChatbotService
 
         $matched = $scored->filter(fn ($row) => $row['score'] > 0);
         if ($matched->isEmpty()) {
+            $this->onlyOthersInTown = $town !== null && $diets === [] && array_diff($keywords, self::ASKING_WORDS) !== [];
+
             return $candidates->sortByDesc('rating')->take(3)->values();
         }
 
