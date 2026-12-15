@@ -107,7 +107,7 @@ final class DemoDietaryDataset
         }
 
         $restaurants = Restaurant::withoutGlobalScopes()->with('region:id,name')->whereNull('archived_at')
-            ->orderBy('id')->get(['id', 'region_id', 'cuisine_type', 'opening_hours', 'is_demonstration']);
+            ->orderBy('id')->get(['id', 'slug', 'region_id', 'cuisine_type', 'opening_hours', 'is_demonstration']);
         $dealt = [];
         $result = [];
 
@@ -184,6 +184,11 @@ final class DemoDietaryDataset
      */
     private static function demonstrationProfile(Restaurant $restaurant, array &$dealt): string
     {
+        // The sample restaurants placed beside hotels with none in reach (DemoHotelDining) serve every diet: that is what they are for.
+        if ($restaurant->isLastResort()) {
+            return 'halal_vegan_veg';
+        }
+
         $c = mb_strtolower((string) $restaurant->cuisine_type);
         $kind = match (true) {
             str_contains($c, 'halal') => 'halal',

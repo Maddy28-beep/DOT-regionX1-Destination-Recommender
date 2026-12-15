@@ -68,7 +68,7 @@ final class MealSuggestion
     {
         return match (true) {
             $place instanceof Destination => $place->tags()->where('kind', 'amenity')->whereRaw('LOWER(TRIM(value)) = ?', ['restaurant'])->exists(),
-            $place instanceof Accommodation => DB::table('listing_amenities')->where('listing_kind', 'accommodation')->where('listing_id', $place->id)->where('amenity', 'restaurant')->exists(),
+            $place instanceof Accommodation => preg_match('/\b(restaurant|resto)\b/iu', (string) $place->name) === 1 || DB::table('listing_amenities')->where('listing_kind', 'accommodation')->where('listing_id', $place->id)->where('amenity', 'restaurant')->exists(),
             default => false,
         };
     }
@@ -117,6 +117,9 @@ final class MealSuggestion
 
     public static function onSiteNote(array $context): string
     {
+        if (($context['requirements'] ?? []) === []) {
+            return 'Has its own restaurant, no extra travel. Ask the staff for its serving hours.';
+        }
         $diet = self::diet($context);
 
         return 'Has its own restaurant, no extra travel. No '.$diet.' dishes listed, so ask before you order.';

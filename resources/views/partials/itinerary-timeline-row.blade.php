@@ -222,7 +222,7 @@
                         @if ($isRestaurantMeal || $askFirst)
                             @include('partials.itinerary-place-line')
                         @endif
-                        @if ($askFirst)
+                        @if ($askFirst && ! str_contains((string) $item->title, '(own restaurant)'))
                             <p class="tl-card__tags"><span class="tl-tag tl-tag--beyond" title="Not confirmed for your food restriction"><x-icon name="info" /> Ask first</span></p>
                         @endif
                     @else

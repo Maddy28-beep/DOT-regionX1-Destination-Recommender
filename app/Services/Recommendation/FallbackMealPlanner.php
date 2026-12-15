@@ -128,9 +128,13 @@ final class FallbackMealPlanner
                     $cuisine = filled($preference->food_cuisine) ? in_array($preference->food_cuisine,
                         CategoryChips::cuisineGroupsOf((string) $r->cuisine_type) ?: [(string) $r->cuisine_type], true) : null;
                     $score = RestaurantScore::score($km, 10, $cuisine, $r->price_tier, $preference->budget, $preference->food_cuisine);
-                    // New to the trip with known hours, then new without hours on record, then one from an earlier day.
-                    $tier = isset($usedOnTrip[MealVariety::brand((string) $r->name)]) ? 2 : (RestaurantMealGuard::hoursUnknown($r) ? 1 : 0);
-                    if ($isRepeat && $tier === 2) {
+                    // New to the trip with known hours, then new without hours on record, then a sample one beside a hotel, then one from an earlier day.
+                    $tier = match (true) {
+                        isset($usedOnTrip[MealVariety::brand((string) $r->name)]) => 3,
+                        $r->isLastResort() => 2,
+                        default => RestaurantMealGuard::hoursUnknown($r) ? 1 : 0,
+                    };
+                    if ($isRepeat && $tier >= 2) {
                         continue;
                     }
                     $pool[] = compact('r', 'proof', 'travel', 'score', 'km', 'tier');
@@ -172,9 +176,10 @@ final class FallbackMealPlanner
                 $states ??= MealSuggestion::allowed($context) ? DietaryInformation::statesFor($restaurants->pluck('id')->all()) : [];
                 $suggested = $this->suggest($restaurants, $preference, $context, $date, $usual, $anchor, $limit - $driving, $usedToday, $items, $index, $states);
                 // The traveller's own hotel (or the sight they are at) comes before a drive to a restaurant nothing is known about.
-                $place = ($suggested[1] ?? null) !== MealSuggestion::PARTIAL && MealSuggestion::allowed($context) ? $this->suggestions->onSite($items, $index) : null;
+                $place = ($suggested[1] ?? null) !== MealSuggestion::PARTIAL
+                    && (MealSuggestion::allowed($context) || $context['requirements'] === []) ? $this->suggestions->onSite($items, $index) : null;
                 if ($place !== null && ! in_array(MealVariety::brand((string) $place->name), $usedToday, true)) {
-                    $meal->update(['title' => $this->mealName($meal).' — '.$place->name.' (ask first)', 'diet_alternatives' => null, 'note' => MealSuggestion::onSiteNote($context),
+                    $meal->update(['title' => $this->mealName($meal).' — '.$place->name.($context['requirements'] === [] ? ' (own restaurant)' : ' (ask first)'), 'diet_alternatives' => null, 'note' => MealSuggestion::onSiteNote($context),
                         'travel_min_minutes' => 0, 'travel_max_minutes' => 0, 'distance_km' => 0,
                         'meal_match' => ['fallback_trace' => $attempts, 'fallback_reason' => $reason, 'suggestion' => [
                             'kind' => $place instanceof \App\Models\Accommodation ? 'accommodation' : 'destination', 'id' => $place->id, 'step' => MealSuggestion::ON_SITE]]]);

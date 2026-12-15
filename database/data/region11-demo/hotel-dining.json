@@ -1,0 +1,2689 @@
+{
+ "about": "Fictional restaurants near hotels that had no restaurant in reach for breakfast or dinner. Demonstration mode only. Loaded by demo:hotel-dining.",
+ "restaurants": [
+  {
+   "slug": "caliclic-family-kitchen-r11near",
+   "name": "Caliclic Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Caliclic, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1101636,
+   "longitude": 125.6712797,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Caliclic Family Kitchen serves family-style meals in Barangay Caliclic, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "visayan-village-morning-cafe-r11near",
+   "name": "Visayan Village Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Visayan Village, Tagum City",
+   "region": "Davao del Norte",
+   "latitude": 7.4483969,
+   "longitude": 125.8084966,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marahan-cafe-r11demo/0.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/1.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/2.webp"
+   ],
+   "description": "Visayan Village Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Visayan Village, Tagum City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "camudmud-garden-table-r11near",
+   "name": "Camudmud Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Camudmud, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1951079,
+   "longitude": 125.7130768,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "Camudmud Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Camudmud, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "limao-halal-kitchen-r11near",
+   "name": "Limao Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Limao, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0930045,
+   "longitude": 125.6666939,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Limao Halal Kitchen serves halal home cooking in Barangay Limao, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "samal-corner-diner-r11near",
+   "name": "Samal Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0045328,
+   "longitude": 125.7279462,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Samal Corner Diner serves all-day rice meals in Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "dahican-coffee-house-r11near",
+   "name": "Dahican Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Dahican, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.9437359,
+   "longitude": 126.2407161,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Dahican Coffee House serves breakfast, light meals and coffee in Barangay Dahican, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-rice-house-r11near",
+   "name": "Davao Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Davao City",
+   "region": "Davao City",
+   "latitude": 7.0249992,
+   "longitude": 125.503735,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Davao Rice House serves rice meals and home-style dishes in Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-cruz-bake-and-brew-r11near",
+   "name": "Santa Cruz Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Santa Cruz, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9500818,
+   "longitude": 125.7108184,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-panaderya-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-panaderya-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-panaderya-r11demo/2.webp"
+   ],
+   "description": "Santa Cruz Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Santa Cruz, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "eden-native-kitchen-r11near",
+   "name": "Eden Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Eden, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0240229,
+   "longitude": 125.4143037,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Eden Native Kitchen serves local home cooking in Barangay Eden, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapatagan-food-stop-r11near",
+   "name": "Kapatagan Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Kapatagan, Digos City",
+   "region": "Davao del Sur",
+   "latitude": 6.91724,
+   "longitude": 125.2697024,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Kapatagan Food Stop serves quick meals from morning to evening in Barangay Kapatagan, Digos City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lambajon-family-kitchen-r11near",
+   "name": "Lambajon Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Lambajon, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.6109773,
+   "longitude": 126.5656648,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Lambajon Family Kitchen serves family-style meals in Barangay Lambajon, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "camudmud-morning-cafe-r11near",
+   "name": "Camudmud Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Camudmud, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1779794,
+   "longitude": 125.6936293,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-cafe-r11demo/0.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/1.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/2.webp"
+   ],
+   "description": "Camudmud Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Camudmud, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tagbitan-ag-garden-table-r11near",
+   "name": "Tagbitan-Ag Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Tagbitan-Ag, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0927065,
+   "longitude": 125.7623075,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Tagbitan-Ag Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Tagbitan-Ag, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "baculin-halal-kitchen-r11near",
+   "name": "Baculin Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Baculin, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.4664824,
+   "longitude": 126.594918,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/magangit-halal-house-r11demo/0.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/1.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/2.webp"
+   ],
+   "description": "Baculin Halal Kitchen serves halal home cooking in Barangay Baculin, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "nabunturan-corner-diner-r11near",
+   "name": "Nabunturan Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Poblacion, Nabunturan",
+   "region": "Davao de Oro",
+   "latitude": 7.6072484,
+   "longitude": 125.966297,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Nabunturan Corner Diner serves all-day rice meals in Barangay Poblacion, Nabunturan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "saoquegue-coffee-house-r11near",
+   "name": "Saoquegue Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Saoquegue, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.5750431,
+   "longitude": 126.5611794,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Saoquegue Coffee House serves breakfast, light meals and coffee in Barangay Saoquegue, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mapawa-rice-house-r11near",
+   "name": "Mapawa Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Mapawa, Maragusan",
+   "region": "Davao de Oro",
+   "latitude": 7.3180253,
+   "longitude": 126.1230402,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Mapawa Rice House serves rice meals and home-style dishes in Barangay Mapawa, Maragusan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bobon-bake-and-brew-r11near",
+   "name": "Bobon Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Bobon, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.8678395,
+   "longitude": 126.3268056,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/2.webp"
+   ],
+   "description": "Bobon Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Bobon, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "digos-native-kitchen-r11near",
+   "name": "Digos Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Digos City",
+   "region": "Davao del Sur",
+   "latitude": 6.7569432,
+   "longitude": 125.3525772,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/batinao-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Digos Native Kitchen serves local home cooking in Digos City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bobon-food-stop-r11near",
+   "name": "Bobon Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Bobon, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.9520238,
+   "longitude": 126.2172002,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Bobon Food Stop serves quick meals from morning to evening in Barangay Bobon, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "cuambogan-family-kitchen-r11near",
+   "name": "Cuambogan Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Cuambogan, Tagum City",
+   "region": "Davao del Norte",
+   "latitude": 7.4355371,
+   "longitude": 125.8060523,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Cuambogan Family Kitchen serves family-style meals in Barangay Cuambogan, Tagum City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapatagan-morning-cafe-r11near",
+   "name": "Kapatagan Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Kapatagan, Digos City",
+   "region": "Davao del Sur",
+   "latitude": 6.9304739,
+   "longitude": 125.3309099,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Kapatagan Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Kapatagan, Digos City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-pandan-garden-table-r11near",
+   "name": "New Pandan Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay New Pandan, Panabo City",
+   "region": "Davao del Norte",
+   "latitude": 7.2947351,
+   "longitude": 125.6845261,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "New Pandan Garden Table serves vegetables and fresh dishes from nearby farms in Barangay New Pandan, Panabo City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "cateel-halal-kitchen-r11near",
+   "name": "Cateel Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Poblacion, Cateel",
+   "region": "Davao Oriental",
+   "latitude": 7.7913587,
+   "longitude": 126.452019,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/nuing-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/nuing-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/nuing-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Cateel Halal Kitchen serves halal home cooking in Barangay Poblacion, Cateel, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-corner-diner-r11near",
+   "name": "Davao Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Davao City",
+   "region": "Davao City",
+   "latitude": 7.1038612,
+   "longitude": 125.641428,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-jose-kusina-r11demo/0.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/1.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/2.webp"
+   ],
+   "description": "Davao Corner Diner serves all-day rice meals in Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "pangubatan-coffee-house-r11near",
+   "name": "Pangubatan Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Pangubatan, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9337899,
+   "longitude": 125.7874616,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-antonio-cafe-r11demo/0.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/1.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/2.webp"
+   ],
+   "description": "Pangubatan Coffee House serves breakfast, light meals and coffee in Barangay Pangubatan, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "eden-rice-house-r11near",
+   "name": "Eden Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Eden, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0460366,
+   "longitude": 125.3943981,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Eden Rice House serves rice meals and home-style dishes in Barangay Eden, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bago-aplaya-bake-and-brew-r11near",
+   "name": "Bago Aplaya Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Bago Aplaya, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0369227,
+   "longitude": 125.5234529,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tubaon-bakery-r11demo/0.webp",
+    "listings/region11-demo/tubaon-bakery-r11demo/1.webp",
+    "listings/region11-demo/tubaon-bakery-r11demo/2.webp"
+   ],
+   "description": "Bago Aplaya Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Bago Aplaya, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "langka-native-kitchen-r11near",
+   "name": "Langka Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Langka, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.3385176,
+   "longitude": 126.1970505,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Langka Native Kitchen serves local home cooking in Barangay Langka, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "balet-food-stop-r11near",
+   "name": "Balet Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Balet, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1912341,
+   "longitude": 125.7730258,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Balet Food Stop serves quick meals from morning to evening in Barangay Balet, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "matina-crossing-family-kitchen-r11near",
+   "name": "Matina Crossing Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Matina Crossing, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0606727,
+   "longitude": 125.5934921,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Matina Crossing Family Kitchen serves family-style meals in Barangay Matina Crossing, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "la-paz-morning-cafe-r11near",
+   "name": "La Paz Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay La Paz, Carmen",
+   "region": "Davao del Norte",
+   "latitude": 7.3085753,
+   "longitude": 125.7183416,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/2.webp"
+   ],
+   "description": "La Paz Morning Cafe serves breakfast plates, rice meals and coffee in Barangay La Paz, Carmen, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "limao-garden-table-r11near",
+   "name": "Limao Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Limao, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9937344,
+   "longitude": 125.7315227,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/libertad-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/libertad-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/libertad-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "Limao Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Limao, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magugpo-east-halal-kitchen-r11near",
+   "name": "Magugpo East Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Magugpo East, Tagum City",
+   "region": "Davao del Norte",
+   "latitude": 7.3816482,
+   "longitude": 125.8018772,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Magugpo East Halal Kitchen serves halal home cooking in Barangay Magugpo East, Tagum City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "pindasan-corner-diner-r11near",
+   "name": "Pindasan Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Pindasan, Mabini",
+   "region": "Davao de Oro",
+   "latitude": 7.2781667,
+   "longitude": 125.8332839,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Pindasan Corner Diner serves all-day rice meals in Barangay Pindasan, Mabini, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "salingcomot-coffee-house-r11near",
+   "name": "Salingcomot Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Salingcomot, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.5328447,
+   "longitude": 126.5878262,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Salingcomot Coffee House serves breakfast, light meals and coffee in Barangay Salingcomot, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "aundanao-rice-house-r11near",
+   "name": "Aundanao Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Aundanao, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0899464,
+   "longitude": 125.7881767,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Aundanao Rice House serves rice meals and home-style dishes in Barangay Aundanao, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tagnanan-bake-and-brew-r11near",
+   "name": "Tagnanan Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Tagnanan, Mabini",
+   "region": "Davao de Oro",
+   "latitude": 7.3086897,
+   "longitude": 125.8529355,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mabunao-bakeshop-r11demo/0.webp",
+    "listings/region11-demo/mabunao-bakeshop-r11demo/1.webp",
+    "listings/region11-demo/mabunao-bakeshop-r11demo/2.webp"
+   ],
+   "description": "Tagnanan Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Tagnanan, Mabini, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "ma-a-native-kitchen-r11near",
+   "name": "Ma-a Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Ma-a, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0803953,
+   "longitude": 125.5537304,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Ma-a Native Kitchen serves local home cooking in Barangay Ma-a, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-antonio-food-stop-r11near",
+   "name": "San Antonio Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Antonio, Cateel",
+   "region": "Davao Oriental",
+   "latitude": 7.7359148,
+   "longitude": 126.4954155,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "San Antonio Food Stop serves quick meals from morning to evening in Barangay San Antonio, Cateel, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "peaplata-family-kitchen-r11near",
+   "name": "Peaplata Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Peaplata, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0734262,
+   "longitude": 125.7096092,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Peaplata Family Kitchen serves family-style meals in Barangay Peaplata, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-jose-morning-cafe-r11near",
+   "name": "San Jose Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay San Jose, Digos City",
+   "region": "Davao del Sur",
+   "latitude": 6.7372659,
+   "longitude": 125.3555291,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "San Jose Morning Cafe serves breakfast plates, rice meals and coffee in Barangay San Jose, Digos City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bobon-garden-table-r11near",
+   "name": "Bobon Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Bobon, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.8824247,
+   "longitude": 126.3174558,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/banagbanag-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/banagbanag-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/banagbanag-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Bobon Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Bobon, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "felis-halal-kitchen-r11near",
+   "name": "Felis Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Felis, Malita",
+   "region": "Davao Occidental",
+   "latitude": 6.4124808,
+   "longitude": 125.6121477,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Felis Halal Kitchen serves halal home cooking in Barangay Felis, Malita, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talogoy-corner-diner-r11near",
+   "name": "Talogoy Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Talogoy, Malita",
+   "region": "Davao Occidental",
+   "latitude": 6.4218226,
+   "longitude": 125.5609087,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Talogoy Corner Diner serves all-day rice meals in Barangay Talogoy, Malita, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "communal-coffee-house-r11near",
+   "name": "Communal Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Communal, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1513442,
+   "longitude": 125.6240216,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Communal Coffee House serves breakfast, light meals and coffee in Barangay Communal, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-rice-house-r11near",
+   "name": "Mainit Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Mainit, Digos City",
+   "region": "Davao del Sur",
+   "latitude": 6.9497898,
+   "longitude": 125.2842675,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Mainit Rice House serves rice meals and home-style dishes in Barangay Mainit, Digos City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maputi-bake-and-brew-r11near",
+   "name": "Maputi Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Maputi, Banaybanay",
+   "region": "Davao Oriental",
+   "latitude": 6.9171449,
+   "longitude": 126.0170076,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/manuel-peralta-panaderya-r11demo/0.webp",
+    "listings/region11-demo/manuel-peralta-panaderya-r11demo/1.webp",
+    "listings/region11-demo/manuel-peralta-panaderya-r11demo/2.webp"
+   ],
+   "description": "Maputi Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Maputi, Banaybanay, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magnaga-native-kitchen-r11near",
+   "name": "Magnaga Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Magnaga, Pantukan",
+   "region": "Davao de Oro",
+   "latitude": 7.1551717,
+   "longitude": 125.8915748,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Magnaga Native Kitchen serves local home cooking in Barangay Magnaga, Pantukan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tibal-og-food-stop-r11near",
+   "name": "Tibal-og Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Tibal-og, Santo Tomas",
+   "region": "Davao del Norte",
+   "latitude": 7.5323397,
+   "longitude": 125.6115949,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Tibal-og Food Stop serves quick meals from morning to evening in Barangay Tibal-og, Santo Tomas, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tamban-family-kitchen-r11near",
+   "name": "Tamban Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Tamban, Governor Generoso",
+   "region": "Davao Oriental",
+   "latitude": 6.5807716,
+   "longitude": 126.0970306,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Tamban Family Kitchen serves family-style meals in Barangay Tamban, Governor Generoso, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-morning-cafe-r11near",
+   "name": "Davao Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay 7-A, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3021591,
+   "longitude": 125.4117151,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-antonio-cafe-r11demo/0.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/1.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/2.webp"
+   ],
+   "description": "Davao Morning Cafe serves breakfast plates, rice meals and coffee in Barangay 7-A, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "marilog-garden-table-r11near",
+   "name": "Marilog Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Marilog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.457807,
+   "longitude": 125.2542862,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/buenavista-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/buenavista-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/buenavista-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Marilog Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Marilog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "nabunturan-halal-kitchen-r11near",
+   "name": "Nabunturan Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Poblacion, Nabunturan",
+   "region": "Davao de Oro",
+   "latitude": 7.600528,
+   "longitude": 125.9633172,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Nabunturan Halal Kitchen serves halal home cooking in Barangay Poblacion, Nabunturan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mamacao-corner-diner-r11near",
+   "name": "Mamacao Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Mamacao, Kapalong",
+   "region": "Davao del Norte",
+   "latitude": 7.6015835,
+   "longitude": 125.5601845,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Mamacao Corner Diner serves all-day rice meals in Barangay Mamacao, Kapalong, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mati-coffee-house-r11near",
+   "name": "Mati Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Central, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.8981797,
+   "longitude": 126.1496248,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Mati Coffee House serves breakfast, light meals and coffee in Barangay Central, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "punta-linao-rice-house-r11near",
+   "name": "Punta Linao Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Punta Linao, Banaybanay",
+   "region": "Davao Oriental",
+   "latitude": 7.0949255,
+   "longitude": 126.0239256,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Punta Linao Rice House serves rice meals and home-style dishes in Barangay Punta Linao, Banaybanay, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-leyte-bake-and-brew-r11near",
+   "name": "New Leyte Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay New Leyte, Maco",
+   "region": "Davao de Oro",
+   "latitude": 7.3885347,
+   "longitude": 126.0519269,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-bakery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-bakery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-bakery-r11demo/2.webp"
+   ],
+   "description": "New Leyte Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay New Leyte, Maco, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "fatima-native-kitchen-r11near",
+   "name": "Fatima Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Fatima, New Bataan",
+   "region": "Davao de Oro",
+   "latitude": 7.5494741,
+   "longitude": 126.1321218,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/batinao-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Fatima Native Kitchen serves local home cooking in Barangay Fatima, New Bataan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-agustin-food-stop-r11near",
+   "name": "San Agustin Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Agustin, Santa Maria",
+   "region": "Davao Occidental",
+   "latitude": 6.5677859,
+   "longitude": 125.4874001,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "San Agustin Food Stop serves quick meals from morning to evening in Barangay San Agustin, Santa Maria, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "culaman-family-kitchen-r11near",
+   "name": "Culaman Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Culaman, Jose Abad Santos",
+   "region": "Davao Occidental",
+   "latitude": 5.921535,
+   "longitude": 125.6475153,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Culaman Family Kitchen serves family-style meals in Barangay Culaman, Jose Abad Santos, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tinongtongan-morning-cafe-r11near",
+   "name": "Tinongtongan Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Tinongtongan, Bansalan",
+   "region": "Davao del Sur",
+   "latitude": 6.8095541,
+   "longitude": 125.2641461,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Tinongtongan Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Tinongtongan, Bansalan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maa-garden-table-r11near",
+   "name": "Maa Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Maa, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0993265,
+   "longitude": 125.5976439,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/new-quezon-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/new-quezon-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/new-quezon-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Maa Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Maa, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malagos-halal-kitchen-r11near",
+   "name": "Malagos Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Malagos, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1914289,
+   "longitude": 125.42728,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aurora-halal-house-r11demo/0.webp",
+    "listings/region11-demo/aurora-halal-house-r11demo/1.webp",
+    "listings/region11-demo/aurora-halal-house-r11demo/2.webp"
+   ],
+   "description": "Malagos Halal Kitchen serves halal home cooking in Barangay Malagos, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lanca-corner-diner-r11near",
+   "name": "Lanca Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Lanca, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.3559004,
+   "longitude": 126.1989619,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-jose-kusina-r11demo/0.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/1.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/2.webp"
+   ],
+   "description": "Lanca Corner Diner serves all-day rice meals in Barangay Lanca, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "catigan-coffee-house-r11near",
+   "name": "Catigan Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Catigan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0131288,
+   "longitude": 125.46613,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamangan-cafe-r11demo/0.webp",
+    "listings/region11-demo/mamangan-cafe-r11demo/1.webp",
+    "listings/region11-demo/mamangan-cafe-r11demo/2.webp"
+   ],
+   "description": "Catigan Coffee House serves breakfast, light meals and coffee in Barangay Catigan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tibolo-rice-house-r11near",
+   "name": "Tibolo Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Tibolo, Santa Cruz",
+   "region": "Davao del Sur",
+   "latitude": 6.9370571,
+   "longitude": 125.3595372,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Tibolo Rice House serves rice meals and home-style dishes in Barangay Tibolo, Santa Cruz, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-bake-and-brew-r11near",
+   "name": "Davao Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Davao City",
+   "region": "Davao City",
+   "latitude": 7.1187754,
+   "longitude": 125.6338349,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-panaderya-r11demo/0.webp",
+    "listings/region11-demo/aundanao-panaderya-r11demo/1.webp",
+    "listings/region11-demo/aundanao-panaderya-r11demo/2.webp"
+   ],
+   "description": "Davao Bake and Brew serves fresh bread, breakfast plates and coffee in Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "matanao-native-kitchen-r11near",
+   "name": "Matanao Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Poblacion, Matanao",
+   "region": "Davao del Sur",
+   "latitude": 6.7085559,
+   "longitude": 125.2155871,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Matanao Native Kitchen serves local home cooking in Barangay Poblacion, Matanao, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "madaum-food-stop-r11near",
+   "name": "Madaum Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Madaum, Tagum City",
+   "region": "Davao del Norte",
+   "latitude": 7.3625128,
+   "longitude": 125.7868155,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Madaum Food Stop serves quick meals from morning to evening in Barangay Madaum, Tagum City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "aumbay-family-kitchen-r11near",
+   "name": "Aumbay Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Aumbay, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.030751,
+   "longitude": 125.7626867,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Aumbay Family Kitchen serves family-style meals in Barangay Aumbay, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lahi-morning-cafe-r11near",
+   "name": "Lahi Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Lahi, Maragusan",
+   "region": "Davao de Oro",
+   "latitude": 7.3450839,
+   "longitude": 126.1720341,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Lahi Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Lahi, Maragusan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-cruz-garden-table-r11near",
+   "name": "Santa Cruz Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Santa Cruz, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9378254,
+   "longitude": 125.7180626,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/sawangan-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/sawangan-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/sawangan-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Santa Cruz Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Santa Cruz, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "dahican-halal-kitchen-r11near",
+   "name": "Dahican Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Dahican, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.9461456,
+   "longitude": 126.2604522,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Dahican Halal Kitchen serves halal home cooking in Barangay Dahican, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magcagong-corner-diner-r11near",
+   "name": "Magcagong Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Magcagong, Maragusan",
+   "region": "Davao de Oro",
+   "latitude": 7.3251714,
+   "longitude": 126.0996361,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Magcagong Corner Diner serves all-day rice meals in Barangay Magcagong, Maragusan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "guilon-coffee-house-r11near",
+   "name": "Guilon Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Guilon, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0627967,
+   "longitude": 125.7314391,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Guilon Coffee House serves breakfast, light meals and coffee in Barangay Guilon, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "baculin-rice-house-r11near",
+   "name": "Baculin Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Baculin, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.4627955,
+   "longitude": 126.593764,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Baculin Rice House serves rice meals and home-style dishes in Barangay Baculin, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bucana-bake-and-brew-r11near",
+   "name": "Bucana Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Bucana, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1517513,
+   "longitude": 125.6023108,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mabini-bakery-r11demo/0.webp",
+    "listings/region11-demo/mabini-bakery-r11demo/1.webp",
+    "listings/region11-demo/mabini-bakery-r11demo/2.webp"
+   ],
+   "description": "Bucana Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Bucana, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "cawag-native-kitchen-r11near",
+   "name": "Cawag Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Cawag, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0948359,
+   "longitude": 125.744482,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Cawag Native Kitchen serves local home cooking in Barangay Cawag, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "matina-aplaya-food-stop-r11near",
+   "name": "Matina Aplaya Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Matina Aplaya, Davao City",
+   "region": "Davao City",
+   "latitude": 7.045194,
+   "longitude": 125.5631686,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Matina Aplaya Food Stop serves quick meals from morning to evening in Barangay Matina Aplaya, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magugpo-west-family-kitchen-r11near",
+   "name": "Magugpo West Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Magugpo West, Tagum City",
+   "region": "Davao del Norte",
+   "latitude": 7.456297,
+   "longitude": 125.8054596,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Magugpo West Family Kitchen serves family-style meals in Barangay Magugpo West, Tagum City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "adecor-morning-cafe-r11near",
+   "name": "Adecor Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Adecor, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0181592,
+   "longitude": 125.7254806,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Adecor Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Adecor, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mambago-b-garden-table-r11near",
+   "name": "Mambago-B Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Mambago-B, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1068932,
+   "longitude": 125.6932144,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/new-loon-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "Mambago-B Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Mambago-B, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maa-halal-kitchen-r11near",
+   "name": "Maa Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Maa, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0845047,
+   "longitude": 125.5951923,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Maa Halal Kitchen serves halal home cooking in Barangay Maa, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "pangubatan-corner-diner-r11near",
+   "name": "Pangubatan Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Pangubatan, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9372989,
+   "longitude": 125.7903845,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Pangubatan Corner Diner serves all-day rice meals in Barangay Pangubatan, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maa-coffee-house-r11near",
+   "name": "Maa Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Maa, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0944695,
+   "longitude": 125.5792598,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Maa Coffee House serves breakfast, light meals and coffee in Barangay Maa, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "catagman-rice-house-r11near",
+   "name": "Catagman Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Catagman, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0692943,
+   "longitude": 125.6880092,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Catagman Rice House serves rice meals and home-style dishes in Barangay Catagman, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-rafael-bake-and-brew-r11near",
+   "name": "San Rafael Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay San Rafael, Cateel",
+   "region": "Davao Oriental",
+   "latitude": 7.7884166,
+   "longitude": 126.4523461,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-panaderya-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-panaderya-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-panaderya-r11demo/2.webp"
+   ],
+   "description": "San Rafael Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay San Rafael, Cateel, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lucod-native-kitchen-r11near",
+   "name": "Lucod Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Lucod, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.5732013,
+   "longitude": 126.5736611,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Lucod Native Kitchen serves local home cooking in Barangay Lucod, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magnaga-food-stop-r11near",
+   "name": "Magnaga Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Magnaga, Pantukan",
+   "region": "Davao de Oro",
+   "latitude": 7.1552371,
+   "longitude": 125.8918894,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Magnaga Food Stop serves quick meals from morning to evening in Barangay Magnaga, Pantukan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tibal-og-family-kitchen-r11near",
+   "name": "Tibal-og Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Tibal-og, Santo Tomas",
+   "region": "Davao del Norte",
+   "latitude": 7.5326502,
+   "longitude": 125.6116685,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Tibal-og Family Kitchen serves family-style meals in Barangay Tibal-og, Santo Tomas, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "marilog-morning-cafe-r11near",
+   "name": "Marilog Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Marilog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.4578227,
+   "longitude": 125.253965,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamangan-cafe-r11demo/0.webp",
+    "listings/region11-demo/mamangan-cafe-r11demo/1.webp",
+    "listings/region11-demo/mamangan-cafe-r11demo/2.webp"
+   ],
+   "description": "Marilog Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Marilog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mamacao-garden-table-r11near",
+   "name": "Mamacao Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Mamacao, Kapalong",
+   "region": "Davao del Norte",
+   "latitude": 7.6014769,
+   "longitude": 125.5598813,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/0.webp",
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/1.webp",
+    "listings/region11-demo/upper-tibanban-farm-kitchen-r11demo/2.webp"
+   ],
+   "description": "Mamacao Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Mamacao, Kapalong, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mati-halal-kitchen-r11near",
+   "name": "Mati Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Central, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.8979437,
+   "longitude": 126.1494087,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Mati Halal Kitchen serves halal home cooking in Barangay Central, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "punta-linao-corner-diner-r11near",
+   "name": "Punta Linao Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Punta Linao, Banaybanay",
+   "region": "Davao Oriental",
+   "latitude": 7.0949772,
+   "longitude": 126.0242427,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Punta Linao Corner Diner serves all-day rice meals in Barangay Punta Linao, Banaybanay, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-leyte-coffee-house-r11near",
+   "name": "New Leyte Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay New Leyte, Maco",
+   "region": "Davao de Oro",
+   "latitude": 7.3884004,
+   "longitude": 126.0516353,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "New Leyte Coffee House serves breakfast, light meals and coffee in Barangay New Leyte, Maco, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "fatima-rice-house-r11near",
+   "name": "Fatima Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Fatima, New Bataan",
+   "region": "Davao de Oro",
+   "latitude": 7.5496341,
+   "longitude": 126.1324,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Fatima Rice House serves rice meals and home-style dishes in Barangay Fatima, New Bataan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "culaman-bake-and-brew-r11near",
+   "name": "Culaman Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Culaman, Jose Abad Santos",
+   "region": "Davao Occidental",
+   "latitude": 5.9214559,
+   "longitude": 125.6472047,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-bakeshop-r11demo/2.webp"
+   ],
+   "description": "Culaman Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Culaman, Jose Abad Santos, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talomo-native-kitchen-r11near",
+   "name": "Talomo Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Talomo, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0498122,
+   "longitude": 125.5911997,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/batinao-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Talomo Native Kitchen serves local home cooking in Barangay Talomo, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-food-stop-r11near",
+   "name": "Davao Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Davao City",
+   "region": "Davao City",
+   "latitude": 7.1159087,
+   "longitude": 125.6033577,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Davao Food Stop serves quick meals from morning to evening in Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "managa-family-kitchen-r11near",
+   "name": "Managa Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Managa, Bansalan",
+   "region": "Davao del Sur",
+   "latitude": 6.9152782,
+   "longitude": 125.2723275,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Managa Family Kitchen serves family-style meals in Barangay Managa, Bansalan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "communal-morning-cafe-r11near",
+   "name": "Communal Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Communal, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1303977,
+   "longitude": 125.6382837,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Communal Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Communal, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-garden-table-r11near",
+   "name": "Davao Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Davao City",
+   "region": "Davao City",
+   "latitude": 7.108761,
+   "longitude": 125.6142629,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/datu-balong-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "Davao Garden Table serves vegetables and fresh dishes from nearby farms in Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bago-aplaya-halal-kitchen-r11near",
+   "name": "Bago Aplaya Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Bago Aplaya, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0476786,
+   "longitude": 125.5379771,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kidadan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Bago Aplaya Halal Kitchen serves halal home cooking in Barangay Bago Aplaya, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "eden-corner-diner-r11near",
+   "name": "Eden Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Eden, Davao City",
+   "region": "Davao City",
+   "latitude": 7.024429,
+   "longitude": 125.3990881,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-jose-kusina-r11demo/0.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/1.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/2.webp"
+   ],
+   "description": "Eden Corner Diner serves all-day rice meals in Barangay Eden, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calinan-coffee-house-r11near",
+   "name": "Calinan Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1754651,
+   "longitude": 125.4693711,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marahan-cafe-r11demo/0.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/1.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/2.webp"
+   ],
+   "description": "Calinan Coffee House serves breakfast, light meals and coffee in Barangay Calinan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tambo-rice-house-r11near",
+   "name": "Tambo Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Tambo, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0836953,
+   "longitude": 125.7503701,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Tambo Rice House serves rice meals and home-style dishes in Barangay Tambo, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "daliao-bake-and-brew-r11near",
+   "name": "Daliao Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Daliao, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0065419,
+   "longitude": 125.5034741,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tubaon-bakery-r11demo/0.webp",
+    "listings/region11-demo/tubaon-bakery-r11demo/1.webp",
+    "listings/region11-demo/tubaon-bakery-r11demo/2.webp"
+   ],
+   "description": "Daliao Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Daliao, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "balet-native-kitchen-r11near",
+   "name": "Balet Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Balet, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.1912311,
+   "longitude": 125.7730722,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Balet Native Kitchen serves local home cooking in Barangay Balet, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "dahican-food-stop-r11near",
+   "name": "Dahican Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Dahican, Mati City",
+   "region": "Davao Oriental",
+   "latitude": 6.9313518,
+   "longitude": 126.261717,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Dahican Food Stop serves quick meals from morning to evening in Barangay Dahican, Mati City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-antonio-family-kitchen-r11near",
+   "name": "San Antonio Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Antonio, Cateel",
+   "region": "Davao Oriental",
+   "latitude": 7.7362306,
+   "longitude": 126.4953708,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "San Antonio Family Kitchen serves family-style meals in Barangay San Antonio, Cateel, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "davao-halal-kitchen-r11near",
+   "name": "Davao Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay 7-A, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3022725,
+   "longitude": 125.4114146,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Davao Halal Kitchen serves halal home cooking in Barangay 7-A, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tinongtongan-garden-table-r11near",
+   "name": "Tinongtongan Garden Table [SAMPLE]",
+   "cuisine_type": "Farm-to-Table",
+   "location": "Barangay Tinongtongan, Bansalan",
+   "region": "Davao del Sur",
+   "latitude": 6.809384,
+   "longitude": 125.2644177,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/libertad-farm-cafe-r11demo/0.webp",
+    "listings/region11-demo/libertad-farm-cafe-r11demo/1.webp",
+    "listings/region11-demo/libertad-farm-cafe-r11demo/2.webp"
+   ],
+   "description": "Tinongtongan Garden Table serves vegetables and fresh dishes from nearby farms in Barangay Tinongtongan, Bansalan, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 200-380 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "toril-halal-kitchen-r11near",
+   "name": "Toril Halal Kitchen [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Toril, Davao City",
+   "region": "Davao City",
+   "latitude": 7.017555,
+   "longitude": 125.4974754,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Toril Halal Kitchen serves halal home cooking in Barangay Toril, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-pandan-corner-diner-r11near",
+   "name": "New Pandan Corner Diner [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay New Pandan, Panabo City",
+   "region": "Davao del Norte",
+   "latitude": 7.3003065,
+   "longitude": 125.6803888,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "New Pandan Corner Diner serves all-day rice meals in Barangay New Pandan, Panabo City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maputi-coffee-house-r11near",
+   "name": "Maputi Coffee House [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Maputi, Banaybanay",
+   "region": "Davao Oriental",
+   "latitude": 6.9172396,
+   "longitude": 126.0167008,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-cafe-r11demo/0.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/1.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/2.webp"
+   ],
+   "description": "Maputi Coffee House serves breakfast, light meals and coffee in Barangay Maputi, Banaybanay, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "salingcomot-rice-house-r11near",
+   "name": "Salingcomot Rice House [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Salingcomot, Baganga",
+   "region": "Davao Oriental",
+   "latitude": 7.5330645,
+   "longitude": 126.5880592,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Salingcomot Rice House serves rice meals and home-style dishes in Barangay Salingcomot, Baganga, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tamban-bake-and-brew-r11near",
+   "name": "Tamban Bake and Brew [SAMPLE]",
+   "cuisine_type": "Bakery & Cafe",
+   "location": "Barangay Tamban, Governor Generoso",
+   "region": "Davao Oriental",
+   "latitude": 6.5804693,
+   "longitude": 126.0971326,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mabunao-bakeshop-r11demo/0.webp",
+    "listings/region11-demo/mabunao-bakeshop-r11demo/1.webp",
+    "listings/region11-demo/mabunao-bakeshop-r11demo/2.webp"
+   ],
+   "description": "Tamban Bake and Brew serves fresh bread, breakfast plates and coffee in Barangay Tamban, Governor Generoso, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 100-210 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "aumbay-native-kitchen-r11near",
+   "name": "Aumbay Native Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Aumbay, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 7.0309409,
+   "longitude": 125.7624286,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Aumbay Native Kitchen serves local home cooking in Barangay Aumbay, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "felis-food-stop-r11near",
+   "name": "Felis Food Stop [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Felis, Malita",
+   "region": "Davao Occidental",
+   "latitude": 6.4126543,
+   "longitude": 125.6124169,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Felis Food Stop serves quick meals from morning to evening in Barangay Felis, Malita, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-agustin-family-kitchen-r11near",
+   "name": "San Agustin Family Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Agustin, Santa Maria",
+   "region": "Davao Occidental",
+   "latitude": 6.568104,
+   "longitude": 125.4873764,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "San Agustin Family Kitchen serves family-style meals in Barangay San Agustin, Santa Maria, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talogoy-morning-cafe-r11near",
+   "name": "Talogoy Morning Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Talogoy, Malita",
+   "region": "Davao Occidental",
+   "latitude": 6.4218671,
+   "longitude": 125.5605909,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "Talogoy Morning Cafe serves breakfast plates, rice meals and coffee in Barangay Talogoy, Malita, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  }
+ ]
+}
