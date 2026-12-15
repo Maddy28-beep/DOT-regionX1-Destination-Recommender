@@ -1356,18 +1356,24 @@ class ItineraryScheduleBuilder
             return ['kind' => 'restaurant', 'listing' => $suggestion['listing'], 'rule' => $suggestion['rule']];
         }
 
-        $key = $this->mealKey($start, $minutes, $near, $date);
+        // Restaurants of the same province first; only when none is left, one just over a provincial border (never across the water).
+        foreach ([false, true] as $overBorder) {
+            $key = $this->mealKey($start, $minutes, $near, $date).($overBorder ? ':border' : '');
 
-        if (! isset($this->mealFitCache[$key])) {
-            $this->mealFitCache[$key] = [];
-            foreach ($this->mealRestaurantsNear($near) as $restaurant) {
-                if ($this->mealFits($restaurant, $start, $minutes, $near, $date, self::MEAL_WIDE_KM)) {
-                    $this->mealFitCache[$key][] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
+            if (! isset($this->mealFitCache[$key])) {
+                $this->mealFitCache[$key] = [];
+                foreach ($this->mealRestaurantsNear($near) as $restaurant) {
+                    if ($this->mealFits($restaurant, $start, $minutes, $near, $date, $overBorder ? self::MEAL_SEARCH_KM : self::MEAL_WIDE_KM, $overBorder)) {
+                        $this->mealFitCache[$key][] = [$restaurant, $this->haversineKm($near['lat'], $near['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude)];
+                    }
                 }
             }
-        }
 
-        $fits = $this->freshFirst($this->mealFitCache[$key]);
+            $fits = $this->freshFirst($this->mealFitCache[$key]);
+            if ($fits !== []) {
+                break;
+            }
+        }
 
         if ($fits === []) {
             return ['kind' => 'none'];
@@ -1592,8 +1598,9 @@ class ItineraryScheduleBuilder
 
     /**
      * The candidates a meal chooses from, so that a restaurant is not repeated while a new one can be found. The first group with anyone in it
-     * wins: a name new to the trip within MEAL_SEARCH_KM; a new name within MEAL_WIDE_KM; another branch of a name already used; else the
-     * least-used restaurant of an earlier day. Inside a group of new names, a restaurant with opening hours on record goes before one without.
+     * wins: a name new to the trip within MEAL_SEARCH_KM; a new name within MEAL_WIDE_KM; another branch of a name already used; a sample
+     * restaurant placed beside a hotel (Restaurant::isLastResort); else the least-used restaurant of an earlier day. Inside a group of
+     * new names, a restaurant with opening hours on record goes before one without.
      * A restaurant (or another branch of it) already given a meal today is never a candidate: breakfast and dinner at the same place is
      * worse than a meal left to the traveller (FallbackMealPlanner may still reach farther for dinner).
      *
@@ -1612,8 +1619,12 @@ class ItineraryScheduleBuilder
         $newName = array_filter($rows, fn ($row) => ! isset($this->tripBrandUsed[MealVariety::brand((string) $row[0]->name)]));
         $newBranch = array_filter($rows, fn ($row) => ! isset($this->usedRestaurants[$row[0]->id]));
         $strict = $this->hasStrictFoodRequirements();
+        // The sample restaurants beside hotels never take a meal from another restaurant: they come after every new one, before a repeat.
+        $others = fn (array $group) => array_filter($group, fn ($row) => ! $row[0]->isLastResort());
+        $inReach = array_filter($others($rows), $isNear) !== [];
 
-        foreach ([array_filter($newName, $isNear), $newName, array_filter($newBranch, $isNear), $newBranch] as $group) {
+        foreach ([array_filter($others($newName), $isNear), $inReach ? $others($newName) : [], array_filter($others($newBranch), $isNear),
+            $inReach ? $others($newBranch) : [], array_filter($newBranch, $isNear)] as $group) {
             $known = $strict ? array_filter($group, fn ($row) => ! RestaurantMealGuard::hoursUnknown($row[0])) : $group;
             if ($group !== []) {
                 return array_values($known !== [] ? $known : $group);
@@ -1627,7 +1638,7 @@ class ItineraryScheduleBuilder
     }
 
     /** Within MEAL_SEARCH_KM (or the radius given), in the same region when both are known, and open for the meal. */
-    private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date, float $radiusKm = self::MEAL_SEARCH_KM): bool
+    private function mealFits($restaurant, Carbon $start, int $minutes, array $near, ?Carbon $date, float $radiusKm = self::MEAL_SEARCH_KM, bool $overBorder = false): bool
     {
         if ($near['lat'] === null || $near['lng'] === null || $restaurant->latitude === null || $restaurant->longitude === null) {
             return false;
@@ -1639,7 +1650,8 @@ class ItineraryScheduleBuilder
 
         $region = $near['region'] ?? null;
 
-        if ($region !== null && $restaurant->region?->name !== null && $restaurant->region->name !== $region) {
+        if ($region !== null && $restaurant->region?->name !== null && $restaurant->region->name !== $region
+            && (! $overBorder || app(\App\Services\Recommendation\Travel\TravelTimeEstimator::class)->isFerryLeg($region, $restaurant->region->name))) {
             return false;
         }
 

@@ -52,6 +52,15 @@ class Restaurant extends Model
         return $this->hasSimulatedHours() ? (string) config('simulated_restaurant_hours')[$this->slug] : $this->opening_hours;
     }
 
+    /** Slug ending of the sample restaurants placed beside hotels that had none in reach (demo:hotel-dining). */
+    public const LAST_RESORT_SUFFIX = '-r11near';
+
+    /** One of those sample restaurants: a meal takes it only when no other restaurant new to the trip fits. */
+    public function isLastResort(): bool
+    {
+        return str_ends_with((string) $this->slug, self::LAST_RESORT_SUFFIX);
+    }
+
     /** Whether effectiveHours() is made up. Whoever shows or uses those hours must say so. */
     public function hasSimulatedHours(): bool
     {
