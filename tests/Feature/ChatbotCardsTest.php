@@ -151,4 +151,38 @@ class ChatbotCardsTest extends TestCase
         $this->assertStringContainsString('[not yet verified]', $prompt);
         $this->assertStringContainsString('Never invent a listing', $prompt);
     }
+
+    private function eatery(string $name, string $location, array $diets = []): void
+    {
+        $region = Region::firstOrCreate(['name' => 'Davao Oriental']);
+        $restaurant = \App\Models\Restaurant::create(['slug' => \Illuminate\Support\Str::slug($name), 'name' => $name, 'location' => $location,
+            'region_id' => $region->id, 'cuisine_type' => 'Filipino', 'is_accredited' => true, 'rating' => 4.0]);
+        foreach ($diets as $diet => $support) {
+            $restaurant->foodPreferences()->create(['preference' => $diet, 'support' => $support, 'status' => 'confirmed',
+                'data_origin' => \App\Models\RestaurantFoodPreference::DECLARED]);
+        }
+    }
+
+    public function test_a_question_naming_a_town_and_a_diet_is_answered_with_places_that_are_both(): void
+    {
+        $this->eatery('Pork House Mati', 'Central, City of Mati, Davao Oriental', ['halal_certified' => 'not_supported']);
+        $this->eatery('Halal Corner Mati', 'Central, City of Mati, Davao Oriental', ['halal_certified' => 'supported']);
+        $this->eatery('Halal Corner Lupon', 'Poblacion, Lupon, Davao Oriental', ['halal_certified' => 'supported']);
+
+        foreach (['Where can I eat halal in Mati?', 'May halal ba sa Mati?'] as $question) {
+            $answer = $this->postJson(route('chatbot.respond'), ['message' => $question])->assertOk();
+            $this->assertSame(['Halal Corner Mati'], array_column($answer->json('cards'), 'name'), $question);
+            $this->assertStringContainsString('confirm with the restaurant', $answer->json('response'));
+        }
+    }
+
+    public function test_a_town_with_nothing_to_offer_gets_a_plain_answer_and_no_cards_from_elsewhere(): void
+    {
+        $this->eatery('Halal Corner Lupon', 'Poblacion, Lupon, Davao Oriental', ['halal_certified' => 'supported']);
+
+        $answer = $this->postJson(route('chatbot.respond'), ['message' => 'halal food in Sta. Cruz'])->assertOk();
+
+        $this->assertSame([], $answer->json('cards'));
+        $this->assertStringContainsString("couldn't find a halal restaurant in Santa Cruz", $answer->json('response'));
+    }
 }

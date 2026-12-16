@@ -241,6 +241,41 @@ class ScheduleAuditFixesTest extends TestCase
         }
     }
 
+    public function test_a_free_afternoon_back_at_the_stay_still_has_lunch(): void
+    {
+        $sight = $this->stop('Morning Garden', 5, '8:00 AM-11:00 AM');
+        $kitchen = $this->restaurant('Town Kitchen', 1);
+        $stay = $this->stay('Town Hotel', 1);
+
+        $day = $this->build([$sight], [1 => ['Morning'], 2 => []], stay: $stay)->items->where('day_number', 1)->sortBy('sort_order')->values();
+        $lunch = $day->filter(fn ($r) => str_starts_with((string) $r->title, 'Lunch'));
+
+        $this->assertCount(1, $lunch);
+        $this->assertSame($kitchen->id, $lunch->first()->restaurant_id);
+        $this->assertGreaterThanOrEqual('11:30', substr((string) $lunch->first()->starts_at, 0, 5));
+        $this->assertLessThanOrEqual('13:00', substr((string) $lunch->first()->starts_at, 0, 5));
+        $this->assertSame('Free time until dinner', $day->last(fn ($r) => $r->kind === 'free')->title);
+        $clock = '00:00';
+        foreach ($day->whereNotNull('starts_at') as $row) {
+            $this->assertGreaterThanOrEqual($clock, substr((string) $row->starts_at, 0, 5), (string) $row->title);
+            $clock = substr((string) ($row->ends_at ?? $row->starts_at), 0, 5);
+        }
+    }
+
+    public function test_the_last_day_has_lunch_before_a_long_way_home_that_would_skip_it(): void
+    {
+        $sight = $this->stop('Far Garden', 40, '9:15 AM-11:30 AM');
+        $kitchen = $this->restaurant('Garden Kitchen', 39);
+
+        $day = $this->build([$sight], [1 => [], 2 => ['Morning']], 'far', stay: $this->stay('Garden Inn', 41))->items->where('day_number', 2)->sortBy('sort_order')->values();
+        $titles = $day->pluck('title')->all();
+        $lunch = $day->first(fn ($r) => str_starts_with((string) $r->title, 'Lunch'));
+
+        $this->assertNotNull($lunch, implode(' | ', $titles));
+        $this->assertSame($kitchen->id, $lunch->restaurant_id);
+        $this->assertSame('Departure', $day->last()->title);
+    }
+
     public function test_2d_a_late_evening_excursion_is_omitted_instead_of_merely_flagged(): void
     {
         $itinerary = $this->eveningDriveFixture();

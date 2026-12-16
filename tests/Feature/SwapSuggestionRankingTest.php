@@ -189,6 +189,39 @@ class SwapSuggestionRankingTest extends TestCase
         $this->assertSame('Not one of your picked interests', $reasons['Day Spa']);
     }
 
+    public function test_the_sample_tag_is_left_out_of_the_list_only_while_the_demonstration_hides_labels(): void
+    {
+        $stop = $this->place('Convention Hall', [1, 0, 0]);
+        $sample = $this->place('Upland Park [SAMPLE]', [0.95, 0.05, 0]);
+        \App\Models\AccreditationRecord::updateOrCreate(['listing_kind' => 'destination', 'listing_id' => $sample->id],
+            ['accreditation_number' => 'SAMPLE-9001', 'status' => 'Active', 'is_placeholder' => true]);
+        $trip = $this->tripWith($stop);
+        $tag = fn () => $this->withSession([TripPlannerController::ITINERARY_KEY => $trip->id])
+            ->getJson(route('plan.alternatives', $stop->id))->assertOk()->json('alternatives.0.sample');
+
+        config(['demo_presentation.hide_labels' => false, 'food_restrictions.demo_mode' => true]);
+        $this->assertTrue($tag());
+
+        config(['demo_presentation.hide_labels' => true]);
+        $this->assertFalse($tag());
+    }
+
+    public function test_a_place_of_a_picked_interest_fits_even_when_meaning_scores_it_low(): void
+    {
+        \App\Models\InterestEmbedding::create([
+            'interest' => 'Nature & Adventure', 'model' => 'test', 'dimensions' => 3,
+            'text_hash' => 'x', 'vector' => DestinationEmbeddingService::normalise([0, 1, 0]),
+        ]);
+        $stop = $this->place('Convention Hall', [1, 0, 0], ['type' => 'Events & Conventions']);
+        $this->place('Upland Park', [0.95, 0.05, 0], ['type' => 'Nature & Adventure']);
+        $this->place('Trail', [0.1, 0.9, 0], ['type' => 'Nature & Adventure']);
+
+        $reasons = collect($this->withSession([TripPlannerController::ITINERARY_KEY => $this->tripWith($stop, ['Nature & Adventure'])->id])
+            ->getJson(route('plan.alternatives', $stop->id))->json('alternatives'))->pluck('reason', 'name');
+
+        $this->assertSame('Matches your interests', $reasons['Upland Park']);
+    }
+
     public function test_no_interest_line_is_shown_when_the_traveller_picked_none(): void
     {
         $stop = $this->place('Zoo', [1, 0, 0]);

@@ -145,6 +145,10 @@ class FreeTimeBeforeDinnerTest extends TestCase
         if ($rows[$travelIndex]->kind === 'free') {
             $travelIndex--;
         }
+        // Back before lunch is over with none yet: the free time is split by a lunch, which the dinner gap is then counted from.
+        if ($rows[$travelIndex]->kind === 'meal' && str_starts_with((string) $rows[$travelIndex]->title, 'Lunch') && ($rows[$travelIndex + 1]->kind === 'free')) {
+            return null;
+        }
         $travel = $rows[$travelIndex];
         $this->assertSame('travel', $travel->kind);
 

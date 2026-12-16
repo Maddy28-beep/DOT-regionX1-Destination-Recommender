@@ -227,7 +227,8 @@ class SimilarDestinationService
      * grades by how many of the picked interests a place covers (a farm covering one of three scores a third),
      * but for telling the traveller why a place is offered the question is whether it fits at all.
      * It only labels a suggestion; it never changes the order. Null when the traveller picked no interests.
-     * A candidate the scoring leaves out (outside the traveller's distance range) counts as 0.
+     * A place whose type or category is one of the picked interests always fits (the rule the planner itself picks stops by), even when
+     * the scoring leaves it out for being outside the traveller's distance range; anything else left out counts as 0.
      *
      * @param  Collection<int, Destination>  $candidates
      * @return Collection<int, float>|null  keyed by destination id
@@ -248,11 +249,17 @@ class SimilarDestinationService
 
         // Matched by meaning, the score is relative to the other candidates (best 1, worst 0), so "fits" means
         // the upper half; matched by keyword it is the share of picked interests covered, so "fits" means any.
+        $picked = $preference->activities->pluck('activity')->filter()->all();
+        $covered = $candidates->filter(fn (Destination $d) => collect($picked)->contains(
+            fn ($interest) => \App\Services\Recommendation\ContentBased\InterestCoverage::covers($d, (string) $interest)
+        ))->mapWithKeys(fn (Destination $d) => [$d->id => 1.0]);
+
         return app(ContentBasedRecommendationService::class)
             ->rank($preference, $candidates)
             ->mapWithKeys(fn (array $row) => [$row['destination']->id => (
                 ($row['interest_source'] ?? 'keyword') === 'semantic' ? $row['interest_fit'] >= 0.5 : $row['interest_fit'] > 0
-            ) ? 1.0 : 0.0]);
+            ) ? 1.0 : 0.0])
+            ->replace($covered);
     }
 
     private function distanceKm(Destination $a, Destination $b): ?float

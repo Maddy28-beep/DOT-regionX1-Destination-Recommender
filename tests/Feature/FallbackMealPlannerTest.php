@@ -61,6 +61,27 @@ class FallbackMealPlannerTest extends TestCase
         $this->assertSame('08:30:00', $travel->fresh()->starts_at, 'Recovery is idempotent.');
     }
 
+    public function test_a_longer_meal_takes_its_time_from_the_free_time_and_leaves_the_journey_after_it_alone(): void
+    {
+        extract($this->scenario());
+        $add = fn (int $order, string $kind, string $title, string $from, ?string $to) => $trip->items()->create(['day_number' => 1, 'slot' => 'Afternoon',
+            'sort_order' => $order, 'kind' => $kind, 'title' => $title, 'starts_at' => $from, 'ends_at' => $to, 'travel_max_minutes' => $kind === 'travel' ? 15 : null]);
+        $add(10, 'meal', 'Lunch break (your choice)', '12:00', '13:00');
+        $free = $add(11, 'free', 'Free time until 2:45 PM', '13:00', '14:45');
+        $home = $add(12, 'travel', 'Travel home', '14:45', null);
+        $items = $trip->items()->orderBy('sort_order')->get()->values();
+        $index = $items->search(fn ($row) => str_starts_with((string) $row->title, 'Lunch'));
+        $move = new \ReflectionMethod(FallbackMealPlanner::class, 'moveFollowingTravel');
+
+        $move->invoke(app(FallbackMealPlanner::class), $items, $index, 30);
+        $this->assertSame('13:30:00', Carbon::parse($free->fresh()->starts_at)->format('H:i:s'));
+        $this->assertSame('14:45:00', Carbon::parse($home->fresh()->starts_at)->format('H:i:s'));
+
+        $move->invoke(app(FallbackMealPlanner::class), $trip->items()->orderBy('sort_order')->get()->values(), $index, 90);
+        $this->assertNull($free->fresh(), 'used up');
+        $this->assertSame('15:00:00', Carbon::parse($home->fresh()->starts_at)->format('H:i:s'), 'only the minutes the free time could not take in');
+    }
+
     /** The scenario's day with breakfast already at the only restaurant near, then dinner and the night at the same place. */
     private function dayWithDinner(): array
     {
