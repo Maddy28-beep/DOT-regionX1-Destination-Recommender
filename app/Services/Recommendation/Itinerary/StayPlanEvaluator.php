@@ -237,10 +237,9 @@ class StayPlanEvaluator
             if ($a['lat'] === null || $b['lat'] === null) {
                 return 0;
             }
-            $km = 6371 * 2 * asin(min(1, sqrt(sin(deg2rad($b['lat'] - $a['lat']) / 2) ** 2
-                + cos(deg2rad($a['lat'])) * cos(deg2rad($b['lat'])) * sin(deg2rad($b['lng'] - $a['lng']) / 2) ** 2)));
+            $km = \App\Support\Geo\SamalCrossing::km($a['lat'], $a['lng'], $b['lat'], $b['lng']);
 
-            return $this->estimator->estimate($km, $a['region'], $b['region'], $preference->transport_pref)['max_minutes'];
+            return $this->estimator->estimate($km, \App\Support\Geo\SamalCrossing::region($a['lat'], $a['lng'], $a['region']), \App\Support\Geo\SamalCrossing::region($b['lat'], $b['lng'], $b['region']), $preference->transport_pref)['max_minutes'];
         };
 
         $total = 0;

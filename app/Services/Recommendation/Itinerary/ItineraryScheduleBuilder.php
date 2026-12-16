@@ -686,8 +686,8 @@ class ItineraryScheduleBuilder
 
         return $this->travel->estimate(
             $this->haversineKm($from['lat'], $from['lng'], $to['lat'], $to['lng']),
-            $from['region'] ?? null,
-            $to['region'] ?? null,
+            \App\Support\Geo\SamalCrossing::region($from['lat'], $from['lng'], $from['region'] ?? null),
+            \App\Support\Geo\SamalCrossing::region($to['lat'], $to['lng'], $to['region'] ?? null),
             $this->transport,
         );
     }
@@ -935,6 +935,9 @@ class ItineraryScheduleBuilder
         return $clock;
     }
 
+    /** On a journey between Samal and the mainland. */
+    public const FERRY_NOTE = 'Includes the Sasa–Babak ferry.';
+
     /** A journey row, returning the clock at arrival. */
     private function addTravel(Itinerary $itinerary, int $dayNumber, int &$sortOrder, Carbon $clock, array $from, array $to): Carbon
     {
@@ -947,6 +950,7 @@ class ItineraryScheduleBuilder
             'distance_km' => $estimate['distance_km'],
             'travel_min_minutes' => $estimate['min_minutes'],
             'travel_max_minutes' => $estimate['max_minutes'],
+            'note' => ($estimate['ferry'] ?? false) ? self::FERRY_NOTE : null,
         ]);
 
         // The plan advances on the slower figure. Building a day on the
@@ -1132,6 +1136,7 @@ class ItineraryScheduleBuilder
                 'distance_km' => $estimate['distance_km'] === null ? null : ($whole ? $estimate['distance_km'] : round($estimate['distance_km'] * $share, 1)),
                 'travel_min_minutes' => $whole ? $estimate['min_minutes'] : (int) round($estimate['min_minutes'] * $share),
                 'travel_max_minutes' => $step['minutes'],
+                'note' => ($estimate['ferry'] ?? false) ? self::FERRY_NOTE : null,
             ]);
         }
 
@@ -1650,8 +1655,10 @@ class ItineraryScheduleBuilder
 
         $region = $near['region'] ?? null;
 
-        if ($region !== null && $restaurant->region?->name !== null && $restaurant->region->name !== $region
-            && (! $overBorder || app(\App\Services\Recommendation\Travel\TravelTimeEstimator::class)->isFerryLeg($region, $restaurant->region->name))) {
+        $theirs = \App\Support\Geo\SamalCrossing::region((float) $restaurant->latitude, (float) $restaurant->longitude, $restaurant->region?->name);
+
+        if ($region !== null && $theirs !== null && $theirs !== $region
+            && (! $overBorder || app(\App\Services\Recommendation\Travel\TravelTimeEstimator::class)->isFerryLeg($region, $theirs))) {
             return false;
         }
 
@@ -2554,7 +2561,7 @@ class ItineraryScheduleBuilder
             'lat' => $listing->latitude === null ? null : (float) $listing->latitude,
             'lng' => $listing->longitude === null ? null : (float) $listing->longitude,
             'label' => $listing->name,
-            'region' => $listing->region?->name,
+            'region' => \App\Support\Geo\SamalCrossing::region($listing->latitude, $listing->longitude, $listing->region?->name),
         ];
     }
 
@@ -2692,13 +2699,6 @@ class ItineraryScheduleBuilder
 
     private function haversineKm(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
-        $earthRadiusKm = 6371.0;
-        $dLat = deg2rad($lat2 - $lat1);
-        $dLng = deg2rad($lng2 - $lng1);
-
-        $a = sin($dLat / 2) ** 2
-            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
-
-        return $earthRadiusKm * 2 * atan2(sqrt($a), sqrt(1 - $a));
+        return \App\Support\Geo\SamalCrossing::km($lat1, $lng1, $lat2, $lng2);
     }
 }

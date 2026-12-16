@@ -117,7 +117,7 @@ class ItineraryItem extends Model
         };
     }
 
-    /** A journey in a few words, for the line between two cards: "15 min · 1.4 km", "30–45 min · 9.8 km". */
+    /** A journey in a few words, for the line between two cards: "15 min · 1.4 km", "30–45 min · 9.8 km", "75–90 min · 19.2 km · with the Sasa–Babak ferry". */
     public function travelBrief(): string
     {
         if ($this->distance_km === null) {
@@ -129,7 +129,9 @@ class ItineraryItem extends Model
             ? $this->travel_min_minutes.' min'
             : $this->travel_min_minutes.'–'.$this->travel_max_minutes.' min';
 
-        return "{$minutes} · {$km} km";
+        $ferry = $this->note === \App\Services\Recommendation\Itinerary\ItineraryScheduleBuilder::FERRY_NOTE ? ' · with the Sasa–Babak ferry' : '';
+
+        return "{$minutes} · {$km} km{$ferry}";
     }
 
     private function describeTravel(): string

@@ -83,7 +83,7 @@ class ArrivalBaselineTest extends TestCase
         ]);
     }
 
-    /** One stop on Samal, 13.9 km from the centre: an estimated 60-90 min leg including the ferry. */
+    /** One stop on Samal, reached through the Sasa and Babak wharves: an estimated 75-90 min leg including the ferry. */
     private function longLegFixture(): void
     {
         $this->destination('Samal Wildlife Spot', 'Wildlife', 7.0731, 125.7386, 'Island Garden City of Samal');
@@ -100,7 +100,7 @@ class ArrivalBaselineTest extends TestCase
     /** Four stops of differing rating, so the order is fixed without relying on a tie-break. */
     private function multiFixture(bool $withSpare = false): void
     {
-        foreach ([['Zoo', 'Wildlife', 7.12, 125.64], ['Museum', 'Cultural Heritage', 7.07, 125.61], ['Beach One', 'Beach & Leisure', 7.15, 125.71], ['Eden Park', 'Nature & Adventure', 7.03, 125.37]] as $i => [$name, $type, $lat, $lng]) {
+        foreach ([['Zoo', 'Wildlife', 7.12, 125.64], ['Museum', 'Cultural Heritage', 7.07, 125.61], ['Beach One', 'Beach & Leisure', 7.15, 125.66], ['Eden Park', 'Nature & Adventure', 7.03, 125.37]] as $i => [$name, $type, $lat, $lng]) {
             $this->destination($name, $type, $lat, $lng, 'Davao City', 5 - $i * 0.1);
         }
 
@@ -233,7 +233,7 @@ class ArrivalBaselineTest extends TestCase
         $this->longLegFixture();
         $leg = $this->generate($this->preference('09:00'))->items()->where('day_number', 1)->where('kind', 'travel')->orderBy('sort_order')->first();
 
-        $this->assertSame([60, 90], [(int) $leg->travel_min_minutes, (int) $leg->travel_max_minutes], 'Samal leg: 60-90 min, the planner advances by 90');
+        $this->assertSame([75, 90], [(int) $leg->travel_min_minutes, (int) $leg->travel_max_minutes], 'Samal leg: 75-90 min, the planner advances by 90');
     }
 
     public function test_the_short_fixture_has_the_leg_length_the_matrix_assumes(): void

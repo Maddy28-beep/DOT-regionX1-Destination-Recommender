@@ -28,7 +28,7 @@ final class MealTravelFeasibility
             return $no('Missing coordinates: additional travel cannot be established.');
         }
         $distance = $this->distance((float) $anchor['lat'], (float) $anchor['lng'], (float) $restaurant->latitude, (float) $restaurant->longitude);
-        $leg = $this->travel->estimate($distance, $anchor['region'] ?? null, $restaurant->region?->name, $mode);
+        $leg = $this->travel->estimate($distance, \App\Support\Geo\SamalCrossing::region((float) $anchor['lat'], (float) $anchor['lng'], $anchor['region'] ?? null), \App\Support\Geo\SamalCrossing::region((float) $restaurant->latitude, (float) $restaurant->longitude, $restaurant->region?->name), $mode);
         if ($distance <= 0.15 && !$leg['ferry']) {
             $leg = ['distance_km' => round($distance, 2), 'min_minutes' => $distance < 0.001 ? 0 : 2.5, 'max_minutes' => $distance < 0.001 ? 0 : 5];
         }
@@ -52,7 +52,7 @@ final class MealTravelFeasibility
         if (($from['lat'] ?? null) === null || ($from['lng'] ?? null) === null || ($to['lat'] ?? null) === null || ($to['lng'] ?? null) === null) {
             return null;
         }
-        $leg = fn (float $aLat, float $aLng, ?string $aRegion, float $bLat, float $bLng, ?string $bRegion) => $this->travel->estimate($this->distance($aLat, $aLng, $bLat, $bLng), $aRegion, $bRegion, $mode);
+        $leg = fn (float $aLat, float $aLng, ?string $aRegion, float $bLat, float $bLng, ?string $bRegion) => $this->travel->estimate($this->distance($aLat, $aLng, $bLat, $bLng), \App\Support\Geo\SamalCrossing::region($aLat, $aLng, $aRegion), \App\Support\Geo\SamalCrossing::region($bLat, $bLng, $bRegion), $mode);
         [$lat, $lng, $region] = [(float) $restaurant->latitude, (float) $restaurant->longitude, $restaurant->region?->name];
         $first = $leg((float) $from['lat'], (float) $from['lng'], $from['region'] ?? null, $lat, $lng, $region);
         $second = $leg($lat, $lng, $region, (float) $to['lat'], (float) $to['lng'], $to['region'] ?? null);
@@ -131,7 +131,7 @@ final class MealTravelFeasibility
         $listing = $item->destination ?? $item->accommodation ?? $item->souvenirCenter;
         if ($listing) {
             return ['lat' => $listing->latitude === null ? null : (float) $listing->latitude, 'lng' => $listing->longitude === null ? null : (float) $listing->longitude,
-                'region' => $listing->region?->name];
+                'region' => \App\Support\Geo\SamalCrossing::region($listing->latitude, $listing->longitude, $listing->region?->name)];
         }
         if ($item->kind === 'baseline') {
             return $origin;
@@ -142,8 +142,6 @@ final class MealTravelFeasibility
 
     private function distance(float $a, float $b, float $c, float $d): float
     {
-        $h = sin(deg2rad($c - $a) / 2) ** 2 + cos(deg2rad($a)) * cos(deg2rad($c)) * sin(deg2rad($d - $b) / 2) ** 2;
-
-        return 6371 * 2 * asin(min(1, sqrt($h)));
+        return \App\Support\Geo\SamalCrossing::km($a, $b, $c, $d);
     }
 }

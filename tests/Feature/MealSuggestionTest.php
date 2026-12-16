@@ -109,7 +109,7 @@ class MealSuggestionTest extends TestCase
 
     public function test_a_farther_match_is_used_only_when_free_time_allows_it(): void
     {
-        $far = $this->restaurant('Far Vegan', 0.06, ['vegan' => 'supported']);   // about 7 km: too far for an hour's lunch
+        $far = $this->restaurant('Far Vegan', -0.06, ['vegan' => 'supported']);   // about 7 km: too far for an hour's lunch
         $this->restaurant('Nearest Eatery', 0.001);
 
         extract($this->lunch(['vegan']));
@@ -141,10 +141,10 @@ class MealSuggestionTest extends TestCase
 
     public function test_a_stop_on_the_way_counts_only_the_travel_it_adds(): void
     {
-        $r = $this->restaurant('Halfway Vegan', 0.06, ['vegan' => 'supported']);
+        $r = $this->restaurant('Halfway Vegan', -0.06, ['vegan' => 'supported']);
         $r->load('region');
         $a = ['lat' => 7.074, 'lng' => 125.615, 'region' => 'Davao City'];
-        $b = ['lat' => 7.074, 'lng' => 125.735, 'region' => 'Davao City'];
+        $b = ['lat' => 7.074, 'lng' => 125.495, 'region' => 'Davao City'];
         $travel = app(\App\Services\Recommendation\MealTravelFeasibility::class);
 
         $this->assertFalse($travel->assess($a, $r, 'personal_car', 60)['feasible']);   // there and back
@@ -153,7 +153,7 @@ class MealSuggestionTest extends TestCase
         $this->assertTrue($between['on_the_way']);
         $this->assertLessThanOrEqual(15, $between['max_minutes']);
         // Going the other way is no shortcut: the return trip stays the measure.
-        $this->assertFalse($travel->assess($a + ['from' => $a, 'to' => ['lng' => 125.5] + $b], $r, 'personal_car', 60)['feasible']);
+        $this->assertFalse($travel->assess($a + ['from' => $a, 'to' => ['lng' => 125.655] + $b], $r, 'personal_car', 60)['feasible']);
     }
 
     public function test_the_restaurant_of_the_place_you_are_at_comes_before_a_drive_to_an_unknown_one(): void

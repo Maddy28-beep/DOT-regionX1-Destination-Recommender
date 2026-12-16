@@ -51,7 +51,7 @@ class PackageTimeline
     {
         $km = $this->km($from['lat'], $from['lng'], $to['lat'], $to['lng']);
 
-        return $km < 0.15 ? null : $this->travel->estimate($km, $from['region'], $to['region']);
+        return $km < 0.15 ? null : $this->travel->estimate($km, \App\Support\Geo\SamalCrossing::region($from['lat'], $from['lng'], $from['region']), \App\Support\Geo\SamalCrossing::region($to['lat'], $to['lng'], $to['region']));
     }
 
     /** Where a stop is. The meeting point and the way back have no listing of their own: they are the package's own pin. */
@@ -71,9 +71,7 @@ class PackageTimeline
 
     private function km(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
-        $a = sin(deg2rad($lat2 - $lat1) / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin(deg2rad($lng2 - $lng1) / 2) ** 2;
-
-        return 6371 * 2 * asin(min(1.0, sqrt($a)));
+        return \App\Support\Geo\SamalCrossing::km($lat1, $lng1, $lat2, $lng2);
     }
 
     public static function clock(?string $time): string
