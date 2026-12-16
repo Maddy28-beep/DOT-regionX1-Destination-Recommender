@@ -2,6 +2,7 @@
 
 namespace App\Services\Recommendation\Itinerary;
 
+use App\Support\Geo\SamalCrossing;
 use App\Models\Accommodation;
 use App\Support\AccreditationGrace;
 use App\Models\Destination;
@@ -181,7 +182,7 @@ class ItineraryGenerationService
             // A typed label names the point only when it was located (see TouristPreference::startLabel()).
             'label' => ($saved !== null ? $preference->origin_label : null)
                 ?: ($shared ? 'your starting point' : self::DEFAULT_ORIGIN_LABEL),
-            'region' => null,
+            'region' => SamalCrossing::region($originLat, $originLng, null),
         ];
 
         $ranked = $this->contentBased->rank($preference);
@@ -238,6 +239,8 @@ class ItineraryGenerationService
         $maxStops = min($distinctRanked->count(), array_sum(array_map('count', $dayCapacities)));
         if ($preference->distance_pref === 'far') {
             $distinctRanked = $this->withinOneNeighbourhood($distinctRanked, $maxStops, $preference, $originLat, $originLng);
+        } elseif ($origin['region'] === SamalCrossing::REGION) {
+            $distinctRanked = $this->islandFirst($distinctRanked);
         }
         // The best places for the trip, except that an interest the traveller chose gets a stop when anything can offer one.
         $topRanked = (new InterestCoverage())->select($distinctRanked, $maxStops, $preference->activities->pluck('activity')->all());
@@ -831,8 +834,22 @@ class ItineraryGenerationService
             $done = false;
             $testedHere = 0;
 
-            foreach (range(0, count(self::ALTERNATIVE_STAGES)) as $stage) {
-                $inStage = $candidates->filter(fn (array $row) => $stageOf($row) === $stage)
+            // Places that need the ferry only because of them come last, after every place on the side the day is already on.
+            $ferries = fn (array $a, array $b): int => $a['region'] === $b['region'] || ! in_array(SamalCrossing::REGION, [$a['region'], $b['region']], true) ? 0 : 1;
+            $sides = $candidates->groupBy(function (array $row) use ($anchorPlace, $endPlace, $ferries) {
+                $place = $this->placeOf($row['destination']);
+
+                return $ferries($anchorPlace, $place) + $ferries($place, $endPlace) > $ferries($anchorPlace, $endPlace) ? 1 : 0;
+            });
+            $passes = [];
+            foreach ([0, 1] as $side) {
+                foreach (range(0, count(self::ALTERNATIVE_STAGES)) as $stage) {
+                    $passes[] = [$side, $stage];
+                }
+            }
+
+            foreach ($passes as [$side, $stage]) {
+                $inStage = $sides->get($side, collect())->filter(fn (array $row) => $stageOf($row) === $stage)
                     ->sortBy(fn (array $row) => $this->haversineKm($anchor[0], $anchor[1], (float) $row['destination']->latitude, (float) $row['destination']->longitude))
                     ->take(self::OPEN_PER_STAGE);
 
@@ -1349,6 +1366,18 @@ class ItineraryGenerationService
     }
 
     /**
+     * For a traveller who starts on Samal: the island's places that suit them (60% Preference Match or more) come before any that
+     * needs the ferry. Each group keeps its ranking order, so a trip still crosses when the island has too little to offer.
+     */
+    private function islandFirst(\Illuminate\Support\Collection $ranked): \Illuminate\Support\Collection
+    {
+        [$here, $rest] = $ranked->partition(fn (array $row) => $this->placeOf($row['destination'])['region'] === SamalCrossing::REGION
+            && ((float) $row['pm']) / 5 >= self::ALTERNATIVE_STAGES[1]);
+
+        return $here->concat($rest)->values();
+    }
+
+    /**
      * Nearest Neighbor heuristic: starting from the baseline, repeatedly visit
      * whichever remaining ranked destination is geographically closest.
      */
@@ -1397,15 +1426,7 @@ class ItineraryGenerationService
 
     private function haversineKm(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
-        $earthRadiusKm = 6371.0;
-        $dLat = deg2rad($lat2 - $lat1);
-        $dLng = deg2rad($lng2 - $lng1);
-
-        $a = sin($dLat / 2) ** 2
-            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
-        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
-
-        return $earthRadiusKm * $c;
+        return SamalCrossing::km($lat1, $lng1, $lat2, $lng2);
     }
 
     /**
@@ -1504,7 +1525,7 @@ class ItineraryGenerationService
         return [
             'lat' => $model->latitude === null ? null : (float) $model->latitude,
             'lng' => $model->longitude === null ? null : (float) $model->longitude,
-            'region' => $this->regionNames[$model->region_id] ?? null,
+            'region' => SamalCrossing::region($model->latitude, $model->longitude, $this->regionNames[$model->region_id] ?? null),
         ];
     }
 
@@ -1527,7 +1548,7 @@ class ItineraryGenerationService
         $key = $a['lat'].'|'.$a['lng'].'|'.$a['region'].'>'.$b['lat'].'|'.$b['lng'].'|'.$b['region'].'|'.$preference->transport_pref;
 
         return $this->stayMinutesMemo[$key] ??= ($this->travelEstimator ??= app(TravelTimeEstimator::class))->estimate(
-            $this->haversineKm($a['lat'], $a['lng'], $b['lat'], $b['lng']), $a['region'], $b['region'], $preference->transport_pref,
+            $this->haversineKm($a['lat'], $a['lng'], $b['lat'], $b['lng']), SamalCrossing::region($a['lat'], $a['lng'], $a['region']), SamalCrossing::region($b['lat'], $b['lng'], $b['region']), $preference->transport_pref,
         )['max_minutes'];
     }
 

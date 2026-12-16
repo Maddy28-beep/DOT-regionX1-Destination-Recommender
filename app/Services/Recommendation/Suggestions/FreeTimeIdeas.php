@@ -73,7 +73,7 @@ class FreeTimeIdeas
 
         foreach ($shops as $shop) {
             $straightKm = $this->haversineKm($originLat, $originLng, (float) $shop->latitude, (float) $shop->longitude);
-            $leg = $this->travel->estimate($straightKm, $accommodation->region?->name, $shop->region?->name, $preference->transport_pref);
+            $leg = $this->travel->estimate($straightKm, \App\Support\Geo\SamalCrossing::region($originLat, $originLng, $accommodation->region?->name), \App\Support\Geo\SamalCrossing::region((float) $shop->latitude, (float) $shop->longitude, $shop->region?->name), $preference->transport_pref);
 
             // Both ways on the slow estimate, plus the visit, has to fit before dinner.
             if (2 * $leg['max_minutes'] + self::VISIT_MINUTES > $window) {
@@ -159,13 +159,6 @@ class FreeTimeIdeas
 
     private function haversineKm(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
-        $earthRadiusKm = 6371.0;
-        $dLat = deg2rad($lat2 - $lat1);
-        $dLng = deg2rad($lng2 - $lng1);
-
-        $a = sin($dLat / 2) ** 2
-            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
-
-        return $earthRadiusKm * 2 * atan2(sqrt($a), sqrt(1 - $a));
+        return \App\Support\Geo\SamalCrossing::km($lat1, $lng1, $lat2, $lng2);
     }
 }

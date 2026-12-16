@@ -268,13 +268,6 @@ class SimilarDestinationService
             return null;
         }
 
-        $lat1 = deg2rad((float) $a->latitude);
-        $lat2 = deg2rad((float) $b->latitude);
-        $dLat = $lat2 - $lat1;
-        $dLng = deg2rad((float) $b->longitude - (float) $a->longitude);
-
-        $h = sin($dLat / 2) ** 2 + cos($lat1) * cos($lat2) * sin($dLng / 2) ** 2;
-
-        return 6371 * 2 * asin(min(1.0, sqrt($h)));
+        return \App\Support\Geo\SamalCrossing::km((float) $a->latitude, (float) $a->longitude, (float) $b->latitude, (float) $b->longitude);
     }
 }

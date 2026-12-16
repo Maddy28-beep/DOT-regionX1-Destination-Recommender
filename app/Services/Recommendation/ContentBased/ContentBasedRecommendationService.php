@@ -920,8 +920,11 @@ class ContentBasedRecommendationService
         $origin = $preference->origin();
 
         if ($origin && $destination->latitude !== null && $destination->longitude !== null) {
+            // From a start on Samal the mainland is a ferry away, however close it looks on the map.
+            $onSamal = \App\Support\Geo\SamalCrossing::onIsland($origin['lat'], $origin['lng']);
+
             return [
-                'km' => $this->haversineKm(
+                'km' => $onSamal ? \App\Support\Geo\SamalCrossing::km($origin['lat'], $origin['lng'], (float) $destination->latitude, (float) $destination->longitude) : $this->haversineKm(
                     $origin['lat'],
                     $origin['lng'],
                     (float) $destination->latitude,

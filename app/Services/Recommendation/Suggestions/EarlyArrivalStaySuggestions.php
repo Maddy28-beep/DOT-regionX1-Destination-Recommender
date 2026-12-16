@@ -40,9 +40,7 @@ class EarlyArrivalStaySuggestions
      * away, which does not run at the hour of an arrival before dawn (the planner adds the ferry for the same reason).
      * Its hotels are therefore left out unless the starting point is itself on the island (an approximate box around it).
      */
-    private const FERRY_REGION = 'Island Garden City of Samal';
-
-    private const SAMAL_BOX = ['lat' => [6.90, 7.20], 'lng' => [125.68, 125.90]];
+    private const FERRY_REGION = \App\Support\Geo\SamalCrossing::REGION;
 
     public function __construct(private readonly ?array $evidence = null) {}
 
@@ -80,8 +78,7 @@ class EarlyArrivalStaySuggestions
             ->where(fn ($q) => $q->whereNotNull('price_per_night')->orWhereNull('price_per_day'))
             ->availableDuring($arrivalDate->copy()->subDay(), $arrivalDate)->with('region')->get();
 
-        $originOnSamal = $origin['lat'] >= self::SAMAL_BOX['lat'][0] && $origin['lat'] <= self::SAMAL_BOX['lat'][1]
-            && $origin['lng'] >= self::SAMAL_BOX['lng'][0] && $origin['lng'] <= self::SAMAL_BOX['lng'][1];
+        $originOnSamal = \App\Support\Geo\SamalCrossing::onIsland((float) $origin['lat'], (float) $origin['lng']);
 
         $entries = $pool->filter(fn ($stay) => $this->coordinates($stay->latitude, $stay->longitude))
             ->filter(fn ($stay) => $originOnSamal || $stay->region?->name !== self::FERRY_REGION)
