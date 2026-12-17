@@ -23,6 +23,12 @@ class TripPlannerLimitsTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['travel.road_distances' => false]); // the made-up positions below are spaced for the straight-line estimate
+    }
+
     private const ORIGIN_LAT = 7.0731;
 
     private const ORIGIN_LNG = 125.6128;

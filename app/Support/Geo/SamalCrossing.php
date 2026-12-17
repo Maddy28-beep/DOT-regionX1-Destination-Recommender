@@ -14,6 +14,9 @@ final class SamalCrossing
 {
     public const REGION = 'Island Garden City of Samal';
 
+    /** Road distance over straight line where nothing better is known (TravelTimeEstimator). */
+    public const ROAD_FACTOR = 1.3;
+
     /** The two ends of the Sasa - Babak ferry (OpenStreetMap). */
     private const SASA = [7.131731, 125.663388];
 
@@ -31,9 +34,18 @@ final class SamalCrossing
         return $lat !== null && $lng !== null && self::onIsland($lat, $lng) ? self::REGION : $region;
     }
 
-    /** Kilometres between two positions as the crow flies, by way of the wharves when the sea is in between. */
+    /**
+     * Planning distance between two positions, on the scale of a straight line: the travel estimate multiplies it by
+     * ROAD_FACTOR, so the kilometres a traveller sees are the road kilometres of RoadDistances. Without that table it is the
+     * straight line, by way of the wharves when the sea is in between.
+     */
     public static function km(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
+        $road = RoadDistances::km($lat1, $lng1, $lat2, $lng2);
+        if ($road !== null) {
+            return max($road / self::ROAD_FACTOR, self::straight($lat1, $lng1, $lat2, $lng2));
+        }
+
         $first = self::onIsland($lat1, $lng1);
         if ($first === self::onIsland($lat2, $lng2)) {
             return self::straight($lat1, $lng1, $lat2, $lng2);
@@ -41,6 +53,15 @@ final class SamalCrossing
         [$near, $far] = $first ? [self::BABAK, self::SASA] : [self::SASA, self::BABAK];
 
         return self::straight($lat1, $lng1, $near[0], $near[1]) + self::straight($far[0], $far[1], $lat2, $lng2);
+    }
+
+    /** The half hour a crossing takes, as the planning distance driven in that time at 30 km/h. */
+    private const CROSSING_KM = 11.5;
+
+    /** km(), with the crossing's half hour counted as distance: what a place over the water costs somebody choosing where to go. */
+    public static function kmWithWait(float $lat1, float $lng1, float $lat2, float $lng2): float
+    {
+        return self::km($lat1, $lng1, $lat2, $lng2) + (self::onIsland($lat1, $lng1) === self::onIsland($lat2, $lng2) ? 0.0 : self::CROSSING_KM);
     }
 
     private static function straight(float $lat1, float $lng1, float $lat2, float $lng2): float

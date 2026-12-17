@@ -924,7 +924,7 @@ class ContentBasedRecommendationService
             $onSamal = \App\Support\Geo\SamalCrossing::onIsland($origin['lat'], $origin['lng']);
 
             return [
-                'km' => $onSamal ? \App\Support\Geo\SamalCrossing::km($origin['lat'], $origin['lng'], (float) $destination->latitude, (float) $destination->longitude) : $this->haversineKm(
+                'km' => $onSamal ? \App\Support\Geo\SamalCrossing::kmWithWait($origin['lat'], $origin['lng'], (float) $destination->latitude, (float) $destination->longitude) : $this->haversineKm(
                     $origin['lat'],
                     $origin['lng'],
                     (float) $destination->latitude,

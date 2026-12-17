@@ -12,6 +12,12 @@ class DailyAnchorAlternativesTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['travel.road_distances' => false]); // the made-up positions below are spaced for the straight-line estimate
+    }
+
     protected function tearDown(): void
     {
         Carbon::setTestNow();

@@ -43,6 +43,7 @@ class ArrivalBaselineTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['travel.road_distances' => false]); // the made-up positions below are spaced for the straight-line estimate
 
         // The builder's clock is a Carbon on "today"; freezing it keeps every run identical.
         Carbon::setTestNow('2026-10-20 12:00:00');

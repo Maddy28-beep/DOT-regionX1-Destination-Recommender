@@ -17,7 +17,7 @@ class CorrectListingLocations extends Command
 
     protected $description = 'Correct listing positions from a reviewed file (dry run unless --apply; --undo reverses it).';
 
-    private const TABLES = ['destination' => 'destinations', 'restaurant' => 'restaurants', 'accommodation' => 'accommodations', 'souvenir_center' => 'souvenir_centers'];
+    private const TABLES = ['destination' => 'destinations', 'restaurant' => 'restaurants', 'accommodation' => 'accommodations', 'souvenir_center' => 'souvenir_centers', 'tour_operator' => 'tour_operators'];
 
     public function handle(): int
     {
@@ -71,6 +71,9 @@ class CorrectListingLocations extends Command
                     $values = ['latitude' => $u[$to]['latitude'], 'longitude' => $u[$to]['longitude'], 'location' => $u[$to]['location']];
                     if (isset($u['after']['itinerary_role'])) {
                         $values['itinerary_role'] = $u[$to]['itinerary_role'];
+                    }
+                    if ($table === 'accommodations') {
+                        $values['coordinate_provenance'] = null; // it described the position being replaced
                     }
                     DB::table($table)->where('id', $row->id)->update($values);
                 }

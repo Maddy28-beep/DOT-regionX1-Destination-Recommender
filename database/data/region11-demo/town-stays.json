@@ -1,0 +1,6234 @@
+{
+ "about": "Fictional places to stay for the demonstration: 25 of the 49 cities and municipalities had none, so travellers were sent to sleep hours away. Each is on a real road in a settlement with restaurants close by. Roads and settlements: OpenStreetMap contributors (ODbL).",
+ "stays": [
+  {
+   "slug": "sulop-lodge-r11stay",
+   "name": "Sulop Lodge [SAMPLE]",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 6.5922111,
+   "longitude": 125.3531831,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Sulop Lodge is a budget-friendly hotel in Sulop, Davao del Sur, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "babak-pension-house-r11stay",
+   "name": "Babak Pension House [SAMPLE]",
+   "location": "Barangay Babak, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.1276946,
+   "longitude": 125.6938452,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Babak Pension House is a budget-friendly hotel in Barangay Babak, Island Garden City of Samal, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calinan-pension-house-r11stay",
+   "name": "Calinan Pension House [SAMPLE]",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 7.1859294,
+   "longitude": 125.4507847,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Calinan Pension House is a budget-friendly hotel in Barangay Calinan, Davao City, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "carmen-pension-house-r11stay",
+   "name": "Carmen Pension House [SAMPLE]",
+   "location": "Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.3585751,
+   "longitude": 125.6991693,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Carmen Pension House is a budget-friendly hotel in Carmen, Davao del Norte, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-lodge-r11stay",
+   "name": "Santa Maria Lodge [SAMPLE]",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 6.5539531,
+   "longitude": 125.4712218,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Santa Maria Lodge is a budget-friendly hotel in Santa Maria, Davao Occidental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "matanao-travelers-inn-r11stay",
+   "name": "Matanao Travelers Inn [SAMPLE]",
+   "location": "Matanao, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1200,
+   "resort_settings": null,
+   "latitude": 6.7033791,
+   "longitude": 125.2107203,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1100,
+     "price_max": 1400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1800,
+     "price_max": 2300
+    }
+   ],
+   "description": "Matanao Travelers Inn is a budget-friendly hotel in Matanao, Davao del Sur, with rooms from about PHP 1,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "toril-pension-house-r11stay",
+   "name": "Toril Pension House [SAMPLE]",
+   "location": "Barangay Toril, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.0223141,
+   "longitude": 125.4874568,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Toril Pension House is a budget-friendly hotel in Barangay Toril, Davao City, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mabini-pension-house-r11stay",
+   "name": "Mabini Pension House [SAMPLE]",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 7.2972046,
+   "longitude": 125.8557057,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Mabini Pension House is a budget-friendly hotel in Mabini, Davao de Oro, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calian-travelers-inn-r11stay",
+   "name": "Calian Travelers Inn [SAMPLE]",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 6.1157825,
+   "longitude": 125.6945597,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Calian Travelers Inn is a budget-friendly hotel in Barangay Calian, Don Marcelino, Davao Occidental, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "caganganan-lodge-r11stay",
+   "name": "Caganganan Lodge [SAMPLE]",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 6.9424571,
+   "longitude": 126.0136324,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Caganganan Lodge is a budget-friendly hotel in Barangay Caganganan, Banaybanay, Davao Oriental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sawata-pension-house-r11stay",
+   "name": "Sawata Pension House [SAMPLE]",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": null,
+   "latitude": 7.7499494,
+   "longitude": 125.7305059,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Sawata Pension House is a budget-friendly hotel in Barangay Sawata, San Isidro, Davao del Norte, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-corella-lodge-r11stay",
+   "name": "New Corella Lodge [SAMPLE]",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1300,
+   "resort_settings": null,
+   "latitude": 7.5857716,
+   "longitude": 125.8252251,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1200,
+     "price_max": 1500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2000,
+     "price_max": 2500
+    }
+   ],
+   "description": "New Corella Lodge is a budget-friendly hotel in New Corella, Davao del Norte, with rooms from about PHP 1,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "monkayo-lodge-r11stay",
+   "name": "Monkayo Lodge [SAMPLE]",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.8239502,
+   "longitude": 126.0507962,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Monkayo Lodge is a budget-friendly hotel in Monkayo, Davao de Oro, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "pantukan-travelers-inn-r11stay",
+   "name": "Pantukan Travelers Inn [SAMPLE]",
+   "location": "Pantukan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.1311398,
+   "longitude": 125.9001057,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Pantukan Travelers Inn is a budget-friendly hotel in Pantukan, Davao de Oro, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-pension-house-r11stay",
+   "name": "San Isidro Pension House [SAMPLE]",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1200,
+   "resort_settings": null,
+   "latitude": 6.8344499,
+   "longitude": 126.0983457,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1100,
+     "price_max": 1400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1800,
+     "price_max": 2300
+    }
+   ],
+   "description": "San Isidro Pension House is a budget-friendly hotel in San Isidro, Davao Oriental, with rooms from about PHP 1,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "maragusan-lodge-r11stay",
+   "name": "Maragusan Lodge [SAMPLE]",
+   "location": "Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.327041,
+   "longitude": 126.1200938,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Maragusan Lodge is a budget-friendly hotel in Maragusan, Davao de Oro, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "manay-lodge-r11stay",
+   "name": "Manay Lodge [SAMPLE]",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 7.2173174,
+   "longitude": 126.5413239,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Manay Lodge is a budget-friendly hotel in Manay, Davao Oriental, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-lodge-r11stay",
+   "name": "Don Marcelino Lodge [SAMPLE]",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 6.1937205,
+   "longitude": 125.6908236,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Don Marcelino Lodge is a budget-friendly hotel in Don Marcelino, Davao Occidental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-pension-house-r11stay",
+   "name": "Governor Generoso Pension House [SAMPLE]",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 6.6476957,
+   "longitude": 126.0780555,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Governor Generoso Pension House is a budget-friendly hotel in Governor Generoso, Davao Oriental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "montevista-pension-house-r11stay",
+   "name": "Montevista Pension House [SAMPLE]",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.7089729,
+   "longitude": 125.9938331,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Montevista Pension House is a budget-friendly hotel in Montevista, Davao de Oro, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "braulio-e-dujali-lodge-r11stay",
+   "name": "Braulio E. Dujali Lodge [SAMPLE]",
+   "location": "Braulio E. Dujali, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.4400457,
+   "longitude": 125.6912407,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Braulio E. Dujali Lodge is a budget-friendly hotel in Braulio E. Dujali, Davao del Norte, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tarragona-travelers-inn-r11stay",
+   "name": "Tarragona Travelers Inn [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.0485353,
+   "longitude": 126.4492901,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Tarragona Travelers Inn is a budget-friendly hotel in Tarragona, Davao Oriental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-lodge-r11stay",
+   "name": "Malabog Lodge [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 7.31848,
+   "longitude": 125.4702287,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Malabog Lodge is a budget-friendly hotel in Barangay Malabog, Davao City, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "boston-pension-house-r11stay",
+   "name": "Boston Pension House [SAMPLE]",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.8637697,
+   "longitude": 126.3767007,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Boston Pension House is a budget-friendly hotel in Boston, Davao Oriental, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-travelers-inn-r11stay",
+   "name": "Magsaysay Travelers Inn [SAMPLE]",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1200,
+   "resort_settings": null,
+   "latitude": 6.7543928,
+   "longitude": 125.1518277,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1100,
+     "price_max": 1400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1800,
+     "price_max": 2300
+    }
+   ],
+   "description": "Magsaysay Travelers Inn is a budget-friendly hotel in Magsaysay, Davao del Sur, with rooms from about PHP 1,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "caraga-pension-house-r11stay",
+   "name": "Caraga Pension House [SAMPLE]",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1200,
+   "resort_settings": null,
+   "latitude": 7.3363386,
+   "longitude": 126.5586819,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1100,
+     "price_max": 1400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1800,
+     "price_max": 2300
+    }
+   ],
+   "description": "Caraga Pension House is a budget-friendly hotel in Caraga, Davao Oriental, with rooms from about PHP 1,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mawab-pension-house-r11stay",
+   "name": "Mawab Pension House [SAMPLE]",
+   "location": "Mawab, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 7.5010141,
+   "longitude": 125.9142148,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Mawab Pension House is a budget-friendly hotel in Mawab, Davao de Oro, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "masara-lodge-r11stay",
+   "name": "Masara Lodge [SAMPLE]",
+   "location": "Barangay Masara, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": null,
+   "latitude": 7.3907893,
+   "longitude": 126.0390736,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Masara Lodge is a budget-friendly hotel in Barangay Masara, Maco, Davao de Oro, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "baganga-pension-house-r11stay",
+   "name": "Baganga Pension House [SAMPLE]",
+   "location": "Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.5710087,
+   "longitude": 126.5561445,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Baganga Pension House is a budget-friendly hotel in Baganga, Davao Oriental, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kidadan-pension-house-r11stay",
+   "name": "Kidadan Pension House [SAMPLE]",
+   "location": "Barangay Kidadan, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1300,
+   "resort_settings": null,
+   "latitude": 6.4998381,
+   "longitude": 125.4383004,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1200,
+     "price_max": 1500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2000,
+     "price_max": 2500
+    }
+   ],
+   "description": "Kidadan Pension House is a budget-friendly hotel in Barangay Kidadan, Santa Maria, Davao Occidental, with rooms from about PHP 1,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santa-cruz-pension-house-r11stay",
+   "name": "Santa Cruz Pension House [SAMPLE]",
+   "location": "Santa Cruz, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 6.8437022,
+   "longitude": 125.4164276,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Santa Cruz Pension House is a budget-friendly hotel in Santa Cruz, Davao del Sur, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-travelers-inn-r11stay",
+   "name": "Kiblawan Travelers Inn [SAMPLE]",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": null,
+   "latitude": 6.6198306,
+   "longitude": 125.2445689,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Kiblawan Travelers Inn is a budget-friendly hotel in Kiblawan, Davao del Sur, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "acacia-travelers-inn-r11stay",
+   "name": "Acacia Travelers Inn [SAMPLE]",
+   "location": "Barangay Acacia, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.1929727,
+   "longitude": 125.6014779,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Acacia Travelers Inn is a budget-friendly hotel in Barangay Acacia, Davao City, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "samal-travelers-inn-r11stay",
+   "name": "Samal Travelers Inn [SAMPLE]",
+   "location": "Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": null,
+   "latitude": 7.0646988,
+   "longitude": 125.7152329,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Samal Travelers Inn is a budget-friendly hotel in Island Garden City of Samal, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "baganihan-lodge-r11stay",
+   "name": "Baganihan Lodge [SAMPLE]",
+   "location": "Barangay Baganihan, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.4650016,
+   "longitude": 125.2448863,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Baganihan Lodge is a budget-friendly hotel in Barangay Baganihan, Davao City, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "laak-pension-house-r11stay",
+   "name": "Laak Pension House [SAMPLE]",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 7.8178452,
+   "longitude": 125.7825257,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Laak Pension House is a budget-friendly hotel in Laak, Davao de Oro, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "compostela-pension-house-r11stay",
+   "name": "Compostela Pension House [SAMPLE]",
+   "location": "Compostela, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1200,
+   "resort_settings": null,
+   "latitude": 7.6674243,
+   "longitude": 126.0870721,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1100,
+     "price_max": 1400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1800,
+     "price_max": 2300
+    }
+   ],
+   "description": "Compostela Pension House is a budget-friendly hotel in Compostela, Davao de Oro, with rooms from about PHP 1,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapalong-pension-house-r11stay",
+   "name": "Kapalong Pension House [SAMPLE]",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.5823883,
+   "longitude": 125.6971845,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Kapalong Pension House is a budget-friendly hotel in Kapalong, Davao del Norte, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "padada-lodge-r11stay",
+   "name": "Padada Lodge [SAMPLE]",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 6.6376683,
+   "longitude": 125.3370624,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Padada Lodge is a budget-friendly hotel in Padada, Davao del Sur, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "nabunturan-pension-house-r11stay",
+   "name": "Nabunturan Pension House [SAMPLE]",
+   "location": "Nabunturan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.6052198,
+   "longitude": 125.9752062,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Nabunturan Pension House is a budget-friendly hotel in Nabunturan, Davao de Oro, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-bataan-lodge-r11stay",
+   "name": "New Bataan Lodge [SAMPLE]",
+   "location": "New Bataan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 7.543836,
+   "longitude": 126.141876,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "New Bataan Lodge is a budget-friendly hotel in New Bataan, Davao de Oro, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malita-travelers-inn-r11stay",
+   "name": "Malita Travelers Inn [SAMPLE]",
+   "location": "Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1300,
+   "resort_settings": null,
+   "latitude": 6.4111552,
+   "longitude": 125.6057721,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1200,
+     "price_max": 1500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2000,
+     "price_max": 2500
+    }
+   ],
+   "description": "Malita Travelers Inn is a budget-friendly hotel in Malita, Davao Occidental, with rooms from about PHP 1,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "asuncion-travelers-inn-r11stay",
+   "name": "Asuncion Travelers Inn [SAMPLE]",
+   "location": "Asuncion, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": null,
+   "latitude": 7.534088,
+   "longitude": 125.747842,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Asuncion Travelers Inn is a budget-friendly hotel in Asuncion, Davao del Norte, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-travelers-inn-r11stay",
+   "name": "Jose Abad Santos Travelers Inn [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 5.9024433,
+   "longitude": 125.6414468,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Jose Abad Santos Travelers Inn is a budget-friendly hotel in Jose Abad Santos, Davao Occidental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santo-tomas-lodge-r11stay",
+   "name": "Santo Tomas Lodge [SAMPLE]",
+   "location": "Santo Tomas, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.5320359,
+   "longitude": 125.6293731,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Santo Tomas Lodge is a budget-friendly hotel in Santo Tomas, Davao del Norte, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "cateel-lodge-r11stay",
+   "name": "Cateel Lodge [SAMPLE]",
+   "location": "Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 7.7957865,
+   "longitude": 126.4542018,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Cateel Lodge is a budget-friendly hotel in Cateel, Davao Oriental, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "panabo-lodge-r11stay",
+   "name": "Panabo Lodge [SAMPLE]",
+   "location": "Panabo City, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": null,
+   "latitude": 7.3056667,
+   "longitude": 125.6826926,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Panabo Lodge is a budget-friendly hotel in Panabo City, Davao del Norte, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "lupon-travelers-inn-r11stay",
+   "name": "Lupon Travelers Inn [SAMPLE]",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1300,
+   "resort_settings": null,
+   "latitude": 6.8999116,
+   "longitude": 126.0064821,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1200,
+     "price_max": 1500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2000,
+     "price_max": 2500
+    }
+   ],
+   "description": "Lupon Travelers Inn is a budget-friendly hotel in Lupon, Davao Oriental, with rooms from about PHP 1,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hagonoy-travelers-inn-r11stay",
+   "name": "Hagonoy Travelers Inn [SAMPLE]",
+   "location": "Hagonoy, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1100,
+   "resort_settings": null,
+   "latitude": 6.6914595,
+   "longitude": 125.2957061,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1000,
+     "price_max": 1300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1600,
+     "price_max": 2100
+    }
+   ],
+   "description": "Hagonoy Travelers Inn is a budget-friendly hotel in Hagonoy, Davao del Sur, with rooms from about PHP 1,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "talaingod-pension-house-r11stay",
+   "name": "Talaingod Pension House [SAMPLE]",
+   "location": "Talaingod, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.6311405,
+   "longitude": 125.5807498,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Talaingod Pension House is a budget-friendly hotel in Talaingod, Davao del Norte, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "bansalan-pension-house-r11stay",
+   "name": "Bansalan Pension House [SAMPLE]",
+   "location": "Bansalan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": null,
+   "latitude": 6.7858914,
+   "longitude": 125.2170302,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Bansalan Pension House is a budget-friendly hotel in Bansalan, Davao del Sur, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malalag-pension-house-r11stay",
+   "name": "Malalag Pension House [SAMPLE]",
+   "location": "Malalag, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 6.5921684,
+   "longitude": 125.4043557,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Malalag Pension House is a budget-friendly hotel in Malalag, Davao del Sur, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-plaza-hotel-r11stay",
+   "name": "Santa Maria Plaza Hotel [SAMPLE]",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": null,
+   "latitude": 6.5427442,
+   "longitude": 125.4737376,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Santa Maria Plaza Hotel is a mid-range hotel in Santa Maria, Davao Occidental, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sulop-town-hotel-r11stay",
+   "name": "Sulop Town Hotel [SAMPLE]",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": null,
+   "latitude": 6.5976639,
+   "longitude": 125.3422558,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Sulop Town Hotel is a mid-range hotel in Sulop, Davao del Sur, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mabini-town-hotel-r11stay",
+   "name": "Mabini Town Hotel [SAMPLE]",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3200,
+   "resort_settings": null,
+   "latitude": 7.3035511,
+   "longitude": 125.8477718,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3100,
+     "price_max": 3400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4800,
+     "price_max": 5300
+    }
+   ],
+   "description": "Mabini Town Hotel is a mid-range hotel in Mabini, Davao de Oro, with rooms from about PHP 3,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calian-plaza-hotel-r11stay",
+   "name": "Calian Plaza Hotel [SAMPLE]",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 6.1178543,
+   "longitude": 125.6857476,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Calian Plaza Hotel is a mid-range hotel in Barangay Calian, Don Marcelino, Davao Occidental, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-caganganan-r11stay",
+   "name": "Hotel Caganganan [SAMPLE]",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 2900,
+   "resort_settings": null,
+   "latitude": 6.9372579,
+   "longitude": 126.0201977,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2800,
+     "price_max": 3100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4400,
+     "price_max": 4900
+    }
+   ],
+   "description": "Hotel Caganganan is a mid-range hotel in Barangay Caganganan, Banaybanay, Davao Oriental, with rooms from about PHP 2,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "culaman-plaza-hotel-r11stay",
+   "name": "Culaman Plaza Hotel [SAMPLE]",
+   "location": "Barangay Culaman, Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 6.3918731,
+   "longitude": 125.6017126,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Culaman Plaza Hotel is a mid-range hotel in Barangay Culaman, Malita, Davao Occidental, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sawata-town-hotel-r11stay",
+   "name": "Sawata Town Hotel [SAMPLE]",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3100,
+   "resort_settings": null,
+   "latitude": 7.7599267,
+   "longitude": 125.7282717,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3000,
+     "price_max": 3300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4600,
+     "price_max": 5100
+    }
+   ],
+   "description": "Sawata Town Hotel is a mid-range hotel in Barangay Sawata, San Isidro, Davao del Norte, with rooms from about PHP 3,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "compostela-town-hotel-r11stay",
+   "name": "Compostela Town Hotel [SAMPLE]",
+   "location": "Compostela, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 2900,
+   "resort_settings": null,
+   "latitude": 7.6616611,
+   "longitude": 126.0896493,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2800,
+     "price_max": 3100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4400,
+     "price_max": 4900
+    }
+   ],
+   "description": "Compostela Town Hotel is a mid-range hotel in Compostela, Davao de Oro, with rooms from about PHP 2,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "pantukan-town-hotel-r11stay",
+   "name": "Pantukan Town Hotel [SAMPLE]",
+   "location": "Pantukan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 7.1233031,
+   "longitude": 125.9001214,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Pantukan Town Hotel is a mid-range hotel in Pantukan, Davao de Oro, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapalong-town-hotel-r11stay",
+   "name": "Kapalong Town Hotel [SAMPLE]",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3300,
+   "resort_settings": null,
+   "latitude": 7.5878513,
+   "longitude": 125.7093804,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3200,
+     "price_max": 3500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5000,
+     "price_max": 5500
+    }
+   ],
+   "description": "Kapalong Town Hotel is a mid-range hotel in Kapalong, Davao del Norte, with rooms from about PHP 3,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "monkayo-town-hotel-r11stay",
+   "name": "Monkayo Town Hotel [SAMPLE]",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3200,
+   "resort_settings": null,
+   "latitude": 7.8177575,
+   "longitude": 126.0511915,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3100,
+     "price_max": 3400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4800,
+     "price_max": 5300
+    }
+   ],
+   "description": "Monkayo Town Hotel is a mid-range hotel in Monkayo, Davao de Oro, with rooms from about PHP 3,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-plaza-hotel-r11stay",
+   "name": "San Isidro Plaza Hotel [SAMPLE]",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3200,
+   "resort_settings": null,
+   "latitude": 6.8359829,
+   "longitude": 126.0880974,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3100,
+     "price_max": 3400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4800,
+     "price_max": 5300
+    }
+   ],
+   "description": "San Isidro Plaza Hotel is a mid-range hotel in San Isidro, Davao Oriental, with rooms from about PHP 3,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-katipunan-town-hotel-r11stay",
+   "name": "New Katipunan Town Hotel [SAMPLE]",
+   "location": "Barangay New Katipunan, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3300,
+   "resort_settings": null,
+   "latitude": 7.3028608,
+   "longitude": 126.1181518,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3200,
+     "price_max": 3500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5000,
+     "price_max": 5500
+    }
+   ],
+   "description": "New Katipunan Town Hotel is a mid-range hotel in Barangay New Katipunan, Maragusan, Davao de Oro, with rooms from about PHP 3,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "manay-town-hotel-r11stay",
+   "name": "Manay Town Hotel [SAMPLE]",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3100,
+   "resort_settings": null,
+   "latitude": 7.213421,
+   "longitude": 126.5386341,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3000,
+     "price_max": 3300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4600,
+     "price_max": 5100
+    }
+   ],
+   "description": "Manay Town Hotel is a mid-range hotel in Manay, Davao Oriental, with rooms from about PHP 3,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-monserrat-r11stay",
+   "name": "Hotel Monserrat [SAMPLE]",
+   "location": "Barangay Monserrat, Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 6.6006561,
+   "longitude": 126.0998614,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Hotel Monserrat is a mid-range hotel in Barangay Monserrat, Governor Generoso, Davao Oriental, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-town-hotel-r11stay",
+   "name": "Don Marcelino Town Hotel [SAMPLE]",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3500,
+   "resort_settings": null,
+   "latitude": 6.2044386,
+   "longitude": 125.7008497,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3400,
+     "price_max": 3700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5200,
+     "price_max": 5700
+    }
+   ],
+   "description": "Don Marcelino Town Hotel is a mid-range hotel in Don Marcelino, Davao Occidental, with rooms from about PHP 3,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-plaza-hotel-r11stay",
+   "name": "Jose Abad Santos Plaza Hotel [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 5.9089771,
+   "longitude": 125.6422475,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Jose Abad Santos Plaza Hotel is a mid-range hotel in Jose Abad Santos, Davao Occidental, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "carmen-plaza-hotel-r11stay",
+   "name": "Carmen Plaza Hotel [SAMPLE]",
+   "location": "Barangay Carmen, Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 2700,
+   "resort_settings": null,
+   "latitude": 7.869894,
+   "longitude": 126.3612699,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2600,
+     "price_max": 2900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4000,
+     "price_max": 4500
+    }
+   ],
+   "description": "Carmen Plaza Hotel is a mid-range hotel in Barangay Carmen, Boston, Davao Oriental, with rooms from about PHP 2,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-tarragona-r11stay",
+   "name": "Hotel Tarragona [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3300,
+   "resort_settings": null,
+   "latitude": 7.046854,
+   "longitude": 126.4493089,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3200,
+     "price_max": 3500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5000,
+     "price_max": 5500
+    }
+   ],
+   "description": "Hotel Tarragona is a mid-range hotel in Tarragona, Davao Oriental, with rooms from about PHP 3,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-town-hotel-r11stay",
+   "name": "Malabog Town Hotel [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": null,
+   "latitude": 7.3176753,
+   "longitude": 125.4621801,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Malabog Town Hotel is a mid-range hotel in Barangay Malabog, Davao City, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mawab-town-hotel-r11stay",
+   "name": "Mawab Town Hotel [SAMPLE]",
+   "location": "Mawab, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": null,
+   "latitude": 7.4960452,
+   "longitude": 125.9245688,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Mawab Town Hotel is a mid-range hotel in Mawab, Davao de Oro, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-plaza-hotel-r11stay",
+   "name": "Magsaysay Plaza Hotel [SAMPLE]",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": null,
+   "latitude": 6.7554048,
+   "longitude": 125.1498129,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Magsaysay Plaza Hotel is a mid-range hotel in Magsaysay, Davao del Sur, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-caraga-r11stay",
+   "name": "Hotel Caraga [SAMPLE]",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3500,
+   "resort_settings": null,
+   "latitude": 7.328276,
+   "longitude": 126.5669371,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3400,
+     "price_max": 3700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5200,
+     "price_max": 5700
+    }
+   ],
+   "description": "Hotel Caraga is a mid-range hotel in Caraga, Davao Oriental, with rooms from about PHP 3,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mainit-town-hotel-r11stay",
+   "name": "Mainit Town Hotel [SAMPLE]",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3100,
+   "resort_settings": null,
+   "latitude": 7.4080745,
+   "longitude": 126.025621,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3000,
+     "price_max": 3300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4600,
+     "price_max": 5100
+    }
+   ],
+   "description": "Mainit Town Hotel is a mid-range hotel in Barangay Mainit, Maco, Davao de Oro, with rooms from about PHP 3,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-town-hotel-r11stay",
+   "name": "Kiblawan Town Hotel [SAMPLE]",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3500,
+   "resort_settings": null,
+   "latitude": 6.6198682,
+   "longitude": 125.2613416,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3400,
+     "price_max": 3700
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5200,
+     "price_max": 5700
+    }
+   ],
+   "description": "Kiblawan Town Hotel is a mid-range hotel in Kiblawan, Davao del Sur, with rooms from about PHP 3,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "carmen-town-hotel-r11stay",
+   "name": "Carmen Town Hotel [SAMPLE]",
+   "location": "Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3100,
+   "resort_settings": null,
+   "latitude": 7.351842,
+   "longitude": 125.7111915,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3000,
+     "price_max": 3300
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4600,
+     "price_max": 5100
+    }
+   ],
+   "description": "Carmen Town Hotel is a mid-range hotel in Carmen, Davao del Norte, with rooms from about PHP 3,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-baganga-r11stay",
+   "name": "Hotel Baganga [SAMPLE]",
+   "location": "Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 2800,
+   "resort_settings": null,
+   "latitude": 7.5823931,
+   "longitude": 126.5578688,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2700,
+     "price_max": 3000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4200,
+     "price_max": 4700
+    }
+   ],
+   "description": "Hotel Baganga is a mid-range hotel in Baganga, Davao Oriental, with rooms from about PHP 2,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "hotel-kidadan-r11stay",
+   "name": "Hotel Kidadan [SAMPLE]",
+   "location": "Barangay Kidadan, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3300,
+   "resort_settings": null,
+   "latitude": 6.4957171,
+   "longitude": 125.4367983,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3200,
+     "price_max": 3500
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5000,
+     "price_max": 5500
+    }
+   ],
+   "description": "Hotel Kidadan is a mid-range hotel in Barangay Kidadan, Santa Maria, Davao Occidental, with rooms from about PHP 3,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-corella-plaza-hotel-r11stay",
+   "name": "New Corella Plaza Hotel [SAMPLE]",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3200,
+   "resort_settings": null,
+   "latitude": 7.5889869,
+   "longitude": 125.8268501,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3100,
+     "price_max": 3400
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4800,
+     "price_max": 5300
+    }
+   ],
+   "description": "New Corella Plaza Hotel is a mid-range hotel in New Corella, Davao del Norte, with rooms from about PHP 3,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kaputian-plaza-hotel-r11stay",
+   "name": "Kaputian Plaza Hotel [SAMPLE]",
+   "location": "Barangay Kaputian, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": null,
+   "latitude": 6.9762368,
+   "longitude": 125.7296258,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Room",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Kaputian Plaza Hotel is a mid-range hotel in Barangay Kaputian, Island Garden City of Samal, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "datu-salumay-plaza-hotel-r11stay",
+   "name": "Datu Salumay Plaza Hotel [SAMPLE]",
+   "location": "Barangay Datu Salumay, Davao City",
+   "region": "Davao City",
+   "type": "Hotel",
+   "price_tier": "Mid-range",
+   "price_per_night": 2800,
+   "resort_settings": null,
+   "latitude": 7.4842025,
+   "longitude": 125.2549145,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Standard Room",
+     "price_min": 2700,
+     "price_max": 3000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 4200,
+     "price_max": 4700
+    }
+   ],
+   "description": "Datu Salumay Plaza Hotel is a mid-range hotel in Barangay Datu Salumay, Davao City, with rooms from about PHP 2,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "padada-family-homestay-r11stay",
+   "name": "Padada Family Homestay [SAMPLE]",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 6.6346504,
+   "longitude": 125.3364502,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Padada Family Homestay is a budget-friendly homestay in Padada, Davao del Sur, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tagum-guest-house-r11stay",
+   "name": "Tagum Guest House [SAMPLE]",
+   "location": "Tagum City, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 7.4515251,
+   "longitude": 125.8154006,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Tagum Guest House is a budget-friendly homestay in Tagum City, Davao del Norte, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calinan-guest-house-r11stay",
+   "name": "Calinan Guest House [SAMPLE]",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 7.1997457,
+   "longitude": 125.447094,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Calinan Guest House is a budget-friendly homestay in Barangay Calinan, Davao City, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "nabunturan-guest-house-r11stay",
+   "name": "Nabunturan Guest House [SAMPLE]",
+   "location": "Nabunturan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 7.5975404,
+   "longitude": 125.9655815,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Nabunturan Guest House is a budget-friendly homestay in Nabunturan, Davao de Oro, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "blocon-guest-house-r11stay",
+   "name": "Blocon Guest House [SAMPLE]",
+   "location": "Barangay Blocon, Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 6.7180408,
+   "longitude": 125.1635832,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Blocon Guest House is a budget-friendly homestay in Barangay Blocon, Magsaysay, Davao del Sur, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-family-homestay-r11stay",
+   "name": "San Isidro Family Homestay [SAMPLE]",
+   "location": "Barangay San Isidro, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 6.5233016,
+   "longitude": 125.4602797,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "San Isidro Family Homestay is a budget-friendly homestay in Barangay San Isidro, Santa Maria, Davao Occidental, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "lupon-family-homestay-r11stay",
+   "name": "Lupon Family Homestay [SAMPLE]",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 6.8945933,
+   "longitude": 126.0178607,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Lupon Family Homestay is a budget-friendly homestay in Lupon, Davao Oriental, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-homestay-r11stay",
+   "name": "Don Marcelino Homestay [SAMPLE]",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 6.2022161,
+   "longitude": 125.6843609,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Don Marcelino Homestay is a budget-friendly homestay in Don Marcelino, Davao Occidental, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapalong-homestay-r11stay",
+   "name": "Kapalong Homestay [SAMPLE]",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.5841314,
+   "longitude": 125.7067671,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Kapalong Homestay is a budget-friendly homestay in Kapalong, Davao del Norte, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mabini-homestay-r11stay",
+   "name": "Mabini Homestay [SAMPLE]",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.3084184,
+   "longitude": 125.865068,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Mabini Homestay is a budget-friendly homestay in Mabini, Davao de Oro, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mati-homestay-r11stay",
+   "name": "Mati Homestay [SAMPLE]",
+   "location": "Mati City, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 6.9598164,
+   "longitude": 126.2160283,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Mati Homestay is a budget-friendly homestay in Mati City, Davao Oriental, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "monkayo-family-homestay-r11stay",
+   "name": "Monkayo Family Homestay [SAMPLE]",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.8335621,
+   "longitude": 126.0563275,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Monkayo Family Homestay is a budget-friendly homestay in Monkayo, Davao de Oro, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "eden-homestay-r11stay",
+   "name": "Eden Homestay [SAMPLE]",
+   "location": "Barangay Eden, Davao City",
+   "region": "Davao City",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 7.0346876,
+   "longitude": 125.3918121,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Eden Homestay is a budget-friendly homestay in Barangay Eden, Davao City, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-family-homestay-r11stay",
+   "name": "Governor Generoso Family Homestay [SAMPLE]",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 6.6640417,
+   "longitude": 126.0720542,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Governor Generoso Family Homestay is a budget-friendly homestay in Governor Generoso, Davao Oriental, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "manay-guest-house-r11stay",
+   "name": "Manay Guest House [SAMPLE]",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.2167404,
+   "longitude": 126.5328774,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Manay Guest House is a budget-friendly homestay in Manay, Davao Oriental, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-homestay-r11stay",
+   "name": "Jose Abad Santos Homestay [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 5.9041001,
+   "longitude": 125.6419538,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Jose Abad Santos Homestay is a budget-friendly homestay in Jose Abad Santos, Davao Occidental, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "boston-guest-house-r11stay",
+   "name": "Boston Guest House [SAMPLE]",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.8641776,
+   "longitude": 126.3811136,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "Boston Guest House is a budget-friendly homestay in Boston, Davao Oriental, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sawata-guest-house-r11stay",
+   "name": "Sawata Guest House [SAMPLE]",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 7.7496699,
+   "longitude": 125.7235278,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Sawata Guest House is a budget-friendly homestay in Barangay Sawata, San Isidro, Davao del Norte, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapatagan-family-homestay-r11stay",
+   "name": "Kapatagan Family Homestay [SAMPLE]",
+   "location": "Barangay Kapatagan, Digos City, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 6.9295248,
+   "longitude": 125.3471442,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Kapatagan Family Homestay is a budget-friendly homestay in Barangay Kapatagan, Digos City, Davao del Sur, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-guest-house-r11stay",
+   "name": "Malabog Guest House [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.3224466,
+   "longitude": 125.4553418,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Malabog Guest House is a budget-friendly homestay in Barangay Malabog, Davao City, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mauswagon-homestay-r11stay",
+   "name": "Mauswagon Homestay [SAMPLE]",
+   "location": "Barangay Mauswagon, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 7.3060666,
+   "longitude": 126.1147481,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Mauswagon Homestay is a budget-friendly homestay in Barangay Mauswagon, Maragusan, Davao de Oro, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "saoquigue-homestay-r11stay",
+   "name": "Saoquigue Homestay [SAMPLE]",
+   "location": "Barangay Saoquigue, Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.5930631,
+   "longitude": 126.5548611,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Saoquigue Homestay is a budget-friendly homestay in Barangay Saoquigue, Baganga, Davao Oriental, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kingking-family-homestay-r11stay",
+   "name": "Kingking Family Homestay [SAMPLE]",
+   "location": "Barangay Kingking, Pantukan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.1455055,
+   "longitude": 125.8980796,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Kingking Family Homestay is a budget-friendly homestay in Barangay Kingking, Pantukan, Davao de Oro, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tarragona-guest-house-r11stay",
+   "name": "Tarragona Guest House [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 600,
+   "resort_settings": null,
+   "latitude": 7.0501983,
+   "longitude": 126.4413393,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 500,
+     "price_max": 800
+    },
+    {
+     "name": "Family Room",
+     "price_min": 900,
+     "price_max": 1400
+    }
+   ],
+   "description": "Tarragona Guest House is a budget-friendly homestay in Tarragona, Davao Oriental, with rooms from about PHP 600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-rafael-family-homestay-r11stay",
+   "name": "San Rafael Family Homestay [SAMPLE]",
+   "location": "Barangay San Rafael, Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 7.7655267,
+   "longitude": 126.4546645,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "San Rafael Family Homestay is a budget-friendly homestay in Barangay San Rafael, Cateel, Davao Oriental, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-bataan-guest-house-r11stay",
+   "name": "New Bataan Guest House [SAMPLE]",
+   "location": "New Bataan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1000,
+   "resort_settings": null,
+   "latitude": 7.5448954,
+   "longitude": 126.1355657,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 900,
+     "price_max": 1200
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1500,
+     "price_max": 2000
+    }
+   ],
+   "description": "New Bataan Guest House is a budget-friendly homestay in New Bataan, Davao de Oro, with rooms from about PHP 1,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santo-tomas-family-homestay-r11stay",
+   "name": "Santo Tomas Family Homestay [SAMPLE]",
+   "location": "Santo Tomas, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 7.53688,
+   "longitude": 125.6254528,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Santo Tomas Family Homestay is a budget-friendly homestay in Santo Tomas, Davao del Norte, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "dapok-family-homestay-r11stay",
+   "name": "Dapok Family Homestay [SAMPLE]",
+   "location": "Barangay Dapok, Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 6.599168,
+   "longitude": 125.2642009,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Dapok Family Homestay is a budget-friendly homestay in Barangay Dapok, Kiblawan, Davao del Sur, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "caraga-homestay-r11stay",
+   "name": "Caraga Homestay [SAMPLE]",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 900,
+   "resort_settings": null,
+   "latitude": 7.3320929,
+   "longitude": 126.5685444,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 800,
+     "price_max": 1100
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1400,
+     "price_max": 1900
+    }
+   ],
+   "description": "Caraga Homestay is a budget-friendly homestay in Caraga, Davao Oriental, with rooms from about PHP 900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calian-homestay-r11stay",
+   "name": "Calian Homestay [SAMPLE]",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 6.1135939,
+   "longitude": 125.6879966,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Calian Homestay is a budget-friendly homestay in Barangay Calian, Don Marcelino, Davao Occidental, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "laak-family-homestay-r11stay",
+   "name": "Laak Family Homestay [SAMPLE]",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 7.8244019,
+   "longitude": 125.7926349,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Laak Family Homestay is a budget-friendly homestay in Laak, Davao de Oro, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "felis-family-homestay-r11stay",
+   "name": "Felis Family Homestay [SAMPLE]",
+   "location": "Barangay Felis, Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 700,
+   "resort_settings": null,
+   "latitude": 6.4009798,
+   "longitude": 125.6035137,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 600,
+     "price_max": 900
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1000,
+     "price_max": 1500
+    }
+   ],
+   "description": "Felis Family Homestay is a budget-friendly homestay in Barangay Felis, Malita, Davao Occidental, with rooms from about PHP 700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "bantol-homestay-r11stay",
+   "name": "Bantol Homestay [SAMPLE]",
+   "location": "Barangay Bantol, Davao City",
+   "region": "Davao City",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 7.3013616,
+   "longitude": 125.3328446,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Bantol Homestay is a budget-friendly homestay in Barangay Bantol, Davao City, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "baganihan-family-homestay-r11stay",
+   "name": "Baganihan Family Homestay [SAMPLE]",
+   "location": "Barangay Baganihan, Davao City",
+   "region": "Davao City",
+   "type": "Homestay",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 800,
+   "resort_settings": null,
+   "latitude": 7.4771185,
+   "longitude": 125.2442281,
+   "amenities": [
+    "accwc",
+    "parking",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Guest Room",
+     "price_min": 700,
+     "price_max": 1000
+    },
+    {
+     "name": "Family Room",
+     "price_min": 1200,
+     "price_max": 1700
+    }
+   ],
+   "description": "Baganihan Family Homestay is a budget-friendly homestay in Barangay Baganihan, Davao City, with rooms from about PHP 800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "padada-garden-resort-r11stay",
+   "name": "Padada Garden Resort [SAMPLE]",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4700,
+   "resort_settings": "|Inland|",
+   "latitude": 6.6538112,
+   "longitude": 125.3382022,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4600,
+     "price_max": 4900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 7000,
+     "price_max": 7500
+    }
+   ],
+   "description": "Padada Garden Resort is a mid-range resort in Padada, Davao del Sur, with rooms from about PHP 4,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-leisure-resort-r11stay",
+   "name": "Santa Maria Leisure Resort [SAMPLE]",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3300,
+   "resort_settings": "|Beach|",
+   "latitude": 6.5663111,
+   "longitude": 125.4909408,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3200,
+     "price_max": 3500
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5000,
+     "price_max": 5500
+    }
+   ],
+   "description": "Santa Maria Leisure Resort is a mid-range beach resort in Santa Maria, Davao Occidental, with rooms from about PHP 3,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "salvacion-leisure-resort-r11stay",
+   "name": "Salvacion Leisure Resort [SAMPLE]",
+   "location": "Barangay Salvacion, Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3600,
+   "resort_settings": "|Inland|",
+   "latitude": 7.4160125,
+   "longitude": 125.7221659,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3500,
+     "price_max": 3800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5400,
+     "price_max": 5900
+    }
+   ],
+   "description": "Salvacion Leisure Resort is a mid-range resort in Barangay Salvacion, Carmen, Davao del Norte, with rooms from about PHP 3,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "nabunturan-garden-resort-r11stay",
+   "name": "Nabunturan Garden Resort [SAMPLE]",
+   "location": "Nabunturan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4700,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.6118364,
+   "longitude": 125.9595461,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4600,
+     "price_max": 4900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 7000,
+     "price_max": 7500
+    }
+   ],
+   "description": "Nabunturan Garden Resort is a mid-range resort in Nabunturan, Davao de Oro, with rooms from about PHP 4,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-view-resort-r11stay",
+   "name": "Don Marcelino View Resort [SAMPLE]",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3500,
+   "resort_settings": "|Beach|",
+   "latitude": 6.207813,
+   "longitude": 125.7018287,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3400,
+     "price_max": 3700
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5200,
+     "price_max": 5700
+    }
+   ],
+   "description": "Don Marcelino View Resort is a mid-range beach resort in Don Marcelino, Davao Occidental, with rooms from about PHP 3,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapalong-garden-resort-r11stay",
+   "name": "Kapalong Garden Resort [SAMPLE]",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3400,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.6017915,
+   "longitude": 125.6987227,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3300,
+     "price_max": 3600
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5100,
+     "price_max": 5600
+    }
+   ],
+   "description": "Kapalong Garden Resort is a mid-range resort in Kapalong, Davao del Norte, with rooms from about PHP 3,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "blocon-view-resort-r11stay",
+   "name": "Blocon View Resort [SAMPLE]",
+   "location": "Barangay Blocon, Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": "|Inland|",
+   "latitude": 6.7179516,
+   "longitude": 125.1553877,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Blocon View Resort is a mid-range resort in Barangay Blocon, Magsaysay, Davao del Sur, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malita-leisure-resort-r11stay",
+   "name": "Malita Leisure Resort [SAMPLE]",
+   "location": "Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Beach|",
+   "latitude": 6.4112412,
+   "longitude": 125.6165553,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "Malita Leisure Resort is a mid-range beach resort in Malita, Davao Occidental, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-leisure-resort-r11stay",
+   "name": "San Isidro Leisure Resort [SAMPLE]",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Beach|",
+   "latitude": 6.817213,
+   "longitude": 126.0868089,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "San Isidro Leisure Resort is a mid-range beach resort in San Isidro, Davao Oriental, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "monkayo-leisure-resort-r11stay",
+   "name": "Monkayo Leisure Resort [SAMPLE]",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3800,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.8272392,
+   "longitude": 126.0513736,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3700,
+     "price_max": 4000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5700,
+     "price_max": 6200
+    }
+   ],
+   "description": "Monkayo Leisure Resort is a mid-range resort in Monkayo, Davao de Oro, with rooms from about PHP 3,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "manay-view-resort-r11stay",
+   "name": "Manay View Resort [SAMPLE]",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4500,
+   "resort_settings": "|Beach|",
+   "latitude": 7.2092027,
+   "longitude": 126.5336583,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4400,
+     "price_max": 4700
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6800,
+     "price_max": 7300
+    }
+   ],
+   "description": "Manay View Resort is a mid-range beach resort in Manay, Davao Oriental, with rooms from about PHP 4,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-leisure-resort-r11stay",
+   "name": "Jose Abad Santos Leisure Resort [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Beach|",
+   "latitude": 5.9146305,
+   "longitude": 125.6426176,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "Jose Abad Santos Leisure Resort is a mid-range beach resort in Jose Abad Santos, Davao Occidental, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-view-resort-r11stay",
+   "name": "Malabog View Resort [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3231808,
+   "longitude": 125.4633101,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "Malabog View Resort is a mid-range resort in Barangay Malabog, Davao City, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sawata-garden-resort-r11stay",
+   "name": "Sawata Garden Resort [SAMPLE]",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4400,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.7481429,
+   "longitude": 125.7294233,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4300,
+     "price_max": 4600
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6600,
+     "price_max": 7100
+    }
+   ],
+   "description": "Sawata Garden Resort is a mid-range resort in Barangay Sawata, San Isidro, Davao del Norte, with rooms from about PHP 4,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "boston-view-resort-r11stay",
+   "name": "Boston View Resort [SAMPLE]",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3600,
+   "resort_settings": "|Beach|",
+   "latitude": 7.8703262,
+   "longitude": 126.3750614,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3500,
+     "price_max": 3800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5400,
+     "price_max": 5900
+    }
+   ],
+   "description": "Boston View Resort is a mid-range beach resort in Boston, Davao Oriental, with rooms from about PHP 3,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tarragona-view-resort-r11stay",
+   "name": "Tarragona View Resort [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3900,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0408131,
+   "longitude": 126.4494652,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3800,
+     "price_max": 4100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5800,
+     "price_max": 6300
+    }
+   ],
+   "description": "Tarragona View Resort is a mid-range beach resort in Tarragona, Davao Oriental, with rooms from about PHP 3,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "digos-leisure-resort-r11stay",
+   "name": "Digos Leisure Resort [SAMPLE]",
+   "location": "Digos City, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3100,
+   "resort_settings": "|Inland|",
+   "latitude": 6.7559092,
+   "longitude": 125.3552605,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3000,
+     "price_max": 3300
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 4600,
+     "price_max": 5100
+    }
+   ],
+   "description": "Digos Leisure Resort is a mid-range resort in Digos City, Davao del Sur, with rooms from about PHP 3,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-bataan-view-resort-r11stay",
+   "name": "New Bataan View Resort [SAMPLE]",
+   "location": "New Bataan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4400,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.530134,
+   "longitude": 126.1388893,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4300,
+     "price_max": 4600
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6600,
+     "price_max": 7100
+    }
+   ],
+   "description": "New Bataan View Resort is a mid-range resort in New Bataan, Davao de Oro, with rooms from about PHP 4,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "roxas-leisure-resort-r11stay",
+   "name": "Roxas Leisure Resort [SAMPLE]",
+   "location": "Barangay Roxas, Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Inland|",
+   "latitude": 6.5822185,
+   "longitude": 125.2839292,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "Roxas Leisure Resort is a mid-range resort in Barangay Roxas, Sulop, Davao del Sur, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mainit-garden-resort-r11stay",
+   "name": "Mainit Garden Resort [SAMPLE]",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3000,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3767593,
+   "longitude": 126.0238615,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 2900,
+     "price_max": 3200
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 4500,
+     "price_max": 5000
+    }
+   ],
+   "description": "Mainit Garden Resort is a mid-range resort in Barangay Mainit, Maco, Davao de Oro, with rooms from about PHP 3,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "datu-abdul-dadia-garden-resort-r11stay",
+   "name": "Datu Abdul Dadia Garden Resort [SAMPLE]",
+   "location": "Barangay Datu Abdul Dadia, Panabo City, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3700,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3137976,
+   "longitude": 125.6575696,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3600,
+     "price_max": 3900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 5600,
+     "price_max": 6100
+    }
+   ],
+   "description": "Datu Abdul Dadia Garden Resort is a mid-range resort in Barangay Datu Abdul Dadia, Panabo City, Davao del Norte, with rooms from about PHP 3,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-corella-leisure-resort-r11stay",
+   "name": "New Corella Leisure Resort [SAMPLE]",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.6037483,
+   "longitude": 125.8256221,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "New Corella Leisure Resort is a mid-range resort in New Corella, Davao del Norte, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calian-leisure-resort-r11stay",
+   "name": "Calian Leisure Resort [SAMPLE]",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 3200,
+   "resort_settings": "|Beach|",
+   "latitude": 6.1193495,
+   "longitude": 125.7023305,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 3100,
+     "price_max": 3400
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 4800,
+     "price_max": 5300
+    }
+   ],
+   "description": "Calian Leisure Resort is a mid-range beach resort in Barangay Calian, Don Marcelino, Davao Occidental, with rooms from about PHP 3,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "laak-garden-resort-r11stay",
+   "name": "Laak Garden Resort [SAMPLE]",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4700,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.8290899,
+   "longitude": 125.7826819,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4600,
+     "price_max": 4900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 7000,
+     "price_max": 7500
+    }
+   ],
+   "description": "Laak Garden Resort is a mid-range resort in Laak, Davao de Oro, with rooms from about PHP 4,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "bantol-leisure-resort-r11stay",
+   "name": "Bantol Leisure Resort [SAMPLE]",
+   "location": "Barangay Bantol, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Mid-range",
+   "price_per_night": 4600,
+   "resort_settings": "|Inland|",
+   "latitude": 7.2879416,
+   "longitude": 125.3308842,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 4500,
+     "price_max": 4800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 6900,
+     "price_max": 7400
+    }
+   ],
+   "description": "Bantol Leisure Resort is a mid-range resort in Barangay Bantol, Davao City, with rooms from about PHP 4,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sulop-haven-resort-villas-r11stay",
+   "name": "Sulop Haven Resort & Villas [SAMPLE]",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8500,
+   "resort_settings": "|Inland|",
+   "latitude": 6.6080118,
+   "longitude": 125.3449595,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8400,
+     "price_max": 8700
+    },
+    {
+     "name": "Villa",
+     "price_min": 12800,
+     "price_max": 13300
+    }
+   ],
+   "description": "Sulop Haven Resort & Villas is a premium resort in Sulop, Davao del Sur, with rooms from about PHP 8,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tagum-grand-resort-r11stay",
+   "name": "Tagum Grand Resort [SAMPLE]",
+   "location": "Tagum City, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9000,
+   "resort_settings": "|Inland|",
+   "latitude": 7.4681198,
+   "longitude": 125.8061466,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8900,
+     "price_max": 9200
+    },
+    {
+     "name": "Villa",
+     "price_min": 13500,
+     "price_max": 14000
+    }
+   ],
+   "description": "Tagum Grand Resort is a premium resort in Tagum City, Davao del Norte, with rooms from about PHP 9,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "montevista-haven-resort-villas-r11stay",
+   "name": "Montevista Haven Resort & Villas [SAMPLE]",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8100,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.7136159,
+   "longitude": 125.9924555,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8000,
+     "price_max": 8300
+    },
+    {
+     "name": "Villa",
+     "price_min": 12200,
+     "price_max": 12700
+    }
+   ],
+   "description": "Montevista Haven Resort & Villas is a premium resort in Montevista, Davao de Oro, with rooms from about PHP 8,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "lupon-grand-resort-r11stay",
+   "name": "Lupon Grand Resort [SAMPLE]",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 7700,
+   "resort_settings": "|Beach|",
+   "latitude": 6.8923127,
+   "longitude": 126.0081551,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 7600,
+     "price_max": 7900
+    },
+    {
+     "name": "Villa",
+     "price_min": 11600,
+     "price_max": 12100
+    }
+   ],
+   "description": "Lupon Grand Resort is a premium beach resort in Lupon, Davao Oriental, with rooms from about PHP 7,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malita-grand-resort-r11stay",
+   "name": "Malita Grand Resort [SAMPLE]",
+   "location": "Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8900,
+   "resort_settings": "|Beach|",
+   "latitude": 6.409554,
+   "longitude": 125.6179152,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8800,
+     "price_max": 9100
+    },
+    {
+     "name": "Villa",
+     "price_min": 13400,
+     "price_max": 13900
+    }
+   ],
+   "description": "Malita Grand Resort is a premium beach resort in Malita, Davao Occidental, with rooms from about PHP 8,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "bansalan-haven-resort-villas-r11stay",
+   "name": "Bansalan Haven Resort & Villas [SAMPLE]",
+   "location": "Bansalan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9200,
+   "resort_settings": "|Inland|",
+   "latitude": 6.782739,
+   "longitude": 125.2068336,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 9100,
+     "price_max": 9400
+    },
+    {
+     "name": "Villa",
+     "price_min": 13800,
+     "price_max": 14300
+    }
+   ],
+   "description": "Bansalan Haven Resort & Villas is a premium resort in Bansalan, Davao del Sur, with rooms from about PHP 9,200 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-haven-resort-villas-r11stay",
+   "name": "Malabog Haven Resort & Villas [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9000,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3254794,
+   "longitude": 125.4417845,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8900,
+     "price_max": 9200
+    },
+    {
+     "name": "Villa",
+     "price_min": 13500,
+     "price_max": 14000
+    }
+   ],
+   "description": "Malabog Haven Resort & Villas is a premium resort in Barangay Malabog, Davao City, with rooms from about PHP 9,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calian-grand-resort-r11stay",
+   "name": "Calian Grand Resort [SAMPLE]",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9300,
+   "resort_settings": "|Beach|",
+   "latitude": 6.1176233,
+   "longitude": 125.7046889,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 9200,
+     "price_max": 9500
+    },
+    {
+     "name": "Villa",
+     "price_min": 14000,
+     "price_max": 14500
+    }
+   ],
+   "description": "Calian Grand Resort is a premium beach resort in Barangay Calian, Don Marcelino, Davao Occidental, with rooms from about PHP 9,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "laak-haven-resort-villas-r11stay",
+   "name": "Laak Haven Resort & Villas [SAMPLE]",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 7800,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.8017019,
+   "longitude": 125.8063947,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 7700,
+     "price_max": 8000
+    },
+    {
+     "name": "Villa",
+     "price_min": 11700,
+     "price_max": 12200
+    }
+   ],
+   "description": "Laak Haven Resort & Villas is a premium resort in Laak, Davao de Oro, with rooms from about PHP 7,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "caraga-grand-resort-r11stay",
+   "name": "Caraga Grand Resort [SAMPLE]",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8500,
+   "resort_settings": "|Beach|",
+   "latitude": 7.3362515,
+   "longitude": 126.5690781,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8400,
+     "price_max": 8700
+    },
+    {
+     "name": "Villa",
+     "price_min": 12800,
+     "price_max": 13300
+    }
+   ],
+   "description": "Caraga Grand Resort is a premium beach resort in Caraga, Davao Oriental, with rooms from about PHP 8,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "mati-grand-resort-r11stay",
+   "name": "Mati Grand Resort [SAMPLE]",
+   "location": "Mati City, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9100,
+   "resort_settings": "|Beach|",
+   "latitude": 6.9489414,
+   "longitude": 126.1932234,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 9000,
+     "price_max": 9300
+    },
+    {
+     "name": "Villa",
+     "price_min": 13600,
+     "price_max": 14100
+    }
+   ],
+   "description": "Mati Grand Resort is a premium beach resort in Mati City, Davao Oriental, with rooms from about PHP 9,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "cateel-grand-resort-r11stay",
+   "name": "Cateel Grand Resort [SAMPLE]",
+   "location": "Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8300,
+   "resort_settings": "|Beach|",
+   "latitude": 7.8049532,
+   "longitude": 126.4467211,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8200,
+     "price_max": 8500
+    },
+    {
+     "name": "Villa",
+     "price_min": 12400,
+     "price_max": 12900
+    }
+   ],
+   "description": "Cateel Grand Resort is a premium beach resort in Cateel, Davao Oriental, with rooms from about PHP 8,300 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "maragusan-haven-resort-villas-r11stay",
+   "name": "Maragusan Haven Resort & Villas [SAMPLE]",
+   "location": "Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8100,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.3223801,
+   "longitude": 126.1223039,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8000,
+     "price_max": 8300
+    },
+    {
+     "name": "Villa",
+     "price_min": 12200,
+     "price_max": 12700
+    }
+   ],
+   "description": "Maragusan Haven Resort & Villas is a premium resort in Maragusan, Davao de Oro, with rooms from about PHP 8,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "sampao-grand-resort-r11stay",
+   "name": "Sampao Grand Resort [SAMPLE]",
+   "location": "Barangay Sampao, Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8100,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.5876355,
+   "longitude": 125.6597493,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8000,
+     "price_max": 8300
+    },
+    {
+     "name": "Villa",
+     "price_min": 12200,
+     "price_max": 12700
+    }
+   ],
+   "description": "Sampao Grand Resort is a premium resort in Barangay Sampao, Kapalong, Davao del Norte, with rooms from about PHP 8,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tamban-grand-resort-r11stay",
+   "name": "Tamban Grand Resort [SAMPLE]",
+   "location": "Barangay Tamban, Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8900,
+   "resort_settings": "|Beach|",
+   "latitude": 6.5734235,
+   "longitude": 126.0865313,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8800,
+     "price_max": 9100
+    },
+    {
+     "name": "Villa",
+     "price_min": 13400,
+     "price_max": 13900
+    }
+   ],
+   "description": "Tamban Grand Resort is a premium beach resort in Barangay Tamban, Governor Generoso, Davao Oriental, with rooms from about PHP 8,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "toril-haven-resort-villas-r11stay",
+   "name": "Toril Haven Resort & Villas [SAMPLE]",
+   "location": "Barangay Toril, Davao City",
+   "region": "Davao City",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9400,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0009714,
+   "longitude": 125.5041251,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 9300,
+     "price_max": 9600
+    },
+    {
+     "name": "Villa",
+     "price_min": 14100,
+     "price_max": 14600
+    }
+   ],
+   "description": "Toril Haven Resort & Villas is a premium beach resort in Barangay Toril, Davao City, with rooms from about PHP 9,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "cadaatan-grand-resort-r11stay",
+   "name": "Cadaatan Grand Resort [SAMPLE]",
+   "location": "Barangay Cadaatan, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8100,
+   "resort_settings": "|Inland|",
+   "latitude": 6.5393624,
+   "longitude": 125.4557803,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8000,
+     "price_max": 8300
+    },
+    {
+     "name": "Villa",
+     "price_min": 12200,
+     "price_max": 12700
+    }
+   ],
+   "description": "Cadaatan Grand Resort is a premium resort in Barangay Cadaatan, Santa Maria, Davao Occidental, with rooms from about PHP 8,100 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tarragona-grand-resort-r11stay",
+   "name": "Tarragona Grand Resort [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9600,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0514115,
+   "longitude": 126.4492276,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 9500,
+     "price_max": 9800
+    },
+    {
+     "name": "Villa",
+     "price_min": 14400,
+     "price_max": 14900
+    }
+   ],
+   "description": "Tarragona Grand Resort is a premium beach resort in Tarragona, Davao Oriental, with rooms from about PHP 9,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "bantol-grand-resort-r11stay",
+   "name": "Bantol Grand Resort [SAMPLE]",
+   "location": "Barangay Bantol, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Premium",
+   "price_per_night": 9000,
+   "resort_settings": "|Inland|",
+   "latitude": 7.2973962,
+   "longitude": 125.32745,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8900,
+     "price_max": 9200
+    },
+    {
+     "name": "Villa",
+     "price_min": 13500,
+     "price_max": 14000
+    }
+   ],
+   "description": "Bantol Grand Resort is a premium resort in Barangay Bantol, Davao City, with rooms from about PHP 9,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-haven-resort-villas-r11stay",
+   "name": "Jose Abad Santos Haven Resort & Villas [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 7900,
+   "resort_settings": "|Beach|",
+   "latitude": 5.9203451,
+   "longitude": 125.6541538,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 7800,
+     "price_max": 8100
+    },
+    {
+     "name": "Villa",
+     "price_min": 11800,
+     "price_max": 12300
+    }
+   ],
+   "description": "Jose Abad Santos Haven Resort & Villas is a premium beach resort in Jose Abad Santos, Davao Occidental, with rooms from about PHP 7,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "lambajon-grand-resort-r11stay",
+   "name": "Lambajon Grand Resort [SAMPLE]",
+   "location": "Barangay Lambajon, Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Premium",
+   "price_per_night": 8700,
+   "resort_settings": "|Beach|",
+   "latitude": 7.6167035,
+   "longitude": 126.5701818,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "restaurant",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Deluxe Room",
+     "price_min": 8600,
+     "price_max": 8900
+    },
+    {
+     "name": "Villa",
+     "price_min": 13000,
+     "price_max": 13500
+    }
+   ],
+   "description": "Lambajon Grand Resort is a premium beach resort in Barangay Lambajon, Baganga, Davao Oriental, with rooms from about PHP 8,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "davao-city-family-resort-r11stay",
+   "name": "Davao City Family Resort [SAMPLE]",
+   "location": "Davao City",
+   "region": "Davao City",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0462397,
+   "longitude": 125.6053448,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "Davao City Family Resort is a budget-friendly beach resort in Davao City, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tagum-cottages-r11stay",
+   "name": "Tagum Cottages [SAMPLE]",
+   "location": "Tagum City, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1700,
+   "resort_settings": "|Inland|",
+   "latitude": 7.4475306,
+   "longitude": 125.8163798,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1600,
+     "price_max": 1900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2600,
+     "price_max": 3100
+    }
+   ],
+   "description": "Tagum Cottages is a budget-friendly resort in Tagum City, Davao del Norte, with rooms from about PHP 1,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "pe-aplata-cottages-r11stay",
+   "name": "Peñaplata Cottages [SAMPLE]",
+   "location": "Barangay Peñaplata, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0725188,
+   "longitude": 125.6893551,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Peñaplata Cottages is a budget-friendly beach resort in Barangay Peñaplata, Island Garden City of Samal, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-cottages-r11stay",
+   "name": "Kiblawan Cottages [SAMPLE]",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Inland|",
+   "latitude": 6.635802,
+   "longitude": 125.252693,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "Kiblawan Cottages is a budget-friendly resort in Kiblawan, Davao del Sur, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "montevista-family-resort-r11stay",
+   "name": "Montevista Family Resort [SAMPLE]",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.7031971,
+   "longitude": 125.9971949,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "Montevista Family Resort is a budget-friendly resort in Montevista, Davao de Oro, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "banaybanay-cottages-r11stay",
+   "name": "Banaybanay Cottages [SAMPLE]",
+   "location": "Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": "|Inland|",
+   "latitude": 6.9735837,
+   "longitude": 126.0119498,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Banaybanay Cottages is a budget-friendly resort in Banaybanay, Davao Oriental, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-family-resort-r11stay",
+   "name": "Don Marcelino Family Resort [SAMPLE]",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Beach|",
+   "latitude": 6.1987115,
+   "longitude": 125.7026608,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "Don Marcelino Family Resort is a budget-friendly beach resort in Don Marcelino, Davao Occidental, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "calinan-cottages-r11stay",
+   "name": "Calinan Cottages [SAMPLE]",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1800,
+   "resort_settings": "|Inland|",
+   "latitude": 7.2029737,
+   "longitude": 125.4608417,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1700,
+     "price_max": 2000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2700,
+     "price_max": 3200
+    }
+   ],
+   "description": "Calinan Cottages is a budget-friendly resort in Barangay Calinan, Davao City, with rooms from about PHP 1,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapalong-cottages-r11stay",
+   "name": "Kapalong Cottages [SAMPLE]",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1400,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.582081,
+   "longitude": 125.7081507,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1300,
+     "price_max": 1600
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2100,
+     "price_max": 2600
+    }
+   ],
+   "description": "Kapalong Cottages is a budget-friendly resort in Kapalong, Davao del Norte, with rooms from about PHP 1,400 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "matiao-family-resort-r11stay",
+   "name": "Matiao Family Resort [SAMPLE]",
+   "location": "Barangay Matiao, Mati City, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1800,
+   "resort_settings": "|Beach|",
+   "latitude": 6.9387187,
+   "longitude": 126.2338181,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1700,
+     "price_max": 2000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2700,
+     "price_max": 3200
+    }
+   ],
+   "description": "Matiao Family Resort is a budget-friendly beach resort in Barangay Matiao, Mati City, Davao Oriental, with rooms from about PHP 1,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "caraga-family-resort-r11stay",
+   "name": "Caraga Family Resort [SAMPLE]",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Beach|",
+   "latitude": 7.3300431,
+   "longitude": 126.5667484,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "Caraga Family Resort is a budget-friendly beach resort in Caraga, Davao Oriental, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "new-albay-cottages-r11stay",
+   "name": "New Albay Cottages [SAMPLE]",
+   "location": "Barangay New Albay, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1900,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.3386743,
+   "longitude": 126.1481792,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1800,
+     "price_max": 2100
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2800,
+     "price_max": 3300
+    }
+   ],
+   "description": "New Albay Cottages is a budget-friendly resort in Barangay New Albay, Maragusan, Davao de Oro, with rooms from about PHP 1,900 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malita-cottages-r11stay",
+   "name": "Malita Cottages [SAMPLE]",
+   "location": "Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 2000,
+   "resort_settings": "|Beach|",
+   "latitude": 6.4009548,
+   "longitude": 125.619366,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1900,
+     "price_max": 2200
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 3000,
+     "price_max": 3500
+    }
+   ],
+   "description": "Malita Cottages is a budget-friendly beach resort in Malita, Davao Occidental, with rooms from about PHP 2,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "lizada-cottages-r11stay",
+   "name": "Lizada Cottages [SAMPLE]",
+   "location": "Barangay Lizada, Davao City",
+   "region": "Davao City",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0077448,
+   "longitude": 125.5071741,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Lizada Cottages is a budget-friendly beach resort in Barangay Lizada, Davao City, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-cottages-r11stay",
+   "name": "Governor Generoso Cottages [SAMPLE]",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 2000,
+   "resort_settings": "|Beach|",
+   "latitude": 6.6604501,
+   "longitude": 126.0711115,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1900,
+     "price_max": 2200
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 3000,
+     "price_max": 3500
+    }
+   ],
+   "description": "Governor Generoso Cottages is a budget-friendly beach resort in Governor Generoso, Davao Oriental, with rooms from about PHP 2,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "pantukan-cottages-r11stay",
+   "name": "Pantukan Cottages [SAMPLE]",
+   "location": "Pantukan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1800,
+   "resort_settings": "|Beach|",
+   "latitude": 7.1229977,
+   "longitude": 125.8868837,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1700,
+     "price_max": 2000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2700,
+     "price_max": 3200
+    }
+   ],
+   "description": "Pantukan Cottages is a budget-friendly beach resort in Pantukan, Davao de Oro, with rooms from about PHP 1,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "jose-abad-santos-cottages-r11stay",
+   "name": "Jose Abad Santos Cottages [SAMPLE]",
+   "location": "Jose Abad Santos, Davao Occidental",
+   "region": "Davao Occidental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": "|Beach|",
+   "latitude": 5.9132031,
+   "longitude": 125.6421402,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Jose Abad Santos Cottages is a budget-friendly beach resort in Jose Abad Santos, Davao Occidental, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "santa-filomena-family-resort-r11stay",
+   "name": "Santa Filomena Family Resort [SAMPLE]",
+   "location": "Barangay Santa Filomena, Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1800,
+   "resort_settings": "|Beach|",
+   "latitude": 7.8082838,
+   "longitude": 126.4420683,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1700,
+     "price_max": 2000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2700,
+     "price_max": 3200
+    }
+   ],
+   "description": "Santa Filomena Family Resort is a budget-friendly beach resort in Barangay Santa Filomena, Cateel, Davao Oriental, with rooms from about PHP 1,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "laak-family-resort-r11stay",
+   "name": "Laak Family Resort [SAMPLE]",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.8302901,
+   "longitude": 125.7817171,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Laak Family Resort is a budget-friendly resort in Laak, Davao de Oro, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "malabog-cottages-r11stay",
+   "name": "Malabog Cottages [SAMPLE]",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3399756,
+   "longitude": 125.4523167,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Malabog Cottages is a budget-friendly resort in Barangay Malabog, Davao City, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "tarragona-cottages-r11stay",
+   "name": "Tarragona Cottages [SAMPLE]",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1700,
+   "resort_settings": "|Beach|",
+   "latitude": 7.0305695,
+   "longitude": 126.4480958,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1600,
+     "price_max": 1900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2600,
+     "price_max": 3100
+    }
+   ],
+   "description": "Tarragona Cottages is a budget-friendly beach resort in Tarragona, Davao Oriental, with rooms from about PHP 1,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "baganga-cottages-r11stay",
+   "name": "Baganga Cottages [SAMPLE]",
+   "location": "Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1700,
+   "resort_settings": "|Beach|",
+   "latitude": 7.5727782,
+   "longitude": 126.5712152,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1600,
+     "price_max": 1900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2600,
+     "price_max": 3100
+    }
+   ],
+   "description": "Baganga Cottages is a budget-friendly beach resort in Baganga, Davao Oriental, with rooms from about PHP 1,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "san-roque-family-resort-r11stay",
+   "name": "San Roque Family Resort [SAMPLE]",
+   "location": "Barangay San Roque, Nabunturan, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1800,
+   "resort_settings": "|Mountain|",
+   "latitude": 7.586411,
+   "longitude": 125.9788312,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1700,
+     "price_max": 2000
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2700,
+     "price_max": 3200
+    }
+   ],
+   "description": "San Roque Family Resort is a budget-friendly resort in Barangay San Roque, Nabunturan, Davao de Oro, with rooms from about PHP 1,800 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "kapatagan-cottages-r11stay",
+   "name": "Kapatagan Cottages [SAMPLE]",
+   "location": "Barangay Kapatagan, Digos City, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1700,
+   "resort_settings": "|Inland|",
+   "latitude": 6.9292559,
+   "longitude": 125.3395616,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1600,
+     "price_max": 1900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2600,
+     "price_max": 3100
+    }
+   ],
+   "description": "Kapatagan Cottages is a budget-friendly resort in Barangay Kapatagan, Digos City, Davao del Sur, with rooms from about PHP 1,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "carmen-family-resort-r11stay",
+   "name": "Carmen Family Resort [SAMPLE]",
+   "location": "Barangay Carmen, Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "type": "Beach Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1500,
+   "resort_settings": "|Beach|",
+   "latitude": 7.8801577,
+   "longitude": 126.3619351,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1400,
+     "price_max": 1700
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2200,
+     "price_max": 2700
+    }
+   ],
+   "description": "Carmen Family Resort is a budget-friendly beach resort in Barangay Carmen, Boston, Davao Oriental, with rooms from about PHP 1,500 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "datu-salumay-family-resort-r11stay",
+   "name": "Datu Salumay Family Resort [SAMPLE]",
+   "location": "Barangay Datu Salumay, Davao City",
+   "region": "Davao City",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1700,
+   "resort_settings": "|Inland|",
+   "latitude": 7.4759599,
+   "longitude": 125.250763,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1600,
+     "price_max": 1900
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2600,
+     "price_max": 3100
+    }
+   ],
+   "description": "Datu Salumay Family Resort is a budget-friendly resort in Barangay Datu Salumay, Davao City, with rooms from about PHP 1,700 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "matanao-cottages-r11stay",
+   "name": "Matanao Cottages [SAMPLE]",
+   "location": "Matanao, Davao del Sur",
+   "region": "Davao del Sur",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 2000,
+   "resort_settings": "|Inland|",
+   "latitude": 6.7169909,
+   "longitude": 125.2146585,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1900,
+     "price_max": 2200
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 3000,
+     "price_max": 3500
+    }
+   ],
+   "description": "Matanao Cottages is a budget-friendly resort in Matanao, Davao del Sur, with rooms from about PHP 2,000 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  },
+  {
+   "slug": "masara-cottages-r11stay",
+   "name": "Masara Cottages [SAMPLE]",
+   "location": "Barangay Masara, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "type": "Resort",
+   "price_tier": "Budget-Friendly",
+   "price_per_night": 1600,
+   "resort_settings": "|Inland|",
+   "latitude": 7.3826113,
+   "longitude": 126.0257712,
+   "amenities": [
+    "ac",
+    "accwc",
+    "parking",
+    "pool",
+    "ramp",
+    "wifi"
+   ],
+   "rooms": [
+    {
+     "name": "Garden Room",
+     "price_min": 1500,
+     "price_max": 1800
+    },
+    {
+     "name": "Family Cottage",
+     "price_min": 2400,
+     "price_max": 2900
+    }
+   ],
+   "description": "Masara Cottages is a budget-friendly resort in Barangay Masara, Maco, Davao de Oro, with rooms from about PHP 1,600 a night. Demonstration record: a fictional place to stay, not a real establishment."
+  }
+ ]
+}
