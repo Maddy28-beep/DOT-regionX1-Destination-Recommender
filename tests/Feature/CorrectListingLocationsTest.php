@@ -70,6 +70,27 @@ class CorrectListingLocationsTest extends TestCase
         $this->assertSame(['Mid-range', 1700.0], [$stay->fresh()->price_tier, (float) $stay->fresh()->price_per_night]);
     }
 
+    public function test_a_partner_managed_place_moves_only_when_that_is_asked_for(): void
+    {
+        $file = 'database/data/listing-location-corrections-partner-managed-2026-12-17.json';
+        $updates = json_decode(file_get_contents(base_path($file)), true)['updates'];
+        $this->assertCount(3, $updates);
+        $e = collect($updates)->firstWhere('kind', 'destination');
+        $d = $this->place($e);
+        \App\Models\EstablishmentAccount::create(['business_name' => $e['name'], 'listing_kind' => 'destination', 'matched_listing_id' => $d->id,
+            'portal_key' => (string) \Illuminate\Support\Str::uuid(), 'email' => 'partner@test.example.com', 'password_hash' => 'x',
+            'contact_person' => 'P', 'contact_number' => '09170000000', 'status' => 'approved', 'submitted_at' => now()]);;
+
+        $this->artisan('listings:correct-locations', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertEqualsWithDelta($e['before']['latitude'], (float) $d->fresh()->latitude, 0.00001);
+
+        $this->artisan('listings:correct-locations', ['--file' => $file, '--apply' => true, '--include-managed' => true])->assertSuccessful();
+        $this->assertEqualsWithDelta($e['after']['latitude'], (float) $d->fresh()->latitude, 0.00001);
+
+        $this->artisan('listings:correct-locations', ['--file' => $file, '--undo' => true, '--apply' => true, '--include-managed' => true])->assertSuccessful();
+        $this->assertEqualsWithDelta($e['before']['latitude'], (float) $d->fresh()->latitude, 0.00001);
+    }
+
     public function test_the_meal_note_says_its_hour_includes_the_travel(): void
     {
         $this->assertSame('This time includes up to 15 min of travel each way, with at least 30 min to eat. ', RestaurantMealGuard::travelNote(30));

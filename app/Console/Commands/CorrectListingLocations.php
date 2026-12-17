@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\DB;
 /**
  * Applies a reviewed file of location corrections (docs in the file itself), and of rates that contradict a fictional stay's price label. A listing is matched by slug and changed only while
  * it still has the position the file expects, so running it twice, or after someone corrected the listing, changes nothing.
- * Listings an approved partner manages are never touched. --undo puts the old values back the same careful way.
+ * Listings an approved partner manages are left alone unless --include-managed is given. --undo puts the old values back the same careful way.
  */
 class CorrectListingLocations extends Command
 {
-    protected $signature = 'listings:correct-locations {--file=database/data/listing-location-corrections-2026-12-13.json} {--undo} {--apply}';
+    protected $signature = 'listings:correct-locations {--file=database/data/listing-location-corrections-2026-12-13.json} {--undo} {--apply} {--include-managed : Also move listings an approved partner manages}';
 
     protected $description = 'Correct listing positions from a reviewed file (dry run unless --apply; --undo reverses it).';
 
@@ -57,7 +57,7 @@ class CorrectListingLocations extends Command
                     $row === null => 'not found',
                     $this->at($row, $u[$to]) && $row->location === $u[$to]['location'] => 'already done',
                     ! $this->at($row, $u[$from]) => 'different position, left alone',
-                    EstablishmentAccount::where('status', 'approved')->where('listing_kind', $u['kind'])->where('matched_listing_id', $row->id)->exists() => 'partner managed, left alone',
+                    ! $this->option('include-managed') && EstablishmentAccount::where('status', 'approved')->where('listing_kind', $u['kind'])->where('matched_listing_id', $row->id)->exists() => 'partner managed, left alone',
                     default => 'changed',
                 };
                 $count[$result]++;

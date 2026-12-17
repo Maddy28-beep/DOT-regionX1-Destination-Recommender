@@ -1,0 +1,56 @@
+{
+ "about": "The three corrections of 2026-12-17 that were left alone because an approved partner account manages the listing. Applied on purpose with --include-managed. Positions marked as a barangay, sitio or street are approximate and should be confirmed on site. Map data: OpenStreetMap contributors (ODbL).",
+ "updates": [
+  {
+   "kind": "destination",
+   "slug": "isla-agri-ventures-inc",
+   "name": "Isla- Agri Ventures Inc",
+   "source": "OpenStreetMap n772483436 (Tagpopongan)",
+   "position_of": "the barangay, sitio or street named in its address, since the place itself is not on the map",
+   "before": {
+    "latitude": 7.0833,
+    "longitude": 125.75,
+    "location": "P-7B, Brgy Tagpopongan, Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.124865,
+    "longitude": 125.790417,
+    "location": "P-7B, Brgy Tagpopongan, Island Garden City of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "paradise-island-park-beach-resort",
+   "name": "Paradise Island Park & Beach Resort",
+   "source": "OpenStreetMap r9472621 (Paradise Island Beach Resort)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 7.11004,
+    "longitude": 125.671809,
+    "location": "Island Garden City of Samal"
+   },
+   "after": {
+    "latitude": 7.101544,
+    "longitude": 125.664168,
+    "location": "Island Garden City of Samal"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "dahican-beach-resort-and-spa",
+   "name": "Dahican Beach Resort and Spa",
+   "source": "OpenStreetMap n10600159687 (Bangonay)",
+   "position_of": "the barangay, sitio or street named in its address, since the place itself is not on the map",
+   "before": {
+    "latitude": 6.9521657,
+    "longitude": 126.2166758,
+    "location": "Sitio bangunay l, Dahican-Bobon RD., Brgy Bobon, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.882603,
+    "longitude": 126.310273,
+    "location": "Sitio bangunay l, Dahican-Bobon RD., Brgy Bobon, Mati City, Davao Oriental"
+   }
+  }
+ ]
+}
