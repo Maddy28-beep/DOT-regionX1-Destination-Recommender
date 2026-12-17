@@ -9,9 +9,9 @@ namespace App\Services\Recommendation\Travel;
  * Haversine gives the distance a bird flies. Nobody drives that, so every
  * figure here is derived from it rather than reported as it:
  *
- *   - Road distance is the straight line times a detour factor. Real routes
- *     bend around coastline, river and mountain, and Davao Region has all
- *     three.
+ *   - Road distance is the planning distance times a detour factor. SamalCrossing::km
+ *     gives that planning distance from a table of real road kilometres, so the
+ *     product is the length of the road. Without the table it is the straight line.
  *   - Time is a RANGE, not a number. Speeds through Davao City traffic and
  *     out on the provincial roads differ by more than a factor of two, and a
  *     single figure would be a promise the plan cannot keep.
@@ -24,7 +24,7 @@ namespace App\Services\Recommendation\Travel;
 class TravelTimeEstimator
 {
     /** Road distance vs straight line. 1.3 is the usual planning figure for mixed terrain. */
-    private const DETOUR_FACTOR = 1.3;
+    private const DETOUR_FACTOR = \App\Support\Geo\SamalCrossing::ROAD_FACTOR;
 
     /*
      * Speeds and per-leg overhead (parking, walking, waiting) come from the traveller's TransportMode. A
@@ -38,6 +38,14 @@ class TravelTimeEstimator
      * the island.
      */
     private const FERRY_MINUTES = 30;
+
+    /**
+     * A long journey is mostly highway: after the first TOWN_KM the slow end moves at 1.4 times the town speed (35 km/h by
+     * car). Davao City to Mati, 156 km, is then 4 to 5 hours instead of 6 and a half.
+     */
+    private const TOWN_KM = 25.0;
+
+    private const HIGHWAY_PACE = 1.4;
 
     private const FERRY_REGION = 'Island Garden City of Samal';
 
@@ -58,7 +66,7 @@ class TravelTimeEstimator
 
         $overhead = TransportMode::overheadMinutes($mode);
         $fast = ($roadKm / TransportMode::fastKmh($mode)) * 60 + $overhead + $ferryMinutes;
-        $slow = ($roadKm / TransportMode::slowKmh($mode)) * 60 + $overhead + $ferryMinutes;
+        $slow = ($this->slowHours($roadKm, $mode)) * 60 + $overhead + $ferryMinutes;
 
         return [
             'distance_km' => round($roadKm, 1),
@@ -66,6 +74,15 @@ class TravelTimeEstimator
             'max_minutes' => $this->toQuarterHour($slow),
             'ferry' => $ferry,
         ];
+    }
+
+    /** The slow end of the range: town speed for the first kilometres, then the steadier pace of the highway. */
+    private function slowHours(float $roadKm, ?string $mode): float
+    {
+        $town = TransportMode::slowKmh($mode);
+        $highway = \App\Support\Geo\RoadDistances::enabled() ? min(TransportMode::fastKmh($mode), $town * self::HIGHWAY_PACE) : $town;
+
+        return min($roadKm, self::TOWN_KM) / $town + max(0.0, $roadKm - self::TOWN_KM) / $highway;
     }
 
     /** Whether a leg between two regions crosses to or from the island by ferry (the rule estimate() applies). */

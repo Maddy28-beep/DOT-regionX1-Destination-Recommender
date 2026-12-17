@@ -26,7 +26,7 @@ class SamalCrossingTest extends TestCase
     {
         $km = SamalCrossing::km(...self::CAMUDMUD, ...self::TIBUNGCO);
 
-        $this->assertEqualsWithDelta(16.0, $km, 1.5);   // about 7 km as the crow flies, 19 km by road and ferry
+        $this->assertEqualsWithDelta(19.0, $km * SamalCrossing::ROAD_FACTOR, 1.5);   // about 7 km as the crow flies, 19 km by road and ferry
         $this->assertEqualsWithDelta($km, SamalCrossing::km(...self::TIBUNGCO, ...self::CAMUDMUD), 0.001);
         $this->assertLessThan(3.0, SamalCrossing::km(...self::CAMUDMUD, ...[7.18, 125.72]));
     }
@@ -74,5 +74,14 @@ class SamalCrossingTest extends TestCase
 
         $this->assertSame('75–90 min · 20.7 km · with the Sasa–Babak ferry', (new ItineraryItem($leg + ['note' => ItineraryScheduleBuilder::FERRY_NOTE]))->travelBrief());
         $this->assertSame('75–90 min · 20.7 km', (new ItineraryItem($leg))->travelBrief());
+    }
+
+    public function test_choosing_places_counts_the_half_hour_of_the_crossing_and_travel_distance_does_not(): void
+    {
+        $babak = [7.1277, 125.6939];
+        $sasa = [7.1574, 125.6350];
+        $kaputian = [6.9937, 125.7315];
+        $this->assertEqualsWithDelta(11.5, SamalCrossing::kmWithWait(...$babak, ...$sasa) - SamalCrossing::km(...$babak, ...$sasa), 0.001);
+        $this->assertSame(SamalCrossing::km(...$babak, ...$kaputian), SamalCrossing::kmWithWait(...$babak, ...$kaputian));
     }
 }

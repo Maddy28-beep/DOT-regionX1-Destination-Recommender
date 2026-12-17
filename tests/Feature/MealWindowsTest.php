@@ -27,6 +27,7 @@ class MealWindowsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['travel.road_distances' => false]); // the made-up positions below are spaced for the straight-line estimate
 
         Carbon::setTestNow('2026-10-20 12:00:00');
     }

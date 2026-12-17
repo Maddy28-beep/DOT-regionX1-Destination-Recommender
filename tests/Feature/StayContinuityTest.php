@@ -28,6 +28,7 @@ class StayContinuityTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['travel.road_distances' => false]); // the made-up positions below are spaced for the straight-line estimate
 
         Carbon::setTestNow('2026-10-20 12:00:00');
         config(['dot.accreditation_test_grace_until' => null, 'itinerary.stays.force_mode' => null, 'itinerary.stays.transfer_penalty_minutes.far' => 30]);

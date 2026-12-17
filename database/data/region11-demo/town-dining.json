@@ -1,0 +1,3877 @@
+{
+ "about": "Fictional restaurants for town centres with fewer than four restaurants near a sample place to stay.",
+ "restaurants": [
+  {
+   "slug": "sulop-home-kitchen-r11near",
+   "name": "Sulop Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5949984,
+   "longitude": 125.3509455,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Sulop Home Kitchen serves quick meals from morning to evening in Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sulop-halal-table-r11near",
+   "name": "Sulop Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5927866,
+   "longitude": 125.3540254,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Sulop Halal Table serves halal home cooking in Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sulop-morning-cup-cafe-r11near",
+   "name": "Sulop Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5889351,
+   "longitude": 125.3530276,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Sulop Morning Cup Cafe serves breakfast plates, rice meals and coffee in Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sulop-native-dining-r11near",
+   "name": "Sulop Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.591906,
+   "longitude": 125.3564675,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Sulop Native Dining serves family-style meals in Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calinan-home-kitchen-r11near",
+   "name": "Calinan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1788973,
+   "longitude": 125.4544768,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Calinan Home Kitchen serves rice meals and home-style dishes in Barangay Calinan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "carmen-home-kitchen-r11near",
+   "name": "Carmen Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.3572038,
+   "longitude": 125.7017443,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Carmen Home Kitchen serves local home cooking in Carmen, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "carmen-halal-table-r11near",
+   "name": "Carmen Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.365228,
+   "longitude": 125.6986048,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aurora-halal-house-r11demo/0.webp",
+    "listings/region11-demo/aurora-halal-house-r11demo/1.webp",
+    "listings/region11-demo/aurora-halal-house-r11demo/2.webp"
+   ],
+   "description": "Carmen Halal Table serves halal home cooking in Carmen, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "carmen-morning-cup-cafe-r11near",
+   "name": "Carmen Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.3619016,
+   "longitude": 125.7006097,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Carmen Morning Cup Cafe serves breakfast, light meals and coffee in Carmen, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-home-kitchen-r11near",
+   "name": "Santa Maria Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.5533121,
+   "longitude": 125.4704455,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Santa Maria Home Kitchen serves rice meals and home-style dishes in Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "matanao-home-kitchen-r11near",
+   "name": "Matanao Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Matanao, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7004169,
+   "longitude": 125.2103985,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Matanao Home Kitchen serves family-style meals in Matanao, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "matanao-halal-table-r11near",
+   "name": "Matanao Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Matanao, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7031114,
+   "longitude": 125.2188984,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Matanao Halal Table serves halal home cooking in Matanao, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mabini-home-kitchen-r11near",
+   "name": "Mabini Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.2941211,
+   "longitude": 125.8566982,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Mabini Home Kitchen serves family-style meals in Mabini, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mabini-halal-table-r11near",
+   "name": "Mabini Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.2969359,
+   "longitude": 125.8509824,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Mabini Halal Table serves halal home cooking in Mabini, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mabini-morning-cup-cafe-r11near",
+   "name": "Mabini Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Mabini, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.2951108,
+   "longitude": 125.856633,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Mabini Morning Cup Cafe serves breakfast plates, rice meals and coffee in Mabini, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calian-home-kitchen-r11near",
+   "name": "Calian Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.1135534,
+   "longitude": 125.6924048,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Calian Home Kitchen serves quick meals from morning to evening in Barangay Calian, Don Marcelino, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caganganan-home-kitchen-r11near",
+   "name": "Caganganan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9427302,
+   "longitude": 126.0154464,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Caganganan Home Kitchen serves rice meals and home-style dishes in Barangay Caganganan, Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caganganan-halal-table-r11near",
+   "name": "Caganganan Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9439826,
+   "longitude": 126.0058028,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kidadan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Caganganan Halal Table serves halal home cooking in Barangay Caganganan, Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caganganan-morning-cup-cafe-r11near",
+   "name": "Caganganan Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9388956,
+   "longitude": 126.0188908,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-antonio-cafe-r11demo/0.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/1.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/2.webp"
+   ],
+   "description": "Caganganan Morning Cup Cafe serves breakfast plates, rice meals and coffee in Barangay Caganganan, Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caganganan-native-dining-r11near",
+   "name": "Caganganan Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Caganganan, Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9353201,
+   "longitude": 126.0115599,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Caganganan Native Dining serves all-day rice meals in Barangay Caganganan, Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sawata-home-kitchen-r11near",
+   "name": "Sawata Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.7466858,
+   "longitude": 125.7241762,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-jose-kusina-r11demo/0.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/1.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/2.webp"
+   ],
+   "description": "Sawata Home Kitchen serves all-day rice meals in Barangay Sawata, San Isidro, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sawata-halal-table-r11near",
+   "name": "Sawata Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.7450294,
+   "longitude": 125.7331341,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Sawata Halal Table serves halal home cooking in Barangay Sawata, San Isidro, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sawata-morning-cup-cafe-r11near",
+   "name": "Sawata Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.7536444,
+   "longitude": 125.7295265,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Sawata Morning Cup Cafe serves breakfast plates, rice meals and coffee in Barangay Sawata, San Isidro, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-corella-home-kitchen-r11near",
+   "name": "New Corella Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.58691,
+   "longitude": 125.8243059,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "New Corella Home Kitchen serves rice meals and home-style dishes in New Corella, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-corella-halal-table-r11near",
+   "name": "New Corella Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5903127,
+   "longitude": 125.8310495,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "New Corella Halal Table serves halal home cooking in New Corella, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-corella-morning-cup-cafe-r11near",
+   "name": "New Corella Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5843133,
+   "longitude": 125.8258293,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/2.webp"
+   ],
+   "description": "New Corella Morning Cup Cafe serves breakfast plates, rice meals and coffee in New Corella, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-corella-native-dining-r11near",
+   "name": "New Corella Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "New Corella, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.581709,
+   "longitude": 125.8225603,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "New Corella Native Dining serves family-style meals in New Corella, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "monkayo-home-kitchen-r11near",
+   "name": "Monkayo Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8244471,
+   "longitude": 126.048865,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Monkayo Home Kitchen serves local home cooking in Monkayo, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "monkayo-halal-table-r11near",
+   "name": "Monkayo Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8243525,
+   "longitude": 126.0534007,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Monkayo Halal Table serves halal home cooking in Monkayo, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "monkayo-morning-cup-cafe-r11near",
+   "name": "Monkayo Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8291218,
+   "longitude": 126.052571,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Monkayo Morning Cup Cafe serves breakfast, light meals and coffee in Monkayo, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "monkayo-native-dining-r11near",
+   "name": "Monkayo Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Monkayo, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8275703,
+   "longitude": 126.0550098,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Monkayo Native Dining serves all-day rice meals in Monkayo, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-home-kitchen-r11near",
+   "name": "San Isidro Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.8341488,
+   "longitude": 126.1032281,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "San Isidro Home Kitchen serves local home cooking in San Isidro, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-halal-table-r11near",
+   "name": "San Isidro Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.8347457,
+   "longitude": 126.0951538,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "San Isidro Halal Table serves halal home cooking in San Isidro, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-morning-cup-cafe-r11near",
+   "name": "San Isidro Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.8292226,
+   "longitude": 126.0909775,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "San Isidro Morning Cup Cafe serves breakfast plates, rice meals and coffee in San Isidro, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maragusan-home-kitchen-r11near",
+   "name": "Maragusan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3226461,
+   "longitude": 126.1192784,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Maragusan Home Kitchen serves rice meals and home-style dishes in Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "maragusan-halal-table-r11near",
+   "name": "Maragusan Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3255432,
+   "longitude": 126.1205444,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Maragusan Halal Table serves halal home cooking in Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "manay-home-kitchen-r11near",
+   "name": "Manay Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.2115148,
+   "longitude": 126.548335,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Manay Home Kitchen serves all-day rice meals in Manay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "manay-halal-table-r11near",
+   "name": "Manay Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.2152296,
+   "longitude": 126.5409336,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Manay Halal Table serves halal home cooking in Manay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "manay-morning-cup-cafe-r11near",
+   "name": "Manay Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.2122728,
+   "longitude": 126.5447715,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Manay Morning Cup Cafe serves breakfast, light meals and coffee in Manay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-home-kitchen-r11near",
+   "name": "Don Marcelino Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.1958082,
+   "longitude": 125.6916036,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Don Marcelino Home Kitchen serves rice meals and home-style dishes in Don Marcelino, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "don-marcelino-halal-table-r11near",
+   "name": "Don Marcelino Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.1965084,
+   "longitude": 125.6909229,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Don Marcelino Halal Table serves halal home cooking in Don Marcelino, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-home-kitchen-r11near",
+   "name": "Governor Generoso Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.6396883,
+   "longitude": 126.0827469,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Governor Generoso Home Kitchen serves family-style meals in Governor Generoso, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-halal-table-r11near",
+   "name": "Governor Generoso Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.6490758,
+   "longitude": 126.0838518,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Governor Generoso Halal Table serves halal home cooking in Governor Generoso, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-morning-cup-cafe-r11near",
+   "name": "Governor Generoso Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.6489505,
+   "longitude": 126.0777819,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Governor Generoso Morning Cup Cafe serves breakfast, light meals and coffee in Governor Generoso, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-native-dining-r11near",
+   "name": "Governor Generoso Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.646269,
+   "longitude": 126.0724983,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Governor Generoso Native Dining serves family-style meals in Governor Generoso, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "montevista-home-kitchen-r11near",
+   "name": "Montevista Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.7094779,
+   "longitude": 125.9946361,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Montevista Home Kitchen serves all-day rice meals in Montevista, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "montevista-halal-table-r11near",
+   "name": "Montevista Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.7086265,
+   "longitude": 125.9922654,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Montevista Halal Table serves halal home cooking in Montevista, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "braulio-e-dujali-home-kitchen-r11near",
+   "name": "Braulio E. Dujali Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Braulio E. Dujali, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.4433411,
+   "longitude": 125.6913928,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Braulio E. Dujali Home Kitchen serves family-style meals in Braulio E. Dujali, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "braulio-e-dujali-halal-table-r11near",
+   "name": "Braulio E. Dujali Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Braulio E. Dujali, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.441452,
+   "longitude": 125.6924076,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/aundanao-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Braulio E. Dujali Halal Table serves halal home cooking in Braulio E. Dujali, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "braulio-e-dujali-morning-cup-cafe-r11near",
+   "name": "Braulio E. Dujali Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Braulio E. Dujali, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.4355469,
+   "longitude": 125.6923592,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-antonio-cafe-r11demo/0.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/1.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/2.webp"
+   ],
+   "description": "Braulio E. Dujali Morning Cup Cafe serves breakfast, light meals and coffee in Braulio E. Dujali, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tarragona-home-kitchen-r11near",
+   "name": "Tarragona Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.041553,
+   "longitude": 126.4502254,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Tarragona Home Kitchen serves all-day rice meals in Tarragona, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tarragona-halal-table-r11near",
+   "name": "Tarragona Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.0459798,
+   "longitude": 126.4493394,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/nuing-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/nuing-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/nuing-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Tarragona Halal Table serves halal home cooking in Tarragona, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tarragona-morning-cup-cafe-r11near",
+   "name": "Tarragona Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.0547136,
+   "longitude": 126.4472897,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Tarragona Morning Cup Cafe serves breakfast plates, rice meals and coffee in Tarragona, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-home-kitchen-r11near",
+   "name": "Malabog Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.319792,
+   "longitude": 125.4693887,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Malabog Home Kitchen serves all-day rice meals in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-halal-table-r11near",
+   "name": "Malabog Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.32182,
+   "longitude": 125.4660027,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Malabog Halal Table serves halal home cooking in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-morning-cup-cafe-r11near",
+   "name": "Malabog Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.312707,
+   "longitude": 125.4698338,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Malabog Morning Cup Cafe serves breakfast plates, rice meals and coffee in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-native-dining-r11near",
+   "name": "Malabog Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3218866,
+   "longitude": 125.4631983,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Malabog Native Dining serves family-style meals in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "boston-home-kitchen-r11near",
+   "name": "Boston Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.8641045,
+   "longitude": 126.3732997,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Boston Home Kitchen serves quick meals from morning to evening in Boston, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "boston-halal-table-r11near",
+   "name": "Boston Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.8683875,
+   "longitude": 126.3715535,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Boston Halal Table serves halal home cooking in Boston, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-home-kitchen-r11near",
+   "name": "Magsaysay Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7525087,
+   "longitude": 125.1606489,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Magsaysay Home Kitchen serves family-style meals in Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-halal-table-r11near",
+   "name": "Magsaysay Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7529932,
+   "longitude": 125.1489886,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Magsaysay Halal Table serves halal home cooking in Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-morning-cup-cafe-r11near",
+   "name": "Magsaysay Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7612123,
+   "longitude": 125.1499026,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-cafe-r11demo/0.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/1.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/2.webp"
+   ],
+   "description": "Magsaysay Morning Cup Cafe serves breakfast plates, rice meals and coffee in Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "magsaysay-native-dining-r11near",
+   "name": "Magsaysay Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7496149,
+   "longitude": 125.1508534,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Magsaysay Native Dining serves rice meals and home-style dishes in Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caraga-home-kitchen-r11near",
+   "name": "Caraga Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.3360709,
+   "longitude": 126.5601748,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Caraga Home Kitchen serves rice meals and home-style dishes in Caraga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caraga-halal-table-r11near",
+   "name": "Caraga Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.3283336,
+   "longitude": 126.5621889,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Caraga Halal Table serves halal home cooking in Caraga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caraga-morning-cup-cafe-r11near",
+   "name": "Caraga Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.3370343,
+   "longitude": 126.5530962,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "Caraga Morning Cup Cafe serves breakfast plates, rice meals and coffee in Caraga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mawab-home-kitchen-r11near",
+   "name": "Mawab Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Mawab, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.4994511,
+   "longitude": 125.9123647,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Mawab Home Kitchen serves quick meals from morning to evening in Mawab, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mawab-halal-table-r11near",
+   "name": "Mawab Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Mawab, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.5106412,
+   "longitude": 125.9165141,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Mawab Halal Table serves halal home cooking in Mawab, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "masara-home-kitchen-r11near",
+   "name": "Masara Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Masara, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3933788,
+   "longitude": 126.037412,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Masara Home Kitchen serves rice meals and home-style dishes in Barangay Masara, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "baganga-home-kitchen-r11near",
+   "name": "Baganga Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.5707429,
+   "longitude": 126.5541512,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Baganga Home Kitchen serves family-style meals in Baganga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "baganga-halal-table-r11near",
+   "name": "Baganga Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.569567,
+   "longitude": 126.5641663,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/tanwalang-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Baganga Halal Table serves halal home cooking in Baganga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kidadan-home-kitchen-r11near",
+   "name": "Kidadan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Kidadan, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.4964406,
+   "longitude": 125.4380764,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Kidadan Home Kitchen serves quick meals from morning to evening in Barangay Kidadan, Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-cruz-home-kitchen-r11near",
+   "name": "Santa Cruz Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Santa Cruz, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.8413766,
+   "longitude": 125.4141606,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Santa Cruz Home Kitchen serves quick meals from morning to evening in Santa Cruz, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-cruz-halal-table-r11near",
+   "name": "Santa Cruz Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Santa Cruz, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.8368078,
+   "longitude": 125.412439,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/cadalian-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Santa Cruz Halal Table serves halal home cooking in Santa Cruz, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-home-kitchen-r11near",
+   "name": "Kiblawan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6235843,
+   "longitude": 125.2436176,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Kiblawan Home Kitchen serves local home cooking in Kiblawan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-halal-table-r11near",
+   "name": "Kiblawan Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6222441,
+   "longitude": 125.2436203,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Kiblawan Halal Table serves halal home cooking in Kiblawan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kiblawan-morning-cup-cafe-r11near",
+   "name": "Kiblawan Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6188517,
+   "longitude": 125.2435879,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-antonio-cafe-r11demo/0.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/1.webp",
+    "listings/region11-demo/san-antonio-cafe-r11demo/2.webp"
+   ],
+   "description": "Kiblawan Morning Cup Cafe serves breakfast plates, rice meals and coffee in Kiblawan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "acacia-home-kitchen-r11near",
+   "name": "Acacia Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Acacia, Davao City",
+   "region": "Davao City",
+   "latitude": 7.1860179,
+   "longitude": 125.5971616,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Acacia Home Kitchen serves local home cooking in Barangay Acacia, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "baganihan-home-kitchen-r11near",
+   "name": "Baganihan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Baganihan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.4626606,
+   "longitude": 125.2473291,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Baganihan Home Kitchen serves family-style meals in Barangay Baganihan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-home-kitchen-r11near",
+   "name": "Laak Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8144345,
+   "longitude": 125.7791689,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Laak Home Kitchen serves rice meals and home-style dishes in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-halal-table-r11near",
+   "name": "Laak Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8169762,
+   "longitude": 125.7828368,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Laak Halal Table serves halal home cooking in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-morning-cup-cafe-r11near",
+   "name": "Laak Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8175349,
+   "longitude": 125.785173,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "Laak Morning Cup Cafe serves breakfast plates, rice meals and coffee in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-native-dining-r11near",
+   "name": "Laak Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8114822,
+   "longitude": 125.7845454,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Laak Native Dining serves rice meals and home-style dishes in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "compostela-home-kitchen-r11near",
+   "name": "Compostela Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Compostela, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.674495,
+   "longitude": 126.0874929,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Compostela Home Kitchen serves family-style meals in Compostela, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapalong-home-kitchen-r11near",
+   "name": "Kapalong Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5758929,
+   "longitude": 125.69686,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/dumlan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Kapalong Home Kitchen serves all-day rice meals in Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapalong-halal-table-r11near",
+   "name": "Kapalong Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5812757,
+   "longitude": 125.7025673,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Kapalong Halal Table serves halal home cooking in Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapalong-morning-cup-cafe-r11near",
+   "name": "Kapalong Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5806256,
+   "longitude": 125.6958434,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Kapalong Morning Cup Cafe serves breakfast, light meals and coffee in Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapalong-native-dining-r11near",
+   "name": "Kapalong Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.583061,
+   "longitude": 125.6987925,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Kapalong Native Dining serves rice meals and home-style dishes in Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "padada-home-kitchen-r11near",
+   "name": "Padada Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6374451,
+   "longitude": 125.3354886,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/concepcion-kusina-r11demo/0.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/1.webp",
+    "listings/region11-demo/concepcion-kusina-r11demo/2.webp"
+   ],
+   "description": "Padada Home Kitchen serves rice meals and home-style dishes in Padada, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "padada-halal-table-r11near",
+   "name": "Padada Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6348235,
+   "longitude": 125.3432818,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Padada Halal Table serves halal home cooking in Padada, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "padada-morning-cup-cafe-r11near",
+   "name": "Padada Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Padada, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6318968,
+   "longitude": 125.3362323,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Padada Morning Cup Cafe serves breakfast, light meals and coffee in Padada, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "asuncion-home-kitchen-r11near",
+   "name": "Asuncion Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Asuncion, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5342382,
+   "longitude": 125.7489763,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Asuncion Home Kitchen serves local home cooking in Asuncion, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "asuncion-halal-table-r11near",
+   "name": "Asuncion Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Asuncion, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5339298,
+   "longitude": 125.7465546,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Asuncion Halal Table serves halal home cooking in Asuncion, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "asuncion-morning-cup-cafe-r11near",
+   "name": "Asuncion Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Asuncion, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.539894,
+   "longitude": 125.7468428,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/west-lamidan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Asuncion Morning Cup Cafe serves breakfast, light meals and coffee in Asuncion, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santo-tomas-home-kitchen-r11near",
+   "name": "Santo Tomas Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Santo Tomas, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5321964,
+   "longitude": 125.6222781,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/malawanit-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Santo Tomas Home Kitchen serves family-style meals in Santo Tomas, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santo-tomas-halal-table-r11near",
+   "name": "Santo Tomas Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Santo Tomas, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5311205,
+   "longitude": 125.6268731,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Santo Tomas Halal Table serves halal home cooking in Santo Tomas, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lupon-home-kitchen-r11near",
+   "name": "Lupon Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9044729,
+   "longitude": 126.0064915,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Lupon Home Kitchen serves family-style meals in Lupon, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lupon-halal-table-r11near",
+   "name": "Lupon Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.8959779,
+   "longitude": 126.0099416,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Lupon Halal Table serves halal home cooking in Lupon, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lupon-morning-cup-cafe-r11near",
+   "name": "Lupon Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Lupon, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9017729,
+   "longitude": 126.0040989,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Lupon Morning Cup Cafe serves breakfast, light meals and coffee in Lupon, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "hagonoy-home-kitchen-r11near",
+   "name": "Hagonoy Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Hagonoy, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6942539,
+   "longitude": 125.2998434,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Hagonoy Home Kitchen serves rice meals and home-style dishes in Hagonoy, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "hagonoy-halal-table-r11near",
+   "name": "Hagonoy Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Hagonoy, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6980593,
+   "longitude": 125.2929783,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Hagonoy Halal Table serves halal home cooking in Hagonoy, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "hagonoy-morning-cup-cafe-r11near",
+   "name": "Hagonoy Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Hagonoy, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6937323,
+   "longitude": 125.2969514,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "Hagonoy Morning Cup Cafe serves breakfast, light meals and coffee in Hagonoy, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talaingod-home-kitchen-r11near",
+   "name": "Talaingod Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Talaingod, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.6302406,
+   "longitude": 125.5783801,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Talaingod Home Kitchen serves local home cooking in Talaingod, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talaingod-halal-table-r11near",
+   "name": "Talaingod Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Talaingod, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.6316323,
+   "longitude": 125.5824302,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Talaingod Halal Table serves halal home cooking in Talaingod, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talaingod-morning-cup-cafe-r11near",
+   "name": "Talaingod Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Talaingod, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.6345473,
+   "longitude": 125.5831249,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Talaingod Morning Cup Cafe serves breakfast, light meals and coffee in Talaingod, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "talaingod-native-dining-r11near",
+   "name": "Talaingod Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Talaingod, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.6359111,
+   "longitude": 125.5826394,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Talaingod Native Dining serves family-style meals in Talaingod, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bansalan-home-kitchen-r11near",
+   "name": "Bansalan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Bansalan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7787569,
+   "longitude": 125.2202153,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Bansalan Home Kitchen serves quick meals from morning to evening in Bansalan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bansalan-halal-table-r11near",
+   "name": "Bansalan Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Bansalan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7847498,
+   "longitude": 125.2138677,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Bansalan Halal Table serves halal home cooking in Bansalan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bansalan-morning-cup-cafe-r11near",
+   "name": "Bansalan Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Bansalan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7849785,
+   "longitude": 125.2168042,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marahan-cafe-r11demo/0.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/1.webp",
+    "listings/region11-demo/marahan-cafe-r11demo/2.webp"
+   ],
+   "description": "Bansalan Morning Cup Cafe serves breakfast, light meals and coffee in Bansalan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malalag-home-kitchen-r11near",
+   "name": "Malalag Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Malalag, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5974334,
+   "longitude": 125.3986171,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Malalag Home Kitchen serves quick meals from morning to evening in Malalag, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malalag-halal-table-r11near",
+   "name": "Malalag Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Malalag, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5929078,
+   "longitude": 125.4039935,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/magangit-halal-house-r11demo/0.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/1.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/2.webp"
+   ],
+   "description": "Malalag Halal Table serves halal home cooking in Malalag, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malalag-morning-cup-cafe-r11near",
+   "name": "Malalag Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Malalag, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5943467,
+   "longitude": 125.4038098,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-vicente-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Malalag Morning Cup Cafe serves breakfast plates, rice meals and coffee in Malalag, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-davao-occidental-home-kitchen-r11near",
+   "name": "Santa Maria Davao Occidental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.5429958,
+   "longitude": 125.4754382,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Santa Maria Davao Occidental Home Kitchen serves rice meals and home-style dishes in Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calian-don-marcelino-home-kitchen-r11near",
+   "name": "Calian Don Marcelino Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Calian, Don Marcelino, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.1183504,
+   "longitude": 125.6845352,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/batinao-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/batinao-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Calian Don Marcelino Home Kitchen serves local home cooking in Barangay Calian, Don Marcelino, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "culaman-home-kitchen-r11near",
+   "name": "Culaman Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Culaman, Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.3870218,
+   "longitude": 125.5993134,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/davao-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Culaman Home Kitchen serves rice meals and home-style dishes in Barangay Culaman, Malita, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "culaman-halal-table-r11near",
+   "name": "Culaman Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Culaman, Malita, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.3927087,
+   "longitude": 125.5984685,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Culaman Halal Table serves halal home cooking in Barangay Culaman, Malita, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sawata-san-isidro-home-kitchen-r11near",
+   "name": "Sawata San Isidro Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Sawata, San Isidro, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.7574874,
+   "longitude": 125.7277161,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Sawata San Isidro Home Kitchen serves family-style meals in Barangay Sawata, San Isidro, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-katipunan-home-kitchen-r11near",
+   "name": "New Katipunan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay New Katipunan, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3059096,
+   "longitude": 126.1131066,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-jose-kusina-r11demo/0.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/1.webp",
+    "listings/region11-demo/san-jose-kusina-r11demo/2.webp"
+   ],
+   "description": "New Katipunan Home Kitchen serves all-day rice meals in Barangay New Katipunan, Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "manay-davao-oriental-home-kitchen-r11near",
+   "name": "Manay Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Manay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.2117228,
+   "longitude": 126.538743,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Manay Davao Oriental Home Kitchen serves all-day rice meals in Manay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "caraga-davao-oriental-home-kitchen-r11near",
+   "name": "Caraga Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Caraga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.3334658,
+   "longitude": 126.5647845,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Caraga Davao Oriental Home Kitchen serves local home cooking in Caraga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-home-kitchen-r11near",
+   "name": "Mainit Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.4097901,
+   "longitude": 126.0271391,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Mainit Home Kitchen serves family-style meals in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-halal-table-r11near",
+   "name": "Mainit Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.4110841,
+   "longitude": 126.0221261,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Mainit Halal Table serves halal home cooking in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-morning-cup-cafe-r11near",
+   "name": "Mainit Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.4003995,
+   "longitude": 126.0305898,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-cafe-r11demo/0.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/1.webp",
+    "listings/region11-demo/kapalong-cafe-r11demo/2.webp"
+   ],
+   "description": "Mainit Morning Cup Cafe serves breakfast, light meals and coffee in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kaputian-home-kitchen-r11near",
+   "name": "Kaputian Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Kaputian, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.977733,
+   "longitude": 125.7351834,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Kaputian Home Kitchen serves quick meals from morning to evening in Barangay Kaputian, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kaputian-halal-table-r11near",
+   "name": "Kaputian Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Kaputian, Island Garden City of Samal",
+   "region": "Island Garden City of Samal",
+   "latitude": 6.9750334,
+   "longitude": 125.7268605,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Kaputian Halal Table serves halal home cooking in Barangay Kaputian, Island Garden City of Samal, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "datu-salumay-home-kitchen-r11near",
+   "name": "Datu Salumay Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Datu Salumay, Davao City",
+   "region": "Davao City",
+   "latitude": 7.4786877,
+   "longitude": 125.2494467,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Datu Salumay Home Kitchen serves quick meals from morning to evening in Barangay Datu Salumay, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "datu-salumay-halal-table-r11near",
+   "name": "Datu Salumay Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Datu Salumay, Davao City",
+   "region": "Davao City",
+   "latitude": 7.4884308,
+   "longitude": 125.2529217,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/magangit-halal-house-r11demo/0.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/1.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/2.webp"
+   ],
+   "description": "Datu Salumay Halal Table serves halal home cooking in Barangay Datu Salumay, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "datu-salumay-morning-cup-cafe-r11near",
+   "name": "Datu Salumay Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Datu Salumay, Davao City",
+   "region": "Davao City",
+   "latitude": 7.4867175,
+   "longitude": 125.2561939,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/tandawan-cafe-r11demo/0.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/1.webp",
+    "listings/region11-demo/tandawan-cafe-r11demo/2.webp"
+   ],
+   "description": "Datu Salumay Morning Cup Cafe serves breakfast, light meals and coffee in Barangay Datu Salumay, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "blocon-home-kitchen-r11near",
+   "name": "Blocon Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Blocon, Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7195539,
+   "longitude": 125.1628938,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Blocon Home Kitchen serves quick meals from morning to evening in Barangay Blocon, Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "blocon-halal-table-r11near",
+   "name": "Blocon Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Blocon, Magsaysay, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.7178464,
+   "longitude": 125.1603739,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Blocon Halal Table serves halal home cooking in Barangay Blocon, Magsaysay, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-santa-maria-home-kitchen-r11near",
+   "name": "San Isidro Santa Maria Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Isidro, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.5254295,
+   "longitude": 125.4673165,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "San Isidro Santa Maria Home Kitchen serves quick meals from morning to evening in Barangay San Isidro, Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-santa-maria-halal-table-r11near",
+   "name": "San Isidro Santa Maria Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay San Isidro, Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.5273602,
+   "longitude": 125.461468,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kidadan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/kidadan-halal-house-r11demo/2.webp"
+   ],
+   "description": "San Isidro Santa Maria Halal Table serves halal home cooking in Barangay San Isidro, Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "eden-home-kitchen-r11near",
+   "name": "Eden Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Eden, Davao City",
+   "region": "Davao City",
+   "latitude": 7.0343163,
+   "longitude": 125.3939731,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Eden Home Kitchen serves quick meals from morning to evening in Barangay Eden, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "governor-generoso-davao-oriental-home-kitchen-r11near",
+   "name": "Governor Generoso Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Governor Generoso, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.6666243,
+   "longitude": 126.0783693,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/marabatuan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Governor Generoso Davao Oriental Home Kitchen serves rice meals and home-style dishes in Governor Generoso, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "boston-davao-oriental-home-kitchen-r11near",
+   "name": "Boston Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Boston, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.8642214,
+   "longitude": 126.377736,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "Boston Davao Oriental Home Kitchen serves quick meals from morning to evening in Boston, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-rafael-home-kitchen-r11near",
+   "name": "San Rafael Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay San Rafael, Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.7709137,
+   "longitude": 126.4539617,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "San Rafael Home Kitchen serves quick meals from morning to evening in Barangay San Rafael, Cateel, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-rafael-halal-table-r11near",
+   "name": "San Rafael Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay San Rafael, Cateel, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.7657207,
+   "longitude": 126.4516161,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "San Rafael Halal Table serves halal home cooking in Barangay San Rafael, Cateel, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "dapok-home-kitchen-r11near",
+   "name": "Dapok Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Dapok, Kiblawan, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.6016459,
+   "longitude": 125.2654575,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Dapok Home Kitchen serves family-style meals in Barangay Dapok, Kiblawan, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bantol-home-kitchen-r11near",
+   "name": "Bantol Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Bantol, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3012492,
+   "longitude": 125.3341502,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Bantol Home Kitchen serves family-style meals in Barangay Bantol, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "bantol-halal-table-r11near",
+   "name": "Bantol Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Bantol, Davao City",
+   "region": "Davao City",
+   "latitude": 7.2969053,
+   "longitude": 125.3268854,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Bantol Halal Table serves halal home cooking in Barangay Bantol, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "santa-maria-halal-table-r11near",
+   "name": "Santa Maria Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Santa Maria, Davao Occidental",
+   "region": "Davao Occidental",
+   "latitude": 6.5657282,
+   "longitude": 125.4948655,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Santa Maria Halal Table serves halal home cooking in Santa Maria, Davao Occidental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "salvacion-home-kitchen-r11near",
+   "name": "Salvacion Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Salvacion, Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.419849,
+   "longitude": 125.7220072,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/macgum-kainan-r11demo/0.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/1.webp",
+    "listings/region11-demo/macgum-kainan-r11demo/2.webp"
+   ],
+   "description": "Salvacion Home Kitchen serves family-style meals in Barangay Salvacion, Carmen, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "salvacion-halal-table-r11near",
+   "name": "Salvacion Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Salvacion, Carmen, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.4179431,
+   "longitude": 125.7163604,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Salvacion Halal Table serves halal home cooking in Barangay Salvacion, Carmen, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "kapalong-davao-del-norte-home-kitchen-r11near",
+   "name": "Kapalong Davao del Norte Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.6058479,
+   "longitude": 125.6975922,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Kapalong Davao del Norte Home Kitchen serves local home cooking in Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "san-isidro-davao-oriental-home-kitchen-r11near",
+   "name": "San Isidro Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "San Isidro, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.8158201,
+   "longitude": 126.0867231,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "San Isidro Davao Oriental Home Kitchen serves local home cooking in San Isidro, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tarragona-davao-oriental-home-kitchen-r11near",
+   "name": "Tarragona Davao Oriental Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.0378315,
+   "longitude": 126.44952,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Tarragona Davao Oriental Home Kitchen serves quick meals from morning to evening in Tarragona, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-bataan-home-kitchen-r11near",
+   "name": "New Bataan Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "New Bataan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.5342848,
+   "longitude": 126.1427879,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/pantukan-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "New Bataan Home Kitchen serves quick meals from morning to evening in New Bataan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "roxas-home-kitchen-r11near",
+   "name": "Roxas Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Roxas, Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5790297,
+   "longitude": 125.2887015,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Roxas Home Kitchen serves family-style meals in Barangay Roxas, Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "roxas-halal-table-r11near",
+   "name": "Roxas Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Roxas, Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5899211,
+   "longitude": 125.2893722,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Roxas Halal Table serves halal home cooking in Barangay Roxas, Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "roxas-morning-cup-cafe-r11near",
+   "name": "Roxas Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Roxas, Sulop, Davao del Sur",
+   "region": "Davao del Sur",
+   "latitude": 6.5872898,
+   "longitude": 125.2810183,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/pangubatan-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Roxas Morning Cup Cafe serves breakfast, light meals and coffee in Barangay Roxas, Sulop, Davao del Sur, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-maco-home-kitchen-r11near",
+   "name": "Mainit Maco Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3693498,
+   "longitude": 126.0219089,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/talagutong-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Mainit Maco Home Kitchen serves all-day rice meals in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-maco-halal-table-r11near",
+   "name": "Mainit Maco Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3700587,
+   "longitude": 126.0206468,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Mainit Maco Halal Table serves halal home cooking in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mainit-maco-morning-cup-cafe-r11near",
+   "name": "Mainit Maco Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Mainit, Maco, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3708368,
+   "longitude": 126.025507,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/0.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/1.webp",
+    "listings/region11-demo/southern-paligue-brew-bar-r11demo/2.webp"
+   ],
+   "description": "Mainit Maco Morning Cup Cafe serves breakfast plates, rice meals and coffee in Barangay Mainit, Maco, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "datu-abdul-dadia-home-kitchen-r11near",
+   "name": "Datu Abdul Dadia Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Datu Abdul Dadia, Panabo City, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.3118903,
+   "longitude": 125.6585003,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Datu Abdul Dadia Home Kitchen serves local home cooking in Barangay Datu Abdul Dadia, Panabo City, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "datu-abdul-dadia-halal-table-r11near",
+   "name": "Datu Abdul Dadia Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Datu Abdul Dadia, Panabo City, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.3178735,
+   "longitude": 125.6616372,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pantukan-halal-house-r11demo/0.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/1.webp",
+    "listings/region11-demo/pantukan-halal-house-r11demo/2.webp"
+   ],
+   "description": "Datu Abdul Dadia Halal Table serves halal home cooking in Barangay Datu Abdul Dadia, Panabo City, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-davao-home-kitchen-r11near",
+   "name": "Malabog Davao Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3176925,
+   "longitude": 125.4407305,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cagan-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/cagan-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Malabog Davao Home Kitchen serves rice meals and home-style dishes in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-230 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-davao-halal-table-r11near",
+   "name": "Malabog Davao Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3283199,
+   "longitude": 125.4471087,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/del-monte-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Malabog Davao Halal Table serves halal home cooking in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-davao-morning-cup-cafe-r11near",
+   "name": "Malabog Davao Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3234854,
+   "longitude": 125.4416102,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/taba-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/taba-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Malabog Davao Morning Cup Cafe serves breakfast, light meals and coffee in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-davao-de-oro-home-kitchen-r11near",
+   "name": "Laak Davao de Oro Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8037521,
+   "longitude": 125.8114949,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Laak Davao de Oro Home Kitchen serves family-style meals in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-davao-de-oro-halal-table-r11near",
+   "name": "Laak Davao de Oro Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8016421,
+   "longitude": 125.8025309,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Laak Davao de Oro Halal Table serves halal home cooking in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-davao-de-oro-morning-cup-cafe-r11near",
+   "name": "Laak Davao de Oro Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.7986446,
+   "longitude": 125.8099633,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/davao-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/davao-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Laak Davao de Oro Morning Cup Cafe serves breakfast plates, rice meals and coffee in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "laak-davao-de-oro-native-dining-r11near",
+   "name": "Laak Davao de Oro Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Laak, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.8054355,
+   "longitude": 125.8041121,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kinablangan-eatery-r11demo/0.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/1.webp",
+    "listings/region11-demo/kinablangan-eatery-r11demo/2.webp"
+   ],
+   "description": "Laak Davao de Oro Native Dining serves family-style meals in Laak, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "mati-home-kitchen-r11near",
+   "name": "Mati Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Mati City, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9428189,
+   "longitude": 126.1884511,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/cadaatan-eatery-r11demo/0.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/1.webp",
+    "listings/region11-demo/cadaatan-eatery-r11demo/2.webp"
+   ],
+   "description": "Mati Home Kitchen serves quick meals from morning to evening in Mati City, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sampao-home-kitchen-r11near",
+   "name": "Sampao Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Sampao, Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5936307,
+   "longitude": 125.6672055,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/mamacao-eatery-r11demo/0.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/1.webp",
+    "listings/region11-demo/mamacao-eatery-r11demo/2.webp"
+   ],
+   "description": "Sampao Home Kitchen serves local home cooking in Barangay Sampao, Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sampao-halal-table-r11near",
+   "name": "Sampao Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Sampao, Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5835183,
+   "longitude": 125.6606045,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/0.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/1.webp",
+    "listings/region11-demo/rajah-cabungsuan-halal-kitchen-r11demo/2.webp"
+   ],
+   "description": "Sampao Halal Table serves halal home cooking in Barangay Sampao, Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "sampao-morning-cup-cafe-r11near",
+   "name": "Sampao Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay Sampao, Kapalong, Davao del Norte",
+   "region": "Davao del Norte",
+   "latitude": 7.5903087,
+   "longitude": 125.65522,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/pasian-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/pasian-coffee-house-r11demo/2.webp"
+   ],
+   "description": "Sampao Morning Cup Cafe serves breakfast, light meals and coffee in Barangay Sampao, Kapalong, Davao del Norte, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-320 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "lambajon-home-kitchen-r11near",
+   "name": "Lambajon Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Lambajon, Baganga, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.6105503,
+   "longitude": 126.5715645,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/0.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/1.webp",
+    "listings/region11-demo/bonifacio-grill-kusina-r11demo/2.webp"
+   ],
+   "description": "Lambajon Home Kitchen serves local home cooking in Barangay Lambajon, Baganga, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "montevista-davao-de-oro-home-kitchen-r11near",
+   "name": "Montevista Davao de Oro Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Montevista, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.703132,
+   "longitude": 125.9998557,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/communal-home-kitchen-r11demo/0.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/1.webp",
+    "listings/region11-demo/communal-home-kitchen-r11demo/2.webp"
+   ],
+   "description": "Montevista Davao de Oro Home Kitchen serves all-day rice meals in Montevista, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-220 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "banaybanay-home-kitchen-r11near",
+   "name": "Banaybanay Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9716375,
+   "longitude": 126.0154085,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/lumiad-eatery-r11demo/0.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/1.webp",
+    "listings/region11-demo/lumiad-eatery-r11demo/2.webp"
+   ],
+   "description": "Banaybanay Home Kitchen serves family-style meals in Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 120-240 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "banaybanay-halal-table-r11near",
+   "name": "Banaybanay Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Banaybanay, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 6.9754214,
+   "longitude": 126.0153756,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Banaybanay Halal Table serves halal home cooking in Banaybanay, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calinan-davao-home-kitchen-r11near",
+   "name": "Calinan Davao Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.2036317,
+   "longitude": 125.4699739,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/0.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/1.webp",
+    "listings/region11-demo/santo-ni-o-eatery-r11demo/2.webp"
+   ],
+   "description": "Calinan Davao Home Kitchen serves local home cooking in Barangay Calinan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 170-330 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "calinan-halal-table-r11near",
+   "name": "Calinan Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay Calinan, Davao City",
+   "region": "Davao City",
+   "latitude": 7.2034686,
+   "longitude": 125.4650836,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/kapalong-halal-grill-r11demo/0.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/1.webp",
+    "listings/region11-demo/kapalong-halal-grill-r11demo/2.webp"
+   ],
+   "description": "Calinan Halal Table serves halal home cooking in Barangay Calinan, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-albay-home-kitchen-r11near",
+   "name": "New Albay Home Kitchen [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay New Albay, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3332168,
+   "longitude": 126.1504349,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/bagumbayan-eatery-r11demo/0.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/1.webp",
+    "listings/region11-demo/bagumbayan-eatery-r11demo/2.webp"
+   ],
+   "description": "New Albay Home Kitchen serves quick meals from morning to evening in Barangay New Albay, Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-albay-halal-table-r11near",
+   "name": "New Albay Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Barangay New Albay, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3411597,
+   "longitude": 126.1473946,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/magangit-halal-house-r11demo/0.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/1.webp",
+    "listings/region11-demo/magangit-halal-house-r11demo/2.webp"
+   ],
+   "description": "New Albay Halal Table serves halal home cooking in Barangay New Albay, Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "new-albay-morning-cup-cafe-r11near",
+   "name": "New Albay Morning Cup Cafe [SAMPLE]",
+   "cuisine_type": "Cafe",
+   "location": "Barangay New Albay, Maragusan, Davao de Oro",
+   "region": "Davao de Oro",
+   "latitude": 7.3409861,
+   "longitude": 126.1543912,
+   "opening_hours": "5:30 AM-9:00 PM",
+   "price_tier": "Mid-range",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-coffee-house-r11demo/2.webp"
+   ],
+   "description": "New Albay Morning Cup Cafe serves breakfast plates, rice meals and coffee in Barangay New Albay, Maragusan, Davao de Oro, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 180-350 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "malabog-davao-native-dining-r11near",
+   "name": "Malabog Davao Native Dining [SAMPLE]",
+   "cuisine_type": "Filipino",
+   "location": "Barangay Malabog, Davao City",
+   "region": "Davao City",
+   "latitude": 7.3385413,
+   "longitude": 125.4450595,
+   "opening_hours": "6:00 AM-10:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/san-isidro-eatery-r11demo/0.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/1.webp",
+    "listings/region11-demo/san-isidro-eatery-r11demo/2.webp"
+   ],
+   "description": "Malabog Davao Native Dining serves quick meals from morning to evening in Barangay Malabog, Davao City, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 110-200 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  },
+  {
+   "slug": "tarragona-davao-oriental-halal-table-r11near",
+   "name": "Tarragona Davao Oriental Halal Table [SAMPLE]",
+   "cuisine_type": "Halal Filipino",
+   "location": "Tarragona, Davao Oriental",
+   "region": "Davao Oriental",
+   "latitude": 7.0320709,
+   "longitude": 126.4489084,
+   "opening_hours": "6:00 AM-9:00 PM",
+   "price_tier": "Budget-Friendly",
+   "amenities": [
+    "kids",
+    "parking",
+    "restroom"
+   ],
+   "photos": [
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/0.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/1.webp",
+    "listings/region11-demo/salvacion-halal-eatery-r11demo/2.webp"
+   ],
+   "description": "Tarragona Davao Oriental Halal Table serves halal home cooking in Tarragona, Davao Oriental, from breakfast to dinner, with vegan, vegetarian and halal dishes on the menu. Expect about PHP 130-260 per person. Ask the staff about ingredients and allergens before ordering. Demonstration record: a fictional restaurant, not a real establishment."
+  }
+ ]
+}

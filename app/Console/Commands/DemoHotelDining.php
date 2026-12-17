@@ -21,15 +21,18 @@ use Illuminate\Support\Facades\File;
  */
 class DemoHotelDining extends Command
 {
-    protected $signature = 'demo:hotel-dining {--apply : Write the changes} {--undo : Remove the restaurants this command added}';
+    protected $signature = 'demo:hotel-dining {--apply : Write the changes} {--undo : Remove the restaurants this command added} {--towns : The set for town centres instead of the set for hotels}';
 
     protected $description = 'Add (or remove) the sample restaurants near hotels with no restaurant in reach (demonstration mode only).';
 
     public const FILE = 'database/data/region11-demo/hotel-dining.json';
 
+    /** More of the same for town centres with few restaurants, where the sample stays of demo:town-stays are. */
+    public const TOWN_FILE = 'database/data/region11-demo/town-dining.json';
+
     public function handle(): int
     {
-        $entries = json_decode(File::get(base_path(self::FILE)), true, flags: JSON_THROW_ON_ERROR)['restaurants'];
+        $entries = json_decode(File::get(base_path($this->option('towns') ? self::TOWN_FILE : self::FILE)), true, flags: JSON_THROW_ON_ERROR)['restaurants'];
         $apply = (bool) $this->option('apply');
         $existing = Restaurant::withoutGlobalScopes()->where('is_demonstration', true)->whereIn('slug', array_column($entries, 'slug'))->pluck('id', 'slug');
 
