@@ -79,7 +79,7 @@ class CorrectListingLocationsTest extends TestCase
         $d = $this->place($e);
         \App\Models\EstablishmentAccount::create(['business_name' => $e['name'], 'listing_kind' => 'destination', 'matched_listing_id' => $d->id,
             'portal_key' => (string) \Illuminate\Support\Str::uuid(), 'email' => 'partner@test.example.com', 'password_hash' => 'x',
-            'contact_person' => 'P', 'contact_number' => '09170000000', 'status' => 'approved', 'submitted_at' => now()]);;
+            'contact_person' => 'P', 'contact_number' => '09170000000', 'status' => 'approved', 'submitted_at' => now()]);
 
         $this->artisan('listings:correct-locations', ['--file' => $file, '--apply' => true])->assertSuccessful();
         $this->assertEqualsWithDelta($e['before']['latitude'], (float) $d->fresh()->latitude, 0.00001);
@@ -88,6 +88,28 @@ class CorrectListingLocationsTest extends TestCase
         $this->assertEqualsWithDelta($e['after']['latitude'], (float) $d->fresh()->latitude, 0.00001);
 
         $this->artisan('listings:correct-locations', ['--file' => $file, '--undo' => true, '--apply' => true, '--include-managed' => true])->assertSuccessful();
+        $this->assertEqualsWithDelta($e['before']['latitude'], (float) $d->fresh()->latitude, 0.00001);
+    }
+
+    public function test_the_second_pass_gives_every_place_its_own_spot_with_a_known_road(): void
+    {
+        $updates = json_decode(file_get_contents(base_path('database/data/listing-location-corrections-second-pass-2026-12-17.json')), true)['updates'];
+        $this->assertCount(32, $updates);
+        $spots = [];
+        foreach ($updates as $u) {
+            ['latitude' => $lat, 'longitude' => $lng] = $u['after'];
+            $spots[] = "$lat,$lng";
+            $this->assertSame($u['before']['location'], $u['after']['location'], 'an address is not invented');
+            $this->assertNotNull(\App\Support\Geo\RoadDistances::km(7.0731, 125.6128, $lat, $lng), $u['name']);
+        }
+        $this->assertSame($spots, array_values(array_unique($spots)));
+
+        $e = collect($updates)->firstWhere('slug', 'kepiya-falls');
+        $d = $this->place($e);
+        $migration = require database_path('migrations/2026_12_21_120000_give_approximate_listings_better_positions.php');
+        $migration->up();
+        $this->assertEqualsWithDelta($e['after']['latitude'], (float) $d->fresh()->latitude, 0.00001);
+        $migration->down();
         $this->assertEqualsWithDelta($e['before']['latitude'], (float) $d->fresh()->latitude, 0.00001);
     }
 

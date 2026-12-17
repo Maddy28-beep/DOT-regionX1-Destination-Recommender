@@ -1,0 +1,549 @@
+{
+ "about": "Second pass over the places whose pin was only at the centre of a barangay or town (17 December 2026): the place itself where the map has it, otherwise a believable road point in the right barangay (on the shore for beaches, inland for waterfalls, not on top of another listing). Entries marked as estimated are not surveyed positions. Map data: OpenStreetMap contributors (ODbL).",
+ "updates": [
+  {
+   "kind": "destination",
+   "slug": "alina-cave",
+   "name": "Alina Cave",
+   "source": "OpenStreetMap n1778736625 (Alena Cave, the same cave in the PhilAtlas list)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 7.5855037,
+    "longitude": 125.7076466,
+    "location": "Suawon, Kapalong, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.742721,
+    "longitude": 125.669175,
+    "location": "Suawon, Kapalong, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "digos-city-ecopark-and-arboretum",
+   "name": "Digos City Ecopark and Arboretum",
+   "source": "OpenStreetMap w1382022448 (Digos City Eco Park and Arboretum)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 6.7440957,
+    "longitude": 125.3555319,
+    "location": "Digos City, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.775573,
+    "longitude": 125.343469,
+    "location": "Digos City, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "bluebird-view-deck",
+   "name": "Bluebird View Deck",
+   "source": "OpenStreetMap n6059404886 (Bluebird Lookout)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 7.1351763,
+    "longitude": 125.6910073,
+    "location": "Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 6.992074,
+    "longitude": 125.733929,
+    "location": "Island Garden City of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "gov-corazon-malanyaon-welcome-park",
+   "name": "Gov. Corazon Malanyaon Welcome Park",
+   "source": "OpenStreetMap n2822779348 (Davao Oriental Welcome Park)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 7.074069,
+    "longitude": 125.957794,
+    "location": "Brgy. Pintatagan, Banaybanay, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.077247,
+    "longitude": 125.952451,
+    "location": "Brgy. Pintatagan, Banaybanay, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-lamabal",
+   "name": "Mount Lamabal",
+   "source": "OpenStreetMap n10134434854 (Mount Lamabal)",
+   "position_of": "the place itself on the map",
+   "before": {
+    "latitude": 6.709707,
+    "longitude": 125.2170514,
+    "location": "Matanao, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.673391,
+    "longitude": 125.075693,
+    "location": "Matanao, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "okbot-cave",
+   "name": "Okbot Cave",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "Sua-on, the barangay reported for the cave; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.585504,
+    "longitude": 125.707647,
+    "location": "Kapalong, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.727153,
+    "longitude": 125.653191,
+    "location": "Kapalong, Davao del Norte"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sub-on-cave",
+   "name": "Sub'on Cave",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "Asbang, the barangay reported for the cave; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.709707,
+    "longitude": 125.217051,
+    "location": "Matanao, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.651766,
+    "longitude": 125.121497,
+    "location": "Matanao, Davao del Sur"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mount-candalaga-rafflesia-viewing-area",
+   "name": "Mount Candalaga Rafflesia viewing area",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "New Albay, the barangay reported for the site; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.3176458,
+    "longitude": 126.1226535,
+    "location": "Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.34609,
+    "longitude": 126.149237,
+    "location": "Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "welborn-s-beach",
+   "name": "Welborn's Beach",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore of Magnaga, the barangay reported for the beach; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.126815,
+    "longitude": 125.89714,
+    "location": "Pantukan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.160506,
+    "longitude": 125.893066,
+    "location": "Pantukan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "kepiya-falls",
+   "name": "Kepiya Falls",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "inland of Lawa, the barangay in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.1891047,
+    "longitude": 125.7028252,
+    "location": "Lawa, Don Marcelino, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.193458,
+    "longitude": 125.692127,
+    "location": "Lawa, Don Marcelino, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "prinsesa-falls",
+   "name": "Prinsesa Falls",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "inland of Santiago, the barangay in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.285953,
+    "longitude": 126.565117,
+    "location": "Brgy. Santiago, Caraga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.274044,
+    "longitude": 126.572777,
+    "location": "Brgy. Santiago, Caraga, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "tagdalid-falls",
+   "name": "Tagdalid Falls",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "inland Manay, near Cayawan; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.210933,
+    "longitude": 126.539914,
+    "location": "Manay, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.209025,
+    "longitude": 126.489241,
+    "location": "Manay, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malita-baywalk",
+   "name": "Malita Baywalk",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore of the town proper; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.414375,
+    "longitude": 125.610905,
+    "location": "Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.413977,
+    "longitude": 125.612813,
+    "location": "Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "malita-dives-marine-sanctuary-alcantara",
+   "name": "Malita Dives & Marine Sanctuary (Alcantara)",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore near the town proper; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.414375,
+    "longitude": 125.610905,
+    "location": "Malita, Davao Occidental"
+   },
+   "after": {
+    "latitude": 6.411241,
+    "longitude": 125.616555,
+    "location": "Malita, Davao Occidental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "coral-dive-beach-resort",
+   "name": "Coral Dive beach resort",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore of Tagnanan, the barangay in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.25437,
+    "longitude": 125.841646,
+    "location": "Purok 17, Brgy. Tagnanan (Mampising), Mabini, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.254308,
+    "longitude": 125.839457,
+    "location": "Purok 17, Brgy. Tagnanan (Mampising), Mabini, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "praia-vista",
+   "name": "Praia Vista",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore of Bangonay, the purok in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.882603,
+    "longitude": 126.310273,
+    "location": "Purok Bangonay, Brgy. Bobon, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.884935,
+    "longitude": 126.311366,
+    "location": "Purok Bangonay, Brgy. Bobon, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "bungalow-vacation-rentals",
+   "name": "Bungalow Vacation Rentals",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the Dahican shore road, the barangay in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.9466732,
+    "longitude": 126.2603384,
+    "location": "Prk. Maribujoc I, Brgy. Dahican, Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.929363,
+    "longitude": 126.2731,
+    "location": "Prk. Maribujoc I, Brgy. Dahican, Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "muland-leisure-park",
+   "name": "Muland Leisure Park",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the Dumoy shore, the beachline in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.0315771,
+    "longitude": 125.5127322,
+    "location": "Purok Dumoy Proper Beachline, Brgy. Dumoy, Talomo Dist., Davao City"
+   },
+   "after": {
+    "latitude": 7.024511,
+    "longitude": 125.520772,
+    "location": "Purok Dumoy Proper Beachline, Brgy. Dumoy, Talomo Dist., Davao City"
+   }
+  },
+  {
+   "kind": "souvenir_center",
+   "slug": "glide-freediving-diving-shop",
+   "name": "Glide Freediving Diving Shop",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "the shore of Moncado, the barangay in its address; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.133929,
+    "longitude": 125.688232,
+    "location": "Zone 1 Villarica, Brgy. Moncado, Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.134206,
+    "longitude": 125.687131,
+    "location": "Zone 1 Villarica, Brgy. Moncado, Island Garden City of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "aundanao-oasis-beach",
+   "name": "Aundanao Oasis Beach",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.094596,
+    "longitude": 125.785553,
+    "location": "Prk 1A Sitio Tinangisan, Brgy. Aundanao, Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.092998,
+    "longitude": 125.785791,
+    "location": "Prk 1A Sitio Tinangisan, Brgy. Aundanao, Island Garden City of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "3kings-beach-resort",
+   "name": "3Kings Beach Resort",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.094596,
+    "longitude": 125.785553,
+    "location": "Purok 5, butak, Brgy. Audanano, Island Garden City Of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.095621,
+    "longitude": 125.787313,
+    "location": "Purok 5, butak, Brgy. Audanano, Island Garden City Of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "catigan-mountain-breeze-resort",
+   "name": "Catigan Mountain Breeze Resort",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.000921,
+    "longitude": 125.427432,
+    "location": "Purok 11 Angeles, Brgy. Catigan, Toril, Davao City"
+   },
+   "after": {
+    "latitude": 6.99977,
+    "longitude": 125.428194,
+    "location": "Purok 11 Angeles, Brgy. Catigan, Toril, Davao City"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "mt-patong-sea-of-clouds",
+   "name": "Mt. Patong Sea of Clouds",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.286792,
+    "longitude": 126.147514,
+    "location": "Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.285581,
+    "longitude": 126.1469,
+    "location": "Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "angel-farm-and-flower-garden",
+   "name": "Angel Farm and Flower Garden",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.317646,
+    "longitude": 126.122653,
+    "location": "Maragusan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.318706,
+    "longitude": 126.123726,
+    "location": "Maragusan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "stream-valley-nature-s-park",
+   "name": "Stream Valley Nature's Park",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.060041,
+    "longitude": 125.720422,
+    "location": "Purok 1 Brgy Cawag, Samal District, Island Garden City of Samal, Davao del Norte"
+   },
+   "after": {
+    "latitude": 7.059931,
+    "longitude": 125.721894,
+    "location": "Purok 1 Brgy Cawag, Samal District, Island Garden City of Samal, Davao del Norte"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "greenwindows-dormitel",
+   "name": "Greenwindows Dormitel",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.0731829,
+    "longitude": 125.6044565,
+    "location": "1034 FTC Tower Mount Apo St., Brgy. 7-A, Davao City"
+   },
+   "after": {
+    "latitude": 7.073625,
+    "longitude": 125.605756,
+    "location": "1034 FTC Tower Mount Apo St., Brgy. 7-A, Davao City"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "axl-dave-bibingka-food-corporation",
+   "name": "Axl Dave Bibingka Food Corporation",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.5541979,
+    "longitude": 125.9297226,
+    "location": "Purok 7 Brgy. New Sibonga, Nabunturan, Davao de Oro"
+   },
+   "after": {
+    "latitude": 7.552724,
+    "longitude": 125.929933,
+    "location": "Purok 7 Brgy. New Sibonga, Nabunturan, Davao de Oro"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "mandarin-tea-garden-mati",
+   "name": "Mandarin Tea Garden — Mati",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.9521657,
+    "longitude": 126.2166758,
+    "location": "Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.951604,
+    "longitude": 126.215401,
+    "location": "Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "restaurant",
+   "slug": "hillside-88-bar-and-restaurant",
+   "name": "Hillside 88 Bar and Restaurant",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.9521657,
+    "longitude": 126.2166758,
+    "location": "Panaghiusa-2, Capitol Hill Brgy. Central, City of Mati, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.952918,
+    "longitude": 126.215221,
+    "location": "Panaghiusa-2, Capitol Hill Brgy. Central, City of Mati, Davao Oriental"
+   }
+  },
+  {
+   "kind": "destination",
+   "slug": "sibulan-river-tubing",
+   "name": "Sibulan River Tubing",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.9635392,
+    "longitude": 125.4137957,
+    "location": "Sibulan / Darong, Santa Cruz, Davao del Sur"
+   },
+   "after": {
+    "latitude": 6.96491,
+    "longitude": 125.413708,
+    "location": "Sibulan / Darong, Santa Cruz, Davao del Sur"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "adelina-hotel-and-suites",
+   "name": "Adelina Hotel and Suites",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 6.961252,
+    "longitude": 126.206994,
+    "location": "National Highway, Madang, Brgy. Central (Pob.), Mati City, Davao Oriental"
+   },
+   "after": {
+    "latitude": 6.960642,
+    "longitude": 126.205779,
+    "location": "National Highway, Madang, Brgy. Central (Pob.), Mati City, Davao Oriental"
+   }
+  },
+  {
+   "kind": "accommodation",
+   "slug": "moonlit-baganga-beach-resort",
+   "name": "Moonlit Baganga Beach Resort",
+   "source": "Road point from OpenStreetMap",
+   "position_of": "same barangay, moved off another listing; estimated, the place itself is not on the map",
+   "before": {
+    "latitude": 7.5747096,
+    "longitude": 126.5616073,
+    "location": "Sitio Mabua, National Highway, Brgy. Saoquegue, Baganga, Davao Oriental"
+   },
+   "after": {
+    "latitude": 7.573415,
+    "longitude": 126.562584,
+    "location": "Sitio Mabua, National Highway, Brgy. Saoquegue, Baganga, Davao Oriental"
+   }
+  }
+ ]
+}
