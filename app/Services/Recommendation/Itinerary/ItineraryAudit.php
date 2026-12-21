@@ -237,7 +237,8 @@ final class ItineraryAudit
             ->where(fn ($q) => $q->whereNull('itinerary_role')->orWhere('itinerary_role', '!=', 'excluded'))
             ->whereNotNull('latitude')->whereNotNull('longitude')
             ->availableDuring($from, $to)->with('tags')->get()
-            ->filter(fn (Destination $d) => $this->km($origin['lat'], $origin['lng'], (float) $d->latitude, (float) $d->longitude) <= $radius);
+            // By road, the measure the range itself uses (ContentBasedRecommendationService::distanceKmFor()).
+            ->filter(fn (Destination $d) => \App\Support\Geo\SamalCrossing::kmWithWait($origin['lat'], $origin['lng'], (float) $d->latitude, (float) $d->longitude) <= $radius);
 
         return $interests->filter(fn (string $interest) => ! $inRange->contains(fn (Destination $d) => InterestCoverage::covers($d, $interest)))->values();
     }

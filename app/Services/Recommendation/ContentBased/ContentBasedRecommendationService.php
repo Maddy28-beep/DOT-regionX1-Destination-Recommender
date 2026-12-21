@@ -915,21 +915,23 @@ class ContentBasedRecommendationService
      *
      * @return array{km: float, approximate: bool}|null
      */
+    /** @var array<string, float> road distances already measured in this request, by origin and place */
+    private array $roadKm = [];
+
     private function distanceKmFor(Destination $destination, TouristPreference $preference): ?array
     {
         $origin = $preference->origin();
 
         if ($origin && $destination->latitude !== null && $destination->longitude !== null) {
-            // From a start on Samal the mainland is a ferry away, however close it looks on the map.
-            $onSamal = \App\Support\Geo\SamalCrossing::onIsland($origin['lat'], $origin['lng']);
+            // By road, not across the map: a place 10 km away over a mountain can be three hours' drive (found in QA from
+            // Tibolo, Sta. Cruz). The figure stays on the straight-line scale (road km / 1.3, see SamalCrossing::km), so a
+            // place along an ordinary road keeps its distance and only the long way round counts as farther; a ferry
+            // between Samal and the mainland counts as well.
+            // Asked several times per place in one ranking (range, score, round trip), so kept for the life of the request.
+            $key = $origin['lat'].'|'.$origin['lng'].'|'.$destination->latitude.'|'.$destination->longitude;
 
             return [
-                'km' => $onSamal ? \App\Support\Geo\SamalCrossing::kmWithWait($origin['lat'], $origin['lng'], (float) $destination->latitude, (float) $destination->longitude) : $this->haversineKm(
-                    $origin['lat'],
-                    $origin['lng'],
-                    (float) $destination->latitude,
-                    (float) $destination->longitude,
-                ),
+                'km' => $this->roadKm[$key] ??= \App\Support\Geo\SamalCrossing::kmWithWait($origin['lat'], $origin['lng'], (float) $destination->latitude, (float) $destination->longitude),
                 'approximate' => false,
             ];
         }

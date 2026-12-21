@@ -75,7 +75,7 @@ class MorningGapFallbackTest extends TestCase
     public function test_the_range_is_not_widened_when_enough_places_are_open_in_the_morning(): void
     {
         $this->place('near-a', 7.09, 125.63, '8:00 AM-5:00 PM');
-        $this->place('near-b', 7.10, 125.64, null);
+        $this->place('near-b', 7.085, 125.62, null);   // within 5 km by road, not only on the map
         $this->place('far-open', 7.20, 125.60, '8:00 AM-5:00 PM');
 
         $itinerary = app(ItineraryGenerationService::class)->generate($this->trip());
@@ -139,7 +139,7 @@ class MorningGapFallbackTest extends TestCase
     public function test_the_itinerary_page_has_no_distance_banner_when_every_stop_is_inside_the_range(): void
     {
         $this->place('near-a', 7.09, 125.63, '8:00 AM-5:00 PM');
-        $this->place('near-b', 7.10, 125.64, null);
+        $this->place('near-b', 7.085, 125.62, null);   // within 5 km by road, not only on the map
         $preference = $this->trip();
         $itinerary = app(ItineraryGenerationService::class)->generate($preference);
 
