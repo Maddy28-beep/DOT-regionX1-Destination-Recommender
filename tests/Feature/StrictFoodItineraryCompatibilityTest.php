@@ -30,7 +30,7 @@ class StrictFoodItineraryCompatibilityTest extends TestCase
 
     private function venue(string $origin = 'verified', array $attrs = []): Restaurant
     {
-        $r = Restaurant::create($attrs + ['name' => 'CONTROL ONLY dining', 'slug' => uniqid('control-'), 'location' => 'Davao City', 'is_accredited' => true,
+        $r = Restaurant::create($attrs + ['name' => 'CONTROL ONLY dining [SAMPLE]', 'slug' => uniqid('control-'), 'location' => 'Davao City', 'is_accredited' => true,
             'region_id' => Region::firstOrCreate(['name' => 'Davao City'])->id, 'opening_hours' => '06:00-23:00',
             'latitude' => self::ORIGIN['lat'], 'longitude' => self::ORIGIN['lng']]);
         $r->foodPreferences()->create(['preference' => 'combined_meal', 'status' => 'confirmed', 'support' => 'supported', 'data_origin' => $origin,

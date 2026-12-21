@@ -20,6 +20,15 @@ class Restaurant extends Model
      * Demonstration restaurants exist only in demonstration mode (config food_restrictions.demo_mode). Outside it they are
      * invisible to every query: the planner, the public pages, search and the chatbot cannot reach them.
      */
+    /** In the name of every invented (sample) record. */
+    public const SAMPLE_MARK = '[SAMPLE]';
+
+    /** Whether made-up details (dietary answers) may be shown for it: only for sample and demonstration restaurants, never a real business. */
+    public function isInvented(): bool
+    {
+        return (bool) $this->is_demonstration || str_contains((string) $this->name, self::SAMPLE_MARK);
+    }
+
     protected static function booted(): void
     {
         static::addGlobalScope('demonstration', function (\Illuminate\Database\Eloquent\Builder $query) {

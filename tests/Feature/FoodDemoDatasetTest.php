@@ -35,7 +35,7 @@ class FoodDemoDatasetTest extends TestCase
             $region = Region::firstOrCreate(['name' => $name]);
             for ($i = 1; $i <= $perRegion; $i++) {
                 Restaurant::create([
-                    'slug' => "r-$r-$i", 'name' => "Place $r-$i", 'location' => $name, 'region_id' => $region->id, 'cuisine_type' => $cuisines[$i % count($cuisines)],
+                    'slug' => "r-$r-$i", 'name' => "Place $r-$i [SAMPLE]", 'location' => $name, 'region_id' => $region->id, 'cuisine_type' => $cuisines[$i % count($cuisines)],
                     'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'latitude' => 7.0 + $i / 100, 'longitude' => 125.5 + $r / 10,
                     'opening_hours' => $hours[$i % count($hours)], 'price_tier' => 'Mid-range',
                 ]);
@@ -69,7 +69,7 @@ class FoodDemoDatasetTest extends TestCase
         $this->assertSame(0, Record::count());
 
         $region = Region::firstOrCreate(['name' => 'Davao City']);
-        $new = Restaurant::create(['slug' => 'late-comer', 'name' => 'Late Comer', 'location' => 'x', 'region_id' => $region->id, 'cuisine_type' => 'Filipino',
+        $new = Restaurant::create(['slug' => 'late-comer', 'name' => 'Late Comer [SAMPLE]', 'location' => 'x', 'region_id' => $region->id, 'cuisine_type' => 'Filipino',
             'is_accredited' => true, 'rating' => 0, 'review_count' => 0, 'latitude' => 7.1, 'longitude' => 125.6, 'opening_hours' => '10:00 AM–9:00 PM']);
         DemoDietaryDataset::flush();
         $after = DemoDietaryDataset::all();

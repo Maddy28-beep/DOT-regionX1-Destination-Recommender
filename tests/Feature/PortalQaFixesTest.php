@@ -119,7 +119,7 @@ class PortalQaFixesTest extends TestCase
     public function test_saving_a_restaurant_never_turns_made_up_dietary_data_into_verified_information(): void
     {
         config(['food_restrictions.synthetic_dietary' => true, 'food_restrictions.demo_mode' => true]);
-        $restaurant = $this->make(Restaurant::class, 'Sample Cafe');
+        $restaurant = $this->make(Restaurant::class, 'Sample Cafe [SAMPLE]');
         $row = ['restaurant_id' => $restaurant->id, 'status' => 'confirmed', 'support' => 'supported', 'source_name' => 'Generated', 'source_url' => 'https://example.com', 'evidence' => 'Made up.', 'checked_on' => today()];
         Record::create($row + ['preference' => 'vegan', 'data_origin' => Record::SYNTHETIC]);
         Record::create($row + ['preference' => 'pork_free', 'data_origin' => Record::DEMONSTRATION]);
@@ -129,7 +129,7 @@ class PortalQaFixesTest extends TestCase
 
         // What the form posts when nothing is touched: Unknown for everything DOT has not verified.
         $dietary = collect(Record::attributes())->map(fn () => ['support' => 'unknown', 'evidence' => null, 'source_name' => null, 'source_url' => null, 'checked_on' => null])->all();
-        $this->put("/portal/admin/listings/restaurants/{$restaurant->id}", ['name' => 'Sample Cafe', 'location' => 'Davao City', 'dietary_form' => 1, 'dietary' => $dietary])->assertSessionHasNoErrors();
+        $this->put("/portal/admin/listings/restaurants/{$restaurant->id}", ['name' => 'Sample Cafe [SAMPLE]', 'location' => 'Davao City', 'dietary_form' => 1, 'dietary' => $dietary])->assertSessionHasNoErrors();
 
         $this->assertSame([Record::DEMONSTRATION, Record::SYNTHETIC], Record::where('restaurant_id', $restaurant->id)->orderBy('data_origin')->pluck('data_origin')->all());
     }

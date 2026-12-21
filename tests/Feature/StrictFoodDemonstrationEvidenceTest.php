@@ -27,7 +27,7 @@ class StrictFoodDemonstrationEvidenceTest extends TestCase
 
     private function venue(string $origin = 'verified', bool $synthetic = false): Restaurant
     {
-        $r = Restaurant::create(['name' => 'CONTROL ONLY '.uniqid(), 'slug' => uniqid('control-'), 'location' => 'Davao City',
+        $r = Restaurant::create(['name' => 'CONTROL ONLY [SAMPLE] '.uniqid(), 'slug' => uniqid('control-'), 'location' => 'Davao City',
             'is_accredited' => true, 'is_demonstration' => $synthetic]);
         $r->foodPreferences()->create(['preference' => 'combined_meal', 'status' => 'confirmed', 'support' => 'supported', 'data_origin' => $origin,
             'source_name' => 'CONTROL ONLY source', 'source_url' => 'https://fixture.example/control', 'checked_on' => '2026-12-10',

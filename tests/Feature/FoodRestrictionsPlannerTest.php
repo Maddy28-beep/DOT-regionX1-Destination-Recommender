@@ -791,7 +791,7 @@ class FoodRestrictionsPlannerTest extends TestCase
     private function crowd(bool $synthetic = false): void
     {
         foreach (range(1, 13) as $n) {
-            $r = $this->restaurant('Crowd Place '.$n, 'Filipino', 7.0489 + $n / 1000, 125.5736 + (($n % 3) - 1) / 1000);
+            $r = $this->restaurant('Crowd Place '.$n.' [SAMPLE]', 'Filipino', 7.0489 + $n / 1000, 125.5736 + (($n % 3) - 1) / 1000);
             if ($synthetic) {
                 $r->forceFill(['is_demonstration' => true])->save();
             }
