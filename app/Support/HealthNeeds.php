@@ -52,6 +52,17 @@ final class HealthNeeds
         'hearing' => 'hearing needs', 'child' => 'young children',
     ];
 
+    /** Conditions for which a place reached or enjoyed by small boat (island hopping, snorkelling, an offshore islet) is hard. */
+    public const AVOID_BOAT = ['mobility', 'senior'];
+
+    /** Longest single drive (minutes, the slow estimate) between two stops for a gentler pace. */
+    public const GENTLER_MAX_LEG_MINUTES = 60;
+
+    private const BOAT_WORDS = ['island hopping', 'snorkel', 'diving', 'dive site', 'kayak', 'boat tour'];
+    private const ISLET_WORDS = ['island', 'islet', 'sandbar'];
+    /** Samal is reached by a large roll-on ferry, not a small boat; its places are boat trips only when their names say so. */
+    private const FERRY_REGIONS = ['Island Garden City of Samal'];
+
     private const STRENUOUS_TYPES = ['Adventure & Hiking'];
     private const STRENUOUS_WORDS = ['hiking', 'trek', 'zipline', 'highest peak', 'surfing', 'climb'];
     private const STRENUOUS_AMENITIES = ['Adventure Facilities'];
@@ -90,6 +101,34 @@ final class HealthNeeds
     public static function gentlerPace(array $conditions): bool
     {
         return array_intersect($conditions, self::GENTLER_PACE) !== [];
+    }
+
+    /**
+     * Whether a place is hard for these conditions: strenuous (when exertion is a risk), or a small-boat trip for limited mobility
+     * or a senior traveller, since getting into and out of a banca is hard with a wheelchair or walker.
+     */
+    public static function isHardFor(Destination $destination, array $conditions, TouristPreference $preference): bool
+    {
+        if (self::avoidsStrenuous($conditions, $preference) && self::isStrenuous($destination)) {
+            return true;
+        }
+
+        return array_intersect($conditions, self::AVOID_BOAT) !== [] && self::needsSmallBoat($destination);
+    }
+
+    /** Island hopping, snorkelling or diving, or an offshore island, islet or sandbar outside Samal: by its name or category tags. */
+    public static function needsSmallBoat(Destination $destination): bool
+    {
+        $name = strtolower((string) $destination->name);
+        $tags = $destination->tags->where('kind', 'category')->map(fn ($t) => strtolower((string) $t->value))->implode(' ');
+        if (collect(self::BOAT_WORDS)->contains(fn ($w) => str_contains($name, $w) || str_contains($tags, $w))) {
+            return true;
+        }
+        if (in_array($destination->region?->name, self::FERRY_REGIONS, true)) {
+            return false;
+        }
+
+        return collect(self::ISLET_WORDS)->contains(fn ($w) => preg_match('/\b'.$w.'\b/', $name) === 1);
     }
 
     /** A hike, a climb, a zipline, surfing: by its type, its category tags or an adventure-facilities amenity. */
@@ -134,8 +173,9 @@ final class HealthNeeds
         }
 
         $strenuous = self::avoidsStrenuous($conditions, $preference) && self::isStrenuous($destination);
-        $scores = array_map(function (string $condition) use ($amenities, $strenuous) {
-            if ($strenuous && in_array($condition, self::AVOID_STRENUOUS, true)) {
+        $boat = self::needsSmallBoat($destination);
+        $scores = array_map(function (string $condition) use ($amenities, $strenuous, $boat) {
+            if (($strenuous && in_array($condition, self::AVOID_STRENUOUS, true)) || ($boat && in_array($condition, self::AVOID_BOAT, true))) {
                 return 0.0;
             }
 

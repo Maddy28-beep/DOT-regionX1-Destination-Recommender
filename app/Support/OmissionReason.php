@@ -53,6 +53,7 @@ class OmissionReason
             // A limit that is not one of the plain range limits was cut for a gentler pace (HealthNeeds): say so.
             'drive_budget_reached' => 'on '.$days.' it would have taken the day to about '.self::duration((int) ($first['minutes'] ?? 0)).' of driving, over the '.self::duration((int) ($first['limit'] ?? 0)).' limit for your range'
                 .(in_array((int) ($first['limit'] ?? 0), ItineraryScheduleBuilder::DRIVE_BUDGET_MINUTES, true) || (int) ($first['limit'] ?? 0) === ItineraryScheduleBuilder::MAX_DAILY_DRIVE_MINUTES ? '' : ' and the gentler pace you asked for'),
+            'drive_too_long_for_health' => 'on '.$days.' one drive would have taken about '.self::duration((int) ($first['minutes'] ?? 0)).', longer than the '.self::duration((int) ($first['limit'] ?? 0)).' limit for the gentler pace you asked for',
             'day_full' => "$days already held ".((int) ($first['limit'] ?? 0)).' '.((int) ($first['limit'] ?? 0) === 1 ? 'place' : 'places'),
             'no_sightseeing_time_that_day' => "$days had no sightseeing time after your arrival",
             default => null,
