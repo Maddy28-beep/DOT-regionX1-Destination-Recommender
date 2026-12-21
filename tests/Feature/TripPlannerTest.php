@@ -1420,8 +1420,8 @@ class TripPlannerTest extends TestCase
                 'region_id' => Region::create(['name' => "Davao City {$i}"])->id,
                 'type' => 'Nature & Leisure', 'is_accredited' => true,
                 'rating' => 4.0, 'review_count' => 4, 'price_tier' => 'Mid-range',
-                // ~40 km from the Mati origin below: past the 5 km "near" tier, inside the 50 km "commutable" one
-            'latitude' => 6.95 + $i * 0.01, 'longitude' => 125.85 + $i * 0.01,
+                // Around Lupon, ~29 km by road (planning scale) from the Mati origin below: past the 5 km "near" tier, inside the 50 km "commutable" one
+            'latitude' => 6.90 + $i * 0.005, 'longitude' => 126.01 + $i * 0.005,
             ]);
         }
 
@@ -1521,7 +1521,7 @@ class TripPlannerTest extends TestCase
                 'slug' => $slug, 'name' => 'Near '.strtoupper($slug), 'location' => 'Davao City',
                 'region_id' => $davaoCity->id, 'type' => 'Nature & Leisure', 'is_accredited' => true,
                 'rating' => 4.0, 'review_count' => 3, 'price_tier' => 'Mid-range',
-                'latitude' => 7.09 + $i * 0.01, 'longitude' => 125.63 + $i * 0.01,
+                'latitude' => 7.08 + $i * 0.005, 'longitude' => 125.62 + $i * 0.005,   // within 5 km by road
             ]);
         }
 
