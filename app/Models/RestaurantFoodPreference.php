@@ -68,6 +68,15 @@ class RestaurantFoodPreference extends Model
      */
     protected static function booted(): void
     {
+        // Made-up dietary answers (demonstration, synthetic) belong to sample restaurants only. On a real business they would be a
+        // false claim (a fast-food chain shown as halal-certified), so they are invisible there to the planner, the pages and the chatbot.
+        static::addGlobalScope('invented_only_on_samples', function (Builder $query) {
+            $table = $query->getModel()->getTable();
+            $query->where(fn (Builder $q) => $q->whereNotIn($table.'.data_origin', [self::DEMONSTRATION, self::SYNTHETIC])
+                ->orWhereNull($table.'.data_origin')
+                ->orWhereIn($table.'.restaurant_id', Restaurant::withoutGlobalScopes()->select('id')
+                    ->where(fn ($r) => $r->where('is_demonstration', true)->orWhere('name', 'like', '%'.Restaurant::SAMPLE_MARK.'%'))));
+        });
         static::saving(function (self $record) {
             if ($record->status === 'confirmed' && $record->data_origin !== self::DEMONSTRATION && ($record->support ?? self::UNKNOWN) === self::UNKNOWN) {
                 $record->support = self::SUPPORTED;

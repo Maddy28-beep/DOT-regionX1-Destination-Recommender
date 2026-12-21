@@ -107,14 +107,15 @@ final class DemoDietaryDataset
         }
 
         $restaurants = Restaurant::withoutGlobalScopes()->with('region:id,name')->whereNull('archived_at')
-            ->orderBy('id')->get(['id', 'slug', 'region_id', 'cuisine_type', 'opening_hours', 'is_demonstration']);
+            ->orderBy('id')->get(['id', 'slug', 'name', 'region_id', 'cuisine_type', 'opening_hours', 'is_demonstration']);
         $dealt = [];
         $result = [];
 
         foreach ($restaurants as $restaurant) {
+            // A real business gets no made-up answers (no "halal-certified" fast-food chain), only what its own cuisine already says.
             $profile = $restaurant->is_demonstration
                 ? self::demonstrationProfile($restaurant, $dealt)
-                : self::forcedProfile((string) $restaurant->cuisine_type);
+                : self::forcedProfile((string) $restaurant->cuisine_type) ?? ($restaurant->isInvented() ? null : 'unknown');
 
             if ($profile === null) {
                 $group = ($restaurant->region?->name ?? '-').'|'.(self::opensForBreakfast($restaurant->opening_hours) ? 'B' : 'N');

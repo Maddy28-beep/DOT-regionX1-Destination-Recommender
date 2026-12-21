@@ -12,7 +12,7 @@ class SyntheticDietaryFieldsTest extends TestCase
  protected function setUp():void {parent::setUp();\Illuminate\Support\Facades\Http::fake();$this->travelTo(Carbon::parse('2026-12-12 12:00','Asia/Manila'));config(['food_restrictions.demo_mode'=>false,'food_restrictions.synthetic_dietary'=>true]);}
  private function fixture():Restaurant {
   $region=Region::firstOrCreate(['name'=>'Davao City']);
-  $r=Restaurant::create(['name'=>'Real place test fixture','slug'=>'real-place-test','location'=>'Davao City','region_id'=>$region->id,'is_accredited'=>true,'is_demonstration'=>false,'latitude'=>7.07,'longitude'=>125.61,'opening_hours'=>'7:00 AM-9:00 PM']);
+  $r=Restaurant::create(['name'=>'Synthetic fixture [SAMPLE]','slug'=>'real-place-test','location'=>'Davao City','region_id'=>$region->id,'is_accredited'=>true,'is_demonstration'=>false,'latitude'=>7.07,'longitude'=>125.61,'opening_hours'=>'7:00 AM-9:00 PM']);
   $base=['status'=>'confirmed','support'=>'supported','data_origin'=>'synthetic','source_name'=>'Synthetic fixture, not real evidence','source_url'=>'https://synthetic.example/fixture','checked_on'=>'2026-12-12'];
   $r->foodPreferences()->create($base+['preference'=>'combined_meal','evidence'=>json_encode(['version'=>1,'statement'=>'SYNTHETIC dietary data only','meal_options'=>[['name'=>'Synthetic meal fixture','supports'=>['vegan','halal_certified','allergy_peanut'],'contains'=>['rice'],'ingredients_reviewed'=>true,'preparation_notes'=>'SYNTHETIC assumption only','cross_contact_notes'=>'SYNTHETIC assumption only','allergens_accommodated'=>['peanut']]]])]);
   $r->foodPreferences()->create($base+['preference'=>'halal_certified','evidence'=>'SYNTHETIC certificate only','certifier'=>'SYNTHETIC not real','certificate_reference'=>'SYNTHETIC-1','coverage'=>'Synthetic kitchen','valid_from'=>'2026-12-12','expires_on'=>'2027-01-12']);
@@ -66,9 +66,9 @@ class SyntheticDietaryFieldsTest extends TestCase
   $this->assertFalse(app(RestaurantFoodEligibility::class)->assess($r,['requirements'=>['vegan','halal_certified','allergy_peanut']])['eligible']);
  }
  public function test_actual_trip_generation_uses_distinct_existing_synthetic_venues_when_global_is_on():void {
-  $a=$this->fixture();$b=$a->replicate();$b->slug='second-real-place-control';$b->name='Second real place control';$b->save();
+  $a=$this->fixture();$b=$a->replicate();$b->slug='second-real-place-control';$b->name='Second control [SAMPLE]';$b->save();
   foreach($a->foodPreferences as $row){$copy=$row->replicate();$copy->restaurant_id=$b->id;$copy->save();}
-  $c=$a->replicate();$c->slug='third-real-place-control';$c->name='Third real place control';$c->save();
+  $c=$a->replicate();$c->slug='third-real-place-control';$c->name='Third control [SAMPLE]';$c->save();
   foreach($a->foodPreferences as $row){$copy=$row->replicate();$copy->restaurant_id=$c->id;$copy->save();}
   \App\Models\Accommodation::create(['name'=>'CONTROL stay','slug'=>'control-stay','location'=>'Davao City','region_id'=>$a->region_id,'is_accredited'=>true,'type'=>'Hotel','price_tier'=>'Mid-range','latitude'=>7.07,'longitude'=>125.61]);
   config(['food_restrictions.synthetic_dietary'=>false]);

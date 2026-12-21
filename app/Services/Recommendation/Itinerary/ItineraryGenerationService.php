@@ -278,6 +278,7 @@ class ItineraryGenerationService
 
         // Every stay chosen for this trip, on any path, is held to the same distance from the trip's stops (see tooFarFromTrip()).
         $this->tripStops = $this->mappedStopCoordinates($sequence);
+        $this->tripOrigin = isset($origin['lat'], $origin['lng']) ? ['lat' => (float) $origin['lat'], 'lng' => (float) $origin['lng'], 'region' => null] : null;
 
         /*
          * Theme-based days (pretrained embeddings): decide which stops share a day
@@ -1669,10 +1670,11 @@ class ItineraryGenerationService
                 $date = $tripStart->copy()->addDays($night - 1);
                 // The spending style limits what is offered: the stays that fit it, or only when none does the cheapest ones
                 // (the plan then says so, see stayNotices()).
-                $byNight[$night] = \App\Support\StayBudget::apply(
-                    $this->closeEnoughFirst($stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values(), $preference),
-                    $preference->budget,
-                )['stays'];
+                $open = $stays->filter(fn (Accommodation $s) => $this->accreditedOn($s, $date))->values();
+                $byNight[$night] = \App\Support\StayBudget::apply($this->closeEnoughFirst($open, $preference), $preference->budget)['stays'];
+                if ($night === 1 || $night === $nights) {
+                    $byNight[$night] = $this->withStaysNearTheStart($byNight[$night], $open, $preference);
+                }
                 if ($this->mealCoverage?->active()) {
                     $mealReady = $byNight[$night]->filter(fn ($s) => ($this->tripStops === null || !$this->tooFarFromTrip($s, $this->tripStops))
                         && $this->leavesTimeForTheStops($s, $preference)
@@ -1738,6 +1740,40 @@ class ItineraryGenerationService
 
         return $allowed->filter(fn (Accommodation $s) => $minutes[$s->id] <= $minutes->min() + 30)->values();
     }
+
+    /** How much nearer to where the trip starts and ends a stay must be before it is offered outside the asked price band. */
+    private const NEAR_START_GAIN_MINUTES = 60;
+
+    /**
+     * The first and last nights may also use a stay near where the trip starts and ends, when the ones offered are all at least an
+     * hour farther from it: a traveller landing at 9 PM, or one in the hills of Tibolo on a Close trip by jeep, was otherwise sent
+     * three hours away for the night because the near stay was below the asked price band. The plan's own costing then decides,
+     * and the plan says when the stay is below the band (stayNotices()). Never dearer than allowed; Remote trips keep their planner.
+     *
+     * @param  \Illuminate\Support\Collection<int, Accommodation>  $offered
+     * @param  \Illuminate\Support\Collection<int, Accommodation>  $open
+     * @return \Illuminate\Support\Collection<int, Accommodation>
+     */
+    private function withStaysNearTheStart(\Illuminate\Support\Collection $offered, \Illuminate\Support\Collection $open, TouristPreference $preference): \Illuminate\Support\Collection
+    {
+        if ($this->tripOrigin === null || $offered->isEmpty() || $this->stayMode($preference) === 'far') {
+            return $offered;
+        }
+        $fromStart = fn (Accommodation $s) => $this->stayMinutes($this->tripOrigin, $this->placeOf($s), $preference);
+        $ceiling = \App\Support\StayBudget::ceiling($preference->budget);
+        $nearest = $offered->filter(fn (Accommodation $s) => $s->latitude !== null)->min($fromStart);
+        $nearer = $open->filter(fn (Accommodation $s) => $s->latitude !== null && $s->longitude !== null && \App\Support\StayBudget::fits($s, $ceiling)
+            && $nearest !== null && $fromStart($s) <= $nearest - self::NEAR_START_GAIN_MINUTES);
+        if ($nearer->isEmpty()) {
+            return $offered;
+        }
+        $best = $nearer->min($fromStart);
+
+        return $offered->concat($nearer->filter(fn (Accommodation $s) => $fromStart($s) <= $best + 30))->unique('id')->values();
+    }
+
+    /** Where the trip starts and ends. */
+    private ?array $tripOrigin = null;
 
     /** The middle journey time (slow end) from a stay to the trip's stops. */
     private function typicalMinutesToStops(Accommodation $stay, TouristPreference $preference): float
@@ -2029,7 +2065,8 @@ class ItineraryGenerationService
             $this->suggestedStays($sequence, $preference),
             $flexible ?? $this->stayMode($preference) === 'far',
             null,
-            ($this->stayMode($preference) === 'far' && ($dayCapacities[1] ?? []) === []) ? $this->firstNightLateness($preference, $origin) : null,
+            // An arrival day with no sightseeing: a stay reached only after the latest dinner time costs the minutes it is late (any trip, not only Remote).
+            ($dayCapacities[1] ?? []) === [] ? $this->firstNightLateness($preference, $origin) : null,
         );
 
         return array_filter($plan) === [] ? null : $plan;
